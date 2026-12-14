@@ -354,6 +354,19 @@ a {
   gap: 12px;
 }
 
+[data-fence-bays] {
+  display: grid;
+  gap: 12px;
+}
+
+[data-fence-bays] > .order-row {
+  margin: 0;
+}
+
+[data-fence-bays] .order-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .order-fields select {
   min-width: 0;
   width: 100%;
@@ -394,10 +407,18 @@ a {
   .order-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  [data-fence-bays] .order-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 420px) {
   .order-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-fence-bays] .order-fields {
     grid-template-columns: minmax(0, 1fr);
   }
 }

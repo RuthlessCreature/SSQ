@@ -333,13 +333,14 @@ test("fence picket counts are checked independently for every measured bay", asy
   assert.equal(outOfRange.bays[0].withinGapRange, false);
   assert.throws(() => calculateFencePicketBays({ bays: [{ label: "Bay", clearWidthIn: 74, picketCount: 1 }], picketFaceWidthIn: 5.5, minGapIn: 2, maxGapIn: 3.5 }), /whole number from 2/);
 
-  const [article, sample, records, sitemap, calculator, diagram] = await Promise.all([
+  const [article, sample, records, sitemap, calculator, diagram, styles] = await Promise.all([
     readFile(new URL("../public/records/fence-picket-bay-count/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/fence-picket-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/fence-picket-calculator.mjs", import.meta.url), "utf8"),
-    readFile(new URL("../public/assets/fence-picket-layout.svg", import.meta.url), "utf8")
+    readFile(new URL("../public/assets/fence-picket-layout.svg", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
   ]);
   assert.match(article, /Lowe's garden-gate project guide/);
   assert.match(article, /not a universal code/);
@@ -348,6 +349,8 @@ test("fence picket counts are checked independently for every measured bay", asy
   assert.match(calculator, /calculateFencePicketBays/);
   assert.match(calculator, /data-add-fence-bay/);
   assert.match(diagram, /first and last pickets align/i);
+  assert.match(styles, /\[data-fence-bays\] \{\s+display: grid;\s+gap: 12px;/);
+  assert.match(styles, /\[data-fence-bays\] \.order-fields \{\s+grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
   assert.match(records, /Count pickets by measured fence bay/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/fence-picket-bay-count\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
   assert.match(sample, /"Gate side",96,5\.5,12,2\.7273,2,3\.5,true,"12 \| 13"/);
