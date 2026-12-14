@@ -73,11 +73,13 @@
 - Daltile EC1 链接文件标注 ©2012 (2/12)，因此只作历史算例数据引用；两篇油漆页面的 BEHR 覆盖范围已换为当前官方公开指引并注明查验日。实物规格仍需现场标签核对。
 - 两份未跟踪的历史审计文档留在工作区，未纳入 PR。Google Search Console 与 AdSense 后台当前状态仍未重新验证，未申请复审。
 
-### 本地内容批次（2026-12-14，待预览核验）
+### 填缝剂内容批次（2026-12-14，预览已核验）
 
 - 新增 `/records/grout-package-threshold/`，包含可交互计算器、公式单位转换、示范阈值算例、CSV、来源和适用边界。页面所用 MAPEI 公式与官方资料一致；K 系数、reserve 和包装规格均明确为需按具体产品/项目核验的输入。
 - `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 16/16 通过，`git diff --check` 通过。测试证明代码算例和静态页面契约，不构成独立专业复核或读者测试。
-- 当前工作区 sitemap 35 条 URL、其中 23 个案例页；合格内容仍为 0/2,000。此批仅本地开发状态，尚无提交 SHA、Pages 预览部署或公网抓取证据，生产部署和 AdSense 状态没有变化。
+- 内容提交 `3c48773490ccf214c445ef2fec606303fd210ff6` 已推送到现有草稿 PR 分支。Cloudflare Pages Preview deployment `1dbab606-f85f-433d-b8ce-65e4667ee4f1` 状态 `success`，URL `https://1dbab606.homecalc-xyz.pages.dev`；本次没有触碰生产。
+- 该 Preview 的案例页、两个模块、CSV、案例索引和 sitemap 均经公网 GET 返回 HTTP 200。浏览器默认值复核为 5.24 kg/2 个 5 kg 包；将 reserve 设为 0 后动态结果为 4.76 kg/1 包，之后已恢复默认示例。视觉检查限于桌面视口，手机断点仍待检查。
+- 当前分支 sitemap 35 条 URL、其中 23 个案例页；合格内容仍为 0/2,000。此候选仍需独立材料专业复核、真实读者测试和后续生产验证；生产部署和 AdSense 状态没有变化。
 
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
