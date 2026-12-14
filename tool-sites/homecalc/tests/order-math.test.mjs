@@ -116,6 +116,28 @@ test("tile cut-layout record keeps its constructed edge-count comparison auditab
   assert.match(article, /not a job-site measurement, product test, or installation instruction/);
 });
 
+test("flooring transition schedule separates profile groups and matches its example CSV", async () => {
+  const [article, register, recordsIndex, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/flooring-transition-schedule/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/flooring-transition-schedule-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  const profileACuts = 32 + 32;
+  const profileBCuts = 38;
+  assert.equal(profileACuts, 64);
+  assert.equal(96 - profileACuts, 32);
+  assert.equal(96 - profileBCuts, 58);
+  assert.match(article, /102 in across unlike profiles/);
+  assert.match(article, /One A-96 and one B-96/);
+  assert.match(article, /href="\/assets\/flooring-transition-schedule-example\.csv" download/);
+  assert.match(article, /constructed example, not a site survey/);
+  assert.match(register, /T-01;T-02,Bedroom to hall; Closet opening,A,A-96,32;32,64,96,1,32,no/);
+  assert.match(register, /T-03,Hall to tile,B,B-96,38,38,96,1,58,no/);
+  assert.match(recordsIndex, /Schedule flooring transitions by profile and opening/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/flooring-transition-schedule\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
 test("exact boundaries do not add a carton because of floating-point error", () => {
   const zones = [{ label: "Room", sign: 1, length: 16, width: 11 }];
   const project = { zones, allowance: 10, products: [{ label: "Sample", coverage: 24.2, price: 1, reference: "" }] };

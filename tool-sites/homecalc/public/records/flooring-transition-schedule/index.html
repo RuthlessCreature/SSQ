@@ -3,21 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Put flooring transitions on the purchase list | HomeCalc Tools</title>
-  <meta name="description" content="Record doorways and transitions separately from floor area, with an example that exposes double counting and stock-length limits.">
+  <title>Schedule flooring transitions by profile and opening | HomeCalc Tools</title>
+  <meta name="description" content="A worked transition-piece takeoff that separates floor area, profile-specific cuts, stock lengths, and leftover material in an auditable purchase schedule.">
   <link rel="canonical" href="https://homecalc.xyz/records/flooring-transition-schedule/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Put flooring transitions on the purchase list</h1><p class="lead">Measure where one finish stops and the next begins. Use a separate line for each transition piece.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Choose a stopping line before taking measurements</h2><p>Where a room opens into a hall, show the finish boundary by drawing a line through the opening. A single continuous finish can omit the boundary from the visual layout while still using it as the measurement dividing line. When material changes at the doorway, give each product the area on its own side and note the transition hardware separately.</p><p>Do not automatically deduct the width of a doorway from floor area. A doorway is a slab or threshold footprint when you are estimating a floor. If a doorway strip is already contained in one measured rectangle, leave it there. If the room and hall both stop at the faces of the wall, add the missing strip once.</p></section>
-    <section class="order-section"><h2>Keep linear stock separate</h2><p>A sample project has two 32 in doorways calling for one specified profile and a 38 in doorway calling for another. All three total 102 in. A 96 in piece of the first profile has enough length for the two 32 in cuts if trim and cutting allowances leave 64 usable inches. The 38 in doorway still needs the second profile, even though 32 in of theoretical stock remains from the first.</p><table class="info-table"><caption>Illustrative transition schedule</caption><thead><tr><th scope="col">Location</th><th scope="col">Clear width</th><th scope="col">Product line</th><th scope="col">Measure next</th></tr></thead><tbody><tr><th scope="row">Bedroom to hall</th><td>32 in</td><td>Profile A</td><td>Finished height on both sides</td></tr><tr><th scope="row">Closet</th><td>32 in</td><td>Profile A</td><td>Fit at jambs</td></tr><tr><th scope="row">Hall to tile</th><td>38 in</td><td>Profile B</td><td>Height difference and covering width</td></tr></tbody></table>
-    <p>Verify product compatibility and installation requirements with the flooring supplier or installer. Track usable stock length once you know the actual cuts. The simple sum of inches cannot decide whether a particular profile, break or seam suits the location.</p></section>
-    <section class="order-section"><h2>Reconcile the two lists</h2><p>When the transition line moves, update both the affected floor zone and the accessory record. Run the floor area through the <a href="/tools/material-order/#flooring-rooms">connected rooms example</a> and keep the transition schedule with the CSV. It is normal for an accessory decision to change the budget while the floor carton count stays the same.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed purchase example | Updated December 14, 2026</p>
+      <h1>Schedule flooring transitions by profile and opening</h1>
+      <p class="lead">A doorway list becomes a usable purchase check only when each opening stays tied to its location, required profile, measured cut length, and stock package. This example shows where a simple total-length estimate stops being useful.</p>
+      <div class="record-meta"><span>Scope: three openings</span><span>Units: inches</span><span>Evidence: constructed arithmetic example</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Keep floor area and linear accessories separate</h2>
+      <p>A transition piece is ordered by profile and stock length, not by square feet of flooring. Put each finish boundary on a sketch, give it a location ID, and record the clear span that must be covered. If the room and hall measurements stop at opposite wall faces, resolve whether a floor strip is missing or counted twice before calculating floor area. Do not silently add doorway widths to a floor rectangle.</p>
+      <p>The schedule below is a constructed example, not a site survey. It assumes the listed finished cut lengths already include the measuring convention chosen for the scenario. It does not decide overlap, fastening, expansion clearance, height compatibility, or whether a particular profile is suitable. Verify those details against the product instructions and the actual floor assembly before purchase.</p>
+      <table class="info-table"><caption>Opening register used in the example</caption><thead><tr><th scope="col">ID / location</th><th scope="col">Clear span</th><th scope="col">Profile group</th><th scope="col">Required cut</th><th scope="col">Still to verify</th></tr></thead><tbody>
+        <tr><th scope="row">T-01 / bedroom to hall</th><td>32 in</td><td>A / SKU A-96</td><td>32 in</td><td>Floor heights and compatible track</td></tr>
+        <tr><th scope="row">T-02 / closet opening</th><td>32 in</td><td>A / SKU A-96</td><td>32 in</td><td>Jamb clearance and end treatment</td></tr>
+        <tr><th scope="row">T-03 / hall to tile</th><td>38 in</td><td>B / SKU B-96</td><td>38 in</td><td>Height difference and coverage width</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Group cuts only when the product is the same</h2>
+      <p>The two Profile A openings need 32 + 32 = 64 cut inches. One nominal 96-inch A stock length can supply both in this arithmetic example, leaving 96 - 64 = 32 inches before kerf, damaged ends, trimming, or any other project allowance. The 38-inch Profile B opening is a different product group. The 32 inches left from A cannot satisfy it, so the schedule requires a separate B stock length.</p>
+      <table class="info-table"><caption>Stock check by profile (nominal lengths only)</caption><thead><tr><th scope="col">Group</th><th scope="col">Cuts</th><th scope="col">Cut total</th><th scope="col">Selected stock</th><th scope="col">Nominal remainder</th><th scope="col">Quantity</th></tr></thead><tbody>
+        <tr><th scope="row">A / SKU A-96</th><td>32 in + 32 in</td><td>64 in</td><td>96 in</td><td>32 in</td><td>1 length</td></tr>
+        <tr><th scope="row">B / SKU B-96</th><td>38 in</td><td>38 in</td><td>96 in</td><td>58 in</td><td>1 length</td></tr>
+        <tr><th scope="row">Purchase total</th><td>3 openings</td><td>102 in across unlike profiles</td><td>2 separate SKUs</td><td>90 in nominal remainder</td><td>2 lengths</td></tr>
+      </tbody></table>
+      <p>The combined 102-inch cut total is useful as a material summary, but it is not a stock-order calculation. Adding the two leftovers to claim 90 usable inches would also be misleading: the 32-inch A remainder and 58-inch B remainder remain different SKUs. Neither remainder should be counted as reusable until its condition, storage, end profile, and future use are known.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Apply a conservative cut-plan check</h2>
+      <p>Nominal arithmetic is an initial screen, not a cutting instruction. Before treating one stock length as sufficient, write down the saw kerf and any end-trim allowance for the specific product. For example, if the planning allowance were 1/8 inch per cut and two cuts were required from Profile A, the simple check would be 32 + 32 + 2 × 1/8 = 64.25 inches, still below 96 inches. That calculation does not validate how the profile is installed or whether each cut is permitted by its manufacturer.</p>
+      <p>If a stock length only fits after assuming zero kerf, no damaged end, or no fitting allowance, stop and confirm the usable length with the supplier or installer. When the store sells only fixed package lengths, compare the exact SKU and return conditions; do not round unlike profiles into one generic “transition strip” count.</p>
+      <table class="info-table"><caption>Scenario decision summary</caption><thead><tr><th scope="col">Question</th><th scope="col">Example result</th><th scope="col">Decision boundary</th></tr></thead><tbody>
+        <tr><th scope="row">Can one A stock serve both 32-inch openings?</th><td>Yes in nominal arithmetic: 64 in of cuts from 96 in</td><td>Only after actual cut and fitting allowances are checked</td></tr>
+        <tr><th scope="row">Can leftover A stock cover the 38-inch opening?</th><td>No; T-03 uses Profile B</td><td>Different profile/SKU cannot be substituted by length alone</td></tr>
+        <tr><th scope="row">How many stock lengths are listed?</th><td>One A-96 and one B-96</td><td>Not a product recommendation or proof of fit</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Hand off a record another person can check</h2>
+      <p>Keep the opening IDs on the room sketch and on the purchase list. Record the product label or SKU next to each cut, then update the schedule if a doorway width, flooring thickness, or finish boundary changes. A second person can verify the three spans (32, 32, and 38 inches), the two product groups, and the nominal stock arithmetic without guessing which opening a number belongs to.</p>
+      <p><a href="/assets/flooring-transition-schedule-example.csv" download>Download the example transition schedule (CSV)</a>. The file is a blank-and-example planning record, not an order form. Replace the illustrative IDs and measurements with verified project values; do not treat the example SKUs as real products.</p>
+      <div class="callout"><strong>Stop before ordering:</strong> confirm exact profile compatibility, usable stock length, installation method, package quantity, availability, and return terms with the supplier and the project installer. This page performs arithmetic only; it does not inspect the site or approve installation.</div>
+      <div class="related-links"><a class="button" href="/records/flooring-order-record/">Review the separate flooring carton example</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Illustrative calculation record, not installation advice.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
 </body>
 </html>
