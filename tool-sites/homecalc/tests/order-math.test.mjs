@@ -20,6 +20,7 @@ import { drywallFastenerCsv, estimateDrywallFasteners } from "../public/assets/d
 import { deckFaceFastenerCsv, estimateDeckFaceFasteners } from "../public/assets/deck-face-fastener-math.mjs";
 import { estimateRoofingComponents, roofingComponentsCsv } from "../public/assets/roofing-component-math.mjs";
 import { atticInsulationCsv, compareAttiCatBagCounts } from "../public/assets/attic-insulation-math.mjs";
+import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concrete-quote-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -160,6 +161,73 @@ test("AttiCat bag comparison exposes rounded chart differences across R-values",
   assert.equal(atticInsulationCsv(comparison).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 7), true);
   assert.match(records, /Compare attic insulation bags by R-value/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/compare-atticat-insulation-bags\/<\/loc>/);
+});
+
+test("concrete quote comparison checks package yield, bag weight, and ready-mix adequacy", async () => {
+  const example = compareConcreteQuotes({
+    projectVolumeCuFt: 81,
+    allowancePercent: 5,
+    bagSizeLb: 80,
+    bagPriceEach: 6.5,
+    bagFlatCharges: 155,
+    readyMixQuoteYards: 3.5,
+    readyMixLandedTotal: 900
+  });
+  assert.deepEqual([
+    example.requiredCuFt, example.bagYieldCuFt, example.bags, example.baggedSupplyCuFt,
+    example.baggedSurplusCuFt, example.bagWeightLb, example.bagLandedTotal,
+    example.readyMixSupplyCuFt, example.readyMixSurplusCuFt, example.readyAdequate,
+    example.lowerLandedQuote
+  ], [85.05, 0.6, 142, 85.2, 0.15, 11360, 1078, 94.5, 9.45, true, "Ready-mix delivery"]);
+
+  assert.deepEqual([40, 50, 60, 80, 90].map(size => compareConcreteQuotes({
+    projectVolumeCuFt: 1,
+    allowancePercent: 0,
+    bagSizeLb: size,
+    bagPriceEach: 5,
+    bagFlatCharges: 0,
+    readyMixQuoteYards: 1,
+    readyMixLandedTotal: 100
+  }).bags), [4, 3, 3, 2, 2]);
+  assert.equal(compareConcreteQuotes({
+    projectVolumeCuFt: 48.0001,
+    allowancePercent: 0,
+    bagSizeLb: 80,
+    bagPriceEach: 5,
+    bagFlatCharges: 0,
+    readyMixQuoteYards: 48 / 27,
+    readyMixLandedTotal: 1
+  }).readyAdequate, false);
+  assert.equal(compareConcreteQuotes({
+    projectVolumeCuFt: 48,
+    allowancePercent: 0,
+    bagSizeLb: 80,
+    bagPriceEach: 5,
+    bagFlatCharges: 0,
+    readyMixQuoteYards: 48 / 27,
+    readyMixLandedTotal: 100
+  }).readyAdequate, true);
+  assert.throws(() => compareConcreteQuotes({ projectVolumeCuFt: 1, allowancePercent: 0, bagSizeLb: 70, bagPriceEach: 1, bagFlatCharges: 0, readyMixQuoteYards: 1, readyMixLandedTotal: 1 }), /listed QUIKRETE/);
+  assert.throws(() => compareConcreteQuotes({ projectVolumeCuFt: 0, allowancePercent: 0, bagSizeLb: 80, bagPriceEach: 1, bagFlatCharges: 0, readyMixQuoteYards: 1, readyMixLandedTotal: 1 }), /greater than 0/);
+  assert.throws(() => compareConcreteQuotes({ projectVolumeCuFt: 1, allowancePercent: 101, bagSizeLb: 80, bagPriceEach: 1, bagFlatCharges: 0, readyMixQuoteYards: 1, readyMixLandedTotal: 1 }), /Allowance percent/);
+
+  const [article, sample, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/compare-bagged-concrete-ready-mix/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/concrete-quote-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /checked December 14, 2026/);
+  assert.match(article, /141\.75, so the order rounds up to 142 bags/);
+  assert.match(article, /not a claim that truck delivery is generally cheaper/);
+  assert.match(article, /does not choose concrete strength, mix type, reinforcement/);
+  assert.match(article, /data-concrete-quote-form/);
+  assert.match(article, /QUIKRETE Concrete Mix technical data sheet/);
+  assert.match(sample, /81,5,85\.05,80,0\.6,142,85\.2,0\.150,11360,1078\.00,3\.5,94\.5,9\.450,900\.00,true,Ready-mix delivery/);
+  assert.match(records, /Compare bagged concrete and ready-mix quotes/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/compare-bagged-concrete-ready-mix\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  const csv = concreteQuoteCsv(example);
+  assert.ok(csv.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 16));
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {
