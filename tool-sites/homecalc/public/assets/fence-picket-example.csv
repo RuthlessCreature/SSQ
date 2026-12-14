@@ -1,0 +1,5 @@
+bay,clear_width_in,picket_face_width_in,selected_pickets,calculated_equal_gap_in,minimum_gap_in,maximum_gap_in,within_gap_range,feasible_picket_counts
+"Gate side",96,5.5,12,2.7273,2,3.5,true,"12 | 13"
+"Garden return",74,5.5,9,3.0625,2,3.5,true,"9 | 10"
+"Short return",62,5.5,8,2.5714,2,3.5,true,"8"
+TOTAL,,,29,,2,3.5,true,

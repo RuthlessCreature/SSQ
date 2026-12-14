@@ -22,6 +22,7 @@ import { estimateRoofingComponents, roofingComponentsCsv } from "../public/asset
 import { atticInsulationCsv, compareAttiCatBagCounts } from "../public/assets/attic-insulation-math.mjs";
 import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concrete-quote-math.mjs";
 import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/ab-wallpaper-order-math.mjs";
+import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence-picket-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -293,6 +294,64 @@ test("A/B wallpaper order balances alternating drops into equal roll quantities"
   assert.match(calculator, /equalRollsEach/);
   assert.match(calculator, /drop\$\{value === 1 \? "" : "s"\}/);
   assert.ok(abWallpaperOrderCsv(eleven).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 14));
+});
+
+test("fence picket counts are checked independently for every measured bay", async () => {
+  const result = calculateFencePicketBays({
+    bays: [
+      { label: "Gate side", clearWidthIn: 96, picketCount: 12 },
+      { label: "Garden return", clearWidthIn: 74, picketCount: 9 },
+      { label: "Short return", clearWidthIn: 62, picketCount: 8 }
+    ],
+    picketFaceWidthIn: 5.5,
+    minGapIn: 2,
+    maxGapIn: 3.5
+  });
+  assert.deepEqual(result.bays.map(({ gapIn, feasibleCounts, withinGapRange }) => [Number(gapIn.toFixed(4)), feasibleCounts, withinGapRange]), [
+    [2.7273, [12, 13], true],
+    [3.0625, [9, 10], true],
+    [2.5714, [8], true]
+  ]);
+  assert.equal(result.totalPickets, 29);
+  const boundary = calculateFencePicketBays({
+    bays: [{ label: "Exact gap", clearWidthIn: 93, picketCount: 12 }],
+    picketFaceWidthIn: 5,
+    minGapIn: 2,
+    maxGapIn: 3.5
+  });
+  assert.equal(boundary.bays[0].gapIn, 3);
+  assert.equal(boundary.allBaysWithinRange, true);
+  assert.throws(() => calculateFencePicketBays({ bays: [], picketFaceWidthIn: 5.5, minGapIn: 2, maxGapIn: 3.5 }), /between 1 and 100/);
+  assert.throws(() => calculateFencePicketBays({ bays: [{ label: "Bay", clearWidthIn: 74, picketCount: 9 }], picketFaceWidthIn: 5.5, minGapIn: 4, maxGapIn: 3.5 }), /cannot exceed/);
+  const outOfRange = calculateFencePicketBays({
+    bays: [{ label: "Too many boards", clearWidthIn: 74, picketCount: 11 }],
+    picketFaceWidthIn: 5.5,
+    minGapIn: 2,
+    maxGapIn: 3.5
+  });
+  assert.equal(outOfRange.allBaysWithinRange, false);
+  assert.equal(outOfRange.bays[0].withinGapRange, false);
+  assert.throws(() => calculateFencePicketBays({ bays: [{ label: "Bay", clearWidthIn: 74, picketCount: 1 }], picketFaceWidthIn: 5.5, minGapIn: 2, maxGapIn: 3.5 }), /whole number from 2/);
+
+  const [article, sample, records, sitemap, calculator, diagram] = await Promise.all([
+    readFile(new URL("../public/records/fence-picket-bay-count/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/fence-picket-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/fence-picket-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/fence-picket-layout.svg", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /Lowe's garden-gate project guide/);
+  assert.match(article, /not a universal code/);
+  assert.match(article, /\(L - n × w\) ÷ \(n - 1\)/);
+  assert.match(article, /fence-picket-layout\.svg/);
+  assert.match(calculator, /calculateFencePicketBays/);
+  assert.match(calculator, /data-add-fence-bay/);
+  assert.match(diagram, /first and last pickets align/i);
+  assert.match(records, /Count pickets by measured fence bay/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/fence-picket-bay-count\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  assert.match(sample, /"Gate side",96,5\.5,12,2\.7273,2,3\.5,true,"12 \| 13"/);
+  assert.ok(fencePicketCsv(result).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 9));
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {
