@@ -1873,3 +1873,45 @@ test("flooring offcut matching reserves kerf and assigns each remnant once", asy
   assert.match(diagram, /aria-labelledby/);
   assert.match(flooringOffcutCsv(matchFlooringOffcuts({ ...input, offcuts: [{ label: "=SUM(A1)", lengthIn: 9 }] })), /'\=SUM\(A1\)/);
 });
+
+test("flooring offcut greedy matching reaches the maximum one-use match count for small inventories", () => {
+  function sequences(maxItems, maxValue) {
+    const result = [[]];
+    function append(prefix, remaining) {
+      if (remaining === 0) return;
+      for (let value = 1; value <= maxValue; value++) {
+        const next = [...prefix, value];
+        result.push(next);
+        append(next, remaining - 1);
+      }
+    }
+    append([], maxItems);
+    return result;
+  }
+
+  const inventories = sequences(3, 5);
+  const cutLists = inventories.filter(items => items.length > 0);
+  for (const offcutLengths of inventories) {
+    for (const cutLengths of cutLists) {
+      function bruteForce(index, usedMask) {
+        if (index === cutLengths.length) return 0;
+        let best = bruteForce(index + 1, usedMask);
+        for (let i = 0; i < offcutLengths.length; i++) {
+          if ((usedMask & (1 << i)) === 0 && offcutLengths[i] >= cutLengths[index] + 1) {
+            best = Math.max(best, 1 + bruteForce(index + 1, usedMask | (1 << i)));
+          }
+        }
+        return best;
+      }
+
+      const result = matchFlooringOffcuts({
+        offcuts: offcutLengths.map((length, index) => ({ label: `Offcut ${index}`, lengthIn: length / 1000 })),
+        requiredPieces: cutLengths.map((length, index) => ({ label: `Cut ${index}`, lengthIn: length / 1000 })),
+        kerfIn: 0.001,
+        minimumPieceIn: 0.001,
+        stockLengthIn: 0.01
+      });
+      assert.equal(result.totals.reusedCuts, bruteForce(0, 0), `offcuts=${offcutLengths}; cuts=${cutLengths}`);
+    }
+  }
+});
