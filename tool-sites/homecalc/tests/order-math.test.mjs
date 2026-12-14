@@ -30,6 +30,7 @@ import { auditSidingCarton, sidingCartonCsv } from "../public/assets/siding-cart
 import { calculateRoofPlaneArea, roofPlaneCsv } from "../public/assets/roof-plane-area-math.mjs";
 import { battPackCsv, calculateBattPacks } from "../public/assets/batt-pack-math.mjs";
 import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets/siding-accessory-math.mjs";
+import { calculateCurtainRepeatYardage, curtainRepeatCsv } from "../public/assets/curtain-repeat-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -71,6 +72,54 @@ test("siding accessory takeoff keeps inside-corner alternatives mutually exclusi
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/siding-accessory-linear-takeoff\/<\/loc>/);
   const rows = sidingAccessoryCsv(twoJ).trim().split(/\r?\n/);
   assert.equal(rows.every(line => csvColumnCount(line) === 3), true);
+});
+
+test("curtain repeat yardage preserves exact boundaries and rounds seller increments upward", async () => {
+  const example = calculateCurtainRepeatYardage({
+    finishedDropIn: 82, topAllowanceIn: 6, hemAllowanceIn: 8,
+    verticalRepeatIn: 25, cutDrops: 4, extraRepeatsTotal: 0, orderIncrementYd: 0.125
+  });
+  assert.deepEqual([example.baseCutLengthIn, example.fullRepeatsPerDrop, example.adjustedCutLengthIn, example.orderYdText], [96, 4, 100, "11.125"]);
+  assert.equal(example.plainTotalYd.toFixed(6), "10.666667");
+  assert.equal(example.matchedTotalYd.toFixed(6), "11.111111");
+  assert.equal(example.extraYardageYd.toFixed(6), "0.444444");
+  const oneOrderRepeat = calculateCurtainRepeatYardage({
+    finishedDropIn: 82, topAllowanceIn: 6, hemAllowanceIn: 8,
+    verticalRepeatIn: 25, cutDrops: 4, extraRepeatsTotal: 1, orderIncrementYd: 0.125
+  });
+  assert.deepEqual([oneOrderRepeat.fullRepeatsPerDrop, oneOrderRepeat.adjustedCutLengthIn, oneOrderRepeat.matchedTotalYd.toFixed(6), oneOrderRepeat.orderYdText], [4, 100, "11.805556", "11.875"]);
+  assert.equal(calculateCurtainRepeatYardage({ finishedDropIn: 84, topAllowanceIn: 6, hemAllowanceIn: 10, verticalRepeatIn: 25, cutDrops: 2, orderIncrementYd: 0.25 }).fullRepeatsPerDrop, 4);
+  const solid = calculateCurtainRepeatYardage({ finishedDropIn: 82, topAllowanceIn: 6, hemAllowanceIn: 8, verticalRepeatIn: 0, cutDrops: 4, orderIncrementYd: 0.125 });
+  assert.deepEqual([solid.fullRepeatsPerDrop, solid.adjustedCutLengthIn, solid.extraYardageYd], [0, 96, 0]);
+  assert.equal(calculateCurtainRepeatYardage({ finishedDropIn: 100, topAllowanceIn: 0, hemAllowanceIn: 0, verticalRepeatIn: 25, cutDrops: 1, orderIncrementYd: 0.125 }).fullRepeatsPerDrop, 4);
+  assert.equal(calculateCurtainRepeatYardage({ finishedDropIn: "100.000000001", topAllowanceIn: 0, hemAllowanceIn: 0, verticalRepeatIn: 25, cutDrops: 1, orderIncrementYd: 0.125 }).fullRepeatsPerDrop, 5);
+  const decimalIncrement = calculateCurtainRepeatYardage({ finishedDropIn: 10, topAllowanceIn: 0, hemAllowanceIn: 0, verticalRepeatIn: 0, cutDrops: 1, orderIncrementYd: "0.3333333" });
+  assert.equal(decimalIncrement.orderYdText, "0.3333333");
+  const exactOrderBoundary = calculateCurtainRepeatYardage({ finishedDropIn: 9, topAllowanceIn: 0, hemAllowanceIn: 0, verticalRepeatIn: 0, cutDrops: 1, orderIncrementYd: 0.25 });
+  assert.equal(exactOrderBoundary.orderYdText, "0.25");
+  const justOverIncrement = calculateCurtainRepeatYardage({ finishedDropIn: "9.000000001", topAllowanceIn: 0, hemAllowanceIn: 0, verticalRepeatIn: 0, cutDrops: 1, orderIncrementYd: 0.25 });
+  assert.equal(justOverIncrement.orderYdText, "0.5");
+  assert.throws(() => calculateCurtainRepeatYardage({ finishedDropIn: 82, topAllowanceIn: 6, hemAllowanceIn: 8, verticalRepeatIn: 25, cutDrops: 0, orderIncrementYd: 0.125 }), /whole number from 1 to 500/);
+  assert.throws(() => calculateCurtainRepeatYardage({ finishedDropIn: 82, topAllowanceIn: 6, hemAllowanceIn: 8, verticalRepeatIn: 0, cutDrops: 4, extraRepeatsTotal: 1, orderIncrementYd: 0.125 }), /Extra repeats require/);
+  assert.throws(() => calculateCurtainRepeatYardage({ finishedDropIn: 82, topAllowanceIn: 6, hemAllowanceIn: 8, verticalRepeatIn: 25, cutDrops: 4, extraRepeatsTotal: 1.5, orderIncrementYd: 0.125 }), /whole number from 0 to 100/);
+  assert.throws(() => calculateCurtainRepeatYardage({ finishedDropIn: 82, topAllowanceIn: 6, hemAllowanceIn: 8, verticalRepeatIn: 25, cutDrops: 4, orderIncrementYd: 0 }), /Order increment/);
+
+  const [article, exampleCsv, records, sitemap, diagram] = await Promise.all([
+    readFile(new URL("../public/records/curtain-pattern-repeat-yardage/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/curtain-repeat-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/curtain-repeat-alignment.svg", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /straight vertical repeat calculation/);
+  assert.match(article, /does not calculate those inputs/);
+  assert.match(article, /archived by ERIC/);
+  assert.match(article, /Extra full repeats for the entire order/);
+  assert.match(exampleCsv, /repeat_matched_total,11\.111111/);
+  assert.match(records, /Include pattern repeat in curtain cuts/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/curtain-pattern-repeat-yardage\/<\/loc>/);
+  assert.match(diagram, /Straight-match example/);
+  assert.equal(curtainRepeatCsv(example).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 3), true);
 });
 
 test("drywall fastener estimate counts positions on measured rows and respects spacing boundaries", async () => {

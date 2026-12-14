@@ -130,3 +130,11 @@
 - CertainTeed 官方测量页列明 starter strip 沿建筑底边、J-channel 按门窗/檐口/山墙斜边等具体收口处测、角柱按角长测；并注明使用 J-channel 替代 inside cornerpost 时需把内角长度加倍计入 J-channel。安装指南另示 inside corner 的 cornerpost、single J 和 two J 具体节点。来源为 [How to Measure Vinyl Siding](https://www.certainteed.com/how-measure-vinyl-siding) 和 [Vinyl Siding Installation Guide](https://docs.certainteed.com/print/189481?raw_file=true#page=29)，查验日期 2026-12-15；范围限制为厂家特定说明。
 - 构造值：starter 160 ft，外角柱40 ft，内角18 ft，其它J runs 96 ft；内角三种选法产生 J 总长96/114/132 ft。它只输出线性英尺，不估棒数，不处理接头搭接、裁切复用、损耗、SKU兼容、闪水设计或现场尺寸。
 - 加入纯计算模块、互动选择器、CSV、records 索引和 sitemap；全套 `node --test tool-sites/homecalc/tests/*.test.mjs` 为48/48，通过 JS 语法检查和 `git diff --check`。测试验证互斥选择、倍数、负数/非有限输入拒绝、CSV列数、文章/索引/sitemap契约。提交 `aca0c2757e300c76e89da887598e4af4f0cbef9b` 推送后，Cloudflare Preview `3ed749df-df3e-49fe-9671-0eb3f64806a9` success；候选正文、计算模块、CSV、records index和sitemap公网HTTP 200。Edge浏览器在375×844及1280×900确认无横向溢出；内角方法切换输出J-channel 96/114/132 ft均正确，生成的CSV内容通过检查，无页面脚本错误。仍未独立专业复核、真实读者任务或生产验证；不得计入2,000篇质量合格数。
+
+### 2026-12-15 curtain pattern-repeat yardage candidate
+
+- 新增 `/records/curtain-pattern-repeat-yardage/`，承接现有窗帘宽度/布幅估算之后的窄决策：已知 cut-drop 数、成品长度与制作余量后，按 straight vertical repeat 取整每幅裁剪长度；可另填“整个订单额外 repeat”作为供应商/裁剪人员指定的用户输入，最后按卖布增量向上取整。不是完整窗帘订单或裁剪单，不推断drop数、不处理half-drop、横向repeat、motif起点、接缝布局、lining或缩水。
+- 来源为 Olson & Swiggum, *Resource Book for Window Treatment Construction [and] Rod Installation* (1982), ERIC ED224906，按其直幅repeat裁剪worksheet和“整笔订单可加一repeat”的示例实现；已声明为历史教学教材而非当前商品规格。链接核对日期2026-12-15。废弃原JOANN链接，因为线上已重定向到迎宾页。
+- 构造输入82 in完成长度+6 in顶部余量+8 in底边=96 in基础cut；25 in垂直repeat→4 repeats/幅、100 in/幅；4幅是400 in/36=11.111111 yd。1/8 yd是示例销售增量，得11.125 yd；如用户另填whole-order +1 repeat，则增加25 in、总11.805556 yd并按同一示例增量得11.875 yd。数值均非现场裁剪/下单记录。
+- 独立第一轮复核要求修复：epsilon对极小超界少算，六位舍入可能向下修改订单量，JOANN源链接失效。已采用12位小数刻度 BigInt，去除epsilon，对正好/略超边界分别测试；订单量通过精确十进制文本显示/导出。独立第二轮复核 ACCEPT，要求的恰好销售增量断言及略超边界断言均通过。全套 Node 测试49/49，JS语法、`git diff --check`通过。
+- 本地 Edge 在375×844和1280×900实测默认结果11.125 yd、整单额外一个repeat的结果11.875 yd，CSV一致；无横向溢出及页面脚本错误。尚未推送、Preview、读者任务或生产验证，不能计入2,000合格数。

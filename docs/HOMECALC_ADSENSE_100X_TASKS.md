@@ -104,3 +104,10 @@
 - 依据及边界记录在 `HOMECALC_CONTENT_INVENTORY_2026-12-14.md`。全站 Node 回归48/48、两个 JS 模块语法检查、`git diff --check` 已通过。
 - 已完成：提交 `aca0c2757e300c76e89da887598e4af4f0cbef9b` 已推送现有 PR 分支；Cloudflare Preview `3ed749df-df3e-49fe-9671-0eb3f64806a9` 成功，commit message 和 hash 与预期一致。候选正文、计算模块、CSV、`/records/`、sitemap均公网 HTTP 200。Edge浏览器在375×844及1280×900确认文档宽度分别等于375、1280；切换三种内角方法后J-channel结果96/114/132 ft均匹配；CSV含132 ft输出，控制台无脚本错误。
 - 待办：取得独立 siding 专业复算与真实读者任务记录。仍为 Preview candidate，不在生产，不计入2,000。
+
+## 2026-12-15 新增候选记录：Curtain Pattern Repeat
+
+- 新增 `/records/curtain-pattern-repeat-yardage/`：从成品帘长及用户指定的上/下制作余量，逐幅按直幅垂直 pattern repeat 向上取整；cut-drop 数量由前序宽度规划提供；可选额外 repeat 按全订单计一次，再按用户输入的卖布增量向上取整。
+- 第一轮独立复核给出 REVISE：固定 epsilon 的边界少算、6位小数舍入可能压低订单量，以及原 JOANN PDF 链接失效。已改为 BigInt 十进制单位运算、精确订单量文本，并将依据换为 ERIC 收录 Olson/Swiggum 1982 窗帘制作教材；文中明确它是历史教学资料且非当前布料规格。完整回归49/49，覆盖刚好边界/略超边界、1/8 yd和0.3333333 yd增量、订单额外repeat及CSV。
+- 第二轮独立复核 ACCEPT；补充精确等于销售增量的断言，覆盖 9 in = 0.25 yd 且增量为 0.25 yd 时保持 0.25 yd，略超边界仍进位到 0.5 yd。全套 Node 测试49/49通过，`git diff --check`通过。
+- 本地 Edge 在375×844和1280×900实测：默认示例为11.125 yd，整单额外一个repeat为11.875 yd；CSV一致，均无横向溢出和脚本错误。接下来推送候选并查验Cloudflare Preview；真实窗帘制作者复算、目标读者任务和生产验证仍未完成。与当前窗帘工具相比，它只补充 pattern-repeat cut-length，未形成完整订单；不得计入2,000。
