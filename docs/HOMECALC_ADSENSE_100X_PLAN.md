@@ -167,4 +167,4 @@
 
 - 新增 `/records/compare-deck-board-stock-options/`：针对每条已确认“必须由单块板连续覆盖”的所需裁切长度，按输入的库存板长和单价分配最低报价且长度足够的选项；显示未覆盖行、名义余料及分 SKU 板数。与 deck face-fastener 页面任务不同；不跨行回收余料、不拼接、不做排料或结构判断。
 - 来源为 Trex 官方产品下载页与 2024 Decking Installation Guide “Gapping and Overhang”章节，支持按特定产品指南处理 end-to-end 和 width-to-width gaps。裁切长度、库存规格和报价由使用者按项目/商家资料输入；页面没有编造零售价格，明确当前指南和其他品牌要求可能不同。该来源只支撑产品边界说明，不替代领域复核。
-- 构造例5行，所需长度11.5、11.5、15.5、15.5、9.25 ft；选用输入报价12ft/$18、16ft/$24、10ft/$15，合计5板/$99、名义余料2.75ft。首轮测试暴露手工CSV样例行名和字段格式与代码导出不一致；修正后仍须全套回归验证。未独立复核、未提交推送、未部署Preview/生产，当前为本地候选，不计入2,000。生产合格累计`0/2,000`。
+- 构造例5行，所需长度11.5、11.5、15.5、15.5、9.25 ft；选用输入报价12ft/$18、16ft/$24、10ft/$15，合计5板/$99、名义余料2.75ft。首轮测试暴露CSV样例行名和字段格式与代码导出不一致，已修复。全站Node测试55/55、两个模块语法检查、`git diff --check`及静态链接/sitemap完整性测试通过。提交`05994c053b4d9cc9b3416aaeb40845b9624429fb`已推送。Cloudflare Preview deployment `3af89427-c5ff-40fa-8ea5-e248a875f803` success，URL `https://3af89427.homecalc-xyz.pages.dev`；正文、模块、CSV、`/records/`索引、sitemap均HTTP 200。Edge真实Preview在375×844与1280×900算得5行覆盖/$99/2.75ft余料且无横向溢出；浏览器记录Cloudflare Insights RUM跨域失败，但主功能无JS异常。生产canonical URL返回404。独立领域复核和真实目标读者任务仍待完成；本地/Preview均不计入2,000。生产合格累计仍`0/2,000`。
