@@ -404,6 +404,7 @@ test("tile cut-layout record keeps its constructed edge-count comparison auditab
   assert.match(article, /src="\/assets\/tile-edge-layout-comparison\.svg"/);
   assert.match(article, /source media="\(max-width: 700px\)" srcset="\/assets\/tile-edge-layout-comparison-mobile\.svg"/);
   assert.match(article, /the choice turns on edge appearance, cut quality, layout constraints/);
+  assert.equal((article.match(/<div class="table-scroll">/g) || []).length, 3);
   assert.match(register, /Centered,Left edge cut,11,24,4,4 source tiles shared with right edge/);
   assert.match(register, /Centered,Right edge cut,11,24,4,Same 4 source tiles as left edge/);
   assert.match(register, /Unassigned remainder,2,24,4/);
