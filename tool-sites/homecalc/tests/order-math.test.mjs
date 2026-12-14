@@ -427,12 +427,13 @@ test("flooring transition schedule separates profile groups and matches its exam
 });
 
 test("delivery reconciliation separates shipment count from matching usable coverage", async () => {
-  const [article, register, recordsIndex, sitemap, calculatorSource] = await Promise.all([
+  const [article, register, recordsIndex, sitemap, calculatorSource, styles] = await Promise.all([
     readFile(new URL("../public/records/reconcile-material-delivery/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/material-delivery-reconciliation-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
-    import("../public/assets/delivery-reconciliation.mjs")
+    import("../public/assets/delivery-reconciliation.mjs"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
   ]);
   const orderedCoverage = 5 * 15.49;
   const confirmedCoverage = 4 * 15.49;
@@ -449,6 +450,7 @@ test("delivery reconciliation separates shipment count from matching usable cove
   assert.match(article, /href="\/assets\/material-delivery-reconciliation-example\.csv" download/);
   assert.match(article, /data-delivery-check-form/);
   assert.match(article, /src="\/assets\/delivery-reconciliation\.mjs"/);
+  assert.match(styles, /\.calculator\[data-delivery-check-form\]\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.equal(calculatorSource.reconcileDelivery({ orderedCartons: 5, reportedCartons: 5, physicalCartons: 5, matchingUsableCartons: 4, coveragePerCarton: 15.49, planningTarget: 62.3 }).status, "HOLD EXCEPTION");
   const resolved = calculatorSource.reconcileDelivery({ orderedCartons: 5, reportedCartons: 5, physicalCartons: 5, matchingUsableCartons: 5, coveragePerCarton: 15.49, planningTarget: 62.3 });
   assert.equal(resolved.status, "COUNTS MATCH; AREA CHECK COVERED");

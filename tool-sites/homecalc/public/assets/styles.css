@@ -391,6 +391,10 @@ p {
   gap: 14px;
 }
 
+.calculator[data-delivery-check-form] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .field {
   display: grid;
   gap: 6px;
