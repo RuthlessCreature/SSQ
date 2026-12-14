@@ -156,3 +156,9 @@
 - 构造例：20×10 mm×10 m=2,000 mL；26×13 mm×10 m=3,380 mL；合计5,380 mL，假设包装800 mL得7包、名义余220 mL。800 mL是虚构算术输入，不表示实际销售包装；无测量、报价或实测耗用。
 - 依据 Sika U.S. [Sikasil-728 NS Product Data Sheet](https://usa.sika.com/dam/dms/us01/x/sikasil_-728_ns.pdf)，仅用于示范特定产品有自己的 joint design、包规和尺寸相关coverage；不外推为普适设计。工具不决定接缝、背衬、产品兼容性或施工。
 - 独立复核前两轮 REJECT 的缺陷均已修正，第三轮 ACCEPT：整包边界采用定点BigInt；结果/CSV保留4位体积小数，最小支持输入`0.1×0.1 mm × 0.01 m`输出`0.0001 mL`；示例和来源限制已澄清，CSV前导公式防护与30行提示已加固。全站Node测试53/53、模块语法检查与`git diff --check`通过。提交`f1d43f0eea3aefba190e01d8178d333d773e0ed1`已推送；Cloudflare Preview deployment `e816ee9e-97b5-48c2-b0cb-5e6206f14e5c` success，URL `https://e816ee9e.homecalc-xyz.pages.dev`。正文、两个模块、CSV、records索引和sitemap均公网200，sitemap56条URL/44个详情记录。Edge真实Preview在375×844和1280×900无溢出/页面错误，样例5,380mL/7包/余220mL，400mL整包边界2包，402mL进位3包，CSV相符。生产canonical路由仍404，不计生产合格数。
+
+### 2026-12-15 drip-edge stock by run candidate
+
+- 新增 `/records/count-drip-edge-stock-by-run/`：按各独立屋檐/山墙边实测长度、选定库存条长度和接头搭接量分别计算金属 drip-edge 条数。公式为`max(1, ceil((L-J)/(S-J)))`，再汇总各运行数量；不将角落/间隔跨段拼成一条，不假定不同屋边的余料可重复利用。
+- Owens Corning February 2024 Drip Edge Installation Technical Bulletin 10022496-C 表示相邻金属件最小搭接2 in，并提示地方规范及佛州特殊安装选项。来源只支持2 in的厂家案例，页面把搭接作为用户可替换值，不将其泛化为法规。
+- 构造值32/28/24/24 ft、10 ft stock、2 in overlap，按边分别为4/3/3/3根，总13根、9个接头、108 ft净长、130 ft采购长度、1.50 ft接头搭接、20.50 ft名义剩余。首轮独立复核发现输入无限上限可能令JS整数失精，现按输入端和工具端共同限制至1,000,000 ft/in，采用整数单位ceil公式；第二轮ACCEPT。回归测试现含长度、stock、lap三类超界拒绝。全站测试54/54、脚本语法与diff-check通过；Edge本地375×844/1280×900复算默认和10.01ft边界，无溢出或页面错误。Preview与公网验证仍待完成，不计生产合格数。

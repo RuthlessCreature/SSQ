@@ -32,6 +32,7 @@ import { auditSidingCarton, sidingCartonCsv } from "../public/assets/siding-cart
 import { calculateRoofPlaneArea, roofPlaneCsv } from "../public/assets/roof-plane-area-math.mjs";
 import { battPackCsv, calculateBattPacks } from "../public/assets/batt-pack-math.mjs";
 import { estimateSealantVolume, sealantVolumeCsv } from "../public/assets/sealant-volume-math.mjs";
+import { calculateDripEdgeSticks, dripEdgeCsv } from "../public/assets/drip-edge-math.mjs";
 import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets/siding-accessory-math.mjs";
 import { calculateCurtainRepeatYardage, curtainRepeatCsv } from "../public/assets/curtain-repeat-math.mjs";
 import { calculateWaterproofBandOrder, waterproofBandOrderCsv, WATERPROOF_BAND_ROLLS } from "../public/assets/waterproof-band-math.mjs";
@@ -1686,4 +1687,52 @@ test("sealant volume adds runs by approved cross-section and rounds only after s
   assert.match(article, /different/i);
   assert.match(index, /estimate-sealant-volume-by-joint-size/);
   assert.match(sitemap, /estimate-sealant-volume-by-joint-size\/<\/loc><lastmod>2026-12-15/);
+});
+
+test("drip-edge stock counts apply splice allowance within each measured run", async () => {
+  const result = calculateDripEdgeSticks({
+    runs: [
+      { label: "North eave", lengthFt: 32 },
+      { label: "South eave", lengthFt: 28 },
+      { label: "West rake", lengthFt: 24 },
+      { label: "East rake", lengthFt: 24 }
+    ],
+    stockLengthFt: 10,
+    lapIn: 2
+  });
+  assert.deepEqual(result.runs.map(run => ({ pieces: run.pieces, laps: run.laps })), [
+    { pieces: 4, laps: 3 }, { pieces: 3, laps: 2 }, { pieces: 3, laps: 2 }, { pieces: 3, laps: 2 }
+  ]);
+  assert.equal(result.totals.measuredFt, 108);
+  assert.equal(result.totals.pieces, 13);
+  assert.equal(result.totals.laps, 9);
+  assert.equal(result.totals.purchasedFt, 130);
+  assert.equal(result.totals.lapAllowanceFt, 1.5);
+  assert.equal(result.totals.nominalRemainderFt, 20.5);
+  assert.equal(calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 10 }], stockLengthFt: 10, lapIn: 2 }).runs[0].pieces, 1);
+  assert.equal(calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 10.01 }], stockLengthFt: 10, lapIn: 2 }).runs[0].pieces, 2);
+  assert.equal(calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 19.83 }], stockLengthFt: 10, lapIn: 2 }).runs[0].pieces, 2);
+  assert.equal(calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 19.84 }], stockLengthFt: 10, lapIn: 2 }).runs[0].pieces, 3);
+  assert.equal(calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 19.84 }], stockLengthFt: 10, lapIn: 1.92 }).runs[0].pieces, 2);
+  assert.equal(calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 19.85 }], stockLengthFt: 10, lapIn: 1.92 }).runs[0].pieces, 3);
+  assert.throws(() => calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 10 }], stockLengthFt: 10, lapIn: 120 }), /shorter than one stock/);
+  assert.throws(() => calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 1000000.01 }], stockLengthFt: 10, lapIn: 2 }), /1,000,000 ft/);
+  assert.throws(() => calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 10 }], stockLengthFt: 1000000.01, lapIn: 2 }), /supported range/);
+  assert.throws(() => calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 1 }], stockLengthFt: 1000000, lapIn: 1000000.01 }), /supported range/);
+  assert.throws(() => calculateDripEdgeSticks({ runs: [{ label: "Edge", lengthFt: 1.001 }], stockLengthFt: 10, lapIn: 2 }), /precision/);
+  assert.match(dripEdgeCsv(calculateDripEdgeSticks({ runs: [{ label: " \t=SUM(A1)", lengthFt: 1 }], stockLengthFt: 10, lapIn: 2 })), /"'=SUM\(A1\)"/);
+  const [article, example, index, sitemap, styles] = await Promise.all([
+    readFile(new URL("../public/records/count-drip-edge-stock-by-run/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/drip-edge-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
+  ]);
+  assert.equal(dripEdgeCsv(result).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(article, /each continuous eave or rake length/);
+  assert.match(article, /not a universal rule/);
+  assert.match(article, /does not optimize piece allocation/);
+  assert.match(index, /count-drip-edge-stock-by-run/);
+  assert.match(sitemap, /count-drip-edge-stock-by-run\/<\/loc><lastmod>2026-12-15/);
+  assert.match(styles, /\[data-drip-runs\]\s*\{\s*display:\s*grid/);
 });

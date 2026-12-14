@@ -362,6 +362,16 @@ a {
   min-width: 0;
 }
 
+[data-drip-runs] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+[data-drip-runs] input {
+  min-width: 0;
+}
+
 [data-batt-lines] > fieldset {
   min-width: 0;
   margin: 0;

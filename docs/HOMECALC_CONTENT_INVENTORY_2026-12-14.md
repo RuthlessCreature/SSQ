@@ -166,3 +166,9 @@
 - 新增 `/records/estimate-sealant-volume-by-joint-size/`，对已确认的矩形近似横截面按不同宽度、密封深度与长度分行计算，合计后按输入包装净容量向上取整。与 `/records/caulk-cartridge-coverage/` 的固定产品 bead-diameter 线性覆盖表采用不同输入；独立索引价值尚待编辑确认。
 - 构造数据：20×10 mm×10 m=2,000 mL；26×13 mm×10 m=3,380 mL；总5,380 mL，按假设800 mL/包得7包、名义余220 mL。800 mL仅为假设值，不对应真实产品；无现场尺寸、报价或实际耗量。Sika U.S. [Sikasil-728 NS Product Data Sheet](https://usa.sika.com/dam/dms/us01/x/sikasil_-728_ns.pdf)仅作产品特异设计/覆盖依据。
 - 独立复核前两轮 REJECT 的问题已修复，第三轮 ACCEPT。定点BigInt避免小数边界误进位；界面和CSV以4位小数保留最低支持体积0.0001 mL；修正包容量换算说法、案例说明、公式前缀清洗和30行按钮状态。全站Node 53/53、模块语法和`git diff --check`通过。提交`f1d43f0eea3aefba190e01d8178d333d773e0ed1`的Cloudflare Preview deployment `e816ee9e-97b5-48c2-b0cb-5e6206f14e5c` success；正文、模块、CSV、索引、sitemap公网200。Edge真实Preview 375×844及1280×900无横向溢出/页面错误，5,380 mL/7包/余220 mL，400/402 mL整包边界结果正确，CSV吻合。sitemap56 URLs/44个详情；生产canonical路由404，未生产部署，不计入`0/2,000`分子。
+
+### 2026-12-15 drip-edge stock-count candidate
+
+- 新增 `/records/count-drip-edge-stock-by-run/`，对每条连续屋檐/山墙边分别按`max(1,ceil((L-J)/(S-J)))`计算库存金属滴水边数量；不同边段余料不跨段复用。与roof shingle packages/roof-plane area不同，是线性库存件及搭接计量决策。
+- Owens Corning Drip Edge Installation Technical Bulletin 10022496-C（2024-02）支持相邻滴水边接头至少搭接2 in的特定厂家示例，并注明当地规范与Florida variation。网页将lap留作用户输入，不外推为普遍法规。公开来源链接已HTTP 200。
+- 构造运行32/28/24/24 ft、stock 10 ft、lap 2 in：13根、9个接头，108 ft净长、130 ft购买长度、1.50 ft lap、20.50 ft理论剩余。无现场测量、项目报价或切料复用证据。首轮独立复核因大数JS整数失精REJECT，按每个运行/库存/搭接值的共同上限1,000,000加校验，换用整数单位向上取整；补入搭接超上限断言后第二轮ACCEPT。全站54/54，JS语法、diff-check通过；Edge本地375×844/1280×900默认、单段10.01ft边界无溢出/JS错误。Preview和公网验证待完成，不计生产合格数。
