@@ -2062,13 +2062,14 @@ test("deck tape audit keeps measured framing demand and roll stock separate by w
   const example = calculateDeckTapeAudit({ runs: exampleRuns, inventory: { singleJoist: 3, doubleBeam: 1, rim: 1 } });
   assert.deepEqual(example.groups.map(group => [group.demandFt, group.minimumRollsByLength, group.lengthSurplusFt]), [[120, 3, 30], [32, 1, 18], [38, 1, 12]]);
   const articleExample = calculateDeckTapeAudit({ runs: runs.slice(0, 4), inventory: { singleJoist: 3, doubleBeam: 1, rim: 1 } });
-  const [article, fixture, index, sitemap, diagram, calculator] = await Promise.all([
+  const [article, fixture, index, sitemap, diagram, calculator, inventoryDoc] = await Promise.all([
     readFile(new URL("../public/records/audit-deck-joist-tape-widths/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/deck-tape-width-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/deck-tape-width-map.svg", import.meta.url), "utf8"),
-    readFile(new URL("../public/assets/deck-tape-calculator.mjs", import.meta.url), "utf8")
+    readFile(new URL("../public/assets/deck-tape-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../../../docs/HOMECALC_CONTENT_INVENTORY_2026-12-14.md", import.meta.url), "utf8")
   ]);
   assert.equal(deckTapeAuditCsv(articleExample).replaceAll("\r\n", "\n"), fixture.replaceAll("\r\n", "\n"));
   assert.match(article, /A correct footage total can still be assigned to the wrong product width/);
@@ -2077,6 +2078,8 @@ test("deck tape audit keeps measured framing demand and roll stock separate by w
   assert.match(article, /beam tape for all double beams/);
   assert.match(article, /double joists are excluded here/);
   assert.match(article, /Single joists only/);
+  assert.match(article, /alt="Single joists use the narrow tape example/);
+  assert.match(article, /Trex-Protect-Installation-Sheet-US-2022-English-A\.pdf/);
   assert.match(article, /joist-tape-widths/);
   assert.match(diagram, /3-1\/8 in/);
   assert.match(diagram, /all double beams to 3 and 1 eighth inch tape/);
@@ -2086,6 +2089,7 @@ test("deck tape audit keeps measured framing demand and roll stock separate by w
   assert.match(index, /audit-deck-joist-tape-widths/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/audit-deck-joist-tape-widths\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
   assert.doesNotMatch(article, /Double beam or beam/);
+  assert.match(inventoryDoc, /2×12 ft single joists/);
   assert.match(calculator, /form\.checkValidity\(\)/);
   assert.match(calculator, /csv\.removeAttribute\("href"\)/);
   assert.match(calculator, /className = "table-scroll"/);
