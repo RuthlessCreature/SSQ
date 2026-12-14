@@ -16,6 +16,7 @@ import { compareTileEdgeLayouts } from "../public/assets/tile-edge-layout-math.m
 import { estimateMortarBagRange } from "../public/assets/mortar-bag-range-math.mjs";
 import { calculateLaminateClearance, clearanceCsv } from "../public/assets/laminate-clearance-math.mjs";
 import { estimateJointCompound, jointCompoundCsv } from "../public/assets/joint-compound-math.mjs";
+import { drywallTapeCsv, estimateDrywallTape } from "../public/assets/drywall-tape-math.mjs";
 import { caulkCoverageCsv, estimateCaulkPackages } from "../public/assets/caulk-coverage-math.mjs";
 import { drywallFastenerCsv, estimateDrywallFasteners } from "../public/assets/drywall-fastener-math.mjs";
 import { deckFaceFastenerCsv, estimateDeckFaceFasteners } from "../public/assets/deck-face-fastener-math.mjs";
@@ -653,6 +654,49 @@ test("joint compound estimate rounds an approximate USG rate to 4.5-gallon pails
   assert.match(records, /Estimate drywall joint-compound pails from board area/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/joint-compound-pail-estimate\//);
   assert.equal(csvColumnCount(jointCompoundCsv(estimateJointCompound(520)).trim().split(/\r?\n/).at(-1)), 3);
+});
+
+test("drywall tape takeoff sums measured seam classes and rounds exact package thresholds", async () => {
+  const seams = [
+    { label: "Flat A", type: "flat", lengthFt: 60 },
+    { label: "Flat B", type: "flat", lengthFt: 48 },
+    { label: "Butt A", type: "butt", lengthFt: 28 },
+    { label: "Inside A", type: "inside-corner", lengthFt: 8 },
+    { label: "Inside B", type: "inside-corner", lengthFt: 8 }
+  ];
+  const estimate = estimateDrywallTape({ seams, rollLengthFt: 250 });
+  assert.equal(estimate.totalLengthFt, 152);
+  assert.equal(estimate.totalsByType.flat, 108);
+  assert.equal(estimate.totalsByType.butt, 28);
+  assert.equal(estimate.totalsByType["inside-corner"], 16);
+  assert.equal(estimate.rolls, 1);
+  assert.equal(estimate.nominalRemainderFt, 98);
+  assert.equal(estimateDrywallTape({ seams: [{ label: "At boundary", type: "flat", lengthFt: 249.99 }, { label: "Last inch", type: "flat", lengthFt: 0.01 }], rollLengthFt: 250 }).rolls, 1);
+  assert.equal(estimateDrywallTape({ seams: [{ label: "Over", type: "flat", lengthFt: 250.01 }], rollLengthFt: 250 }).rolls, 2);
+  assert.throws(() => estimateDrywallTape({ seams: [{ label: "A", type: "flat", lengthFt: 1 }, { label: "a", type: "flat", lengthFt: 1 }], rollLengthFt: 250 }), RangeError);
+  assert.throws(() => estimateDrywallTape({ seams: [{ label: "A", type: "outside-corner", lengthFt: 1 }], rollLengthFt: 250 }), RangeError);
+  assert.throws(() => estimateDrywallTape({ seams: [{ label: "A", type: "flat", lengthFt: 0.001 }], rollLengthFt: 250 }), RangeError);
+  assert.throws(() => estimateDrywallTape({ seams: Array(41).fill({ label: "joint", type: "flat", lengthFt: 1 }), rollLengthFt: 250 }), RangeError);
+  const injected = estimateDrywallTape({ seams: [{ label: "=SUM(1,2)", type: "flat", lengthFt: 1 }], rollLengthFt: 250 });
+  const csv = drywallTapeCsv(estimate);
+  const safeCsv = drywallTapeCsv(injected);
+  assert.equal(csv.trim().split("\r\n").length, 7);
+  assert.match(csv, /"summary","TOTAL","","","250","1","152","250","98"/);
+  assert.match(safeCsv, /"'=SUM\(1,2\)"/);
+  const [article, index, sitemap, styles] = await Promise.all([
+    readFile(new URL("../public/records/estimate-drywall-tape-rolls/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /layout affects linear footage of joints/);
+  assert.match(article, /152 ft/);
+  assert.match(article, /does not calculate/);
+  assert.match(article, /data-drywall-tape-form/);
+  assert.match(article, /name="rollLengthFt"[^>]*step="0\.01"/);
+  assert.match(index, /estimate-drywall-tape-rolls/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/estimate-drywall-tape-rolls\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
+  assert.match(styles, /\.drywall-tape-layout[\s\S]*?min-width: 0;/);
 });
 
 test("DAP caulk package comparison uses the cited bead-specific coverage and whole packages", async () => {

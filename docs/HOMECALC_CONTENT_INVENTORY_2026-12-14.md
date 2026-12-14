@@ -154,3 +154,9 @@
 - 新增 `/records/check-plank-joint-sequence/`，补充现有 plank direction 页未验证相邻排端缝错开的具体任务。输入一条矩形净跨、实测 plank length、来自所选产品说明的最小端裁长度/最小错缝值和逐排起始裁切长度；逐排输出余端、全板、相邻排最小端缝距离及不复用尾料的粗板坯数量。Pergo Installation Guide v07.2026 的 >200 mm 首尾板长度与至少300 mm相邻排错缝仅作该品牌示例，不外推为行业规则；工具默认取图示更严格口径11.82 in（严格高于300 mm），不是将11.81 in当作精确换算。
 - 构造示例 192 in run、48 in plank、starts 24/36/24/36 in 得20粗板坯、最小相邻排错缝12 in；starts第二排改30 in后错缝6 in，小于所选11.82 in阈值。值不代表现场测量、安装放样或下单记录。没有优化跨排余料、没有 carton conversion。
 - 两轮独立复核确认算术与差异化成立，并发现11.81 in略低于300 mm及一处残留旧值；默认值已改为11.82 in、说明改为图示严格高于300 mm的保守口径，并清理旧文案。全套Node测试51/51。Preview `1f3de83c-efa0-4e6e-a1f1-bfd432f3d584` success；页面、计算模块、样式、索引、sitemap均HTTP 200。Edge在375×844和1280×900实测无横向溢出；默认结果20粗板坯，CSV下载内容为5行并与表格一致。Sitemap共54 URL、42个详情页（不含索引）；生产canonical route仍404，且无真实读者任务证据，质量达标计数仍0/2,000。
+
+### 2026-12-15 drywall seam-tape candidate
+
+- 新增 `/records/estimate-drywall-tape-rolls/`。用户输入实际板缝清单（flat/tapered、butt、inside corner）、每段长度和一个兼容胶带SKU的卷长；程序用0.01 ft整数单位合计并向上取整。交互表单可增删、按joint class汇总、CSV含明细与汇总，CSV标签加公式注入转义。示例152ft / 250ft-per-roll = 1 roll，名义余量98ft；不含损耗、接头搭接、施工选材或安装批准。
+- 来源为USG/CGC官方安装及 finishing guide中的板材布局/接缝线性长度图示（12和16 lf）、平缝与内角贴带步骤，以及USG paper joint tape产品页。2014年加拿大指南仅用于说明布局变更缝长的原理，明确不外推为现行美国产品规格。无现场测量或工具使用用户数据。
+- 独立复核ACCEPT；认为与 drywall-sheet-record、joint-compound estimate、delivery reconciliation任务不重复。全套Node 52/52，module syntax及`git diff --check`通过。Edge本地375×844和1280×900无横向溢出；预置输出152ft/1卷/98ft；250.00ft为1卷、250.01ft为2卷；CSV 7行；无效输入清理旧结果/下载链接。当前未推送、无Preview与生产证据、无真实读者任务；候选不计2,000达标数。当前branch sitemap 55 URLs、43个record详情（不含索引），生产质量通过仍0/2,000。
