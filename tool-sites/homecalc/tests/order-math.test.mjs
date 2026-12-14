@@ -1361,28 +1361,38 @@ test("roof plane takeoff converts projected rectangles with pitch and preserves 
 
 test("batt package counts round independently by product line and retain line-specific leftovers", async () => {
   const result = calculateBattPacks([
-    { sku: "R-13 / nominal 15 in cavity group", piecesNeeded: 34, piecesPerPack: 12 },
+    { sku: "R-13 / nominal 15 in cavity group", piecesNeeded: 29, piecesPerPack: 12 },
     { sku: "R-19 / nominal 23 in cavity group", piecesNeeded: 18, piecesPerPack: 8 },
-    { sku: "R-30 / nominal 16 in cavity group", piecesNeeded: 11, piecesPerPack: 5 }
+    { sku: "R-30 / nominal 16 in cavity group", piecesNeeded: 6, piecesPerPack: 5 }
   ]);
   assert.deepEqual(result.lines.map(({ packs, piecesPurchased, leftover }) => ({ packs, piecesPurchased, leftover })), [
-    { packs: 3, piecesPurchased: 36, leftover: 2 },
+    { packs: 3, piecesPurchased: 36, leftover: 7 },
     { packs: 3, piecesPurchased: 24, leftover: 6 },
-    { packs: 3, piecesPurchased: 15, leftover: 4 }
+    { packs: 2, piecesPurchased: 10, leftover: 4 }
   ]);
-  assert.deepEqual(result.totals, { piecesNeeded: 63, packs: 9, piecesPurchased: 75, leftover: 12 });
+  assert.deepEqual(result.totals, { piecesNeeded: 53, packs: 8, piecesPurchased: 70, leftover: 17 });
+  const fourthLine = calculateBattPacks([...result.lines.map(({ sku, piecesNeeded, piecesPerPack }) => ({ sku, piecesNeeded, piecesPerPack })), { sku: "Window return", piecesNeeded: 5, piecesPerPack: 4 }]);
+  assert.equal(fourthLine.lines.length, 4);
+  assert.equal(fourthLine.totals.packs, 10);
   assert.throws(() => calculateBattPacks([{ sku: "A", piecesNeeded: 1, piecesPerPack: 0 }]), /positive whole number/);
   assert.throws(() => calculateBattPacks([{ sku: "A", piecesNeeded: 1.5, piecesPerPack: 2 }]), /nonnegative whole number/);
   assert.throws(() => calculateBattPacks([{ sku: "A", piecesNeeded: 1, piecesPerPack: 2 }, { sku: "a", piecesNeeded: 1, piecesPerPack: 2 }]), /labels must be unique/);
-  const [article, csv, index, sitemap] = await Promise.all([
+  assert.match(battPackCsv(calculateBattPacks([{ sku: "=SUM(1,2)", piecesNeeded: 1, piecesPerPack: 2 }])), /"'=SUM\(1,2\)"/);
+  const [article, csv, index, sitemap, calculator, styles] = await Promise.all([
     readFile(new URL("../public/records/count-batt-packs-by-product-line/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/batt-pack-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
-    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/batt-pack-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
   ]);
   assert.equal(battPackCsv(result).replaceAll("\r\n", "\n"), csv.replaceAll("\r\n", "\n"));
   assert.match(article, /does not choose a thermal target/);
   assert.match(article, /different lines are never pooled/i);
+  assert.match(article, /data-add-batt-line/);
+  assert.match(calculator, /lines\.append\(createLine/);
+  assert.match(calculator, /data-remove-batt-line/);
+  assert.match(styles, /\[data-batt-lines\]\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.match(index, /count-batt-packs-by-product-line/);
   assert.match(sitemap, /count-batt-packs-by-product-line\/<\/loc><lastmod>2026-12-15/);
 });

@@ -26,5 +26,12 @@ export function calculateBattPacks(rows) {
 
 export function battPackCsv(result) {
   const rows = [["Product or cavity group", "Pieces needed", "Pieces per pack", "Packs to buy", "Pieces purchased", "Unallocated pieces"], ...result.lines.map(line => [line.sku, line.piecesNeeded, line.piecesPerPack, line.packs, line.piecesPurchased, line.leftover]), ["TOTAL (packs remain separate by line)", result.totals.piecesNeeded, "", result.totals.packs, result.totals.piecesPurchased, result.totals.leftover]];
-  return `${rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\r\n")}\r\n`;
+  return `${rows.map(row => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
+}
+
+function csvCell(value) {
+  if (typeof value === "number") return String(value);
+  const text = String(value);
+  const safe = /^[\s\uFEFF]*[=+\-@\t\r\n]/u.test(text) ? `'${text}` : text;
+  return `"${safe.replaceAll('"', '""')}"`;
 }

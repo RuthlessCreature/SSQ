@@ -354,6 +354,19 @@ a {
   gap: 12px;
 }
 
+[data-batt-lines] > fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+[data-batt-lines] input {
+  min-width: 0;
+}
+
 [data-fence-bays] {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -446,6 +459,10 @@ a {
 @media (max-width: 760px) {
   .order-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-batt-lines] {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   [data-fence-bays] .order-fields {

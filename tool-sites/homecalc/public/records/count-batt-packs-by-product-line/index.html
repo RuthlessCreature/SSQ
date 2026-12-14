@@ -7,7 +7,7 @@
   <meta name="description" content="Round fiberglass batt piece counts to whole packages separately for each selected product or cavity group, and see the leftover pieces.">
   <link rel="canonical" href="https://homecalc.xyz/records/count-batt-packs-by-product-line/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261215-batt-pack">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-batt-pack-v2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Count Batt Insulation Packs by Product Line","dateModified":"2026-12-15","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/count-batt-packs-by-product-line/"}</script>
 </head>
 <body>
@@ -29,14 +29,14 @@
 
     <section class="order-section">
       <h2>Round each SKU independently</h2>
-      <p>Enter the required individual pieces from your verified cavity schedule and the number of matching pieces printed on each package. Use a unique label for each line. The result is <code>ceil(pieces needed ÷ pieces per package)</code>; different lines are never pooled to reduce package counts.</p>
+      <p>Enter the required individual pieces from your verified cavity schedule and the number of matching pieces printed on each package. Use a unique label for each line; add or remove lines to match the project, up to 50 groups per worksheet. The result is <code>ceil(pieces needed ÷ pieces per package)</code>; different lines are never pooled to reduce package counts.</p>
       <form class="order-form" data-batt-pack-form>
-        <div class="order-fields">
-          <fieldset data-batt-line><legend>Line 1</legend><div class="field"><label for="batt-sku-1">Product/SKU or cavity group</label><input id="batt-sku-1" name="sku" value="R-13 / nominal 15 in cavity group" required></div><div class="field"><label for="batt-needed-1">Pieces needed</label><input id="batt-needed-1" name="needed" type="number" min="0" step="1" value="34" required></div><div class="field"><label for="batt-pack-1">Pieces per package</label><input id="batt-pack-1" name="pack" type="number" min="1" step="1" value="12" required></div></fieldset>
-          <fieldset data-batt-line><legend>Line 2</legend><div class="field"><label for="batt-sku-2">Product/SKU or cavity group</label><input id="batt-sku-2" name="sku" value="R-19 / nominal 23 in cavity group" required></div><div class="field"><label for="batt-needed-2">Pieces needed</label><input id="batt-needed-2" name="needed" type="number" min="0" step="1" value="18" required></div><div class="field"><label for="batt-pack-2">Pieces per package</label><input id="batt-pack-2" name="pack" type="number" min="1" step="1" value="8" required></div></fieldset>
-          <fieldset data-batt-line><legend>Line 3</legend><div class="field"><label for="batt-sku-3">Product/SKU or cavity group</label><input id="batt-sku-3" name="sku" value="R-30 / nominal 16 in cavity group" required></div><div class="field"><label for="batt-needed-3">Pieces needed</label><input id="batt-needed-3" name="needed" type="number" min="0" step="1" value="11" required></div><div class="field"><label for="batt-pack-3">Pieces per package</label><input id="batt-pack-3" name="pack" type="number" min="1" step="1" value="5" required></div></fieldset>
+        <div class="order-fields" data-batt-lines>
+          <fieldset data-batt-line><legend>Line 1</legend><div class="field"><label for="batt-sku-1">Product/SKU or cavity group</label><input id="batt-sku-1" name="sku" value="R-13 / nominal 15 in cavity group" required></div><div class="field"><label for="batt-needed-1">Pieces needed</label><input id="batt-needed-1" name="needed" type="number" min="0" step="1" value="29" required></div><div class="field"><label for="batt-pack-1">Pieces per package</label><input id="batt-pack-1" name="pack" type="number" min="1" step="1" value="12" required></div><button type="button" data-remove-batt-line>Remove line</button></fieldset>
+          <fieldset data-batt-line><legend>Line 2</legend><div class="field"><label for="batt-sku-2">Product/SKU or cavity group</label><input id="batt-sku-2" name="sku" value="R-19 / nominal 23 in cavity group" required></div><div class="field"><label for="batt-needed-2">Pieces needed</label><input id="batt-needed-2" name="needed" type="number" min="0" step="1" value="18" required></div><div class="field"><label for="batt-pack-2">Pieces per package</label><input id="batt-pack-2" name="pack" type="number" min="1" step="1" value="8" required></div><button type="button" data-remove-batt-line>Remove line</button></fieldset>
+          <fieldset data-batt-line><legend>Line 3</legend><div class="field"><label for="batt-sku-3">Product/SKU or cavity group</label><input id="batt-sku-3" name="sku" value="R-30 / nominal 16 in cavity group" required></div><div class="field"><label for="batt-needed-3">Pieces needed</label><input id="batt-needed-3" name="needed" type="number" min="0" step="1" value="6" required></div><div class="field"><label for="batt-pack-3">Pieces per package</label><input id="batt-pack-3" name="pack" type="number" min="1" step="1" value="5" required></div><button type="button" data-remove-batt-line>Remove line</button></fieldset>
         </div>
-        <div class="button-row"><button type="submit">Calculate package counts</button><a class="button secondary" data-batt-pack-csv hidden download="batt-pack-takeoff.csv">Download this takeoff (CSV)</a></div>
+        <div class="button-row"><button type="button" data-add-batt-line>Add product line</button><button type="submit">Calculate package counts</button><a class="button secondary" data-batt-pack-csv hidden download="batt-pack-takeoff.csv">Download this takeoff (CSV)</a></div>
       </form>
       <div class="callout" aria-live="polite" data-batt-pack-status>Enter and verify each product line, then calculate.</div>
       <div data-batt-pack-result></div>
@@ -44,12 +44,19 @@
     </section>
 
     <section class="order-section">
-      <h2>Worked example: package rounding can dominate the leftover</h2>
+      <h2>Worked example: the last partial pack is SKU-specific</h2>
       <div class="table-scroll"><table class="info-table"><caption>Constructed piece-count example; package sizes are hypothetical inputs</caption><thead><tr><th>Product line</th><th>Pieces needed</th><th>Pieces/package</th><th>Packages</th><th>Pieces bought</th><th>Left over</th></tr></thead><tbody>
-        <tr><th>R-13 / nominal 15 in group</th><td>34</td><td>12</td><td>3</td><td>36</td><td>2</td></tr><tr><th>R-19 / nominal 23 in group</th><td>18</td><td>8</td><td>3</td><td>24</td><td>6</td></tr><tr><th>R-30 / nominal 16 in group</th><td>11</td><td>5</td><td>3</td><td>15</td><td>4</td></tr><tr><th>Total</th><td>63</td><td>Separate by SKU</td><td>9</td><td>75</td><td>12</td></tr>
+        <tr><th>R-13 / nominal 15 in group</th><td>29</td><td>12</td><td>3</td><td>36</td><td>7</td></tr><tr><th>R-19 / nominal 23 in group</th><td>18</td><td>8</td><td>3</td><td>24</td><td>6</td></tr><tr><th>R-30 / nominal 16 in group</th><td>6</td><td>5</td><td>2</td><td>10</td><td>4</td></tr><tr><th>Total</th><td>53</td><td>Separate by SKU</td><td>8</td><td>70</td><td>17</td></tr>
       </tbody></table></div>
-      <p>The combined count of 63 pieces does not tell a buyer how many packages to order. Each product line rounds independently: <code>ceil(34/12)=3</code>, <code>ceil(18/8)=3</code>, and <code>ceil(11/5)=3</code>. The 12 leftover pieces remain assigned to their line; they are not a fungible reserve for another width or rating. Reconcile this worksheet to a measured framing/cavity schedule and the exact package label.</p>
+      <p>The combined count of 53 pieces does not tell a buyer how many packages to order. Each product line rounds independently: <code>ceil(29/12)=3</code>, <code>ceil(18/8)=3</code>, and <code>ceil(6/5)=2</code>. The worksheet therefore returns eight packages. Dividing the combined count by the eight-piece R-19 package would give <code>ceil(53/8)=7</code>, but that wrongly treats the other two package sizes as interchangeable. The 17 extra pieces stay assigned to their SKU; they are not a fungible reserve for another width or product type.</p>
+      <p>The sharp boundary is the 12-piece line: 24 required pieces fit in two packages, but 25 require three. That threshold is why the itemized count matters more than an area total when a job mixes products. A second estimator should be able to reproduce every line from the submitted cavity schedule and the current package label.</p>
       <p><a class="button secondary" href="/assets/batt-pack-example.csv" download>Download the example takeoff (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>How to build the piece schedule</h2>
+      <ol class="checklist"><li>Record each cavity or repeated bay in the project takeoff. Keep wall, floor, ceiling and roof assemblies separate when their specified insulation products differ.</li><li>Group cavities only after the selected design/specification and the exact product label agree on width, thickness, facing, and intended assembly. A nominal framing description alone is not proof of clear cavity size or fit.</li><li>Count the pieces required for each group using the selected product instructions. Record irregular bays and cuts separately rather than silently treating them as standard full pieces.</li><li>Enter each SKU group once, enter package contents from the actual label, then compare the result to the takeoff. For opened packages or damaged/cut material, make a separate usable-stock adjustment outside this calculator.</li></ol>
+      <p>This page deliberately does not optimize offcuts across bays. A leftover piece may not match a different cavity dimension, thermal specification, facing or moisture condition. The displayed remainder is purchased-minus-needed arithmetic, not proof the leftover can be installed or returned.</p>
     </section>
 
     <section class="order-section">
