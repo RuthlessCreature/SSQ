@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-labelledby="title desc">
+  <title id="title">Symmetric pitched ceiling dimensions</title>
+  <desc id="desc">Roof cross-section with 10 foot span, 3 foot rise, 5 foot half-span, and 5.83 foot slope. The roof faces extend 14 feet along the ridge.</desc>
+  <rect width="640" height="390" fill="#fffefa"/>
+  <path d="M120 280 L320 105 L520 280 Z" fill="#eaf3ee" stroke="#1c2526" stroke-width="4"/>
+  <path d="M120 280 H520" stroke="#1c2526" stroke-width="3"/>
+  <path d="M320 105 V280" stroke="#e85d4f" stroke-width="3" stroke-dasharray="8 7"/>
+  <path d="M320 280 H420" stroke="#2f7da1" stroke-width="3"/>
+  <path d="M310 270 H330 V290" fill="none" stroke="#1c2526" stroke-width="2"/>
+  <text x="320" y="322" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#1c2526">10 ft horizontal span</text>
+  <text x="342" y="202" font-family="system-ui,sans-serif" font-size="18" fill="#b43c34">3 ft rise</text>
+  <text x="365" y="270" font-family="system-ui,sans-serif" font-size="17" fill="#23647f">5 ft half-span</text>
+  <text x="175" y="179" transform="rotate(-41 175 179)" font-family="system-ui,sans-serif" font-size="18" fill="#1c2526">5.83 ft slope</text>
+  <path d="M120 355 H520" stroke="#1f7a70" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M520 355 H120" stroke="#1f7a70" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="320" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="#14534d">14 ft ridge length (extends into page)</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#1f7a70"/>
+    </marker>
+  </defs>
+</svg>

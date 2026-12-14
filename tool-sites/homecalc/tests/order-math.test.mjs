@@ -6,6 +6,54 @@ import { calculateGrout } from "../public/assets/grout-math.mjs";
 import { comparePrimerScopes } from "../public/assets/primer-scope-math.mjs";
 import { calculateSeparatedTileLines } from "../public/assets/tile-lines-math.mjs";
 import { auditOrderHandoff } from "../public/assets/takeoff-handoff-math.mjs";
+import { calculateSlopedPaint } from "../public/assets/sloped-ceiling-math.mjs";
+
+test("sloped ceiling and gable takeoff reproduces separate surfaces and rejects impossible deductions", async () => {
+  const input = {
+    ridgeLengthFt: 14,
+    spanFt: 10,
+    riseFt: 3,
+    ceilingOpeningSqFt: 0,
+    gableOpeningSqFt: 12,
+    ceilingCoverage: 350,
+    ceilingCoats: 2,
+    ceilingPackageGal: 1,
+    gableCoverage: 350,
+    gableCoats: 2,
+    gablePackageGal: 1
+  };
+  const result = calculateSlopedPaint(input);
+  assert.equal(result.slopeLengthFt.toFixed(5), "5.83095");
+  assert.equal(result.ceiling.grossAreaSqFt.toFixed(2), "163.27");
+  assert.equal(result.ceiling.netAreaSqFt.toFixed(2), "163.27");
+  assert.equal(result.gables.grossAreaSqFt.toFixed(2), "30.00");
+  assert.equal(result.gables.netAreaSqFt.toFixed(2), "18.00");
+  assert.equal(result.ceiling.gallons.toFixed(3), "0.933");
+  assert.equal(result.gables.gallons.toFixed(3), "0.103");
+  assert.deepEqual([result.ceiling.packages, result.gables.packages], [1, 1]);
+  assert.throws(() => calculateSlopedPaint({ ...input, gableOpeningSqFt: 30.01 }), RangeError);
+  assert.throws(() => calculateSlopedPaint({ ...input, ceilingCoats: 1.5 }), RangeError);
+
+  const [article, calculator, csv, diagram, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/measure-sloped-ceiling-for-paint/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/sloped-ceiling-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/sloped-ceiling-paint-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/sloped-ceiling-measurement.svg", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /data-slope-form/);
+  assert.match(article, /163\.27 sq ft/);
+  assert.match(article, /18\.00 sq ft/);
+  assert.match(article, /sloped-ceiling-paint-example\.csv/);
+  assert.match(article, /sloped-ceiling-measurement\.svg/);
+  assert.match(calculator, /ceiling\.gallons/);
+  assert.match(csv, /Gross ceiling faces,163\.266653/);
+  assert.match(csv, /Net gable triangles,18/);
+  assert.match(diagram, /10 ft horizontal span/);
+  assert.match(records, /href="\/records\/measure-sloped-ceiling-for-paint\/"/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/measure-sloped-ceiling-for-paint\/<\//);
+});
 
 test("order handoff audit catches a valid calculation for the wrong carton SKU", async () => {
   const reference = { netArea: 192.5, allowance: 10, sku: "Illustrative plank SKU", coverage: 22.4 };

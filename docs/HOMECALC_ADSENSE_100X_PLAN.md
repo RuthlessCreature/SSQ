@@ -99,6 +99,13 @@
 - 新增匹配默认行、替代 SKU、错误显示箱数和无效字段的自动断言；本地 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 19/19 通过，`git diff --check` 通过。它验证订单行契约，不验证真实场地测量、SKU 标签真实性或铺设布局。
 - 内容提交 `535b859b7d4f54d2833424c3a12f79a0b2b50981` 已推送。Cloudflare Pages Preview deployment `058db6de-8e8b-414b-9c3e-2b5bec531642` 状态 `success`，URL `https://058db6de.homecalc-xyz.pages.dev`；案例、计算器模块和 CSV 均经公网 GET 返回 HTTP 200。浏览器验证了 MATCH→HOLD（替代 SKU 的独立算式仍正确）→恢复 MATCH。此项不增加 23 个案例 URL 总数；仍待独立编辑复核、读者任务测试、手机视口和生产验证，不计质量通过数。
 
+### Sloped Ceiling Paint 重写（2026-12-14，本地已验证，待 Preview）
+
+- 重写既有 `/records/measure-sloped-ceiling-for-paint/`，不增加案例 URL。构造场景为 ridge length 14 ft、span 10 ft、rise 3 ft；斜长 5.83095 ft、两面屋顶净面积 163.27 sq ft、扣除 12 sq ft 开口后的双三角端墙面积 18.00 sq ft。
+- 增加尺寸截面 SVG、开口分别扣减、屋面/端墙分开输入 coverage/coats/package 的计算器，以及原始输入与输出 CSV。将 coverage 和包装明确作为示例输入，不冒充厂家保证或现场测量。
+- `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 20/20 通过；覆盖几何算例、过大开口拒绝、非整数涂层拒绝、页面/CSV/索引/sitemap 契约。`git diff --check` 通过；PowerShell XML 解析通过，sitemap 共 35 条 URL。桌面本地浏览器已确认页面渲染及默认计算值，尚未验证手机断点。
+- 当前仅本地改动，尚无 GitHub 推送、Cloudflare Preview 或生产发布证据；需要独立测量/涂装复核及真实读者任务记录。以上均未完成前不计质量通过内容。
+
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
 执行入口：[任务卡](HOMECALC_ADSENSE_100X_TASKS.md) | [Luna 接手提示词](HOMECALC_LUNA_HANDOFF_PROMPT.md) | [既有 73 项审计](2026-12-07-homecalc-adsense-rejection-audit.md)。

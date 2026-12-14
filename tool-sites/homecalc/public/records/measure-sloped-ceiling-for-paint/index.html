@@ -4,19 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Measure sloped ceilings and gable walls for paint | HomeCalc Tools</title>
-  <meta name="description" content="Estimate paintable area from the actual sloped surface and a separate gable triangle using a dimensioned worked example.">
+  <meta name="description" content="Measure two pitched ceiling faces and gable triangles separately, subtract openings, and recalculate paint by surface and product line.">
   <link rel="canonical" href="https://homecalc.xyz/records/measure-sloped-ceiling-for-paint/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-slope-paint">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Measure sloped ceilings and gable walls for paint</h1><p class="lead">A ceiling can cover more area than the floor below it. Measure the sloped faces and keep their coating separate.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Identify which surfaces actually receive each finish</h2><p>Consider a room with a symmetric gable, 12 ft across and 14 ft along the ridge. The ridge rises 3 ft above the wall tops. Each ceiling face has a 6 ft horizontal run. Its sloped length is the square root of 6 squared plus 3 squared, about 6.708 ft. The two ceiling faces total about 187.83 sq ft, compared with the floor's 168 sq ft.</p><p>These figures assume two planar faces with an uninterrupted ridge. The sketch is only a geometric example. If the shape has different slopes, dormers or light wells, measure separate faces. Use reliably available plans or measurements and trained help where access is unsafe.</p></section>
-    <section class="order-section"><h2>Put vertical triangles with the wall coating</h2><table class="info-table"><caption>Surface groups in the example</caption><thead><tr><th scope="col">Surface</th><th scope="col">Calculation</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Two sloped ceiling faces</th><td>2 x 14 x sqrt(6² + 3²)</td><td>187.83 sq ft</td></tr><tr><th scope="row">One triangular gable</th><td>12 x 3 / 2</td><td>18 sq ft</td></tr><tr><th scope="row">Two identical gables</th><td>2 x 18</td><td>36 sq ft</td></tr></tbody></table><p>One coat on the ceiling at an illustrative 350 sq ft per gallon needs about 0.54 gal. Two coats need about 1.07 gal. Using 168 sq ft of floor area would predict 0.96 gal for two coats and make one gallon appear sufficient. The same geometry may change another product if you count the gable ends with their wall finish.</p><p>Ask the supplier whether the product's coverage range applies to the texture present. If beams, skylight reveals or boxed soffits receive the same paint, include only the faces actually coated and deduct relevant openings. Record those adjustments as separate measured rows rather than applying an unexplained correction to the ceiling total.</p></section>
-    <section class="order-section"><h2>Repeat the purchase estimate by coating</h2><p>Enter the measured surface total in the <a href="/tools/paint-calculator/">paint calculator's net area field</a>, and use the coverage and coat count for that surface. Compare package counts using the <a href="/records/paint-coverage-threshold/">paint coverage bracket</a>.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed geometry example | Updated December 14, 2026</p>
+      <h1>Measure sloped ceilings and gable walls for paint</h1>
+      <p class="lead">Floor footprint is not sloped ceiling area. Measure the roof faces and vertical gable triangles as separate coating lines, then deduct only openings on those surfaces.</p>
+      <div class="record-meta"><span>Scenario: symmetric pitched roof</span><span>Units: feet, square feet, gallons</span><span>Evidence: disclosed geometry and reproducible calculation</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Measure the cross-section, then extend along the ridge</h2>
+      <p>Use the horizontal span between the eaves, the vertical rise from the wall-top line to the ridge, and the building length parallel to the ridge. For a centered ridge, the horizontal run of each roof face is half the span. The sloped face length is the hypotenuse of that run and rise.</p>
+      <figure class="room-figure">
+        <img src="/assets/sloped-ceiling-measurement.svg" width="640" height="390" alt="Cross-section of a symmetric pitched roof showing 10 foot span, 3 foot rise, 5 foot half-span, and a 5.83 foot slope; the ridge direction extends 14 feet">
+        <figcaption>Constructed dimensions used below. The sketch is not a measured building plan and is not to scale.</figcaption>
+      </figure>
+      <div class="callout"><strong>Geometry check:</strong> slope = sqrt((span / 2)^2 + rise^2). Two ceiling faces = 2 x ridge length x slope. The two vertical gable triangles together = span x rise.</div>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Reproduce the example before applying your own measurements</h2>
+      <p>The constructed room is 14 ft long, 10 ft across, and rises 3 ft from eaves to ridge. Each roof face has a 5 ft horizontal run, so its sloped length is sqrt(5^2 + 3^2) = 5.83095 ft. The two sloped faces total 163.27 sq ft. The two gable triangles total 30 sq ft; this example has 12 sq ft of openings across those gables, leaving 18 sq ft to coat.</p>
+      <table class="info-table"><caption>Area calculation trail</caption><thead><tr><th scope="col">Surface</th><th scope="col">Calculation</th><th scope="col">Net area</th></tr></thead><tbody>
+        <tr><th scope="row">Two ceiling faces</th><td>2 x 14 x sqrt(5^2 + 3^2) - 0 sq ft ceiling openings</td><td>163.27 sq ft</td></tr>
+        <tr><th scope="row">Two gable triangles</th><td>2 x (10 x 3 / 2) - 12 sq ft gable openings</td><td>18.00 sq ft</td></tr>
+        <tr><th scope="row">Total example surface</th><td>163.27 + 18.00</td><td>181.27 sq ft</td></tr>
+      </tbody></table>
+      <p>The 140 sq ft floor footprint is 41.27 sq ft smaller than these two measured coating groups. Using that footprint as the paint area would hide the sloped geometry and the separate gable openings.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Recalculate dimensions, openings, and coating lines</h2>
+      <p>Enter the combined opening area for each surface group. Enter coverage from the selected product label or technical data, not a generic estimate. Package counts round up separately for the ceiling and gable lines; combine them only when the product, color, finish, and purchasing line can genuinely be shared.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Sloped-surface paint estimate</h3>
+          <form class="calculator" data-slope-form>
+            <fieldset><legend>Roof geometry</legend>
+              <div class="field"><label for="slope-length">Ridge length (ft)</label><input id="slope-length" name="ridgeLengthFt" type="number" min="0.01" step="any" value="14" required></div>
+              <div class="field"><label for="slope-span">Horizontal span, eave to eave (ft)</label><input id="slope-span" name="spanFt" type="number" min="0.01" step="any" value="10" required></div>
+              <div class="field"><label for="slope-rise">Rise, wall top to ridge (ft)</label><input id="slope-rise" name="riseFt" type="number" min="0.01" step="any" value="3" required></div>
+              <div class="field"><label for="ceiling-openings">Combined ceiling openings (sq ft)</label><input id="ceiling-openings" name="ceilingOpeningSqFt" type="number" min="0" step="any" value="0" required></div>
+              <div class="field"><label for="gable-openings">Combined gable openings (sq ft)</label><input id="gable-openings" name="gableOpeningSqFt" type="number" min="0" step="any" value="12" required></div>
+            </fieldset>
+            <fieldset><legend>Ceiling coating line</legend>
+              <div class="field"><label for="ceiling-coverage">Label coverage (sq ft/gal)</label><input id="ceiling-coverage" name="ceilingCoverage" type="number" min="0.01" step="any" value="350" required></div>
+              <div class="field"><label for="ceiling-coats">Number of coats</label><input id="ceiling-coats" name="ceilingCoats" type="number" min="1" step="1" value="2" required></div>
+              <div class="field"><label for="ceiling-package">Package size (gal)</label><input id="ceiling-package" name="ceilingPackageGal" type="number" min="0.01" step="any" value="1" required></div>
+            </fieldset>
+            <fieldset><legend>Gable coating line</legend>
+              <div class="field"><label for="gable-coverage">Label coverage (sq ft/gal)</label><input id="gable-coverage" name="gableCoverage" type="number" min="0.01" step="any" value="350" required></div>
+              <div class="field"><label for="gable-coats">Number of coats</label><input id="gable-coats" name="gableCoats" type="number" min="1" step="1" value="2" required></div>
+              <div class="field"><label for="gable-package">Package size (gal)</label><input id="gable-package" name="gablePackageGal" type="number" min="0.01" step="any" value="1" required></div>
+            </fieldset>
+            <div class="button-row"><button type="submit">Recalculate surfaces</button></div>
+          </form>
+          <p class="note">The 350 sq ft/gal coverage and 1-gallon packages are demonstration inputs only. Replace both with the selected product's current label and confirm how its stated coverage applies to your surface.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Estimate</p><h3>Separate coating lines</h3><div data-slope-result></div></aside>
+      </div>
+      <p><a href="/assets/sloped-ceiling-paint-example.csv" download>Download the example inputs and calculation results (CSV)</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Keep the estimate inside its limits</h2>
+      <ul class="checklist">
+        <li>This model assumes a symmetric, centered ridge, two flat roof faces, two full triangular gables, and one ridge length. For an offset ridge or unequal roof pitches, measure each face separately instead of forcing it into the symmetric formula.</li>
+        <li>Enter the total area of openings on the ceiling faces separately from openings in the gables. Do not subtract an opening twice or deduct an opening that will also be painted on its reveal.</li>
+        <li>Include dormer cheeks, skylight wells, beams, flat ceiling sections, soffits, and wall returns as separate measured surfaces if they receive the product. They are not inferred by this calculator.</li>
+        <li>Coverage varies with product, texture, porosity, application, and color change. The calculator estimates quantity from the coverage and coats you enter; it does not determine the appropriate coating system or guarantee actual yield.</li>
+        <li>Do not climb onto an unsafe roof to obtain dimensions. Use reliable plans or measurements taken from a safe location, and ask a qualified person where access or geometry is uncertain.</li>
+      </ul>
+      <div class="callout"><strong>Decision rule:</strong> keep the net area and coating assumptions separate by surface. If a product label gives a range, run both ends and check whether the package count changes before placing the order.</div>
+      <div class="related-links"><a class="button secondary" href="/records/paint-room-takeoff/">Review a wall-by-wall paint takeoff</a><a class="button secondary" href="/records/paint-coverage-threshold/">Compare paint coverage thresholds</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Method and source</h2>
+      <p>The surface areas use the Pythagorean theorem for each roof slope, rectangle area for each sloped face, and triangle area for each gable end. Paint quantity is net surface area multiplied by coat count and divided by the coverage value entered by the reader. Package quantity is rounded up per coating line.</p>
+      <p>The dimensions and opening areas are constructed inputs, not measurements from a building. The arithmetic can be reproduced from the equations and the downloadable CSV. No product coverage, jobsite performance, purchase, or installation outcome is claimed.</p>
+      <p>OpenStax explains the right-triangle and triangle-area relationships used here in its <a href="https://openstax.org/books/elementary-algebra/pages/3-4-solve-geometry-applications-triangles-rectangles-and-the-pythagorean-theorem">geometry application reference</a> (checked December 14, 2026). These are geometric formulas, not coating specifications. Use the current technical data and label for the specific coating you select.</p>
+      <p><a href="/methodology/">Read HomeCalc's calculation and review method</a>.</p>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Constructed geometry example, not a measured project.</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/sloped-ceiling-calculator.mjs"></script>
 </body>
 </html>
