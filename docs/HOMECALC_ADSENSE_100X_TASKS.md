@@ -148,7 +148,7 @@
 
 - 新增`/records/compare-bagged-bulk-mulch-purchases/`：分区面积/新增深度→总体积→袋数与bulk yard数；bulk按供应商最低量/步长进位，单独加入交付费，并算配送费平衡点。页面链接到当前noindex mulch工具及更详细园艺指导。
 - 两所大学推广机构来源支持深度背景和树干/茎留空提醒；深度仍为用户输入而非自动推荐。构造样例240×2in +160×1in，共53.3333cu ft；袋装27×2cu ft=$148.50；bulk订2yd×$54+$41配送=$149；break-even配送费$40.50。
-- 全套Node测试57/57、计算/交互模块语法、fixture、sitemap、内部链接及diff-check通过。当前本地候选；尚无独立复核、浏览器测试、推送/Preview/生产部署，不计生产合格数。
+- 全套Node测试57/57、计算/交互模块语法、fixture、sitemap、内部链接及diff-check通过。Commit`840575412963c68053eb7377a096efd78f63e7db`已推送；Cloudflare Preview deployment`bd95b86b-5e8e-419e-b2c1-e129a17caf28`success。页面、两个模块、CSV、索引、sitemap HTTP 200；真实Edge预览375×844/1280×900默认53.3333cu ft、27袋=$148.50、bulk 2yd含送货=$149、break-even $40.50；将配送费改到$40后bulk省$0.50，页面无溢出/异常。生产route 404。独立编辑复核和目标读者任务待完成，该候选仍不计生产合格数。
 
 ## 2026-12-15 新增候选记录：Drip-Edge Stock by Run
 
