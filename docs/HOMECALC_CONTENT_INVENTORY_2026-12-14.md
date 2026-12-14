@@ -139,3 +139,11 @@
 - 独立第一轮复核要求修复：epsilon对极小超界少算，六位舍入可能向下修改订单量，JOANN源链接失效。已采用12位小数刻度 BigInt，去除epsilon，对正好/略超边界分别测试；订单量通过精确十进制文本显示/导出。独立第二轮复核 ACCEPT，要求的恰好销售增量断言及略超边界断言均通过。全套 Node 测试49/49，JS语法、`git diff --check`通过。
 - 提交 `8c05328f864fd35a6a0211391cab5f962d6d1e3d` 的 Cloudflare Pages Preview `4b6681fc-6df1-4a62-9781-d66fe3f5e7f0` 部署成功（`https://4b6681fc.homecalc-xyz.pages.dev`）。正文、计算模块、CSV、`/records/`、sitemap均HTTP 200；真实 Preview 上 Edge 于375×844和1280×900验证默认11.125 yd、整单额外一个repeat为11.875 yd及CSV一致性，无横向溢出、脚本错误或HTTP失败响应。
 - 生产 `https://homecalc.xyz/records/curtain-pattern-repeat-yardage/` 返回404；尚未做真实窗帘制作者复算或目标读者任务，也未生产验证，不计入2,000合格数。
+
+### 2026-12-15 KERDI-BAND roll takeoff candidate
+
+- **内容记录**：canonical `/records/kerdi-band-roll-takeoff/`；任务是从经项目排布确认的连续条带裁切长度，比较同宽5-inch防水带的三种厂家卷长、卷数、不可复用余料及用户输入报价。与既有瓷砖箱量、 grout、closeout spare 页面不同；最接近的内容是一般性浴室瓷砖清单，未见既有防水条带切料/包装选择页。
+- **证据类型**：构造确定性对照，不冒充测量项目。原始输入为 Wall A/B/C 各96 in、Pan A 60 in、Transition A 36 in；总384 in。厂家三种roll长度为197、396、1181 in；精确装箱分别为2卷/余10in、1卷/余12in、1卷/余797in。CSV包含每条run的卷分配，并以空值避免将整单quote总价重复写在每个run行。
+- **来源**：Schluter官方 [Shower Checklist](https://assets.schluter.com/asset/570120892212/document_et7f22qrc90kn31g218fpjv97i/Shower%20Checklist.pdf#page=1) 与 [Shower System Installation Handbook](https://assets.schluter.com/asset/570120892212/document_i2tt9fh4sp2n562jmirhppbv4o/Shower%20System%20Installation%20Handbook.pdf#page=41)，核验日期2026-12-15。当前价格完全由使用者填写；没有现场测量、购买或施工记录。
+- **原创资产与边界**：精确装箱搜索（有节点预算；超预算回退为可行首适应方案并报告下界）、互动run ledger、含原始输入与结果的CSV、原创建构示意图。每条输入必须是含排布端部延伸后的连续裁条；不拼接卷材余料。只比5-inch带；不估算角件、排水口/管道密封件、固件渗透或活动缝材料，不判定施工/系统/规范合格。把横向2in接缝搭接与裁条长度分开表述。
+- **复核及临时评分**：独立审阅 ACCEPT；以独立暴力装箱程序比较8,190组输入，无卷数不一致。CSV总价只输出一次的回归、无效长度时撤掉旧结果和下载链接的界面行为均已加验。暂定作者分数91/100：实用17.5/20，原创22/25，复算24.5/25，来源边界18.5/20，体验8.5/10。尚缺专业施工者复算、真实用户任务，以及Cloudflare预览/生产证据；不计2,000合格数。

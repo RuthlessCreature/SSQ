@@ -31,6 +31,7 @@ import { calculateRoofPlaneArea, roofPlaneCsv } from "../public/assets/roof-plan
 import { battPackCsv, calculateBattPacks } from "../public/assets/batt-pack-math.mjs";
 import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets/siding-accessory-math.mjs";
 import { calculateCurtainRepeatYardage, curtainRepeatCsv } from "../public/assets/curtain-repeat-math.mjs";
+import { calculateWaterproofBandOrder, waterproofBandOrderCsv, WATERPROOF_BAND_ROLLS } from "../public/assets/waterproof-band-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -41,6 +42,24 @@ function csvColumnCount(line) {
     else if (line[index] === "," && !quoted) columns++;
   }
   return columns;
+}
+
+function parseCsvLine(line) {
+  const cells = [];
+  let quoted = false;
+  let value = "";
+  for (let index = 0; index < line.length; index++) {
+    if (line[index] === '"' && quoted && line[index + 1] === '"') {
+      value += '"';
+      index++;
+    } else if (line[index] === '"') quoted = !quoted;
+    else if (line[index] === "," && !quoted) {
+      cells.push(value);
+      value = "";
+    } else value += line[index];
+  }
+  cells.push(value);
+  return cells;
 }
 
 test("siding accessory takeoff keeps inside-corner alternatives mutually exclusive", async () => {
@@ -120,6 +139,85 @@ test("curtain repeat yardage preserves exact boundaries and rounds seller increm
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/curtain-pattern-repeat-yardage\/<\/loc>/);
   assert.match(diagram, /Straight-match example/);
   assert.equal(curtainRepeatCsv(example).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 3), true);
+});
+
+test("waterproof band takeoff packs continuous runs without joining offcuts", async () => {
+  const runs = [
+    { id: "Wall A", seamType: "Wall joint", lengthIn: 96 },
+    { id: "Wall B", seamType: "Wall joint", lengthIn: 96 },
+    { id: "Wall C", seamType: "Wall joint", lengthIn: 96 },
+    { id: "Pan A", seamType: "Shower-pan joint", lengthIn: 60 },
+    { id: "Transition A", seamType: "Floor-to-wall transition", lengthIn: 36 }
+  ];
+  const order = calculateWaterproofBandOrder({ runs, quotes: { "5m": "12.50", "10m": "22.00", "30m": "30.00" } });
+  assert.deepEqual([order.totalLengthIn, order.longestRunIn], [384, 96]);
+  assert.deepEqual(order.options.map(option => [option.id, option.eligible, option.rollCount, option.purchasedIn, option.leftoverIn, option.optimal]), [
+    ["5m", true, 2, 394, 10, true],
+    ["10m", true, 1, 396, 12, true],
+    ["30m", true, 1, 1181, 797, true]
+  ]);
+  assert.deepEqual(order.options[0].bins.map(bin => [bin.loadInMilli / 1000, bin.runs.map(run => run.id)]), [
+    [192, ["Wall A", "Wall B"]],
+    [192, ["Wall C", "Pan A", "Transition A"]]
+  ]);
+  assert.deepEqual([order.lowestQuoteCents, order.cheapestRollIds], [2200, ["10m"]]);
+  const pricedCsv = waterproofBandOrderCsv(order);
+  const pricedRows = pricedCsv.trim().split(/\r?\n/).slice(1).map(parseCsvLine);
+  assert.deepEqual(pricedRows.filter(row => row[10] !== "").map(row => row[10]), ["25.00", "22.00", "30.00"]);
+
+  const nonGreedy = calculateWaterproofBandOrder({ runs: [
+    { id: "A", seamType: "Wall joint", lengthIn: 118.2 },
+    { id: "B", seamType: "Wall joint", lengthIn: 98.5 },
+    { id: "C", seamType: "Wall joint", lengthIn: 59.1 },
+    { id: "D", seamType: "Wall joint", lengthIn: 39.4 },
+    { id: "E", seamType: "Wall joint", lengthIn: 39.4 },
+    { id: "F", seamType: "Wall joint", lengthIn: 39.4 }
+  ] });
+  assert.deepEqual([nonGreedy.options[0].rollCount, nonGreedy.options[0].optimal], [2, true]);
+  assert.ok(nonGreedy.options[0].searchNodes > 0, "fixture must exercise exact-search backtracking, not only the lower-bound shortcut");
+
+  for (const option of order.options.filter(entry => entry.eligible)) {
+    const assigned = option.bins.flatMap(bin => bin.runs.map(run => run.id)).sort();
+    assert.deepEqual(assigned, runs.map(run => run.id).sort());
+    assert.equal(option.bins.every(bin => bin.loadInMilli <= option.lengthInMilli), true);
+  }
+
+  const tooShort = calculateWaterproofBandOrder({ runs: [{ id: "Long wall", seamType: "Wall joint", lengthIn: 200 }] });
+  assert.deepEqual(tooShort.options.map(option => option.eligible), [false, true, true]);
+  assert.match(tooShort.options[0].reason, /no splice is assumed/);
+  assert.throws(() => calculateWaterproofBandOrder({ runs: [{ id: "Too long", seamType: "Wall joint", lengthIn: 1181.001 }] }), /does not plan a splice/);
+  assert.throws(() => calculateWaterproofBandOrder({ runs: [{ id: "A", seamType: "Wall joint", lengthIn: 10 }, { id: "a", seamType: "Pan", lengthIn: 12 }] }), /unique/);
+  assert.throws(() => calculateWaterproofBandOrder({ runs: [{ id: "A", seamType: "Wall joint", lengthIn: 10.0001 }] }), /three decimal places/);
+  assert.throws(() => calculateWaterproofBandOrder({ runs: Array.from({ length: 21 }, (_, index) => ({ id: `Run ${index}`, seamType: "Wall joint", lengthIn: 1 })) }), /1 to 20/);
+  assert.throws(() => calculateWaterproofBandOrder({ runs, quotes: { "5m": "12.345" } }), /two decimal places/);
+
+  const [article, exampleCsv, records, sitemap, diagram, styles] = await Promise.all([
+    readFile(new URL("../public/records/kerdi-band-roll-takeoff/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/waterproof-band-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/waterproof-band-cut-plan.svg", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /does not establish substrate readiness/);
+  assert.match(article, /No seam is split across rolls/);
+  assert.match(article, /preformed corner pieces/i);
+  assert.match(article, /Schluter's Shower Checklist/);
+  assert.match(article, /Shower%20Checklist\.pdf#page=1/);
+  assert.match(article, /Shower%20System%20Installation%20Handbook\.pdf#page=41/);
+  assert.match(article, /order total appears once/);
+  assert.match(exampleCsv, /Wall A/);
+  assert.match(exampleCsv, /Minimum roll count proven/);
+  const constructedCsv = waterproofBandOrderCsv(calculateWaterproofBandOrder({ runs }));
+  assert.equal(exampleCsv.replaceAll("\r\n", "\n"), constructedCsv.replaceAll("\r\n", "\n"));
+  assert.match(records, /Pack waterproofing-band runs into rolls/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/kerdi-band-roll-takeoff\/<\/loc>/);
+  assert.match(diagram, /Constructed 197-inch roll packing/);
+  assert.match(styles, /\.button\[hidden\]\s*\{\s*display:\s*none;/);
+  assert.equal(waterproofBandOrderCsv(order).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 12), true);
+  const formulaLabel = calculateWaterproofBandOrder({ runs: [{ id: '=HYPERLINK("https://bad")', seamType: "Wall joint", lengthIn: 10 }] });
+  assert.match(waterproofBandOrderCsv(formulaLabel), /"'=HYPERLINK/);
+  assert.equal(WATERPROOF_BAND_ROLLS.length, 3);
 });
 
 test("drywall fastener estimate counts positions on measured rows and respects spacing boundaries", async () => {
