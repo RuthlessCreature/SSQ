@@ -3,19 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compare plank directions using cut lengths | HomeCalc Tools</title>
-  <meta name="description" content="Sketch two directions and count potential offcuts before choosing a flooring allowance across rooms.">
+  <title>Compare Flooring Plank Directions Before Ordering | HomeCalc Tools</title>
+  <meta name="description" content="Compare two plank directions using balanced boundary cuts, a manufacturer-specific minimum-size screen, and an explicit no-offcut-reuse board count.">
   <link rel="canonical" href="https://homecalc.xyz/records/check-plank-direction-before-quoting/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Compare Flooring Plank Directions Before Ordering","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/check-plank-direction-before-quoting/"}
+  </script>
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Compare plank directions using cut lengths</h1><p class="lead">Floor area stays the same when planks turn. The row ends, repeat cuts and possible reuse change.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Use two runs from the same sketch</h2><p>Take a rectangular 14 ft by 10 ft room for illustration. Draw one direction where the planks run 14 ft, and another where they run 10 ft. With nominal 48 in stock, the runs are 168 in or 120 in. Dividing either by 48 leaves 24 in after the third or second whole-plank length respectively. Even when the tail length matches, the number of rows and the locations of cuts will differ.</p><p>Make a separate note of doorway positions and where the direction has to continue into another space. Joint staggering, minimum starter or end lengths, locking ends, perimeter clearances, and installation constraints are product-specific. Copy those requirements from the selected installation guide into your drawing before deciding which portions of the arithmetic are usable.</p></section>
-    <section class="order-section"><h2>Estimate row counts and keep candidates for offcut reuse</h2><p>At 7 in nominal width and before edge adjustments, the short cross-span of 120 in suggests 18 rows. Across 168 in, it suggests 24 rows. A 24 in tail length across 24 rows represents more end pieces than across 18. The count is just a prompt to draw the layout. Some head and tail pieces can share stock, while a remainder with the wrong locking edge may be unusable.</p><table class="info-table"><caption>Sketch inputs before manufacturer and site adjustments</caption><thead><tr><th scope="col">Direction</th><th scope="col">Run</th><th scope="col">Cross-span</th><th scope="col">Approximate row count</th></tr></thead><tbody><tr><th scope="row">Along long wall</th><td>168 in</td><td>120 in</td><td>18</td></tr><tr><th scope="row">Along short wall</th><td>120 in</td><td>168 in</td><td>24</td></tr></tbody></table><p>If the second layout requires several more rejected ends, track that difference as pieces on the sketch. Compare it with the material already implied by your allowance before increasing the order. A direction with more rows can still use less stock if its remaining pieces fit better. Confirm the final direction and manufacturer instructions before relying on the comparison.</p></section>
-    <section class="order-section"><h2>Convert the decision to cartons</h2><p>Repeat the carton calculation with the selected room geometry and revised allowance. The <a href="/records/flooring-order-record/">connected room record</a> shows a case where a small allowance change alters one carton order. Use the <a href="/tools/material-order/#flooring-rooms">worksheet example</a> to try that change.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed geometry screen | Updated December 14, 2026</p>
+      <h1>Compare plank directions before you order cartons</h1>
+      <p class="lead">Turning planks changes the number of rows, the width of the boundary rows, and the lengths of the first and last pieces. This screen compares those dimensions for one rectangle; it does not pretend to produce an installation-ready cut plan.</p>
+      <div class="record-meta"><span>Material: click laminate example</span><span>Units: inches</span><span>Decision: compare two room directions</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Start with the selected product's own limits</h2>
+      <p>The Pergo laminate installation guide, version 07.2026, says its first and last rows should be at least 50 mm wide, its first and last panels in a row should be longer than 200 mm, and end joints in adjacent rows should be at least 300 mm apart. Those convert to about 1.97 in, more than 7.87 in, and 11.81 in. These are manufacturer-specific examples, not universal flooring rules. Use the instructions for the exact product you plan to buy.</p>
+      <p>This comparison uses the row-width and end-piece limits as a screening check. It reports the adjacent-row joint offset as <strong>not checked</strong>: a direction can pass both boundary-size checks and still fail the required joint pattern.</p>
+      <p>Source: <a href="https://cdn2.pergo.com/-/media/imported%20assets/flooring/2/2/d/pginstallationlmpenpdf293245.ashx?filename=Installation+Guide.pdf&amp;rev=2bd32c726a8349ca9dcede3a5bc54a6c&amp;type=original">Pergo laminate Installation Guide (PDF), version 07.2026</a>. Open the current guide for the exact product before relying on these limits.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Compare both orientations with your dimensions</h2>
+      <p>Enter the clear floor dimensions after allowing for the required perimeter gaps, plus the measured plank face size. The initial values below form a constructed example, not a measured room or a product specification.</p>
+      <form class="order-form" data-plank-direction-form>
+        <div class="order-fields">
+          <div class="field"><label for="room-long">Room long dimension (in)</label><input id="room-long" name="roomLongIn" type="number" min="1" max="100000" step="0.1" value="204.7" required></div>
+          <div class="field"><label for="room-short">Room short dimension (in)</label><input id="room-short" name="roomShortIn" type="number" min="1" max="100000" step="0.1" value="161.4" required></div>
+          <div class="field"><label for="plank-length">Plank length (in)</label><input id="plank-length" name="plankLengthIn" type="number" min="1" max="1000" step="0.1" value="54.3" required></div>
+          <div class="field"><label for="plank-width">Plank face width (in)</label><input id="plank-width" name="plankWidthIn" type="number" min="0.1" max="1000" step="0.1" value="7.5" required></div>
+          <div class="field"><label for="min-row">Guide: minimum first/last row (in)</label><input id="min-row" name="minEdgeWidthIn" type="number" min="0.1" max="1000" step="0.01" value="1.97" required></div>
+          <div class="field"><label for="min-end">Guide: minimum first/last plank (in)</label><input id="min-end" name="minEndLengthIn" type="number" min="0.1" max="1000" step="0.01" value="7.88" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Compare directions</button></div>
+      </form>
+      <p class="note">The two minimum-size inputs are set to the cited Pergo example. Replacing them with another product's values changes only this screening comparison. Do not use these inputs to override the selected product's complete installation instructions.</p>
+      <div class="callout" aria-live="polite" data-plank-direction-status>Loading comparison...</div>
+      <div data-plank-direction-result></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: four fewer rough blanks is not an installation verdict</h2>
+      <p>Use a 204.7 by 161.4 in clear rectangle and nominal 54.3 by 7.5 in planks. The dimensions approximate a 5.20 by 4.10 m room and 1380 by 190 mm planks, rounded to tenths of an inch. All values are constructed for arithmetic; verify the actual room and package.</p>
+      <div class="table-scroll"><table class="info-table"><caption>Balanced boundary-size screen for the same rectangle</caption><thead><tr><th scope="col">Plank direction</th><th scope="col">Rows across room</th><th scope="col">First/last row width</th><th scope="col">Pieces along each row</th><th scope="col">First/last piece length</th><th scope="col">Rough blanks before offcut reuse</th></tr></thead><tbody>
+        <tr><th scope="row">Along the 204.7 in dimension</th><td>22</td><td>5.70 in</td><td>4</td><td>48.05 in</td><td>88</td></tr>
+        <tr><th scope="row">Along the 161.4 in dimension</th><td>28</td><td>4.85 in</td><td>3</td><td>53.55 in</td><td>84</td></tr>
+      </tbody></table></div>
+      <p>The short-dimension orientation uses 84 rough blanks in this model versus 88 for the long-dimension orientation. Both show boundary sizes above the cited Pergo thresholds. The difference is only a candidate signal: the 84/88 count assumes each planned segment starts from a separate stock plank and does not reuse offcuts across rows. It is not a purchase quantity, and it does not check the 11.81 in joint offset.</p>
+      <p>An area-only lower bound is 82 whole planks for this example. That is a geometric minimum by area, not a layout count: it says nothing about cut positions, joint staggering, locked edges, damaged pieces, spare stock, or carton packaging.</p>
+      <p><a class="button secondary" href="/assets/plank-direction-screen-example.csv" download>Download the comparison inputs and results (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>How the screen is calculated</h2>
+      <ul class="checklist">
+        <li>Rows across the room = ceiling(clear cross-room dimension / plank face width).</li>
+        <li>Pieces along each row = ceiling(clear run dimension / plank length).</li>
+        <li>For two or more rows, the balanced boundary-row width = (cross-room dimension - (row count - 2) x plank width) / 2.</li>
+        <li>For two or more pieces in a row, balanced first/last piece length = (run dimension - (pieces per row - 2) x plank length) / 2.</li>
+        <li>Rough blanks = rows x pieces per row. The area lower bound is ceiling(floor area / one plank's face area).</li>
+      </ul>
+      <p>Balancing the first and last cuts prevents a tiny leftover boundary in this simplified rectangle. A real room may not be square, may contain offsets and doorways, and may continue through connected spaces. The screen does not model any of those features.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>What still has to be checked on the drawing</h2>
+      <ul class="checklist">
+        <li>Plot every short-end joint and confirm the selected product's minimum stagger. This page does not generate or validate a seam sequence.</li>
+        <li>Draw doorways, closets, alcoves, fixed cabinets, transitions and any continuous run between rooms.</li>
+        <li>Check whether each saved offcut has the correct usable profile, length, orientation and condition before counting it for another row.</li>
+        <li>Use actual measured plank dimensions and the selected package's stated coverage or pieces per carton; this page does not convert the sketch into cartons.</li>
+        <li>Confirm layout, expansion gaps, subfloor conditions and installation method with the selected product instructions or a qualified installer.</li>
+      </ul>
+      <p>The <a href="/records/flooring-order-record/">connected-room flooring record</a> covers area and carton rounding; the <a href="/records/flooring-transition-schedule/">transition schedule</a> treats profiles as separate purchase lines. Neither replaces an installation layout.</p>
+      <p>This is a constructed planning screen, not a field report, product test, quote, or installation instruction. No project waste percentage is recommended here.</p>
+    </section>
+    <script type="module" src="/assets/plank-direction-calculator.mjs"></script>
   </main>
   <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
 </body>

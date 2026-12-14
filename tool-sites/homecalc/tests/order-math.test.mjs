@@ -10,6 +10,7 @@ import { calculateSlopedPaint } from "../public/assets/sloped-ceiling-math.mjs";
 import { comparePaintPackageLines } from "../public/assets/paint-package-lines-math.mjs";
 import { comparePhaseOrders } from "../public/assets/phased-floor-order-math.mjs";
 import { compareCartonQuotes } from "../public/assets/carton-quote-check.mjs";
+import { calculatePlankOrientation, comparePlankDirections } from "../public/assets/plank-direction-math.mjs";
 
 test("phased flooring order carries usable cartons forward and compares expected purchase costs", async () => {
   const input = {
@@ -608,6 +609,59 @@ test("baseboard record reconciles measured wall runs with stock cut maps", async
   assert.match(register, /stock-plan,16 ft sticks,"12 \+ 3\.5 \| 10 \+ 3\.5 \| 7",,16,3,48/);
   assert.match(recordsIndex, /Plan baseboard stock from measured wall runs/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/baseboard-run-cut-plan\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
+test("plank direction screen compares balanced boundaries without claiming a seam plan", async () => {
+  const [article, calculator, register, recordsIndex, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/check-plank-direction-before-quoting/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/plank-direction-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/plank-direction-screen-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  const example = comparePlankDirections({ roomLongIn: 204.7, roomShortIn: 161.4, plankLengthIn: 54.3, plankWidthIn: 7.5 });
+  assert.deepEqual([
+    example.longDirection.rowCount,
+    example.longDirection.piecesPerRow,
+    example.longDirection.balancedEdgeRowWidthIn,
+    example.longDirection.balancedEndPieceLengthIn,
+    example.longDirection.roughBlankCount,
+    example.longDirection.areaLowerBoundPlanks
+  ], [22, 4, 5.7, 48.05, 88, 82]);
+  assert.deepEqual([
+    example.shortDirection.rowCount,
+    example.shortDirection.piecesPerRow,
+    example.shortDirection.balancedEdgeRowWidthIn,
+    example.shortDirection.balancedEndPieceLengthIn,
+    example.shortDirection.roughBlankCount,
+    example.shortDirection.areaLowerBoundPlanks
+  ], [28, 3, 4.85, 53.55, 84, 82]);
+  assert.equal(example.longDirection.adjacentRowJointOffsetChecked, false);
+  assert.equal(example.shortDirection.adjacentRowJointOffsetChecked, false);
+  assert.equal(calculatePlankOrientation({ runLengthIn: 6, crossWidthIn: 100, plankLengthIn: 54.3, plankWidthIn: 7.5, minEndLengthIn: 7.87 }).endPiecesPass, false);
+  assert.equal(calculatePlankOrientation({ runLengthIn: 120, crossWidthIn: 3, plankLengthIn: 54.3, plankWidthIn: 7.5, minEdgeWidthIn: 3.5 }).edgeRowsPass, false);
+  assert.throws(() => comparePlankDirections({ roomLongIn: 0, roomShortIn: 100, plankLengthIn: 54.3, plankWidthIn: 7.5 }), /positive/);
+  assert.throws(() => comparePlankDirections({ roomLongIn: 100, roomShortIn: 80, plankLengthIn: 5, plankWidthIn: 7.5 }), /at least as large/);
+  assert.match(article, /version 07\.2026/);
+  assert.match(article, /end joints in adjacent rows should be at least 300 mm apart/);
+  assert.match(article, /does not check the 11\.81 in joint offset/);
+  assert.match(article, /does not reuse offcuts across rows/);
+  assert.match(article, /data-plank-direction-form/);
+  assert.match(calculator, /comparePlankDirections/);
+  assert.match(register, /planks_along_short_room_dimension,161\.4,204\.7,54\.3,7\.5,28,3,4\.85,53\.55,84,82,2,pass,not_checked/);
+  const csvColumnCount = line => {
+    let quoted = false;
+    let columns = 1;
+    for (let index = 0; index < line.length; index++) {
+      if (line[index] === '"' && quoted && line[index + 1] === '"') index++;
+      else if (line[index] === '"') quoted = !quoted;
+      else if (line[index] === "," && !quoted) columns++;
+    }
+    return columns;
+  };
+  assert.ok(register.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 16));
+  assert.match(recordsIndex, /Compare plank directions with product-specific boundary checks/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/check-plank-direction-before-quoting\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
 });
 
 test("exact boundaries do not add a carton because of floating-point error", () => {
