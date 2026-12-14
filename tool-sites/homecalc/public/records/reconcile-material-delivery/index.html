@@ -3,20 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reconcile delivered cartons with the estimate | HomeCalc Tools</title>
-  <meta name="description" content="Check shipment quantities, minimum usable coverage, damaged stock and supplier replacements before starting work.">
+  <title>Reconcile a material delivery before using the takeoff | HomeCalc Tools</title>
+  <meta name="description" content="Match the purchase order, delivery record and cartons actually verified on site; calculate the usable coverage without treating an unverified substitute as matching stock.">
   <link rel="canonical" href="https://homecalc.xyz/records/reconcile-material-delivery/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Reconcile delivered cartons with the estimate</h1><p class="lead">Reconcile the labels and units that arrived before relying on a saved takeoff.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Compare the physical delivery with the quote</h2><p>Keep the purchase order and the estimate side by side. Verify product identifiers, the package count, carton coverage and any lot information used by the manufacturer. Check whether the shipment is complete or has a split-delivery line. Photograph discrepancies for your own records and contact the supplier promptly under the order terms.</p><p>Suppose the order was five cartons at 15.49 sq ft and the target was 62.30 sq ft. The delivery sheet lists five, but only four matching cartons can be located at the job. The usable cartons represent 61.96 sq ft. The immediate planning shortage is 0.34 sq ft, yet the smallest reliable replacement may be a whole matching carton.</p></section>
-    <section class="order-section"><h2>Recalculate for review before accepting a substitution</h2><table class="info-table"><caption>Worked delivery reconciliation</caption><thead><tr><th scope="col">Record</th><th scope="col">Count</th><th scope="col">Coverage</th><th scope="col">Action</th></tr></thead><tbody><tr><th scope="row">Original order</th><td>5 matching cartons</td><td>77.45 sq ft</td><td>Check quote and delivery receipt</td></tr><tr><th scope="row">Verified on site</th><td>4 matching cartons</td><td>61.96 sq ft</td><td>Locate or replace missing carton</td></tr><tr><th scope="row">Adjusted field target</th><td>Whole cartons calculated separately</td><td>62.30 sq ft</td><td>Retain layout assumption until checks are complete</td></tr></tbody></table><p>A box with a different label may be a replacement, a separate item or a mismatch. Verify the reason and suitability with the supplier. An alternate format can shift both layout and carton yield. Use the actual coverage and plan for that format before accepting it, and keep replacement stock separate until the issue is resolved.</p><p>When a carton is damaged, record how many sound pieces are actually usable and whether any need to be saved for claims. Deduct the unusable quantity only after inspection. A package whose seal is damaged may still contain usable material, but a count can remain disputed until the supplier responds.</p></section>
-    <section class="order-section"><h2>Leave the next person a current record</h2><p>Save the confirmed inventory alongside the <a href="/tools/material-order/#tile-bath">original bathroom estimate</a>. Note incomplete deliveries, agreed replacements and any <a href="/records/tile-batch-spares/">matching repair stock</a> held back.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed receiving example | Updated December 14, 2026</p>
+      <h1>Reconcile a material delivery before using the takeoff</h1>
+      <p class="lead">A shipper's delivered count, the cartons on site, the labels that match the order, and the stock you can count toward the job are separate facts. Keep them separate until the discrepancy is resolved.</p>
+      <div class="record-meta"><span>Scope: one tile order line</span><span>Units: cartons and square feet</span><span>Evidence: constructed arithmetic example</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Reconcile four counts, not one</h2>
+      <p>Use the purchase order as the requested quantity, the supplier or carrier record as the reported shipment, a physical count as the boxes you can locate, and a product/condition check as the quantity you can currently verify for the intended scope. A line can match the shipment count and still contain an unresolved label, damage, or substitution question.</p>
+      <p>The example below reuses the planning values from the <a href="/records/tile-order-record/">bathroom tile calculation</a>. Its 15.49 sq ft/carton figure is a published package value shown on the linked <a href="https://digitalassets.daltile.com/content/dam/Daltile/website/resources/products/sales-sheets/ec1/DAL_EC1_SS.pdf">Daltile EC1 sales sheet</a>; the room target and delivery events are constructed. Check the current carton label and supplier confirmation before using that coverage for a real order.</p>
+      <table class="info-table"><caption>Example line: order record versus receiving check</caption><thead><tr><th scope="col">Checkpoint</th><th scope="col">Recorded quantity</th><th scope="col">Coverage calculation</th><th scope="col">What remains unresolved</th></tr></thead><tbody>
+        <tr><th scope="row">Adjusted planning target</th><td>62.30 sq ft</td><td>Input from the example takeoff</td><td>Actual installation scope and layout</td></tr>
+        <tr><th scope="row">Purchase order</th><td>5 cartons expected</td><td>5 x 15.49 = 77.45 sq ft</td><td>Verify SKU and current label</td></tr>
+        <tr><th scope="row">Delivery record</th><td>5 cartons reported delivered</td><td>Not proof that each carton matches</td><td>Compare line and exceptions</td></tr>
+        <tr><th scope="row">Physical count</th><td>5 cartons located</td><td>Count is complete</td><td>One carton has a different/unverified label</td></tr>
+        <tr><th scope="row">Matching and usable confirmed</th><td>4 cartons</td><td>4 x 15.49 = 61.96 sq ft</td><td>Do not count the unverified carton yet</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Calculate the gap without calling it a missing carton</h2>
+      <p>The confirmed matching stock is 62.30 - 61.96 = 0.34 sq ft below the example target. The discrepancy is not yet a missing-delivery finding: five physical cartons are present, but only four have been confirmed against the intended line. Keep the fifth carton in an exception status until its product identity and condition are checked with the supplier.</p>
+      <p>If the fifth carton is confirmed as matching and usable, the line becomes five cartons x 15.49 = 77.45 sq ft, or 15.15 sq ft above the target before layout-specific use. If it is not a match or cannot be used, four cartons remain short of the target; a whole matching carton may be the next purchasable unit, but confirm availability, current coverage, cost, and any relevant lot information first.</p>
+      <table class="info-table"><caption>How the conclusion changes when the exception is resolved</caption><thead><tr><th scope="col">Confirmed state</th><th scope="col">Matching stock</th><th scope="col">Coverage</th><th scope="col">Difference from 62.30 sq ft</th><th scope="col">Next action</th></tr></thead><tbody>
+        <tr><th scope="row">Before label check</th><td>4 cartons</td><td>61.96 sq ft</td><td>-0.34 sq ft</td><td>Keep one carton unverified</td></tr>
+        <tr><th scope="row">Exception confirmed as matching and usable</th><td>5 cartons</td><td>77.45 sq ft</td><td>+15.15 sq ft</td><td>Update the verified inventory record</td></tr>
+        <tr><th scope="row">Exception confirmed not usable for this order</th><td>4 cartons</td><td>61.96 sq ft</td><td>-0.34 sq ft</td><td>Ask the supplier about the discrepancy under the order terms</td></tr>
+      </tbody></table>
+      <p>These are coverage comparisons, not a layout guarantee. The allowance in the target is a planning assumption; cuts, breakage, actual carton coverage, and scope changes may change the amount needed. Do not convert a small calculated gap into permission to proceed without checking the material plan.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Record exceptions while the evidence is easy to retrieve</h2>
+      <ul class="checklist">
+        <li>Photograph the order line, carton label, visible damage, and delivery record for your own project file; keep identifiers with the corresponding line.</li>
+        <li>Write separate counts for ordered, reported delivered, physically counted, label-matched, and condition-verified units.</li>
+        <li>Record the date, who checked the shipment, and whether the delivery was split or marked with an exception.</li>
+        <li>Keep unverified or damaged material separate in the inventory record; do not silently add it to usable coverage.</li>
+        <li>Contact the supplier using the order's stated process and record the response, replacement, credit, or remaining open issue without assuming a resolution.</li>
+      </ul>
+      <p><a href="/assets/material-delivery-reconciliation-example.csv" download>Download the delivery reconciliation CSV</a>. The first row is a constructed example and the second is a blank line for a project record. It is not a claim, inspection certificate, or substitute for the supplier's process.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Close the loop with the current inventory</h2>
+      <p>Once the exception is resolved, update the confirmed carton count and re-run the material requirement if the product, coverage, or room scope changed. Preserve the original order quantity and delivery evidence so the revision is traceable. If a product was substituted, keep its label and coverage on a separate line until compatibility and the quantity calculation are confirmed.</p>
+      <div class="callout"><strong>Planning limit:</strong> This example cannot verify a shipment, diagnose damage, determine product compatibility, or interpret the purchase contract. Follow the supplier's terms and obtain project-specific guidance when the discrepancy affects suitability or safe use.</div>
+      <div class="related-links"><a class="button" href="/records/tile-order-record/">Review the tile quantity calculation</a><a class="button secondary" href="/records/tile-batch-spares/">Record matching stock after the job</a></div>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Illustrative calculation record, not a delivery inspection.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
 </body>
 </html>

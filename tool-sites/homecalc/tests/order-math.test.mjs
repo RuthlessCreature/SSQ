@@ -138,6 +138,30 @@ test("flooring transition schedule separates profile groups and matches its exam
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/flooring-transition-schedule\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
 });
 
+test("delivery reconciliation separates shipment count from matching usable coverage", async () => {
+  const [article, register, recordsIndex, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/reconcile-material-delivery/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/material-delivery-reconciliation-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  const orderedCoverage = 5 * 15.49;
+  const confirmedCoverage = 4 * 15.49;
+  const target = 62.30;
+  assert.equal(orderedCoverage.toFixed(2), "77.45");
+  assert.equal(confirmedCoverage.toFixed(2), "61.96");
+  assert.equal((target - confirmedCoverage).toFixed(2), "0.34");
+  assert.equal((orderedCoverage - target).toFixed(2), "15.15");
+  assert.match(article, /Delivery record/);
+  assert.match(article, /Physical count/);
+  assert.match(article, /Matching and usable confirmed/);
+  assert.match(article, /not yet a missing-delivery finding/);
+  assert.match(article, /href="\/assets\/material-delivery-reconciliation-example\.csv" download/);
+  assert.match(register, /EXAMPLE-01,Constructed tile line,5,5,5,4,15\.49,77\.45,61\.96,62\.30,0\.34,Open/);
+  assert.match(recordsIndex, /Reconcile a material delivery before using the takeoff/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/reconcile-material-delivery\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
 test("exact boundaries do not add a carton because of floating-point error", () => {
   const zones = [{ label: "Room", sign: 1, length: 16, width: 11 }];
   const project = { zones, allowance: 10, products: [{ label: "Sample", coverage: 24.2, price: 1, reference: "" }] };
