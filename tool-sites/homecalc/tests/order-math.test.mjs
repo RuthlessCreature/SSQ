@@ -2079,7 +2079,7 @@ test("deck tape audit keeps measured framing demand and roll stock separate by w
   assert.match(article, /double joists are excluded here/);
   assert.match(article, /Single joists only/);
   assert.match(article, /alt="Single joists use the narrow tape example/);
-  assert.match(article, /Trex-Protect-Installation-Sheet-US-2022-English-A\.pdf/);
+  assert.match(article, /Trex-Protect-Installation-Sheet-US-May-2022-English-A\.pdf/);
   assert.match(article, /joist-tape-widths/);
   assert.match(diagram, /3-1\/8 in/);
   assert.match(diagram, /all double beams to 3 and 1 eighth inch tape/);
