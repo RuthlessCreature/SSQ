@@ -1,0 +1,7 @@
+"Row","Required cut length ft","Selected stock","Stock length ft","Entered price USD","Nominal remainder ft","Status"
+"North run A","11.5","12-ft board","12","18.00","0.50","Assigned"
+"North run B","11.5","12-ft board","12","18.00","0.50","Assigned"
+"South run A","15.5","16-ft board","16","24.00","0.50","Assigned"
+"South run B","15.5","16-ft board","16","24.00","0.50","Assigned"
+"West return","9.25","10-ft board","10","15.00","0.75","Assigned"
+"TOTAL","","","5","99.00","2.75","5/5 rows covered"

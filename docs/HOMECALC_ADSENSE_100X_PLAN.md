@@ -162,3 +162,9 @@
 - 新增 `/records/count-drip-edge-stock-by-run/`：按各独立屋檐/山墙边实测长度、选定库存条长度和接头搭接量分别计算金属 drip-edge 条数。公式为`max(1, ceil((L-J)/(S-J)))`，再汇总各运行数量；不将角落/间隔跨段拼成一条，不假定不同屋边的余料可重复利用。
 - Owens Corning February 2024 Drip Edge Installation Technical Bulletin 10022496-C 表示相邻金属件最小搭接2 in，并提示地方规范及佛州特殊安装选项。来源只支持2 in的厂家案例，页面把搭接作为用户可替换值，不将其泛化为法规。
 - 构造值32/28/24/24 ft、10 ft stock、2 in overlap，按边分别为4/3/3/3根，总13根、9个接头、108 ft净长、130 ft采购长度、1.50 ft接头搭接、20.50 ft名义剩余。首轮独立复核发现输入无限上限可能令JS整数失精，现按输入端和工具端共同限制至1,000,000 ft/in，采用整数单位ceil公式；第二轮ACCEPT。回归测试现含长度、stock、lap三类超界拒绝。全站测试54/54、脚本语法与diff-check通过。提交`a7f52ae3d85c0cae8aaa7cf3214e1d2fee50b52b`的Cloudflare Preview deployment `45f8d921-caf9-4e5a-ae63-eba93c9982ea` success（`https://45f8d921.homecalc-xyz.pages.dev`）；正文、模块、CSV、索引、sitemap公网200，sitemap57条/45个案例详情。Edge真实预览375×844和1280×900无溢出/JS错误，默认13根/108ft/1.5ft lap，修改单段到10.01ft后11根/86.01ft，CSV一致。生产路由404，未生产上线，不计质量合格数。
+
+### 2026-12-15 deck board stock-option quote candidate
+
+- 新增 `/records/compare-deck-board-stock-options/`：针对每条已确认“必须由单块板连续覆盖”的所需裁切长度，按输入的库存板长和单价分配最低报价且长度足够的选项；显示未覆盖行、名义余料及分 SKU 板数。与 deck face-fastener 页面任务不同；不跨行回收余料、不拼接、不做排料或结构判断。
+- 来源为 Trex 官方产品下载页与 2024 Decking Installation Guide “Gapping and Overhang”章节，支持按特定产品指南处理 end-to-end 和 width-to-width gaps。裁切长度、库存规格和报价由使用者按项目/商家资料输入；页面没有编造零售价格，明确当前指南和其他品牌要求可能不同。该来源只支撑产品边界说明，不替代领域复核。
+- 构造例5行，所需长度11.5、11.5、15.5、15.5、9.25 ft；选用输入报价12ft/$18、16ft/$24、10ft/$15，合计5板/$99、名义余料2.75ft。首轮测试暴露手工CSV样例行名和字段格式与代码导出不一致；修正后仍须全套回归验证。未独立复核、未提交推送、未部署Preview/生产，当前为本地候选，不计入2,000。生产合格累计`0/2,000`。

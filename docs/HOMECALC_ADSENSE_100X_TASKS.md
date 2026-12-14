@@ -132,6 +132,12 @@
 - 构造样例：20×10 mm×10 m=2,000 mL；26×13 mm×10 m=3,380 mL；总5,380 mL。按假设800 mL/包为7包、名义剩余220 mL。
 - 当前状态：第三轮独立复核 ACCEPT；全站 Node 回归53/53、两个模块语法检查、`git diff --check`通过。提交`f1d43f0eea3aefba190e01d8178d333d773e0ed1`已推送；Cloudflare Preview `e816ee9e-97b5-48c2-b0cb-5e6206f14e5c` success（`https://e816ee9e.homecalc-xyz.pages.dev`）。页面、模块、CSV、索引和sitemap公网HTTP 200；Edge真实Preview 375×844及1280×900无溢出/页面错误，样例5,380 mL/7包/余220 mL，400 mL整包边界2包、402 mL为3包，CSV含402 mL输出，最小0.0001 mL精度已回归。sitemap共56 URLs/44个详情记录。生产canonical路由返回404，未上线，不计生产达标数。
 
+## 2026-12-15 新增候选记录：Deck Board Stock-Option Quote Comparison
+
+- 新增`/records/compare-deck-board-stock-options/`及本地计算模块、交互表格、构造算例CSV、目录和sitemap入口。对每个单板连续行，从用户提供的库存长度/报价中选择可覆盖且价格最低的一项；不足长度时显示No fit。
+- 样例按12ft/$18、16ft/$24、10ft/$15匹配5行，共5板/$99、名义余2.75ft。价格只接受美分精度，长度到0.01ft；不跨行使用尾料，不拼接、不含运费税费。来源Trex官方安装指南，只支撑具体品牌间隙边界，不推广通用规格。
+- 首轮全套测试55项中候选用例发现CSV fixture格式/标签与实际示例不同；修复已应用。全套测试、浏览器验收、独立复核、提交推送及Cloudflare Preview/生产部署尚未完成，当前是本地候选，不增加生产合格数。
+
 ## 2026-12-15 新增候选记录：Drip-Edge Stock by Run
 
 - 新增 `/records/count-drip-edge-stock-by-run/`，基于每段单独长度、库存件长与搭接，逐段求最少整根数，再求和。避免把多个物理分离的屋顶边缘合并成“总周长除以件长”。不同边缘余料不跨段复用，故不是全局下料优化。

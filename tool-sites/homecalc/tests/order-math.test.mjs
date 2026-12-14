@@ -25,6 +25,7 @@ import { atticInsulationCsv, compareAttiCatBagCounts } from "../public/assets/at
 import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concrete-quote-math.mjs";
 import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/ab-wallpaper-order-math.mjs";
 import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence-picket-math.mjs";
+import { compareDeckBoardOptions, deckBoardCompareCsv } from "../public/assets/deck-board-compare.mjs";
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
@@ -1735,4 +1736,43 @@ test("drip-edge stock counts apply splice allowance within each measured run", a
   assert.match(index, /count-drip-edge-stock-by-run/);
   assert.match(sitemap, /count-drip-edge-stock-by-run\/<\/loc><lastmod>2026-12-15/);
   assert.match(styles, /\[data-drip-runs\]\s*\{\s*display:\s*grid/);
+});
+
+test("deck board quote comparison assigns the lowest fitting price independently by row", async () => {
+  const result = compareDeckBoardOptions({
+    rows: [
+      { label: "North run A", lengthFt: 11.5 }, { label: "North run B", lengthFt: 11.5 },
+      { label: "South run A", lengthFt: 15.5 }, { label: "South run B", lengthFt: 15.5 },
+      { label: "West return", lengthFt: 9.25 }
+    ],
+    options: [
+      { label: "10-ft board", lengthFt: 10, price: 15 },
+      { label: "12-ft board", lengthFt: 12, price: 18 },
+      { label: "16-ft board", lengthFt: 16, price: 24 }
+    ]
+  });
+  assert.deepEqual(result.rows.map(row => row.selected.label), ["12-ft board", "12-ft board", "16-ft board", "16-ft board", "10-ft board"]);
+  assert.equal(result.totals.coveredRows, 5);
+  assert.equal(result.totals.boardCount, 5);
+  assert.equal(result.totals.totalCost, 99);
+  assert.equal(result.totals.nominalRemainderFt, 2.75);
+  assert.equal(result.options.find(option => option.label === "10-ft board").rowCount, 1);
+  assert.equal(compareDeckBoardOptions({ rows: [{ label: "Long", lengthFt: 20 }], options: [{ label: "Short", lengthFt: 16, price: 20 }] }).totals.uncoveredRows[0], "Long");
+  assert.equal(compareDeckBoardOptions({ rows: [{ label: "A", lengthFt: 10 }], options: [{ label: "B", lengthFt: 12, price: 19 }, { label: "C", lengthFt: 16, price: 19 }] }).rows[0].selected.lengthFt, 12);
+  assert.throws(() => compareDeckBoardOptions({ rows: [{ label: "A", lengthFt: 10 }, { label: "a", lengthFt: 9 }], options: [{ label: "B", lengthFt: 12, price: 19 }] }), /unique/);
+  assert.throws(() => compareDeckBoardOptions({ rows: [{ label: "A", lengthFt: 10 }], options: [{ label: "B", lengthFt: 12, price: -1 }] }), /price/);
+  assert.throws(() => compareDeckBoardOptions({ rows: [{ label: "A", lengthFt: 10 }], options: [{ label: "B", lengthFt: 12, price: 19.999 }] }), /cent/);
+  const csvResult = compareDeckBoardOptions({ rows: [{ label: "North run A", lengthFt: 11.5 }, { label: "North run B", lengthFt: 11.5 }, { label: "South run A", lengthFt: 15.5 }, { label: "South run B", lengthFt: 15.5 }, { label: "West return", lengthFt: 9.25 }], options: [{ label: "10-ft board", lengthFt: 10, price: 15 }, { label: "12-ft board", lengthFt: 12, price: 18 }, { label: "16-ft board", lengthFt: 16, price: 24 }] });
+  const [article, example, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/compare-deck-board-stock-options/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/deck-board-compare-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(deckBoardCompareCsv(csvResult).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(article, /does not reuse offcuts across rows/);
+  assert.match(article, /lowest entered price/);
+  assert.match(index, /compare-deck-board-stock-options/);
+  assert.match(sitemap, /compare-deck-board-stock-options\/<\/loc><lastmod>2026-12-15/);
+  assert.match(deckBoardCompareCsv(compareDeckBoardOptions({ rows: [{ label: "=SUM(A1)", lengthFt: 1 }], options: [{ label: "12 ft", lengthFt: 12, price: 4 }] })), /'\=SUM\(A1\)/);
 });
