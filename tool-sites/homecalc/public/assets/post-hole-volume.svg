@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">Circular post hole cross-section</title>
+  <desc id="desc">A circular hole contains a square post. The net concrete cross-section is the circle area minus the post area.</desc>
+  <rect width="720" height="330" fill="#f4f7f5"/>
+  <circle cx="215" cy="160" r="112" fill="#d9e9e5" stroke="#245b50" stroke-width="5"/>
+  <rect x="171" y="116" width="88" height="88" fill="#d9d0bd" stroke="#554a38" stroke-width="4"/>
+  <line x1="103" y1="160" x2="327" y2="160" stroke="#293c3a" stroke-width="2"/>
+  <path d="M103 150v20M327 150v20" stroke="#293c3a" stroke-width="2"/>
+  <text x="215" y="145" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#293c3a">hole diameter D</text>
+  <text x="215" y="165" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#293c3a">square post</text>
+  <text x="430" y="105" font-family="system-ui,sans-serif" font-size="23" font-weight="700" fill="#182826">Volume per hole</text>
+  <text x="430" y="148" font-family="system-ui,sans-serif" font-size="18" fill="#293c3a">[π(D / 2)² − post area] × fill depth</text>
+  <text x="430" y="190" font-family="system-ui,sans-serif" font-size="15" fill="#485956">Same cross-sectional units; convert inches³ to ft³.</text>
+  <text x="430" y="231" font-family="system-ui,sans-serif" font-size="15" fill="#485956">This sketch is geometry, not a footing design.</text>
+  <text x="430" y="255" font-family="system-ui,sans-serif" font-size="15" fill="#485956">It assumes a straight cylindrical excavation.</text>
+</svg>

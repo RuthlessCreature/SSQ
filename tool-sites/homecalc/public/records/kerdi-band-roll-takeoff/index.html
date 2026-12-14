@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan KERDI-BAND Roll Counts from Measured Runs | HomeCalc Tools</title>
+  <meta name="description" content="Pack measured, continuous shower waterproofing-band runs into the listed 5-inch roll sizes, compare actual roll quotes, and inspect unused footage.">
+  <link rel="canonical" href="https://homecalc.xyz/records/kerdi-band-roll-takeoff/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-band-takeoff">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed shower-material takeoff | Checked December 15, 2026</p>
+      <h1>Choose KERDI-BAND roll sizes from measured seam runs</h1>
+      <p class="lead">A footage total can hide unusable offcuts. List each continuous band run, keep product width fixed, and compare roll lengths with a cut assignment that does not splice separate offcuts together.</p>
+      <div class="record-meta"><span>Decision: compare roll count and entered quotes</span><span>Material: 5-inch KERDI-BAND</span><span>Evidence: manufacturer instructions plus constructed takeoff</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>What this takeoff counts</h2>
+      <p>Schluter's Shower Checklist separates wall-seam and pan-seam footage and lists 5-inch KERDI-BAND rolls in 16-foot-5-inch, 33-foot, and 98-foot-5-inch lengths. Its installation handbook describes KERDI-BAND centered over abutted membrane joints and calls for dedicated preformed corners at inside and outside corners. Those details make this a roll-and-cut decision, not a generic coverage-rate calculation.</p>
+      <p>Enter every straight, continuous band run separately. Use the actual strip cut length from the approved layout, including any required end extension at a termination; do not assume that the raw wall dimension is always the cut length. Keep the manufacturer's transverse overlap across the joint distinct from the strip's length. The 2-inch joint overlap is not an automatic 2-inch addition to each run.</p>
+      <p>The worksheet assigns each continuous run to one roll; it never assumes that leftover pieces can be joined end-to-end. It finds a minimum roll count when its bounded exact packing search proves one. If that search reaches its work limit, it shows a valid first-fit plan and a lower bound instead of pretending the plan is optimal. The manufacturer instructions still control how the assembly is made.</p>
+      <p>Use one product width and one listed roll family in this comparison. A quote comparison is shown only for prices you enter. No current seller price, availability, labor time, or universal waste allowance is assumed.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: five runs fit two short rolls</h2>
+      <p>These are constructed measurements, not a shower inspection: three wall-joint runs of 96 inches each, one pan-joint run of 60 inches, and one floor-to-wall transition run of 36 inches. Total listed band length is <code>3 × 96 + 60 + 36 = 384 inches</code>, or 32 feet.</p>
+      <figure class="content-figure"><img src="/assets/waterproof-band-cut-plan.svg" alt="Constructed cut plan: the first 197-inch roll holds two 96-inch wall runs; the second holds a 96-inch wall run, a 60-inch pan run, and a 36-inch transition"><figcaption>Constructed fit only. Run labels and lengths illustrate a measured takeoff; the diagram is not an installation detail.</figcaption></figure>
+      <table class="info-table"><caption>Package-length comparison before any entered quote</caption><thead><tr><th scope="col">Listed roll</th><th scope="col">Measured runs fit?</th><th scope="col">Roll count</th><th scope="col">Footage purchased</th><th scope="col">Footage left unassigned</th></tr></thead><tbody>
+        <tr><th scope="row">5 in × 16 ft 5 in</th><td>Yes; exact packing uses two rolls</td><td>2</td><td>394 in (32 ft 10 in)</td><td>10 in</td></tr>
+        <tr><th scope="row">5 in × 33 ft</th><td>Yes; all runs total 32 ft</td><td>1</td><td>396 in (33 ft)</td><td>12 in</td></tr>
+        <tr><th scope="row">5 in × 98 ft 5 in</th><td>Yes; all runs total 32 ft</td><td>1</td><td>1,181 in (98 ft 5 in)</td><td>797 in (66 ft 5 in)</td></tr>
+      </tbody></table>
+      <p>For the two short rolls, the fit is <code>96 + 60 + 36 = 192 inches</code> on roll 1, and <code>96 + 96 = 192 inches</code> on roll 2. This bin-packing detail matters: simply rounding total footage by roll length would say two rolls, but would not show whether the individual cuts fit. Use the seller's current quote and the actual cut list to choose; the smallest leftover is not automatically the lowest cost.</p>
+      <p><a href="/assets/waterproof-band-example.csv" download>Download the example run schedule and package comparison (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter a measured run schedule</h2>
+      <p>Use a separate row for each uninterrupted strip cut required by the current layout, including any drawing-specified end returns. The listed roll options are all 5 inches wide. Add exact product quote prices only if you have them; the tool multiplies each entered price by its calculated roll count. For a fair comparison, enter quotes on the same basis; this worksheet does not add tax, delivery, or other fees.</p>
+      <form class="order-form" data-band-order-form>
+        <div class="band-runs" data-band-runs>
+          <fieldset class="order-row"><legend>Continuous seam run</legend><div class="order-fields">
+            <div class="field"><label>Run label<input name="runId" type="text" maxlength="40" value="Wall A" required></label></div>
+            <div class="field"><label>Seam category<select name="seamType"><option selected>Wall joint</option><option>Shower-pan joint</option><option>Floor-to-wall transition</option></select></label></div>
+            <div class="field"><label>Required continuous strip cut (in)<input name="lengthIn" type="number" min="0.001" max="1000000" step="0.001" value="96" required></label></div>
+            <div class="field"><button class="secondary order-remove" type="button" data-band-remove>Remove run</button></div>
+          </div></fieldset>
+          <fieldset class="order-row"><legend>Continuous seam run</legend><div class="order-fields">
+            <div class="field"><label>Run label<input name="runId" type="text" maxlength="40" value="Wall B" required></label></div>
+            <div class="field"><label>Seam category<select name="seamType"><option selected>Wall joint</option><option>Shower-pan joint</option><option>Floor-to-wall transition</option></select></label></div>
+            <div class="field"><label>Required continuous strip cut (in)<input name="lengthIn" type="number" min="0.001" max="1000000" step="0.001" value="96" required></label></div>
+            <div class="field"><button class="secondary order-remove" type="button" data-band-remove>Remove run</button></div>
+          </div></fieldset>
+          <fieldset class="order-row"><legend>Continuous seam run</legend><div class="order-fields">
+            <div class="field"><label>Run label<input name="runId" type="text" maxlength="40" value="Wall C" required></label></div>
+            <div class="field"><label>Seam category<select name="seamType"><option selected>Wall joint</option><option>Shower-pan joint</option><option>Floor-to-wall transition</option></select></label></div>
+            <div class="field"><label>Required continuous strip cut (in)<input name="lengthIn" type="number" min="0.001" max="1000000" step="0.001" value="96" required></label></div>
+            <div class="field"><button class="secondary order-remove" type="button" data-band-remove>Remove run</button></div>
+          </div></fieldset>
+          <fieldset class="order-row"><legend>Continuous seam run</legend><div class="order-fields">
+            <div class="field"><label>Run label<input name="runId" type="text" maxlength="40" value="Pan A" required></label></div>
+            <div class="field"><label>Seam category<select name="seamType"><option>Wall joint</option><option selected>Shower-pan joint</option><option>Floor-to-wall transition</option></select></label></div>
+            <div class="field"><label>Required continuous strip cut (in)<input name="lengthIn" type="number" min="0.001" max="1000000" step="0.001" value="60" required></label></div>
+            <div class="field"><button class="secondary order-remove" type="button" data-band-remove>Remove run</button></div>
+          </div></fieldset>
+          <fieldset class="order-row"><legend>Continuous seam run</legend><div class="order-fields">
+            <div class="field"><label>Run label<input name="runId" type="text" maxlength="40" value="Transition A" required></label></div>
+            <div class="field"><label>Seam category<select name="seamType"><option>Wall joint</option><option>Shower-pan joint</option><option selected>Floor-to-wall transition</option></select></label></div>
+            <div class="field"><label>Required continuous strip cut (in)<input name="lengthIn" type="number" min="0.001" max="1000000" step="0.001" value="36" required></label></div>
+            <div class="field"><button class="secondary order-remove" type="button" data-band-remove>Remove run</button></div>
+          </div></fieldset>
+        </div>
+        <div class="button-row"><button type="button" data-band-add>Add a measured run</button></div>
+        <div class="order-fields band-quotes">
+          <div class="field"><label>5 in × 16 ft 5 in quote per roll ($)<input name="quote-5m" type="number" min="0" max="1000000" step="0.01" placeholder="Optional"></label></div>
+          <div class="field"><label>5 in × 33 ft quote per roll ($)<input name="quote-10m" type="number" min="0" max="1000000" step="0.01" placeholder="Optional"></label></div>
+          <div class="field"><label>5 in × 98 ft 5 in quote per roll ($)<input name="quote-30m" type="number" min="0" max="1000000" step="0.01" placeholder="Optional"></label></div>
+          <div class="button-row"><button type="submit">Compare roll orders</button><a class="button secondary" data-band-csv href="/assets/waterproof-band-example.csv" hidden download="waterproof-band-roll-comparison.csv">Download this cut plan (CSV)</a></div>
+        </div>
+      </form>
+      <p class="callout" aria-live="polite" data-band-status></p>
+      <div data-band-result></div>
+      <p class="note">In the CSV, each roll option's order total appears once, while the per-roll quote remains a separate field on each cut row. This avoids multiplying one quote by the number of seam lines when summing the export.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Keep these items outside the roll total</h2>
+      <ul class="checklist">
+        <li>This takeoff covers only the listed 5-inch band roll sizes. It does not select another width or another waterproofing product.</li>
+        <li>Inside/outside corners, drains, curbs, pipe or valve penetrations, fastener details, and other proprietary pieces are separate takeoff lines. The manufacturer handbook calls out preformed corner pieces and seals for some details; do not replace them with a footage allowance.</li>
+        <li>Movement or structural joints may require a different movement-joint product and installation detail. This tool does not route those joints into KERDI-BAND.</li>
+        <li>No seam is split across rolls, and no end splice is assumed. If a measured run exceeds a listed roll length, stop and confirm the approved material and detail with the manufacturer or installer.</li>
+        <li>Roll count does not establish substrate readiness, mortar coverage, waterproofing continuity, code compliance, or warranty eligibility. Follow the current instructions for the exact system and project.</li>
+      </ul>
+      <p>Sources checked December 15, 2026: Schluter <a href="https://assets.schluter.com/asset/570120892212/document_et7f22qrc90kn31g218fpjv97i/Shower%20Checklist.pdf#page=1" target="_blank" rel="noopener">Shower Checklist</a> (separate wall/pan seam footage, 5-inch roll sizes, and accessory categories) and <a href="https://assets.schluter.com/asset/570120892212/document_i2tt9fh4sp2n562jmirhppbv4o/Shower%20System%20Installation%20Handbook.pdf#page=41" target="_blank" rel="noopener">Shower System Installation Handbook</a> (seam, corner, and penetration details). The checklist is a manufacturer takeoff aid; neither it nor this arithmetic is a project-specific waterproofing design.</p>
+      <p>For tile carton quantities, see the <a href="/records/tile-order-record/">tile order record</a>. It addresses the finish material order, not waterproofing-band roll fit.</p>
+    </section>
+    <script type="module" src="/assets/waterproof-band-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Constructed band takeoff, not an installation approval.</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
