@@ -126,4 +126,4 @@
 ### 2026-12-14 新增候选
 
 - 新增 `/records/laminate-expansion-clearance/`：按 Pergo Laminate Installation Guide v07.2026 对照标准、很低相对湿度和高湿三种边界净空示例，提供输入式计算和 CSV。完整 Node 回归 28/28、`git diff --check` 通过；Commit `e337a29` 对应 Pages Preview `04db3621-04e3-4a3a-9e11-11a6b6c5d34b` success，页面/模块/CSV/sitemap 公网 GET 200。浏览器核验默认8.0 mm、宽度10.5 m时10.5 mm、超13 m报错清除旧结果、高RH显示10.0 mm；未测手机视口。此次只增加1个分支候选，尚待独立复核、读者任务和生产抓取，**生产合格数仍为0/2,000**。
-- 新增 `/records/joint-compound-pail-estimate/` 与 `/records/caulk-cartridge-coverage/` 两个不同采购任务页，分别引用 USG 近似接缝剂覆盖率与 DAP 产品指定珠径下的包装覆盖率；各自含英文正文、交互计算器、CSV 和测试。当前完整 Node 回归 30/30，含整包装阈值和CSV列数断言。分支 sitemap 本地为37 URL、25个案例详情；两页尚未 Preview、独立复核、读者测试或生产抓取，生产合格数仍为**0/2,000**。
+- 新增 `/records/joint-compound-pail-estimate/` 与 `/records/caulk-cartridge-coverage/` 两个不同采购任务页，分别引用 USG 近似接缝剂覆盖率与 DAP 产品指定珠径下的包装覆盖率；各自含英文正文、交互计算器、CSV 和测试。完整 Node 回归 30/30，含整包装阈值和CSV列数断言。Commit `94985db` 的 Cloudflare Preview deployment `406b9cc9-135c-48c8-8ad0-f4ebe91346d9` success；页面、工具模块、CSV、records index和sitemap公网GET 200。浏览器已复算两页默认及阈值变化；未测手机视口。分支 sitemap 为37 URL、25个案例详情；两页尚待独立复核、读者测试和生产抓取，生产合格数仍为**0/2,000**。
