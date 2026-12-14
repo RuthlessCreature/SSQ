@@ -349,7 +349,7 @@ test("fence picket counts are checked independently for every measured bay", asy
   assert.match(calculator, /calculateFencePicketBays/);
   assert.match(calculator, /data-add-fence-bay/);
   assert.match(diagram, /first and last pickets align/i);
-  assert.match(styles, /\[data-fence-bays\] \{\s+display: grid;\s+gap: 12px;/);
+  assert.match(styles, /\[data-fence-bays\] \{\s+display: grid;\s+grid-template-columns: minmax\(0, 1fr\);\s+gap: 12px;/);
   assert.match(styles, /\[data-fence-bays\] \.order-fields \{\s+grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
   assert.match(records, /Count pickets by measured fence bay/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/fence-picket-bay-count\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
