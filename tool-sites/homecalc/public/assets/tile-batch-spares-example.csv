@@ -1,0 +1,3 @@
+record_type,unopened_matching_cartons,full_tiles_per_carton,loose_matching_full_tiles,owner_minimum_reserve,return_allowed,total_matching_full_tiles,max_cartons_within_reserve,tiles_retained_after_max_return,buffer_above_reserve,notes
+constructed_example,2,10,3,4,true,23,1,13,9,Invented tile count example; verify exact product and seller terms
+blank_project_record,,,,,,,,,,Replace with counts from one identified tile line and owner-selected reserve

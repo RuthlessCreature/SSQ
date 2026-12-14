@@ -426,6 +426,35 @@ test("flooring transition schedule separates profile groups and matches its exam
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/flooring-transition-schedule\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
 });
 
+test("tile closeout reserve preserves full matching pieces when considering whole-carton returns", async () => {
+  const [article, register, recordsIndex, sitemap, calculatorSource] = await Promise.all([
+    readFile(new URL("../public/records/tile-batch-spares/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/tile-batch-spares-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    import("../public/assets/tile-batch-spares.mjs")
+  ]);
+  const example = calculatorSource.planTileSpareReturns({ unopenedCartons: 2, tilesPerCarton: 10, looseFullTiles: 3, minimumReserveTiles: 4, returnAllowed: true });
+  assert.equal(example.totalMatchingFullTiles, 23);
+  assert.equal(example.maxReturnableCartons, 1);
+  assert.equal(example.retainedFullTiles, 13);
+  assert.equal(example.bufferAboveReserve, 9);
+  const largerReserve = calculatorSource.planTileSpareReturns({ unopenedCartons: 2, tilesPerCarton: 10, looseFullTiles: 3, minimumReserveTiles: 14, returnAllowed: true });
+  assert.equal(largerReserve.maxReturnableCartons, 0);
+  const termsDoNotAllowReturn = calculatorSource.planTileSpareReturns({ unopenedCartons: 2, tilesPerCarton: 10, looseFullTiles: 3, minimumReserveTiles: 4, returnAllowed: false });
+  assert.equal(termsDoNotAllowReturn.maxReturnableCartons, 0);
+  const belowReserve = calculatorSource.planTileSpareReturns({ unopenedCartons: 0, tilesPerCarton: 10, looseFullTiles: 2, minimumReserveTiles: 3, returnAllowed: true });
+  assert.equal(belowReserve.reserveShortfall, 1);
+  assert.throws(() => calculatorSource.planTileSpareReturns({ unopenedCartons: -1, tilesPerCarton: 10, looseFullTiles: 3, minimumReserveTiles: 4, returnAllowed: true }), /whole-piece counts/);
+  assert.match(article, /square-foot surplus is not the same as a repair reserve/i);
+  assert.match(article, /Offcuts are excluded/);
+  assert.match(article, /data-tile-spare-form/);
+  assert.match(article, /href="\/assets\/tile-batch-spares-example\.csv" download/);
+  assert.match(register, /constructed_example,2,10,3,4,true,23,1,13,9/);
+  assert.match(recordsIndex, /Choose a tile repair reserve before returning cartons/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/tile-batch-spares\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
 test("delivery reconciliation separates shipment count from matching usable coverage", async () => {
   const [article, register, recordsIndex, sitemap, calculatorSource, styles] = await Promise.all([
     readFile(new URL("../public/records/reconcile-material-delivery/index.html", import.meta.url), "utf8"),

@@ -3,22 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plan matching tile stock and repair spares | HomeCalc Tools</title>
-  <meta name="description" content="Separate layout allowance, unopened returns and repair stock, with an example based on what remains after a tile installation.">
+  <title>Decide how many matching tile cartons to keep | HomeCalc Tools</title>
+  <meta name="description" content="Separate unopened return cartons from loose matching full tiles, set a repair reserve, and calculate the maximum sealed cartons that fit the reserve.">
   <link rel="canonical" href="https://homecalc.xyz/records/tile-batch-spares/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-tile-spares">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Plan matching tile stock and repair spares</h1><p class="lead">Buy enough stock to finish the room, then decide how much matching material to keep for repairs.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Ask what can be supplied together</h2><p>Record the exact product, format, finish, carton coverage and whatever shade, caliber or lot codes the supplier uses. Take a photo of the carton label for your own records. Two boxes with the same style name can carry different production identifiers. Ask the supplier which markings matter for the selected line and whether the full order is available together.</p><p>Keep small format trim and accent pieces on their own lines. A box of field tile does not cover a trim profile that must be ordered by piece. If the edging method changes, revise the separate line and check the planned sharing of cut pieces before changing the field tile order.</p></section>
-    <section class="order-section"><h2>Distinguish a projected reserve from a physical spare</h2><p>Suppose a worksheet returns five cartons at 15.49 sq ft each, with 77.45 sq ft purchased against a 62.30 sq ft target. The paper difference is 15.15 sq ft. That could end up as an unopened box, several usable full pieces or offcuts with limited repair value. Inventory remains uncertain until the job is complete.</p>
-    <table class="info-table"><caption>Three different counts to record</caption><thead><tr><th scope="col">When</th><th scope="col">Count</th><th scope="col">Why it matters</th></tr></thead><tbody><tr><th scope="row">At order</th><td>Whole cartons bought</td><td>Determines cash and supplied stock</td></tr><tr><th scope="row">After installation</th><td>Full pieces, usable cuts and sealed cartons</td><td>Determines likely repair and return options</td></tr><tr><th scope="row">After return decision</th><td>Practical reserve by format and shade</td><td>Reduces uncertainty for a future repair</td></tr></tbody></table>
-    <p>If the job needs at least one extra unopened carton reserved regardless of the cuts, make it an explicit add-on. With five project cartons, the guaranteed spare makes six. Record the cost of the spare as an inventory choice. If the style is readily available and the batch risk is low, a smaller reserve may be acceptable to the owner.</p></section>
-    <section class="order-section"><h2>Write the reserve into the project handover</h2><p>Label spare stock with the room, product and production information. Record where it is stored and whether the pieces are full stock or offcuts. Keep the <a href="/records/tile-order-record/">field carton estimate</a> and the <a href="/records/carton-quote-check/">return terms</a> with that record so the next buyer can identify the original order.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed closeout example | Updated December 14, 2026</p>
+      <h1>Decide how many matching tile cartons to keep</h1>
+      <p class="lead">At closeout, a square-foot surplus is not the same as a repair reserve. Count sealed cartons and intact matching pieces, choose the reserve you are willing to keep, then calculate how many whole cartons could be considered for return.</p>
+      <div class="record-meta"><span>Scope: one field-tile product line</span><span>Units: whole tiles and cartons</span><span>Evidence: constructed arithmetic example</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Keep three inventories separate</h2>
+      <p>Before ordering, the carton estimate is a planning quantity. During installation, pieces are cut, damaged, rejected, or left unused. At closeout, record what is physically present: unopened cartons, loose intact full tiles, and offcuts. Do not turn the planned overage into a claim that those full pieces actually remain.</p>
+      <table class="info-table"><caption>Closeout categories for one exact product and finish</caption><thead><tr><th scope="col">Stock category</th><th scope="col">Count in the reserve tool?</th><th scope="col">What to record</th></tr></thead><tbody>
+        <tr><th scope="row">Unopened, matching cartons</th><td>Yes, as whole cartons</td><td>Product identifier, package count, intact seal, and any batch or shade markings supplied</td></tr>
+        <tr><th scope="row">Loose, intact full tiles</th><td>Yes, as whole pieces</td><td>Exact format and finish; keep them protected with the original identification notes</td></tr>
+        <tr><th scope="row">Cut pieces and offcuts</th><td>No, not in the full-tile reserve</td><td>Keep a separate note with dimensions and condition; they may not replace a full tile</td></tr>
+        <tr><th scope="row">Different product, format, finish, or uncertain identity</th><td>No</td><td>Keep on a separate line until compatibility is confirmed</td></tr>
+      </tbody></table>
+      <p>The reserve count is an owner-selected maintenance choice, not a prediction of future breakage. For a repair-sensitive area, choose a number of full matching pieces that you are willing to store. If you have no planned reserve, enter zero. Check the current carton label for the number of pieces per carton; do not infer it from square-foot coverage when tile sizes or package contents vary.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Worked example: return only whole sealed cartons</h2>
+      <p>In this constructed example, the closeout count is two unopened cartons with ten matching full tiles each, plus three loose full tiles. The owner chooses to retain at least four full tiles. Total matching stock is <code>2 x 10 + 3 = 23</code> pieces. A whole-carton return removes ten pieces at a time, so at most <code>floor((23 - 4) / 10) = 1</code> carton can be returned while keeping the selected reserve. The remaining stock is thirteen full tiles, nine above that minimum.</p>
+      <p>This is a count threshold only. It assumes the loose pieces and sealed cartons are the same product line and that the seller's current written terms allow one unopened carton to be returned. It does not subtract restocking fees, return freight, deadlines, taxes, or restrictions on special orders. The lowest returnable quantity is not automatically the best maintenance decision.</p>
+      <table class="info-table"><caption>Example arithmetic before seller fees and inspection</caption><thead><tr><th scope="col">Closeout input</th><th scope="col">Value</th><th scope="col">Calculation or limit</th></tr></thead><tbody>
+        <tr><th scope="row">Unopened cartons</th><td>2</td><td>Count only cartons still sealed and identified as matching</td></tr>
+        <tr><th scope="row">Full tiles per carton</th><td>10</td><td>Read from the selected product's package</td></tr>
+        <tr><th scope="row">Loose matching full tiles</th><td>3</td><td>Offcuts are excluded</td></tr>
+        <tr><th scope="row">Chosen minimum reserve</th><td>4 full tiles</td><td>Owner input, not a universal recommendation</td></tr>
+        <tr><th scope="row">Total matching full tiles</th><td>23</td><td>2 x 10 + 3</td></tr>
+        <tr><th scope="row">Maximum cartons within the reserve</th><td>1 carton</td><td>floor((23 - 4) / 10), limited to two sealed cartons</td></tr>
+        <tr><th scope="row">Stock left after that return</th><td>13 full tiles</td><td>23 - 1 x 10; nine above the chosen minimum</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Test your closeout count</h2>
+      <p>Use one exact product and format per calculation. Enter the number of tiles in a sealed carton from its label, the loose intact matching pieces on hand, and your own minimum reserve. Check the return box only after the seller's terms confirm that an unopened carton is eligible.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Matching field tile stock</h3>
+          <form class="calculator" data-tile-spare-form>
+            <div class="field"><label for="spare-cartons">Unopened matching cartons</label><input id="spare-cartons" name="unopenedCartons" type="number" min="0" step="1" value="2" required></div>
+            <div class="field"><label for="spare-per-carton">Full tiles per carton (label)</label><input id="spare-per-carton" name="tilesPerCarton" type="number" min="1" step="1" value="10" required></div>
+            <div class="field"><label for="spare-loose">Loose intact matching full tiles</label><input id="spare-loose" name="looseFullTiles" type="number" min="0" step="1" value="3" required></div>
+            <div class="field"><label for="spare-reserve">Minimum full-tile reserve you choose</label><input id="spare-reserve" name="minimumReserveTiles" type="number" min="0" step="1" value="4" required></div>
+            <div class="field wide"><label for="spare-return-allowed"><input id="spare-return-allowed" name="returnAllowed" type="checkbox" checked> Seller's current terms allow return of an eligible unopened carton</label></div>
+            <div class="button-row"><button type="submit">Check return quantity</button></div>
+          </form>
+          <p class="note">Count only confirmed matching full tiles here. Keep offcuts and uncertain stock in a separate inventory line. The return checkbox records your verified assumption; the calculator does not inspect a receipt or seller policy.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Closeout count</p><h3 data-tile-spare-status>One carton fits the selected reserve</h3><div data-tile-spare-result></div><p class="note">This quantity limit does not compare the refund with freight, fees, replacement risk, or the value of holding matching stock.</p></aside>
+      </div>
+      <p><a href="/assets/tile-batch-spares-example.csv" download>Download the worked closeout register (CSV)</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Make the storage and return decision explicit</h2>
+      <ol>
+        <li>Match the remaining stock to the installed product using the identifiers and markings available on the product and carton. A similar product name is not enough to combine inventory lines.</li>
+        <li>Separate unopened cartons from loose full pieces and from cutoffs. Record counts, condition, date, room, and storage location.</li>
+        <li>Set the minimum repair reserve with the person who will own future maintenance. Store that number beside the inventory so a later return decision does not silently change it.</li>
+        <li>Read the seller's current return terms for the exact order: eligible condition, deadline, fees, freight, and special-order restrictions. Use the calculator's return switch only after checking those terms.</li>
+        <li>Compare the potential credit with the cost of future matching material and the consequences of storing stock. The checker only finds the maximum whole-carton count that preserves your chosen piece reserve.</li>
+      </ol>
+      <p>Keep field tile, trim, mosaic sheets, and other formats on separate lines. A reserve of full field tiles does not satisfy a repair that needs a matching edge profile. For a split delivery or a carton whose label is unresolved, first use the <a href="/records/reconcile-material-delivery/">delivery reconciliation record</a> to keep unverified stock out of the confirmed inventory.</p>
+      <div class="callout"><strong>Planning limit:</strong> This constructed example does not estimate how often tile repairs occur, identify a current product or batch, guarantee future availability, determine return eligibility, or approve an installation. Replace every example input with the actual label, closeout count, written seller terms, and an owner-selected reserve.</div>
+      <div class="related-links"><a class="button" href="/records/tile-order-record/">Review the tile quantity example</a><a class="button secondary" href="/records/carton-quote-check/">Compare quote and return terms</a></div>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Constructed closeout calculation, not a repair forecast.</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/tile-batch-spares.mjs"></script>
 </body>
 </html>
