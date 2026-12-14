@@ -458,6 +458,8 @@ test("tile closeout reserve preserves full matching pieces when considering whol
   assert.match(article, /Net credit is \$75; the later quote is \$70 higher/);
   assert.match(article, /RAKO technical catalogue/);
   assert.match(article, /The Tile Shop's published policy/);
+  assert.match(article, /This count calculation does not evaluate refund deductions/);
+  assert.match(article, /Photograph and file the full carton label/);
   assert.match(article, /href="\/assets\/tile-batch-spares-example\.csv" download/);
   assert.match(register, /constructed_example,2,10,3,4,true,23,1,13,9,100,15,10,0,145,75,70/);
   assert.match(recordsIndex, /Choose a tile repair reserve before returning cartons/);
