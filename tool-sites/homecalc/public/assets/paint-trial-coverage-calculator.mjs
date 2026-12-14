@@ -6,14 +6,20 @@ const status = document.querySelector("[data-paint-trial-status]");
 const download = document.querySelector("[data-paint-trial-csv]");
 let csvObjectUrl;
 
-form.addEventListener("submit", event => {
-  event.preventDefault();
+function clearResult(message) {
   result.replaceChildren();
   download.hidden = true;
   download.removeAttribute("href");
   if (csvObjectUrl) URL.revokeObjectURL(csvObjectUrl);
   csvObjectUrl = undefined;
-  status.textContent = "Correct the highlighted values before relying on a new projection.";
+  status.textContent = message;
+}
+
+form.addEventListener("input", () => clearResult("Inputs changed. Recalculate to create a new projection."));
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  clearResult("Correct the highlighted values before relying on a new projection.");
   if (!form.reportValidity()) return;
   try {
     const value = name => Number(form.elements[name].value);
