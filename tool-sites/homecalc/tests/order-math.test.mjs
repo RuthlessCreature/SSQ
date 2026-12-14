@@ -1874,6 +1874,9 @@ test("flooring offcut matching reserves kerf and assigns each remnant once", asy
     readFile(new URL("../public/assets/flooring-offcut-match.svg", import.meta.url), "utf8")
   ]);
   assert.equal(flooringOffcutCsv(fixtureResult).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(flooringOffcutCsv(fixtureResult), /"Offcut input","Offcut A","8\.120","","","","Unused"/);
+  assert.match(flooringOffcutCsv(fixtureResult), /"Parameters","","","0\.125","7\.880","48\.000"/);
+  assert.match(flooringOffcutCsv(fixtureResult), /"Planned cut","Row 1 start","8\.000","0\.125","7\.880","48\.000","Matched","","Offcut B","6\.875"/);
   assert.match(article, /at least 30 cm/);
   assert.match(article, /unmatched-cut count as a cut-list gap/);
   assert.match(index, /match-flooring-offcuts-to-row-starts/);

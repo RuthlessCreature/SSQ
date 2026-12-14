@@ -43,8 +43,14 @@ export function matchFlooringOffcuts({ offcuts, requiredPieces, kerfIn, minimumP
   });
   const reused = matched.filter(item => item.offcutLabel);
   const unmatched = matched.filter(item => !item.offcutLabel);
+  const cutByOffcut = new Map(reused.map(item => [item.offcutLabel, item.label]));
   return {
     stockLengthIn, kerfIn, minimumPieceIn,
+    offcuts: cleanOffcuts.map(item => ({
+      label: item.label,
+      lengthIn: item.lengthIn,
+      assignedCutLabel: cutByOffcut.get(item.label) ?? null
+    })),
     matched,
     totals: {
       requiredCuts: cuts.length,
@@ -64,8 +70,10 @@ function csvCell(value) {
 }
 
 export function flooringOffcutCsv(result) {
-  const rows = [["Planned starter cut", "Required length in", "Source", "Matched offcut", "Offcut length in", "Kerf in", "Remainder not reused in"]];
-  for (const cut of result.matched) rows.push([cut.label, cut.lengthIn.toFixed(3), cut.source, cut.offcutLabel ?? "", cut.offcutLengthIn?.toFixed(3) ?? "", result.kerfIn.toFixed(3), cut.remainderIn?.toFixed(3) ?? ""]);
-  rows.push(["TOTAL", result.totals.requiredCuts, `${result.totals.reusedCuts} reused; ${result.totals.unmatchedCuts} still need stock`, "", "", "", result.totals.remainderFromMatchedCutsIn.toFixed(3)]);
+  const rows = [["Record type", "Label", "Length (in)", "Saw kerf (in)", "Minimum piece (in)", "Stock plank length (in)", "Status", "Assigned cut", "Source offcut", "Remainder not reused (in)"]];
+  rows.push(["Parameters", "", "", result.kerfIn.toFixed(3), result.minimumPieceIn.toFixed(3), result.stockLengthIn.toFixed(3), "", "", "", ""]);
+  for (const offcut of result.offcuts) rows.push(["Offcut input", offcut.label, offcut.lengthIn.toFixed(3), "", "", "", offcut.assignedCutLabel ? "Assigned" : "Unused", offcut.assignedCutLabel ?? "", "", ""]);
+  for (const cut of result.matched) rows.push(["Planned cut", cut.label, cut.lengthIn.toFixed(3), result.kerfIn.toFixed(3), result.minimumPieceIn.toFixed(3), result.stockLengthIn.toFixed(3), cut.offcutLabel ? "Matched" : "Needs new stock", "", cut.offcutLabel ?? "", cut.remainderIn?.toFixed(3) ?? ""]);
+  rows.push(["Summary", "TOTAL", "", "", "", "", `${result.totals.reusedCuts}/${result.totals.requiredCuts} cuts matched; ${result.totals.unmatchedCuts} still need stock`, "", "", result.totals.remainderFromMatchedCutsIn.toFixed(3)]);
   return `${rows.map(row => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
 }
