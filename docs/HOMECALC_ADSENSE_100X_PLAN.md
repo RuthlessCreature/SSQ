@@ -137,3 +137,9 @@
 - 新增 `/records/laminate-expansion-clearance/`：按 Pergo Laminate Installation Guide v07.2026 对照标准、很低相对湿度和高湿三种边界净空示例，提供输入式计算和 CSV。完整 Node 回归 28/28、`git diff --check` 通过；Commit `e337a29` 对应 Pages Preview `04db3621-04e3-4a3a-9e11-11a6b6c5d34b` success，页面/模块/CSV/sitemap 公网 GET 200。浏览器核验默认8.0 mm、宽度10.5 m时10.5 mm、超13 m报错清除旧结果、高RH显示10.0 mm；未测手机视口。此次只增加1个分支候选，尚待独立复核、读者任务和生产抓取，**生产合格数仍为0/2,000**。
 - 新增 `/records/joint-compound-pail-estimate/` 与 `/records/caulk-cartridge-coverage/` 两个不同采购任务页，分别引用 USG 近似接缝剂覆盖率与 DAP 产品指定珠径下的包装覆盖率；各自含英文正文、交互计算器、CSV 和测试。完整 Node 回归 30/30，含整包装阈值和CSV列数断言。Commit `94985db` 的 Cloudflare Preview deployment `406b9cc9-135c-48c8-8ad0-f4ebe91346d9` success；页面、工具模块、CSV、records index和sitemap公网GET 200。浏览器已复算两页默认及阈值变化；未测手机视口。分支 sitemap 为37 URL、25个案例详情；两页尚待独立复核、读者测试和生产抓取，生产合格数仍为**0/2,000**。
 - 新增 `/records/estimate-post-hole-concrete-bags/`：从圆柱孔体积扣除同深度方/圆柱post displacement，再按当前产品yield计算整袋数；含逐步复算、来源边界、输入/输出CSV、原创截面图及交互工具。构造6孔场景得10.114306 cu ft、按示例0.60 cu ft/袋为17袋；页面明示非现场测量/基础设计。全套40/40测试、JS语法、diff-check通过；当前工作分支sitemap为46 URL、34个案例详情。代码尚未推送或生成Preview，本项尚无公网/浏览器/手机验证、独立复核及生产部署证据；**生产质量合格仍为0/2,000**。
+
+### 2026-12-15 laminate joint-sequence candidate
+
+- 新增 `/records/check-plank-joint-sequence/`，填补“方向页只检查边界尺寸、不检查相邻排端缝错开”的明确空缺。用户输入净跨、实测板长、选定产品说明中的最小裁片长度/错缝距离及逐排起始裁切长度；页面逐排计算端裁片、全板、相邻排最近端缝距离和“不复用尾料”的粗板坯数。示例 192 in 净跨、48 in 板长、起始长度 24/36/24/36 in：4排共20块粗板坯、示例错缝最小12 in；把第二排改为30 in则最近端缝仅6 in，未通过11.82 in筛查。
+- 引用 Pergo Laminate Installation Guide v07.2026 的具体说明（首尾板长度>200 mm、相邻排端缝至少300 mm；图示为>300 mm），只作为品牌特定示范，不泛化为所有产品要求。因 300 mm=11.811... in，工具采用严格高于300 mm的11.82 in默认筛查值。内容标明构造输入、非安装图、非最优尾料排料、非箱数。独立复核、目标读者任务、手机交互、Preview和生产验证待完成。
+- 独立复核两轮发现并推动修正：11.81 in低于300 mm；11.82 in为300.228 mm。已采用图示严格高于300 mm的保守筛查口径，并清除残留旧值文案。复核确认示例算术正确、与方向页任务不同；本地Edge 375×844及1280×900实测均无横向溢出，CSV输出5行且默认行值一致。修改前本地 sitemap 为54条URL，其中42个案例详情；本次加入后应为55条、43个案例详情。真实目标读者任务、Preview和生产验证仍待完成；本地候选不计生产合格数，累计仍0/2,000。

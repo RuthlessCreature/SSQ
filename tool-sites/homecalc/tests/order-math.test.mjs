@@ -11,6 +11,7 @@ import { comparePaintPackageLines } from "../public/assets/paint-package-lines-m
 import { comparePhaseOrders } from "../public/assets/phased-floor-order-math.mjs";
 import { compareCartonQuotes } from "../public/assets/carton-quote-check.mjs";
 import { calculatePlankOrientation, comparePlankDirections } from "../public/assets/plank-direction-math.mjs";
+import { checkPlankJointSequence, plankJointSequenceCsv } from "../public/assets/plank-joint-sequence-math.mjs";
 import { compareTileEdgeLayouts } from "../public/assets/tile-edge-layout-math.mjs";
 import { estimateMortarBagRange } from "../public/assets/mortar-bag-range-math.mjs";
 import { calculateLaminateClearance, clearanceCsv } from "../public/assets/laminate-clearance-math.mjs";
@@ -1402,6 +1403,35 @@ test("plank direction screen compares balanced boundaries without claiming a sea
   assert.ok(register.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 16));
   assert.match(recordsIndex, /Compare plank directions with product-specific boundary checks/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/check-plank-direction-before-quoting\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
+test("plank joint sequence checks adjacent-row offsets, cut limits, and auditable rough blanks", async () => {
+  const example = checkPlankJointSequence({ runLengthIn: 192, plankLengthIn: 48, minimumCutIn: 8, minimumStaggerIn: 11.81, startLengthsIn: [24, 36, 24, 36] });
+  assert.equal(example.pass, true);
+  assert.equal(example.totalRoughBlanks, 20);
+  assert.equal(example.rows[0].endLengthIn, 24);
+  assert.equal(example.rows[1].endLengthIn, 12);
+  assert.equal(example.comparisons[0].nearestJointDistanceIn, 12);
+  assert.equal(checkPlankJointSequence({ runLengthIn: 192, plankLengthIn: 48, minimumCutIn: 8, minimumStaggerIn: 11.81, startLengthsIn: [24, 30] }).staggerPass, false);
+  assert.equal(checkPlankJointSequence({ runLengthIn: 192, plankLengthIn: 48, minimumCutIn: 8, minimumStaggerIn: 11.82, startLengthsIn: [24, 35.82] }).staggerPass, true);
+  assert.equal(checkPlankJointSequence({ runLengthIn: 192, plankLengthIn: 48, minimumCutIn: 8, minimumStaggerIn: 11.82, startLengthsIn: [24, 35.819] }).staggerPass, false);
+  assert.equal(checkPlankJointSequence({ runLengthIn: 192, plankLengthIn: 48, minimumCutIn: 8, minimumStaggerIn: 11.81, startLengthsIn: [24, 36] }).rows[1].cutPiecesPass, true);
+  assert.throws(() => checkPlankJointSequence({ runLengthIn: 192, plankLengthIn: 48, minimumCutIn: 8, minimumStaggerIn: 11.81, startLengthsIn: [24, 0] }), RangeError);
+  assert.throws(() => checkPlankJointSequence({ runLengthIn: 192, plankLengthIn: 48, minimumCutIn: 8, minimumStaggerIn: 11.81, startLengthsIn: Array(41).fill(24) }), RangeError);
+  const csv = plankJointSequenceCsv(example);
+  assert.equal(csv.trim().split("\r\n").length, 5);
+  assert.match(csv, /"2","192","48","36","3","12","12","pass","pass","5"/);
+  const article = await readFile(new URL("../public/records/check-plank-joint-sequence/index.html", import.meta.url), "utf8");
+  const recordsIndex = await readFile(new URL("../public/records/index.html", import.meta.url), "utf8");
+  const sitemap = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  const styles = await readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8");
+  assert.match(article, /version 07\.2026/);
+  assert.match(article, /11\.82 inches/);
+  assert.match(article, /does not generate an installation-ready plan/);
+  assert.match(article, /data-joint-sequence-form/);
+  assert.match(recordsIndex, /check-plank-joint-sequence/);
+  assert.match(styles, /\.joint-sequence-layout[\s\S]*?min-width: 0;/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/check-plank-joint-sequence\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
 });
 
 test("exact boundaries do not add a carton because of floating-point error", () => {

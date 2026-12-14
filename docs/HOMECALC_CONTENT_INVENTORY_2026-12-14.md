@@ -147,4 +147,10 @@
 - **来源**：Schluter官方 [Shower Checklist](https://assets.schluter.com/asset/570120892212/document_et7f22qrc90kn31g218fpjv97i/Shower%20Checklist.pdf#page=1) 与 [Shower System Installation Handbook](https://assets.schluter.com/asset/570120892212/document_i2tt9fh4sp2n562jmirhppbv4o/Shower%20System%20Installation%20Handbook.pdf#page=41)，核验日期2026-12-15。当前价格完全由使用者填写；没有现场测量、购买或施工记录。
 - **原创资产与边界**：精确装箱搜索（有节点预算；超预算回退为可行首适应方案并报告下界）、互动run ledger、含原始输入与结果的CSV、原创建构示意图。每条输入必须是含排布端部延伸后的连续裁条；不拼接卷材余料。只比5-inch带；不估算角件、排水口/管道密封件、固件渗透或活动缝材料，不判定施工/系统/规范合格。把横向2in接缝搭接与裁条长度分开表述。
 - **复核及临时评分**：独立审阅 ACCEPT；以独立暴力装箱程序比较8,190组输入，无卷数不一致。CSV总价只输出一次的回归、无效长度时撤掉旧结果和下载链接的界面行为均已加验。暂定作者分数91/100：实用17.5/20，原创22/25，复算24.5/25，来源边界18.5/20，体验8.5/10。尚缺专业施工者复算、真实用户任务，不计2,000合格数。
-- **部署证据**：提交 `3e5057906a6b97769186c1cc742b087d0b703215` 的 Cloudflare Preview `e837eb6e-22cf-4e64-8f7b-2aac4b823deb` success（`https://e837eb6e.homecalc-xyz.pages.dev`）。正文、两个JS模块、CSS、CSV、SVG、索引和sitemap均HTTP 200，Preview sitemap列41个案例详情。375×844和1280×900 Edge预览检查通过：装箱、报价并列、CSV不重复订单总价、超长输入清空结果及隐藏下载，均无页面错误、失败响应和横向溢出。生产新路由当前HTTP 404；未生产验证，不计生产合格篇数。
+- **部署证据**：提交 `3e5057906a6b97769186c1cc742b087d0b703215` 的 Cloudflare Preview `e837eb6e-22cf-4e64-8f7b-2aac4b823deb` success（`https://e837eb6e.homecalc-xyz.pages.dev`）。正文、两个JS模块、CSS、CSV、SVG、索引和sitemap均HTTP 200；当时 sitemap 中 `/records/` 含索引共41个URL，即40个详情页。375×844和1280×900 Edge预览检查通过：装箱、报价并列、CSV不重复订单总价、超长输入清空结果及隐藏下载，均无页面错误、失败响应和横向溢出。生产新路由当前HTTP 404；未生产验证，不计生产合格篇数。
+
+### 2026-12-15 laminate joint-sequence candidate
+
+- 新增 `/records/check-plank-joint-sequence/`，补充现有 plank direction 页未验证相邻排端缝错开的具体任务。输入一条矩形净跨、实测 plank length、来自所选产品说明的最小端裁长度/最小错缝值和逐排起始裁切长度；逐排输出余端、全板、相邻排最小端缝距离及不复用尾料的粗板坯数量。Pergo Installation Guide v07.2026 的 >200 mm 首尾板长度与至少300 mm相邻排错缝仅作该品牌示例，不外推为行业规则；工具默认取图示更严格口径11.82 in（严格高于300 mm），不是将11.81 in当作精确换算。
+- 构造示例 192 in run、48 in plank、starts 24/36/24/36 in 得20粗板坯、最小相邻排错缝12 in；starts第二排改30 in后错缝6 in，小于11.81 in输入阈值。值不代表现场测量、安装放样或下单记录。没有优化跨排余料、没有 carton conversion。
+- 两轮独立复核确认算术与差异化成立，并发现11.81 in略低于300 mm及一处残留旧值；默认值已改为11.82 in、说明改为图示严格高于300 mm的保守口径，并清理旧文案。全套Node测试51/51。Edge在375×844和1280×900实测无横向溢出；默认结果20粗板坯，CSV下载内容为5行并与表格一致。当前 sitemap 55 URL、`/records/`索引之外43个案例详情；无Preview/生产部署及真实读者任务证据，质量达标计数仍0/2,000。

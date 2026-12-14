@@ -630,6 +630,17 @@ p {
   align-items: start;
 }
 
+.joint-sequence-layout,
+.joint-sequence-layout > .panel,
+.joint-sequence-layout [data-joint-sequence-result] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.joint-sequence-layout [data-joint-sequence-result] {
+  overflow-x: auto;
+}
+
 .panel {
   padding: 22px;
 }
