@@ -148,4 +148,4 @@
 
 - 新增 `/records/estimate-drywall-tape-rolls/`：针对已批准板材布局后按实际平缝、butt joint、内角的逐条线性长度清单核算一类兼容胶带需要多少整卷。与 drywall 面积/板数、腻子按面积估桶、到货盘点分属不同环节；不能从地面面积推断接缝长度。
 - 来源：USG/CGC Sheetrock 安装指南的布局图标注替代板材排布对应12与16 linear ft接缝，并分别说明平缝/内角埋带；USG paper joint tape 产品页描述其用于平缝和内角。2014年加拿大指南仅支撑“布局影响缝长”的解释，不被当成现行美国规格。包装长度与接缝尺寸都由用户输入。
-- 构造清单为平缝60+48ft、butt joint28ft、内角8+8ft，总152ft；按构造标签250ft/roll示例为1卷、名义余量98ft。无默认损耗率、接头搭接、选材或施工批准。全套Node回归52/52、两个模块语法检查和`git diff --check`通过；独立复核ACCEPT。Edge本地375×844与1280×900交互通过：250.00ft恰好1卷，250.01ft为2卷，CSV 7行，非法输入清理旧结果。当前候选未经目标读者任务、Preview/公网抓取或生产验证，不能计入0/2,000生产合格数。修改前sitemap为54条URL、42个案例详情；本地加入后为55条、43个案例详情（不含`/records/`索引）。
+- 构造清单为平缝60+48ft、butt joint28ft、内角8+8ft，总152ft；按构造标签250ft/roll示例为1卷、名义余量98ft。无默认损耗率、接头搭接、选材或施工批准。全套Node回归52/52、两个模块语法检查和`git diff --check`通过；独立复核ACCEPT。Cloudflare Preview `8068b781-9d60-45c7-9923-54bfc4d2b672` 对应提交`78eb33c`且部署success。页面、两个模块、CSS、索引、sitemap均HTTP 200；Edge真实Preview 375×844及1280×900无溢出，250.00ft恰好1卷、250.01ft为2卷，CSV 7行，非法输入清理旧结果。测试环境Cloudflare Insights RUM请求失败，主功能无页面错误。Production route仍404；目标读者任务未完成，候选不计入0/2,000生产合格数。当前sitemap55条URL、43个案例详情（不含`/records/`索引）。

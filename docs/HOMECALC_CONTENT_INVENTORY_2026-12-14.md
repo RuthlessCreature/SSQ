@@ -159,4 +159,4 @@
 
 - 新增 `/records/estimate-drywall-tape-rolls/`。用户输入实际板缝清单（flat/tapered、butt、inside corner）、每段长度和一个兼容胶带SKU的卷长；程序用0.01 ft整数单位合计并向上取整。交互表单可增删、按joint class汇总、CSV含明细与汇总，CSV标签加公式注入转义。示例152ft / 250ft-per-roll = 1 roll，名义余量98ft；不含损耗、接头搭接、施工选材或安装批准。
 - 来源为USG/CGC官方安装及 finishing guide中的板材布局/接缝线性长度图示（12和16 lf）、平缝与内角贴带步骤，以及USG paper joint tape产品页。2014年加拿大指南仅用于说明布局变更缝长的原理，明确不外推为现行美国产品规格。无现场测量或工具使用用户数据。
-- 独立复核ACCEPT；认为与 drywall-sheet-record、joint-compound estimate、delivery reconciliation任务不重复。全套Node 52/52，module syntax及`git diff --check`通过。Edge本地375×844和1280×900无横向溢出；预置输出152ft/1卷/98ft；250.00ft为1卷、250.01ft为2卷；CSV 7行；无效输入清理旧结果/下载链接。当前未推送、无Preview与生产证据、无真实读者任务；候选不计2,000达标数。当前branch sitemap 55 URLs、43个record详情（不含索引），生产质量通过仍0/2,000。
+- 独立复核ACCEPT；认为与 drywall-sheet-record、joint-compound estimate、delivery reconciliation任务不重复。全套Node 52/52，module syntax及`git diff --check`通过。Cloudflare Pages Preview `8068b781-9d60-45c7-9923-54bfc4d2b672` success；正文、计算模块、CSS、索引、sitemap均HTTP 200。Edge在真实Preview的375×844和1280×900无横向溢出；预置输出152ft/1卷/98ft；250.00ft为1卷、250.01ft为2卷；CSV 7行；无效输入清理旧结果/下载链接。production route仍404，无真实读者任务，不计2,000达标数。当前branch sitemap 55 URLs、43个record详情（不含索引），生产质量通过仍0/2,000。
