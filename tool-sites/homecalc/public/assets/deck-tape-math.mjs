@@ -7,6 +7,18 @@ export const DECK_TAPE_TYPES = Object.freeze([
 const ROLL_LENGTH_FT = 50;
 const MAX_RUNS = 60;
 
+export function nextDeckTapeRunLabel(existingLabels, startAt = 1) {
+  if (!Array.isArray(existingLabels) || !Number.isSafeInteger(startAt) || startAt < 1) throw new RangeError("Provide existing labels and a positive safe starting number.");
+  const used = new Set(existingLabels.map(label => String(label).trim().toLowerCase()));
+  let number = startAt;
+  while (used.has(`run ${number}`)) {
+    if (!Number.isSafeInteger(number + 1)) throw new RangeError("No safe run label number remains.");
+    number++;
+  }
+  if (!Number.isSafeInteger(number + 1)) throw new RangeError("No safe run label number remains.");
+  return { label: `Run ${number}`, nextNumber: number + 1 };
+}
+
 function parseLength(value) {
   const text = String(value).trim();
   if (!/^\d+(?:\.\d{1,3})?$/.test(text)) throw new RangeError("Enter each measured run in feet, using up to three decimal places.");

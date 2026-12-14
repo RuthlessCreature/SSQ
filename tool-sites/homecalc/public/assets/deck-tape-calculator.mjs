@@ -1,4 +1,4 @@
-import { calculateDeckTapeAudit, deckTapeAuditCsv, DECK_TAPE_TYPES } from "/assets/deck-tape-math.mjs";
+import { calculateDeckTapeAudit, deckTapeAuditCsv, DECK_TAPE_TYPES, nextDeckTapeRunLabel } from "/assets/deck-tape-math.mjs";
 
 const form = document.querySelector("[data-deck-tape-form]");
 const host = document.querySelector("[data-deck-tape-runs]");
@@ -54,9 +54,12 @@ function render() {
 }
 
 if (form && host && status && result && csv && addButton) {
+  let nextRunNumber = host.children.length + 1;
   addButton.addEventListener("click", () => {
     if (host.children.length >= 60) { status.textContent = "This audit supports up to 60 framing runs. Split a larger schedule into documented sections."; return; }
-    addRow({ id: `Run ${host.children.length + 1}` });
+    const next = nextDeckTapeRunLabel([...host.querySelectorAll("input[name=runId]")].map(input => input.value), nextRunNumber);
+    nextRunNumber = next.nextNumber;
+    addRow({ id: next.label });
     render();
   });
   host.addEventListener("click", event => {

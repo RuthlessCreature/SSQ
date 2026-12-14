@@ -42,7 +42,7 @@ import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets
 import { calculateCurtainRepeatYardage, curtainRepeatCsv } from "../public/assets/curtain-repeat-math.mjs";
 import { calculateWaterproofBandOrder, waterproofBandOrderCsv, WATERPROOF_BAND_ROLLS } from "../public/assets/waterproof-band-math.mjs";
 import { estimateSolidStairConcrete, solidStairConcreteCsv } from "../public/assets/solid-stair-concrete-math.mjs";
-import { calculateDeckTapeAudit, deckTapeAuditCsv } from "../public/assets/deck-tape-math.mjs";
+import { calculateDeckTapeAudit, deckTapeAuditCsv, nextDeckTapeRunLabel } from "../public/assets/deck-tape-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -2049,6 +2049,9 @@ test("deck tape audit keeps measured framing demand and roll stock separate by w
   assert.throws(() => calculateDeckTapeAudit({ runs: [{ id: "Unknown", type: "ledger", lengthFt: 1 }], inventory: {} }), /framing-surface/);
   assert.throws(() => calculateDeckTapeAudit({ runs: [{ id: "Zero", type: "joist", lengthFt: 0 }], inventory: {} }), /greater than zero/);
   assert.throws(() => calculateDeckTapeAudit({ runs, inventory: { joist: 1.5, doubleBeam: 0, rim: 0 } }), /whole-number/);
+  assert.deepEqual(nextDeckTapeRunLabel(["Joist A", "Run 5", "RIM"], 5), { label: "Run 6", nextNumber: 7 });
+  assert.deepEqual(nextDeckTapeRunLabel(["Run 6"], 6), { label: "Run 7", nextNumber: 8 });
+  assert.throws(() => nextDeckTapeRunLabel([], 0), /positive safe starting number/);
   const exampleRuns = [
     ...Array.from({ length: 10 }, (_, index) => ({ id: `Joist ${index + 1}`, type: "joist", lengthFt: 12 })),
     { id: "Double Beam A", type: "doubleBeam", lengthFt: 16 }, { id: "Double Beam B", type: "doubleBeam", lengthFt: 16 },
@@ -2073,10 +2076,14 @@ test("deck tape audit keeps measured framing demand and roll stock separate by w
   assert.match(article, /beam tape for all double beams/);
   assert.match(article, /joist-tape-widths/);
   assert.match(diagram, /3-1\/8 in/);
+  assert.match(diagram, /all double beams to 3 and 1 eighth inch tape/);
+  assert.doesNotMatch(diagram, /, beams to 3 and 1 eighth inch tape/);
   assert.match(index, /audit-deck-joist-tape-widths/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/audit-deck-joist-tape-widths\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
   assert.doesNotMatch(article, /Double beam or beam/);
   assert.match(calculator, /form\.checkValidity\(\)/);
   assert.match(calculator, /csv\.removeAttribute\("href"\)/);
   assert.match(calculator, /className = "table-scroll"/);
+  assert.match(calculator, /nextDeckTapeRunLabel\(/);
+  assert.match(calculator, /let nextRunNumber = host\.children\.length \+ 1/);
 });

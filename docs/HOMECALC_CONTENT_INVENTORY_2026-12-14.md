@@ -184,9 +184,9 @@
 
 ### 2026-12-15 deck joist-tape width audit candidate
 
-- 新增`/records/audit-deck-joist-tape-widths/`：根据Trex Protect公开分类，将测得的joist、double-beam、rim/stair/flat-blocking线性段分入1-5/8、3-1/8、11 in宽度，再核对各宽度50 ft卷的总长度容量。与防水带裁切装箱不同，本页处理deck框架表面分类与宽度SKU错配检查，不做结构选型。原稿将3-1/8 in扩大写成泛称beams；来源核对后已限制到官方所述all double beams，并同步界面/CSV/算例测试。
-- 构造输入2×12 ft joist、1×16 ft beam、1×16 ft rim，需求24/16/16 ft；3/1/1卷库存的长度容量150/50/50 ft，名义余量126/34/34 ft。总长度下限不证明多段裁切可行；宽度间余量不能互换。页面限定Trex产品示例，明确RainEscape不兼容及不代替安装/规范审查。
-- 来源为Trex Protect官方product guidance与U.S. installation sheet，查验日期2026-12-15。页面含逐段输入、分宽表、动态CSV及原创SVG。Node 63/63、语法、diff-check通过；本地Edge桌面/375px复测分类切换、库存短缺、非法输入清理下载和无横向溢出。待独立复核、Preview、读者任务与生产验证，不计入`0/2,000`。
+- 新增`/records/audit-deck-joist-tape-widths/`：根据Trex Protect公开分类，将测得的joist、double-beam、rim/stair/flat-blocking线性段分入1-5/8、3-1/8、11 in宽度，再核对各宽度50 ft卷的总长度容量。与防水带裁切装箱不同，本页处理deck框架表面分类与宽度SKU错配检查，不做结构选型。原稿将3-1/8 in扩大写成泛称beams；来源核对后已限制到官方所述all double beams，并同步SVG无障碍描述、界面、CSV和测试。
+- 构造输入2×12 ft joist、1×16 ft double beam、1×16 ft rim，需求24/16/16 ft；3/1/1卷库存的长度容量150/50/50 ft，名义余量126/34/34 ft。总长度下限不证明多段裁切可行；宽度间余量不能互换。页面限定Trex产品示例，明确RainEscape不兼容及不代替安装/规范审查。
+- 来源为Trex Protect官方product guidance与U.S. installation sheet，查验日期2026-12-15。页面含逐段输入、分宽表、动态CSV及原创SVG。Node 63/63、语法、diff-check通过；本地Edge桌面/375px复测分类切换、库存短缺、非法输入清理下载和无横向溢出。独立复核REVISE 84后补上SVG范围和台账措辞，并实现/测试不重复新增行标签；当前修订仍待独立复核、Preview、读者任务与生产验证，不计入`0/2,000`。
 
 ### 2026-12-15 solid stair concrete takeoff candidate
 
