@@ -102,4 +102,5 @@
 
 - 新增 `/records/siding-accessory-linear-takeoff/`，只处理配件按线性英尺分项及内角替代方案避免重复计量；与既有 siding carton coverage 页面分开。
 - 依据及边界记录在 `HOMECALC_CONTENT_INVENTORY_2026-12-14.md`。全站 Node 回归48/48、两个 JS 模块语法检查、`git diff --check` 已通过。
-- 待办：推送现有 GitHub PR 分支；核对当前 Cloudflare Preview；完成浏览器默认/切换结果、375px手机布局和公网页面/CSV/Sitemap检查；取得独立 siding 专业复算与真实读者任务记录。任何一项缺失均保持 candidate，不计入2,000。
+- 已完成：提交 `aca0c2757e300c76e89da887598e4af4f0cbef9b` 已推送现有 PR 分支；Cloudflare Preview `3ed749df-df3e-49fe-9671-0eb3f64806a9` 成功，commit message 和 hash 与预期一致。候选正文、计算模块、CSV、`/records/`、sitemap均公网 HTTP 200。Edge浏览器在375×844及1280×900确认文档宽度分别等于375、1280；切换三种内角方法后J-channel结果96/114/132 ft均匹配；CSV含132 ft输出，控制台无脚本错误。
+- 待办：取得独立 siding 专业复算与真实读者任务记录。仍为 Preview candidate，不在生产，不计入2,000。
