@@ -171,8 +171,8 @@
 
 ## 2026-12-15 Deck joist-tape width audit candidate
 
-- 新增本地候选`/records/audit-deck-joist-tape-widths/`。核心决策是依Trex Protect公开分类，将测量长度分入1-5/8 in joist、3-1/8 in beam、11 in rim tape三条宽度产品线，再分别核对50 ft卷的长度容量；不设计deck结构。
-- 构造算例两条12 ft joist、一条16 ft beam、一条16 ft rim：分宽需求24/16/16 ft；3/1/1卷库存的总长容量150/50/50 ft，名义余量126/34/34 ft。总长度卷数只是下限，不证明离散裁切可行；余量不能跨宽度互换。明确Trex RainEscape不兼容及其他安装/规范边界。
+- 新增本地候选`/records/audit-deck-joist-tape-widths/`。核心决策是依Trex Protect公开分类，将测量长度分入1-5/8 in joist、3-1/8 in double-beam、11 in rim tape三条宽度产品线，再分别核对50 ft卷的长度容量；不设计deck结构。
+- 构造算例两条12 ft joist、一条16 ft double beam、一条16 ft rim：分宽需求24/16/16 ft；3/1/1卷库存的总长容量150/50/50 ft，名义余量126/34/34 ft。总长度卷数只是下限，不证明离散裁切可行；余量不能跨宽度互换。明确Trex RainEscape不兼容及其他安装/规范边界。来源逐字核对后，将初稿泛称“beams”收窄为官方指定的“all double beams”，同步修正输入类别、CSV、图示和测试。
 - 来源为Trex Protect官方product guidance与U.S. installation sheet，查验日期2026-12-15。该任务与KERDI-BAND装箱区分：KERDI-BAND宽度固定、核心为连续条卷材切料；本页的核心是deck表面分类和宽度SKU错配审计。
 - 新增逐段录入、分宽结果表、CSV、原创width-map SVG、目录及sitemap。Node 63/63、模块语法和`git diff --check`通过；Edge桌面/375px验证动态改分类、库存短缺、无效输入清除CSV；结果表可横向滚动，整页无溢出或脚本错误。
 - 当前为本地候选，待独立复核和Preview远端验证；无真实读者任务、生产抓取或AdSense回执，不计入生产达标数，仍为`0/2,000`。

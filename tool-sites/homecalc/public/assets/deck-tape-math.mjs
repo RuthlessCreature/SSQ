@@ -1,6 +1,6 @@
 export const DECK_TAPE_TYPES = Object.freeze([
   { id: "joist", label: "Joist", widthIn: 1.625 },
-  { id: "beam", label: "Double beam or beam", widthIn: 3.125 },
+  { id: "doubleBeam", label: "Double beams", widthIn: 3.125 },
   { id: "rim", label: "Rim joist, stair, or flat blocking", widthIn: 11 }
 ]);
 
