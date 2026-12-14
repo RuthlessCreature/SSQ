@@ -6,6 +6,7 @@ const result = document.querySelector("[data-roofing-components-result]");
 const csv = document.querySelector("[data-roofing-components-csv]");
 
 if (form && status && result && csv) {
+  const formatQuantity = value => new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(value);
   const render = event => {
     event?.preventDefault();
     try {
@@ -26,9 +27,9 @@ if (form && status && result && csv) {
       table.innerHTML = "<caption>Separate roofing purchase lines</caption><thead><tr><th>Component</th><th>Requirement</th><th>Whole packages</th><th>Nominal coverage bought</th></tr></thead><tbody></tbody>";
       const tbody = table.querySelector("tbody");
       for (const row of [
-        ["Field shingles", `${output.fieldAreaWithAllowance.toFixed(1)} sq ft`, output.fieldBundles, `${output.fieldPurchasedCoverageSqFt.toFixed(1)} sq ft`],
-        ["Starter Strip Plus", `${output.starterEdgeLengthFt.toFixed(1)} linear ft`, output.starterBundles, `${output.starterPurchasedCoverageFt.toFixed(1)} linear ft`],
-        ["RIZERidge hip and ridge", `${output.hipRidgeLengthFt.toFixed(1)} linear ft`, output.hipRidgeBundles, `${output.hipRidgePurchasedCoverageFt.toFixed(1)} linear ft`]
+        ["Field shingles", `${formatQuantity(output.fieldAreaWithAllowance)} sq ft`, output.fieldBundles, `${formatQuantity(output.fieldPurchasedCoverageSqFt)} sq ft`],
+        ["Starter Strip Plus", `${formatQuantity(output.starterEdgeLengthFt)} linear ft`, output.starterBundles, `${formatQuantity(output.starterPurchasedCoverageFt)} linear ft`],
+        ["RIZERidge hip and ridge", `${formatQuantity(output.hipRidgeLengthFt)} linear ft`, output.hipRidgeBundles, `${formatQuantity(output.hipRidgePurchasedCoverageFt)} linear ft`]
       ]) {
         const tr = document.createElement("tr");
         for (const value of row) {

@@ -34,13 +34,13 @@
       <p>Enter roof surface area measured along the sloped planes, not the building footprint. Enter edge and cap lengths from the roof takeoff. Package coverage values are prefilled from the cited Owens Corning products but remain editable to match the exact label and region.</p>
       <form class="order-form" data-roofing-components-form>
         <div class="order-fields">
-          <div class="field"><label for="roof-area">Measured sloped roof area (sq ft)</label><input id="roof-area" name="roofAreaSqFt" type="number" min="0.01" max="1000000" step="0.1" value="1850" required></div>
-          <div class="field"><label for="field-coverage">Field coverage per bundle (sq ft)</label><input id="field-coverage" name="fieldCoveragePerBundleSqFt" type="number" min="0.01" max="1000" step="0.1" value="32.8" required></div>
-          <div class="field"><label for="field-allowance">Field-shingle allowance (%)</label><input id="field-allowance" name="fieldAllowancePct" type="number" min="0" max="100" step="0.1" value="10" required></div>
-          <div class="field"><label for="starter-length">Measured starter-edge length (linear ft)</label><input id="starter-length" name="starterEdgeLengthFt" type="number" min="0" max="1000000" step="0.1" value="200" required></div>
-          <div class="field"><label for="starter-coverage">Starter coverage per bundle (linear ft)</label><input id="starter-coverage" name="starterCoveragePerBundleFt" type="number" min="0.01" max="1000" step="0.1" value="105" required></div>
-          <div class="field"><label for="cap-length">Measured hip-and-ridge length (linear ft)</label><input id="cap-length" name="hipRidgeLengthFt" type="number" min="0" max="1000000" step="0.1" value="70" required></div>
-          <div class="field"><label for="cap-coverage">Hip/ridge coverage per bundle (linear ft)</label><input id="cap-coverage" name="hipRidgeCoveragePerBundleFt" type="number" min="0.01" max="1000" step="0.1" value="33.3" required></div>
+          <div class="field"><label for="roof-area">Measured sloped roof area (sq ft)</label><input id="roof-area" name="roofAreaSqFt" type="number" min="0.01" max="1000000" step="any" value="1850" required></div>
+          <div class="field"><label for="field-coverage">Field coverage per bundle (sq ft)</label><input id="field-coverage" name="fieldCoveragePerBundleSqFt" type="number" min="0.01" max="1000" step="any" value="32.8" required></div>
+          <div class="field"><label for="field-allowance">Field-shingle allowance (%)</label><input id="field-allowance" name="fieldAllowancePct" type="number" min="0" max="100" step="any" value="10" required></div>
+          <div class="field"><label for="starter-length">Measured starter-edge length (linear ft)</label><input id="starter-length" name="starterEdgeLengthFt" type="number" min="0" max="1000000" step="any" value="200" required></div>
+          <div class="field"><label for="starter-coverage">Starter coverage per bundle (linear ft)</label><input id="starter-coverage" name="starterCoveragePerBundleFt" type="number" min="0.01" max="1000" step="any" value="105" required></div>
+          <div class="field"><label for="cap-length">Measured hip-and-ridge length (linear ft)</label><input id="cap-length" name="hipRidgeLengthFt" type="number" min="0" max="1000000" step="any" value="70" required></div>
+          <div class="field"><label for="cap-coverage">Hip/ridge coverage per bundle (linear ft)</label><input id="cap-coverage" name="hipRidgeCoveragePerBundleFt" type="number" min="0.01" max="1000" step="any" value="33.3" required></div>
         </div>
         <div class="button-row"><button type="submit">Calculate separate order lines</button><a class="button secondary" data-roofing-components-csv hidden download="roofing-component-order-lines.csv">Download this takeoff (CSV)</a></div>
       </form>

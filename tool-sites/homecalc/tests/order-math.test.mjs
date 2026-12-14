@@ -120,10 +120,12 @@ test("roofing takeoff keeps field, starter, and hip-ridge bundles on separate co
   assert.match(article, /approximately 33\.3 linear ft per bundle/);
   assert.match(article, /not a roof layout or installation plan/);
   assert.match(article, /data-roofing-components-form/);
+  assert.match(await readFile(new URL("../public/assets/roofing-components-calculator.mjs", import.meta.url), "utf8"), /maximumFractionDigits: 3/);
   assert.match(examples, /field shingles,2035,sq ft,32\.8,sq ft per bundle,63,2066\.4/);
   assert.match(records, /Separate field, starter, and hip-ridge orders/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/separate-roofing-component-orders\/<\/loc>/);
   assert.equal(roofingComponentsCsv(result).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 8), true);
+  assert.equal(examples.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 9), true);
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {
