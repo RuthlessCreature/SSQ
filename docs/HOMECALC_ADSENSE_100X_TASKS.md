@@ -103,9 +103,9 @@
 
 ## HC-05 补充记录（2026-12-15：油漆与瓷砖独立复审整改）
 
-- 瓷砖 `/records/tile-layout-cut-register/`：独立复审 ACCEPT 88/100；双锯缝条件、默认剩余1.75 in、119.8 in失败边界和119.75 in正好可行边界已复算。Daltile半砖边条指导已引用，并说明默认11 in边条不代表推荐铺法。全套Node测试60/60通过。仍未做本轮浏览器/目标读者或生产验证，因此保持候选，不计生产合格篇数。
-- 油漆 `/records/record-observed-paint-coverage/`：首轮独立复审 REJECT 84/100。增加“回收漆退回后再测容器，以单次净差作为净取用量”的无歧义步骤，输入标签改成 `Net product withdrawn from container`，CSV单位补齐 `/coat`，增加2.799/2.800 gal库存边界断言。修订后独立复审 ACCEPT 88.5/100；全套Node测试60/60通过。本地Edge 375×844和1280×900实测默认3包、0.8 gal库存后2包、CSV单位、无溢出及页面错误。仍待该修订的Cloudflare Preview浏览器验证、真实读者任务和生产验证；仍为候选。
-- 本轮变更尚未部署；生产质量合格数保持 `0/2,000`。旧Preview及旧部署记录不作为本轮修订的生产证据。
+- 瓷砖 `/records/tile-layout-cut-register/`：独立复审 ACCEPT 88/100；双锯缝条件、默认剩余1.75 in、119.8 in失败边界和119.75 in正好可行边界已复算。Daltile半砖边条指导已引用，并说明默认11 in边条不代表推荐铺法。全套Node测试60/60通过。Preview deployment `3bc2e939-946d-4d15-9353-4425a2b34cea`（commit `ae6bdfe7`）success；本轮Edge在375×844和1280×900验证119.8→24块、119.75→20块、资产HTTP 200、无溢出/页面错误。仍待真实读者任务和生产验证，不计生产合格篇数。
+- 油漆 `/records/record-observed-paint-coverage/`：首轮独立复审 REJECT 84/100。增加“回收漆退回后再测容器，以单次净差作为净取用量”的无歧义步骤，输入标签改成 `Net product withdrawn from container`，CSV单位补齐 `/coat`，增加2.799/2.800 gal库存边界断言。修订后独立复审 ACCEPT 88.5/100；全套Node测试60/60通过。Preview deployment `3bc2e939-946d-4d15-9353-4425a2b34cea`（commit `ae6bdfe7`）success；本轮Edge在375×844和1280×900验证默认3包、库存0.8 gal后2包、CSV单位、资产HTTP 200、无溢出/页面错误。仍待真实读者任务和生产验证；仍为候选。
+- 以上仅 Cloudflare Pages Preview，不是生产；生产仍为 deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` / `main` commit `193cac776efe389773aea2db2bcd55de6d871496`。生产质量合格数保持 `0/2,000`。
 
 ## 2026-12-15 新增候选记录：Vinyl Siding Accessories
 
