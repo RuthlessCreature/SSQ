@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate tile mortar bags from a coverage range | HomeCalc Tools</title>
+  <meta name="description" content="See how a tile mortar manufacturer's coverage range can cross a whole-bag ordering boundary, with a replayable ProLite example and calculator.">
+  <link rel="canonical" href="https://homecalc.xyz/records/thinset-mortar-bag-range/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-mortar-range">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate tile mortar bags from a coverage range","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/thinset-mortar-bag-range/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed purchase calculation | Updated December 14, 2026</p>
+      <h1>Does the mortar coverage range change your bag count?</h1>
+      <p class="lead">A manufacturer's coverage chart is an estimate range, not one guaranteed yield. This worked example shows when the lower and upper endpoints round to different whole-bag quantities, so you can see the purchasing uncertainty instead of hiding it in one assumed number.</p>
+      <div class="record-meta"><span>Material: tile-setting mortar</span><span>Decision: whole-bag count at range endpoints</span><span>Evidence: current manufacturer TDS</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Start with one product's published coverage row</h2>
+      <p>CUSTOM's ProLite TDS lists approximately 63 to 70 sq ft per 30 lb bag for a 1/4 x 3/8 x 1/4 in square-notch trowel. It describes the chart as an estimating guide and says coverage may vary with installation practices and jobsite conditions. These figures belong to this named product and trowel row; they are not a universal thinset rate.</p>
+      <p>For a constructed 270 sq ft takeoff, divide the area by each endpoint and round each result up to whole bags:</p>
+      <table class="info-table"><caption>Two endpoint calculations for the same 270 sq ft area</caption><thead><tr><th scope="col">Published coverage endpoint</th><th scope="col">Arithmetic</th><th scope="col">Bags</th><th scope="col">What it means</th></tr></thead><tbody>
+        <tr><th scope="row">70 sq ft per bag</th><td>270 / 70 = 3.86, round up</td><td>4</td><td>Count at the higher coverage endpoint</td></tr>
+        <tr><th scope="row">63 sq ft per bag</th><td>270 / 63 = 4.29, round up</td><td>5</td><td>Count at the lower coverage endpoint</td></tr>
+      </tbody></table>
+      <p>Four bags cover 252 to 280 sq ft across those published endpoints. The lower endpoint falls 18 sq ft short of this example takeoff, while the upper endpoint is 10 sq ft above it. The calculation therefore spans 4 to 5 bags before any separately justified reserve. It does not say that 4 bags is likely, that 5 is always necessary, or that either endpoint predicts a jobsite result.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Test your area and the exact coverage row</h2>
+      <p>Enter the measured area requiring mortar and the lower and upper coverage figures for one bag from the selected product's current data sheet. Keep the bag size and product identity consistent with that coverage row. The calculator compares endpoints only; it does not choose a trowel or add a reserve.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Coverage-range inputs</h3>
+          <form class="calculator" data-mortar-range-form>
+            <div class="field"><label for="mortar-area">Net tiled area (sq ft)</label><input id="mortar-area" name="areaSqFt" type="number" min="0.01" max="10000000" step="any" value="270" required></div>
+            <div class="field"><label for="mortar-low-coverage">Lower coverage per bag (sq ft)</label><input id="mortar-low-coverage" name="coverageLowSqFtPerBag" type="number" min="0.01" max="100000" step="any" value="63" required></div>
+            <div class="field"><label for="mortar-high-coverage">Upper coverage per bag (sq ft)</label><input id="mortar-high-coverage" name="coverageHighSqFtPerBag" type="number" min="0.01" max="100000" step="any" value="70" required></div>
+            <div class="button-row"><button type="submit">Compare bag-count endpoints</button></div>
+          </form>
+          <p class="note">The default coverage values are for CUSTOM ProLite, 30 lb bag, and the cited 1/4 x 3/8 x 1/4 in square-notch row. For another product or trowel row, enter that product's own figures. The estimates are not probabilities.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Endpoint estimate</p><h3>Whole-bag count range</h3><p data-mortar-range-status></p><div data-mortar-range-result></div></aside>
+      </div>
+      <p><a href="/assets/mortar-bag-range-example.csv" download>Download the worked coverage-range calculation (CSV)</a>. It records the exact example inputs and endpoint outputs.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>The trowel row is not a shopping preference</h2>
+      <p>The same 270 sq ft area produces different counts in other rows of this ProLite chart. The comparison below illustrates why the specific coverage row matters; it is not a recommendation to change trowel size to reduce the number of bags.</p>
+      <table class="info-table"><caption>Endpoint counts using selected rows in the ProLite TDS</caption><thead><tr><th scope="col">Trowel row in TDS</th><th scope="col">Coverage per 30 lb bag</th><th scope="col">Bags at upper endpoint</th><th scope="col">Bags at lower endpoint</th></tr></thead><tbody>
+        <tr><th scope="row">1/4 x 1/4 x 1/4 in square-notch</th><td>90-100 sq ft</td><td>3</td><td>3</td></tr>
+        <tr><th scope="row">1/4 x 3/8 x 1/4 in square-notch</th><td>63-70 sq ft</td><td>4</td><td>5</td></tr>
+        <tr><th scope="row">3/4 x 9/16 x 3/8 in U-notch at 45 degrees</th><td>36-40 sq ft</td><td>7</td><td>8</td></tr>
+        <tr><th scope="row">3/4 x 9/16 x 3/8 in U-notch at 30 degrees</th><td>45-50 sq ft</td><td>6</td><td>6</td></tr>
+      </tbody></table>
+      <p>Do not choose among these rows based on bag count. CUSTOM's guidance says adequate mortar contact and support must be achieved, and larger tiles, patterned backs, and some stone may need additional back-troweling. Its TDS also says the 1/2 x 1/2 in square-notch design is not recommended for this product because it can make bedding tiles and achieving proper coverage more difficult; it is intentionally not offered as a selectable scenario here.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>What this estimate leaves out</h2>
+      <p>The 270 sq ft example is a constructed arithmetic case, not a site measurement or installation report. The calculator does not inspect substrate flatness, tile-back pattern, trowel technique, mortar transfer, or the test results required to confirm coverage. It does not calculate extra use from back-troweling, surface repairs, mixing loss, dropped mortar, or cleanup.</p>
+      <p>Before ordering, have the installer choose the mortar system and application method for the tile and substrate. Confirm the exact product, bag size, and current regional TDS; then use the measured net area and applicable published coverage row. If the endpoint counts differ, document how the order quantity will be decided instead of silently selecting the optimistic endpoint. Any reserve is a separate project decision, not a hidden percentage in this calculator.</p>
+      <p>For this exact CUSTOM product, the manufacturer says mortar contact should be at least 80% in dry areas and 95% in wet areas and exterior installations, with edges supported. These are product instructions, not universal recommendations from HomeCalc. Follow the full current system instructions and verify suitability for the site.</p>
+      <div class="related-links"><a class="button secondary" href="/records/grout-package-threshold/">Estimate grout from its product formula</a><a class="button secondary" href="/records/separate-wall-and-floor-tile-orders/">Separate tile and trim order lines</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Sources and method</h2>
+      <ul>
+        <li><a href="https://www.custombuildingproducts.com/products/prolite-premium-large-format-tile-mortar">CUSTOM ProLite product page</a>, current product summary and coverage chart. Accessed December 14, 2026.</li>
+        <li><a href="https://www.custombuildingproducts.com/product-pdf?id=1383#page=3">CUSTOM ProLite Technical Data Sheet TDS-114</a>, coverage ranges, package description, mortar-coverage conditions, and back-troweling notes. The linked manufacturer PDF lists a published date of July 23, 2026. Accessed December 14, 2026.</li>
+      </ul>
+      <p>The area and quantity scenario are constructed. Only the named product's stated package and coverage figures are manufacturer data. No field measurement, completed installation, purchase price, or project result is claimed.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Constructed calculation from a manufacturer coverage range.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/mortar-bag-range-calculator.mjs"></script>
+</body>
+</html>

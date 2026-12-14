@@ -1,0 +1,2 @@
+Product,Trowel row,Area (sq ft),Bag size (lb),Lower coverage (sq ft/bag),Upper coverage (sq ft/bag),Bags at upper endpoint,Bags at lower endpoint,Crosses whole-bag boundary,Assumption note
+CUSTOM ProLite,1/4 x 3/8 x 1/4 in square-notch,270,30,63,70,4,5,yes,"Constructed area; no reserve; endpoints are not probabilities"

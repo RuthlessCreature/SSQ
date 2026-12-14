@@ -12,6 +12,7 @@ import { comparePhaseOrders } from "../public/assets/phased-floor-order-math.mjs
 import { compareCartonQuotes } from "../public/assets/carton-quote-check.mjs";
 import { calculatePlankOrientation, comparePlankDirections } from "../public/assets/plank-direction-math.mjs";
 import { compareTileEdgeLayouts } from "../public/assets/tile-edge-layout-math.mjs";
+import { estimateMortarBagRange } from "../public/assets/mortar-bag-range-math.mjs";
 
 test("phased flooring order carries usable cartons forward and compares expected purchase costs", async () => {
   const input = {
@@ -241,6 +242,36 @@ test("grout threshold example reproduces the manufacturer formula and package bo
   assert.match(csv, /Packages to buy,2/);
   assert.match(records, /href="\/records\/grout-package-threshold\/"/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/grout-package-threshold\/<\//);
+});
+
+test("mortar coverage endpoints expose a real whole-bag boundary without implying certainty", async () => {
+  const result = estimateMortarBagRange({ areaSqFt: 270, coverageLowSqFtPerBag: 63, coverageHighSqFtPerBag: 70 });
+  assert.deepEqual(result, { bagsAtHighCoverage: 4, bagsAtLowCoverage: 5, crossesWholeBagBoundary: true });
+  assert.deepEqual(estimateMortarBagRange({ areaSqFt: 252, coverageLowSqFtPerBag: 63, coverageHighSqFtPerBag: 70 }), {
+    bagsAtHighCoverage: 4, bagsAtLowCoverage: 4, crossesWholeBagBoundary: false
+  });
+  assert.throws(() => estimateMortarBagRange({ areaSqFt: 0, coverageLowSqFtPerBag: 63, coverageHighSqFtPerBag: 70 }), RangeError);
+  assert.throws(() => estimateMortarBagRange({ areaSqFt: 270, coverageLowSqFtPerBag: 70, coverageHighSqFtPerBag: 63 }), RangeError);
+
+  const [article, calculator, csv, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/thinset-mortar-bag-range/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/mortar-bag-range-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/mortar-bag-range-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /270 sq ft/);
+  assert.match(article, /270 \/ 70 = 3\.86, round up/);
+  assert.match(article, /270 \/ 63 = 4\.29, round up/);
+  assert.match(article, /does not choose a trowel/);
+  assert.match(article, /prolite-premium-large-format-tile-mortar/);
+  assert.match(article, /product-pdf\?id=1383/);
+  assert.match(article, /data-mortar-range-form/);
+  assert.match(calculator, /estimateMortarBagRange/);
+  assert.match(article, /aria-live="polite"/);
+  assert.match(csv, /,270,30,63,70,4,5,yes,/);
+  assert.match(records, /href="\/records\/thinset-mortar-bag-range\/"/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/thinset-mortar-bag-range\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
 });
 
 test("bathroom record preserves a fractional deduction and compares two quotes", () => {
