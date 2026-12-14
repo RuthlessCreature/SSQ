@@ -69,6 +69,7 @@ test("drywall tape record rounds a measured seam register and keeps only live pr
   assert.equal(estimate.totalLengthFt, 152);
   assert.equal(estimate.rolls, 1);
   assert.equal(estimate.nominalRemainderFt, 98);
+  assert.equal(estimateDrywallTape({ seams, rollLengthFt: 151.99 }).rolls, 2);
   assert.equal(estimateDrywallTape({ seams: [...seams, { label: "Threshold", type: "flat", lengthFt: 98.01 }], rollLengthFt: 250 }).rolls, 2);
 
   const [page, index, sitemap] = await Promise.all([
