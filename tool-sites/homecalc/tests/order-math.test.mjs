@@ -16,6 +16,7 @@ import { estimateMortarBagRange } from "../public/assets/mortar-bag-range-math.m
 import { calculateLaminateClearance, clearanceCsv } from "../public/assets/laminate-clearance-math.mjs";
 import { estimateJointCompound, jointCompoundCsv } from "../public/assets/joint-compound-math.mjs";
 import { caulkCoverageCsv, estimateCaulkPackages } from "../public/assets/caulk-coverage-math.mjs";
+import { drywallFastenerCsv, estimateDrywallFasteners } from "../public/assets/drywall-fastener-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -27,6 +28,34 @@ function csvColumnCount(line) {
   }
   return columns;
 }
+
+test("drywall fastener estimate counts positions on measured rows and respects spacing boundaries", async () => {
+  const wall = estimateDrywallFasteners({ panelLengthIn: 96, fasteningRows: 4, maxSpacingIn: 16, edgeOffsetIn: 0.375 });
+  const ceiling = estimateDrywallFasteners({ panelLengthIn: 96, fasteningRows: 4, maxSpacingIn: 12, edgeOffsetIn: 0.375 });
+  assert.deepEqual([wall.usableSpanIn, wall.fastenersPerRow, wall.totalFasteners], [95.25, 7, 28]);
+  assert.deepEqual([ceiling.fastenersPerRow, ceiling.totalFasteners], [9, 36]);
+  assert.equal(estimateDrywallFasteners({ panelLengthIn: 96.75, fasteningRows: 4, maxSpacingIn: 16, edgeOffsetIn: 0.375 }).fastenersPerRow, 7);
+  assert.equal(estimateDrywallFasteners({ panelLengthIn: 96.7501, fasteningRows: 4, maxSpacingIn: 16, edgeOffsetIn: 0.375 }).fastenersPerRow, 8);
+  assert.throws(() => estimateDrywallFasteners({ panelLengthIn: 96, fasteningRows: 0, maxSpacingIn: 16 }), /1 to 100/);
+  assert.throws(() => estimateDrywallFasteners({ panelLengthIn: 96, fasteningRows: 1.5, maxSpacingIn: 16 }), /1 to 100/);
+  assert.throws(() => estimateDrywallFasteners({ panelLengthIn: 96, fasteningRows: 4, maxSpacingIn: 0 }), /maximum fastener spacing/);
+  assert.throws(() => estimateDrywallFasteners({ panelLengthIn: 96, fasteningRows: 4, maxSpacingIn: 16, edgeOffsetIn: 48 }), /positive fastening span/);
+
+  const [article, examples, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/drywall-fastener-count/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/drywall-fastener-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /non-fire-rated applications/);
+  assert.match(article, /relevant fire test/);
+  assert.match(article, /data-drywall-fastener-form/);
+  assert.match(examples, /constructed-ceiling-example,96,4,12,0\.375,9,36/);
+  assert.match(records, /Estimate fasteners from framing rows/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/drywall-fastener-count\/<\/loc>/);
+  assert.equal(csvColumnCount(drywallFastenerCsv(wall, "wall, example").trim().split(/\r?\n/).at(-1)), 3);
+  assert.match(drywallFastenerCsv(wall, "wall, example"), /"wall, example"/);
+});
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {
   assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "standard" }).clearanceMm, 8);
