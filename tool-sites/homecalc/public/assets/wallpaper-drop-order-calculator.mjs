@@ -123,10 +123,20 @@ function render(event) {
 
 if (form && runs && status && result && csv) {
   [["North", 120], ["East", 144], ["South", 120], ["West", 144]].forEach(([label, width]) => addWall(label, width));
+  let rememberedPatternRepeat = form.elements.patternRepeatIn.value;
+  form.elements.patternRepeatIn.addEventListener("input", () => {
+    if (!form.elements.patternRepeatIn.disabled) rememberedPatternRepeat = form.elements.patternRepeatIn.value;
+  });
   form.elements.matchType.addEventListener("change", () => {
     const repeat = form.elements.patternRepeatIn;
-    if (form.elements.matchType.value === "free") repeat.value = "0";
-    repeat.disabled = form.elements.matchType.value === "free";
+    if (form.elements.matchType.value === "free") {
+      rememberedPatternRepeat = repeat.value;
+      repeat.value = "0";
+      repeat.disabled = true;
+    } else {
+      repeat.value = rememberedPatternRepeat;
+      repeat.disabled = false;
+    }
     render();
   });
   form.addEventListener("input", render);

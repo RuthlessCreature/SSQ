@@ -405,6 +405,7 @@ test("wallpaper roll takeoff counts each wall and applies repeat before package 
   assert.match(article, /estimate-wallpaper-rolls-by-drops\//);
   assert.match(article, /estimate-ab-wallpaper-paired-rolls/);
   assert.match(calculator, /calculateWallpaperRollOrder/);
+  assert.match(calculator, /rememberedPatternRepeat/);
   assert.match(diagram, /Count full drops only/);
   assert.match(records, /Estimate wallpaper rolls from matched drops/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/estimate-wallpaper-rolls-by-drops\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
