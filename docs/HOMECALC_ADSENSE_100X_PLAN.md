@@ -149,3 +149,10 @@
 - 新增 `/records/estimate-drywall-tape-rolls/`：针对已批准板材布局后按实际平缝、butt joint、内角的逐条线性长度清单核算一类兼容胶带需要多少整卷。与 drywall 面积/板数、腻子按面积估桶、到货盘点分属不同环节；不能从地面面积推断接缝长度。
 - 来源：USG/CGC Sheetrock 安装指南的布局图标注替代板材排布对应12与16 linear ft接缝，并分别说明平缝/内角埋带；USG paper joint tape 产品页描述其用于平缝和内角。2014年加拿大指南仅支撑“布局影响缝长”的解释，不被当成现行美国规格。包装长度与接缝尺寸都由用户输入。
 - 构造清单为平缝60+48ft、butt joint28ft、内角8+8ft，总152ft；按构造标签250ft/roll示例为1卷、名义余量98ft。无默认损耗率、接头搭接、选材或施工批准。全套Node回归52/52、两个模块语法检查和`git diff --check`通过；独立复核ACCEPT。Cloudflare Preview `8068b781-9d60-45c7-9923-54bfc4d2b672` 对应提交`78eb33c`且部署success。页面、两个模块、CSS、索引、sitemap均HTTP 200；Edge真实Preview 375×844及1280×900无溢出，250.00ft恰好1卷、250.01ft为2卷，CSV 7行，非法输入清理旧结果。测试环境Cloudflare Insights RUM请求失败，主功能无页面错误。Production route仍404；目标读者任务未完成，候选不计入0/2,000生产合格数。当前sitemap55条URL、43个案例详情（不含`/records/`索引）。
+
+### 2026-12-15 sealant joint-volume candidate
+
+- 新增 `/records/estimate-sealant-volume-by-joint-size/`，按用户已核准的接缝宽度、密封深度和长度计算矩形近似体积，再按输入包装净容量取整；这与 DAP 固定 bead 规格的线性覆盖率计算输入不同，但独立索引价值仍需独立编辑确认。
+- 构造例：20×10 mm×10 m=2,000 mL；26×13 mm×10 m=3,380 mL；合计5,380 mL，假设包装800 mL得7包、名义余220 mL。800 mL是虚构算术输入，不表示实际销售包装；无测量、报价或实测耗用。
+- 依据 Sika U.S. [Sikasil-728 NS Product Data Sheet](https://usa.sika.com/dam/dms/us01/x/sikasil_-728_ns.pdf)，仅用于示范特定产品有自己的 joint design、包规和尺寸相关coverage；不外推为普适设计。工具不决定接缝、背衬、产品兼容性或施工。
+- 独立复核前两轮 REJECT 的缺陷均已修正，第三轮 ACCEPT：整包边界采用定点BigInt；结果/CSV保留4位体积小数，最小支持输入`0.1×0.1 mm × 0.01 m`输出`0.0001 mL`；示例和来源限制已澄清，CSV前导公式防护与30行提示已加固。全站Node测试53/53、模块语法检查与`git diff --check`通过；本地Edge 375×844及1280×900无溢出并验证示例和小数边界。Cloudflare Preview与公网检查仍待完成，不计生产合格数。

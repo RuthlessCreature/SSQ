@@ -160,3 +160,9 @@
 - 新增 `/records/estimate-drywall-tape-rolls/`。用户输入实际板缝清单（flat/tapered、butt、inside corner）、每段长度和一个兼容胶带SKU的卷长；程序用0.01 ft整数单位合计并向上取整。交互表单可增删、按joint class汇总、CSV含明细与汇总，CSV标签加公式注入转义。示例152ft / 250ft-per-roll = 1 roll，名义余量98ft；不含损耗、接头搭接、施工选材或安装批准。
 - 来源为USG/CGC官方安装及 finishing guide中的板材布局/接缝线性长度图示（12和16 lf）、平缝与内角贴带步骤，以及USG paper joint tape产品页。2014年加拿大指南仅用于说明布局变更缝长的原理，明确不外推为现行美国产品规格。无现场测量或工具使用用户数据。
 - 独立复核ACCEPT；认为与 drywall-sheet-record、joint-compound estimate、delivery reconciliation任务不重复。全套Node 52/52，module syntax及`git diff --check`通过。Cloudflare Pages Preview `8068b781-9d60-45c7-9923-54bfc4d2b672` success；正文、计算模块、CSS、索引、sitemap均HTTP 200。Edge在真实Preview的375×844和1280×900无横向溢出；预置输出152ft/1卷/98ft；250.00ft为1卷、250.01ft为2卷；CSV 7行；无效输入清理旧结果/下载链接。production route仍404，无真实读者任务，不计2,000达标数。当前branch sitemap 55 URLs、43个record详情（不含索引），生产质量通过仍0/2,000。
+
+### 2026-12-15 sealant joint-volume candidate
+
+- 新增 `/records/estimate-sealant-volume-by-joint-size/`，对已确认的矩形近似横截面按不同宽度、密封深度与长度分行计算，合计后按输入包装净容量向上取整。与 `/records/caulk-cartridge-coverage/` 的固定产品 bead-diameter 线性覆盖表采用不同输入；独立索引价值尚待编辑确认。
+- 构造数据：20×10 mm×10 m=2,000 mL；26×13 mm×10 m=3,380 mL；总5,380 mL，按假设800 mL/包得7包、名义余220 mL。800 mL仅为假设值，不对应真实产品；无现场尺寸、报价或实际耗量。Sika U.S. [Sikasil-728 NS Product Data Sheet](https://usa.sika.com/dam/dms/us01/x/sikasil_-728_ns.pdf)仅作产品特异设计/覆盖依据。
+- 独立复核前两轮 REJECT 的问题已修复，第三轮 ACCEPT。定点BigInt避免小数边界误进位；界面和CSV以4位小数保留最低支持体积0.0001 mL；修正原包容量换算说法、例子限定、公式前缀清洗和30行按钮状态。全站 Node 测试53/53、模块语法检查、`git diff --check`通过。Edge本地375×844及1280×900无横向溢出，交互复算5,380 mL/7包/余220 mL、整包边界及最小输入均通过。Cloudflare Preview和公网核验待做；未生产部署，不计入生产合格数 `0/2,000`。

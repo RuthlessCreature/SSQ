@@ -354,6 +354,14 @@ a {
   gap: 12px;
 }
 
+[data-sealant-lines] > .order-fields {
+  margin-bottom: 12px;
+}
+
+[data-sealant-lines] input {
+  min-width: 0;
+}
+
 [data-batt-lines] > fieldset {
   min-width: 0;
   margin: 0;

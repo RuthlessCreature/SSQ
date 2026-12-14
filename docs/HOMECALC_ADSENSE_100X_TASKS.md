@@ -124,3 +124,10 @@
 - 来源查验日期2026-12-15：Schluter官方 Shower Checklist 列出墙/盘接缝线性英尺项目与上述卷长；Shower System Installation Handbook 说明接缝、预制角件和穿透件的处理。页面明确：2-inch overlap 是横跨接缝的带宽覆盖，不是对每条带长统一加2in；真实裁切端部延伸以核准排布/厂家说明为准；角件、排水口、穿透件、活动/结构缝不计在此卷材长度估算内。
 - 独立复核结论 ACCEPT：复核者使用独立暴力装箱对照8,190组输入，未发现卷数差异；检查了来源、安装边界、CSV汇总和隐藏态。作者评分暂定91/100（实用17.5、原创22、复算24.5、来源边界18.5、体验8.5）；这是本站试行评分，不是Google分数线。尚无专业施工者复算或真实目标读者任务记录。
 - 全套 Node 回归50/50、两个计算脚本语法检查和 `git diff --check`通过。提交 `3e5057906a6b97769186c1cc742b087d0b703215` 已推送；Cloudflare Pages Preview `e837eb6e-22cf-4e64-8f7b-2aac4b823deb` 部署 success，URL `https://e837eb6e.homecalc-xyz.pages.dev`。正文、两个JS模块、CSS、示例CSV、SVG、`/records/`及sitemap均公网HTTP 200；预览sitemap含41个案例详情。Edge在375×844和1280×900真实预览中核对默认装箱、报价并列最低、CSV整单报价各只出现一次；超长输入清空结果、移除CSV href并隐藏链接；无脚本错误、失败响应或横向溢出。生产 `https://homecalc.xyz/records/kerdi-band-roll-takeoff/` 返回404，故当前仍是Preview候选，不计入2,000。
+
+## 2026-12-15 新增候选记录：Sealant Joint-Volume Takeoff
+
+- 新增 `/records/estimate-sealant-volume-by-joint-size/`，对用户已核准的接缝横截面和长度分别计算矩形近似体积，再按用户输入的包装净容量向上取整。它不设计接缝、不选择密封胶，也不认可施工。
+- 独立复核曾 REJECT：修复多段十进制值在整包边界的浮点多算，改用定点 BigInt；去除不准确的29 fl oz换算说法，换成纯假设800 mL包装值；例子改为不暗示产品批准尺寸；加固CSV前导空白公式转义，并对30行上限给出禁用态提示。
+- 构造样例：20×10 mm×10 m=2,000 mL；26×13 mm×10 m=3,380 mL；总5,380 mL。按假设800 mL/包为7包、名义剩余220 mL。
+- 当前状态：第三轮独立复核 ACCEPT；全站 Node 回归53/53、两个模块语法检查、`git diff --check`通过。Edge本地375×844及1280×900无溢出；样例为5,380 mL/7包/余220 mL，整包边界及最小0.0001 mL输入正确。等待 GitHub 推送后的Cloudflare Preview与公网核验。生产达标计数不变。

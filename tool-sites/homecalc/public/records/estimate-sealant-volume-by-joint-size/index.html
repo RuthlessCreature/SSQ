@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Sealant Packages from Joint Dimensions | HomeCalc Tools</title>
+  <meta name="description" content="Convert measured joint widths, approved sealant depths, and run lengths into an approximate sealant volume and whole-package count.">
+  <link rel="canonical" href="https://homecalc.xyz/records/estimate-sealant-volume-by-joint-size/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-records">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Sealant volume takeoff | Updated December 15, 2026</p>
+      <h1>Estimate sealant packages from measured joint dimensions</h1>
+      <p class="lead">When a project has several approved joint sizes, one linear-foot coverage number can hide the difference in material volume. This worksheet totals rectangular cross-section estimates by measured run, then rounds to the package size you enter.</p>
+      <div class="record-meta"><span>Decision: approximate package count</span><span>Inputs: width, designed sealant depth, and length</span><span>Evidence: constructed arithmetic example</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Confirm the joint design before estimating material</h2>
+      <p>Enter dimensions only after the selected sealant's current technical data and the project documents establish the permitted joint width and sealant depth. This calculator does not decide whether a joint is suitable, design movement capacity, choose a sealant, specify backing, or approve an installation.</p>
+      <p>Sika's U.S. Sikasil-728 NS product page illustrates why dimensions matter: it publishes a product-specific joint-depth rule, backer guidance, package sizes, and coverage tables at different width/depth combinations. Those details apply to that product and its stated uses, not to every sealant. The page describes the coverage values as product data, while actual site filling and tooling can vary. Check the current technical sheet for the exact product and location before ordering.</p>
+      <p>Primary reference: <a href="https://usa.sika.com/dam/dms/us01/x/sikasil_-728_ns.pdf">Sikasil-728 NS Product Data Sheet</a>, October 2026, joint-design, packaging, and coverage sections. Checked December 15, 2026.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Calculate by joint run</h2>
+      <p>Use one row for each run with a consistent measured cross-section. The depth is the sealant-fill depth from the approved design, not automatically the full cavity depth. Set package net volume from the exact container label.</p>
+      <form class="order-form" data-sealant-volume-form>
+        <div class="order-fields"><div class="field"><label for="package-volume">Net sealant volume per package (mL)</label><input id="package-volume" name="packageVolumeMl" type="number" min="0.1" max="1000000" step="0.0001" value="800" required></div></div>
+        <div data-sealant-lines></div>
+        <div class="button-row"><button type="button" class="secondary" data-add-sealant-line>Add joint run</button><button type="submit">Calculate package count</button><a class="button secondary" data-sealant-csv hidden download="sealant-volume-estimate.csv">Download estimate (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-sealant-status>Enter the approved joint dimensions and package label volume.</p>
+      <div data-sealant-result></div>
+      <p class="note">The model treats each filled cross-section as a rectangle: width × sealant depth × run length. Real profiles, irregular joints, voids, nozzle waste, tooling, and application technique can change consumption. No extra allowance is silently added.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Reproducible example</h2>
+      <p>These are constructed inputs, not jobsite measurements or a recommendation to use any particular sealant: one run is 20 mm wide × 10 mm sealant depth × 10 m long; a second is 26 mm × 13 mm × 10 m. The rectangular model gives:</p>
+      <ul class="checklist"><li>First run: 20 × 10 × 10 = 2,000 mL.</li><li>Second run: 26 × 13 × 10 = 3,380 mL.</li><li>Total: 5,380 mL. At an illustrative entered package volume of 800 mL, ceiling(5,380 ÷ 800) = 7 packages, or 5,600 mL nominal capacity.</li><li>Nominal remainder: 220 mL before application losses.</li></ul>
+      <p>The 800 mL package size is a hypothetical arithmetic input, not a marketed product or a stated net content. Replace it with the exact net volume printed on the product you intend to buy. For the dimensional model, see <a href="/assets/sealant-volume-example.csv" download>the example input and output CSV</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>What the number can and cannot tell you</h2>
+      <ol class="checklist"><li>Separate runs when their measured cross-sections differ; sum the calculated volumes only after checking they use the same sealant product.</li><li>Round total volume up to whole containers. Package count is not an application yield guarantee.</li><li>Do not use this volume model to size a movement joint, decide backer-rod placement, infer substrate compatibility, or replace the manufacturer's coverage chart.</li><li>Re-measure joints that are tapered, irregular, interrupted, or not fully filled to the assumed rectangular section. Treat the model as an order estimate only.</li></ol>
+      <p>The existing <a href="/records/caulk-cartridge-coverage/">DAP bead-coverage comparison</a> applies one manufacturer's stated linear yield for a specific bead diameter. This record addresses a different calculation: aggregating several user-supplied joint cross-sections by volume. Neither tool selects or approves the sealant.</p>
+      <p>This is a constructed example and calculation aid, not a field yield test, engineering design, installation instruction, or price comparison. See the <a href="/methodology/">methodology</a> for how HomeCalc labels examples and limits.</p>
+    </section>
+    <script type="module" src="/assets/sealant-volume-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

@@ -31,6 +31,7 @@ import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/levele
 import { auditSidingCarton, sidingCartonCsv } from "../public/assets/siding-carton-math.mjs";
 import { calculateRoofPlaneArea, roofPlaneCsv } from "../public/assets/roof-plane-area-math.mjs";
 import { battPackCsv, calculateBattPacks } from "../public/assets/batt-pack-math.mjs";
+import { estimateSealantVolume, sealantVolumeCsv } from "../public/assets/sealant-volume-math.mjs";
 import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets/siding-accessory-math.mjs";
 import { calculateCurtainRepeatYardage, curtainRepeatCsv } from "../public/assets/curtain-repeat-math.mjs";
 import { calculateWaterproofBandOrder, waterproofBandOrderCsv, WATERPROOF_BAND_ROLLS } from "../public/assets/waterproof-band-math.mjs";
@@ -1648,4 +1649,41 @@ test("batt package counts round independently by product line and retain line-sp
   assert.match(styles, /\[data-batt-lines\]\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.match(index, /count-batt-packs-by-product-line/);
   assert.match(sitemap, /count-batt-packs-by-product-line\/<\/loc><lastmod>2026-12-15/);
+});
+
+test("sealant volume adds runs by approved cross-section and rounds only after summing", async () => {
+  const result = estimateSealantVolume({
+    joints: [
+      { label: "First run", widthMm: 20, depthMm: 10, lengthM: 10 },
+      { label: "Second run", widthMm: 26, depthMm: 13, lengthM: 10 }
+    ],
+    packageVolumeMl: 800
+  });
+  assert.deepEqual(result.lines.map(line => line.volumeMl), [2000, 3380]);
+  assert.equal(result.totalVolumeMl, 5380);
+  assert.equal(result.packages, 7);
+  assert.equal(result.nominalSurplusMl, 220);
+  assert.equal(estimateSealantVolume({ joints: [{ label: "One", widthMm: 10, depthMm: 5, lengthM: 1 }], packageVolumeMl: 50 }).packages, 1);
+  assert.equal(estimateSealantVolume({ joints: [{ label: "One", widthMm: 10, depthMm: 5, lengthM: 1.01 }], packageVolumeMl: 50 }).packages, 2);
+  assert.equal(estimateSealantVolume({ joints: [{ label: "A", widthMm: 0.1, depthMm: 1, lengthM: 1 }, { label: "B", widthMm: 0.2, depthMm: 1, lengthM: 1 }], packageVolumeMl: 0.3 }).packages, 1);
+  const tiny = estimateSealantVolume({ joints: [{ label: "Tiny", widthMm: 0.1, depthMm: 0.1, lengthM: 0.01 }], packageVolumeMl: 0.1 });
+  assert.equal(tiny.totalVolumeMl, 0.0001);
+  assert.match(sealantVolumeCsv(tiny), /"0\.0001"/);
+  assert.throws(() => estimateSealantVolume({ joints: [{ label: "A", widthMm: 10, depthMm: 5, lengthM: 1 }, { label: "a", widthMm: 5, depthMm: 5, lengthM: 1 }], packageVolumeMl: 100 }), /unique/);
+  assert.throws(() => estimateSealantVolume({ joints: [{ label: "A", widthMm: 10, depthMm: 0, lengthM: 1 }], packageVolumeMl: 100 }), /greater than zero/);
+  assert.match(sealantVolumeCsv(result), /"TOTAL","","","","5380\.0000"/);
+  assert.match(sealantVolumeCsv(estimateSealantVolume({ joints: [{ label: "=SUM(A1)", widthMm: 10, depthMm: 5, lengthM: 1 }], packageVolumeMl: 1000 })), /"'=SUM\(A1\)"/);
+  assert.match(sealantVolumeCsv(estimateSealantVolume({ joints: [{ label: " \t=SUM(A1)", widthMm: 10, depthMm: 5, lengthM: 1 }], packageVolumeMl: 1000 })), /"'=SUM\(A1\)"/);
+  const [article, example, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/estimate-sealant-volume-by-joint-size/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/sealant-volume-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(sealantVolumeCsv(result).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(article, /does not decide.*design movement capacity/);
+  assert.match(article, /rectangular cross-section/);
+  assert.match(article, /different/i);
+  assert.match(index, /estimate-sealant-volume-by-joint-size/);
+  assert.match(sitemap, /estimate-sealant-volume-by-joint-size\/<\/loc><lastmod>2026-12-15/);
 });
