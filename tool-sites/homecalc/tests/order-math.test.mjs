@@ -41,6 +41,7 @@ import { calculateDripEdgeSticks, dripEdgeCsv } from "../public/assets/drip-edge
 import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets/siding-accessory-math.mjs";
 import { calculateCurtainRepeatYardage, curtainRepeatCsv } from "../public/assets/curtain-repeat-math.mjs";
 import { calculateWaterproofBandOrder, waterproofBandOrderCsv, WATERPROOF_BAND_ROLLS } from "../public/assets/waterproof-band-math.mjs";
+import { estimateSolidStairConcrete, solidStairConcreteCsv } from "../public/assets/solid-stair-concrete-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -1533,6 +1534,11 @@ test("post-hole bag estimate subtracts post displacement before whole-bag roundi
   assert.equal(exactTwoBagYield.bags, 2);
   const barelyOverTwoBagYield = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 24, postShape: "none", postSizeIn: 0, bagYieldFt3: (Math.PI * 0.5 ** 2 * 2) / (2 + 5e-13) });
   assert.equal(barelyOverTwoBagYield.bags, 3);
+  const tinyPositivePostHole = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 0.01, fillDepthIn: 0.01, postShape: "none", postSizeIn: 0, bagYieldFt3: 1e308 });
+  assert.equal(tinyPositivePostHole.bags, 1);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 1e-200, fillDepthIn: 1e-200, postShape: "none", postSizeIn: 0, bagYieldFt3: 0.6 }), /Hole diameter must be at least 0.01/);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "square", postSizeIn: 1e-200, bagYieldFt3: 0.6 }), /Post size must be at least 0.001/);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "none", postSizeIn: 0, bagYieldFt3: 1e-200 }), /Bag yield must be at least 0.001/);
 
   const roundPost = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "round", postSizeIn: 4, bagYieldFt3: 0.6 });
   const noPost = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "none", postSizeIn: 0, bagYieldFt3: 0.6 });
@@ -1562,6 +1568,7 @@ test("post-hole estimator rejects impossible geometry and CSV reproduces the exa
   assert.match(article, /different product from the Fast-Setting Concrete/);
   assert.match(calculator, /estimatePostHoleConcrete/);
   assert.match(calculator, /if \(values\.postShape === "none"\) values\.postSizeIn = "0"/);
+  assert.match(calculator, /form\.checkValidity\(\)/);
   assert.match(calculator, /URL\.revokeObjectURL\(csvObjectUrl\)/);
   assert.match(example, /"net_concrete_total","10\.114306","cu ft"/);
   assert.match(example, /"whole_bags","17","bags"/);
@@ -1573,6 +1580,51 @@ test("post-hole estimator rejects impossible geometry and CSV reproduces the exa
   assert.equal(csv.replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
   assert.match(index, /estimate-post-hole-concrete-bags/);
   assert.match(sitemap, /estimate-post-hole-concrete-bags\/<\/loc>/);
+});
+
+test("solid stair concrete volume sums each stepped layer and rounds package quantity", async () => {
+  const result = estimateSolidStairConcrete({ stepCount: 5, riseIn: 7.25, treadRunIn: 10, widthIn: 48, bagYieldFt3: 0.45 });
+  assert.equal(result.accumulatedStepHeights, 15);
+  assert.equal(result.volumeIn3, 52200);
+  assert.equal(result.crossSectionAreaIn2, 1087.5);
+  assert.equal(result.volumeFt3.toFixed(6), "30.208333");
+  assert.equal(result.bags, 68);
+  assert.equal(result.nominalSurplusFt3.toFixed(6), "0.391667");
+
+  const exactBagBoundary = estimateSolidStairConcrete({ stepCount: 5, riseIn: 7.25, treadRunIn: 10, widthIn: 48, bagYieldFt3: result.volumeFt3 / 3 });
+  const overBagBoundary = estimateSolidStairConcrete({ stepCount: 5, riseIn: 7.25, treadRunIn: 10, widthIn: 48, bagYieldFt3: result.volumeFt3 / (3 + 5e-13) });
+  assert.equal(exactBagBoundary.bags, 3);
+  assert.equal(overBagBoundary.bags, 4);
+  const tinyPositiveStepRun = estimateSolidStairConcrete({ stepCount: 1, riseIn: 0.001, treadRunIn: 0.001, widthIn: 0.001, bagYieldFt3: 1e9 });
+  assert.equal(tinyPositiveStepRun.bags, 1);
+});
+
+test("solid stair calculator rejects unsafe dimensions and publishes a self-contained example", async () => {
+  const result = estimateSolidStairConcrete({ stepCount: 5, riseIn: 7.25, treadRunIn: 10, widthIn: 48, bagYieldFt3: 0.45 });
+  const [article, calculator, example, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/estimate-solid-stair-concrete/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/solid-stair-concrete-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/solid-stair-concrete-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.throws(() => estimateSolidStairConcrete({ stepCount: 1.5, riseIn: 7.25, treadRunIn: 10, widthIn: 48, bagYieldFt3: 0.45 }), /safe whole number/);
+  assert.throws(() => estimateSolidStairConcrete({ stepCount: 5, riseIn: 0, treadRunIn: 10, widthIn: 48, bagYieldFt3: 0.45 }), /Rise/);
+  assert.throws(() => estimateSolidStairConcrete({ stepCount: 1, riseIn: 1e-200, treadRunIn: 1e-200, widthIn: 1e-200, bagYieldFt3: 0.45 }), /Rise must be at least 0.001/);
+  assert.match(article, /not a stair design/);
+  assert.match(article, /60 lb QUIKRETE Concrete Mix No\. 1101-60 bag/);
+  assert.match(article, /does not represent a thin stair slab/);
+  assert.match(calculator, /estimateSolidStairConcrete/);
+  assert.match(calculator, /form\.checkValidity\(\)/);
+  assert.match(example, /"cross_section_formula"/);
+  assert.match(example, /"volume_formula"/);
+  assert.match(example, /"cross_section_area","1087\.500","sq in"/);
+  assert.match(example, /"total_volume_cu_in","52200\.000","cu in"/);
+  assert.match(example, /"total_concrete_volume","30\.208333","cu ft"/);
+  assert.match(example, /"whole_bags","68","bags"/);
+  assert.equal(solidStairConcreteCsv(result).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(index, /estimate-solid-stair-concrete/);
+  assert.match(sitemap, /estimate-solid-stair-concrete\/<\/loc>/);
 });
 
 test("self-leveler zones add separate area-depth volumes before rounding bags", async () => {

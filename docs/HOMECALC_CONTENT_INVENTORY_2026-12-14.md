@@ -181,3 +181,9 @@
 - 构造样例：6个12in直径、30in混凝土填充深的圆孔，减去居中4in方柱；净体积10.114306 cu ft，按QUIKRETE Concrete Mix 80lb袋近似yield 0.60 cu ft得17袋，名义yield余0.085694 cu ft。不是现场尺寸或现场余量。官方资料还确认QUIKRETE Fast-Setting计算器的固定post/hole组合对应不同产品；本页不把它当同产品报价基准。
 - 独立复核第一轮REVISE 82.5/100：指出CSV缺公式及单孔6位舍入结果乘数与总计存在0.000002 cu ft差。已增加CSV scope和gross/post/net/whole-bag规则、统一公式字段变量名，明确总数使用未舍入的单孔结果；修复无post模式的FormData缺省、撤销旧Blob URL，以及窄浮点边界误进位。第二轮独立复核ACCEPT 89/100（实用18.5/20、原创21/25、复算22/25、来源19/20、体验8.5/10）。
 - 全套Node测试60/60、两个模块语法和`git diff --check`通过。Edge本地375×844/1280×900验证默认17袋、无post排量20袋、正好两袋与略超边界进位为3袋；动态CSV有全套公式/参数/结果，无页面脚本错误及横向溢出。提交`b718496db2e2363bad0a84921764a7b7d2b3744d`对应Cloudflare Pages Preview `38123beb-7fed-466a-91eb-0fa9d6cdd0b6`成功；正文、模块、CSV、索引和sitemap HTTP 200，sitemap 62 URLs；Edge真实Preview 375×844/1280×900默认17袋、无post20袋、略超边界3袋、CSV方法字段均正确，无溢出/脚本错误/失败响应。生产canonical路由仍404，未生产验证；没有真实读者任务或Google抓取证据，生产合格数不变`0/2,000`。
+
+### 2026-12-15 solid stair concrete takeoff candidate
+
+- 新增`/records/estimate-solid-stair-concrete/`，任务限定为已核准尺寸的实心等高阶梯截面体积和袋装量，不做楼梯结构/施工设计。五级示例rise 7.25 in、tread 10 in、width 48 in；层数系数和为15，截面积1,087.5 sq in，总体积52,200 cu in = 30.208333 cu ft。按QUIKRETE Concrete Mix No. 1101-60官方TDS的约0.45 cu ft/60 lb bag，向上取整68袋，名义余量0.391667 cu ft。输入是构造算例，不是现场测量/报价。
+- 正文给出完整可复算步骤、原创阶梯截面图、交互计算器和自包含CSV。明确排除平台、空腔、斜板/板式楼梯、基础、钢筋、结构/规范判断；需先由合格设计/项目文件确认几何模型和材料。
+- 独立复核首轮87/100、第二轮REVISE 83/100，抓到小于HTML min的输入仍可实时计算并保留CSV；UI现执行`checkValidity()`并清空旧下载，数学模型也重复校验最小边界。第三轮独立复核ACCEPT 89/100；复核者在Edge对rise、tread、width、yield输入`1e-200`均验证报错且无0袋/无CSV。全套Node 62/62、模块语法和`git diff --check`通过，Edge 375×844及1280×900无横向溢出/脚本错误。当前工作树通过独立复核，尚待提交、Pages Preview和远端复验；生产canonical route尚未验证，不计生产合格数。

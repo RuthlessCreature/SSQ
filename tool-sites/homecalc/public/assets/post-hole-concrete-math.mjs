@@ -10,16 +10,22 @@ const nonnegative = (value, name) => {
   return number;
 };
 
+const minimumPositive = (value, name, lowerBound) => {
+  const number = positive(value, name);
+  if (number < lowerBound) throw new RangeError(`${name} must be at least ${lowerBound}`);
+  return number;
+};
+
 export function estimatePostHoleConcrete({ holeCount, holeDiameterIn, fillDepthIn, postShape, postSizeIn, bagYieldFt3 }) {
   const count = positive(holeCount, "Hole count");
-  const diameter = positive(holeDiameterIn, "Hole diameter");
-  const depth = positive(fillDepthIn, "Concrete fill depth");
+  const diameter = minimumPositive(holeDiameterIn, "Hole diameter", 0.01);
+  const depth = minimumPositive(fillDepthIn, "Concrete fill depth", 0.01);
   const postSize = nonnegative(postSizeIn, "Post size");
-  const yieldPerBag = positive(bagYieldFt3, "Bag yield");
+  const yieldPerBag = minimumPositive(bagYieldFt3, "Bag yield", 0.001);
   if (!Number.isSafeInteger(count)) throw new RangeError("Hole count must be a safe whole number");
   if (!["none", "round", "square"].includes(postShape)) throw new RangeError("Choose none, round or square for post shape");
   if (postShape === "none" && postSize !== 0) throw new RangeError("Post size must be zero when no post is entered");
-  if (postShape !== "none" && postSize <= 0) throw new RangeError("Post size must be greater than zero for a post");
+  if (postShape !== "none" && postSize < 0.001) throw new RangeError("Post size must be at least 0.001 in for a post");
   if (postShape === "round" && postSize >= diameter) throw new RangeError("Round post diameter must be smaller than hole diameter");
   if (postShape === "square" && Math.SQRT2 * postSize >= diameter) throw new RangeError("Square post corners must fit inside the circular hole");
 
@@ -38,7 +44,7 @@ export function estimatePostHoleConcrete({ holeCount, holeDiameterIn, fillDepthI
   const bagRatio = netVolumeFt3 / yieldPerBag;
   const nearestWholeBag = Math.round(bagRatio);
   const floatingTolerance = Number.EPSILON * Math.max(1, Math.abs(bagRatio)) * 8;
-  const bags = Math.abs(bagRatio - nearestWholeBag) <= floatingTolerance
+  const bags = nearestWholeBag >= 1 && Math.abs(bagRatio - nearestWholeBag) <= floatingTolerance
     ? nearestWholeBag
     : Math.ceil(bagRatio);
   if (![holeVolumePerFt3, postVolumePerFt3, netVolumeFt3, bagRatio].every(Number.isFinite) || !Number.isSafeInteger(bags)) {

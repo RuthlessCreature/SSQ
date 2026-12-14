@@ -15,6 +15,11 @@ function clearCsv() {
 }
 
 function render() {
+  if (!form.checkValidity()) {
+    output.textContent = "Enter values within the allowed ranges to calculate.";
+    clearCsv();
+    return;
+  }
   try {
     const values = Object.fromEntries(new FormData(form));
     if (values.postShape === "none") values.postSizeIn = "0";
