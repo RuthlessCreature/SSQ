@@ -8,7 +8,7 @@
 - 产出：仓库/生产 SHA 或部署 ID、URL 分类及证据日期、内容台账起点、未完成任务及权限清单。为每个现有案例标记 `保留 / 重写 / 合并 / 下线` 与理由。
 - 验收：32 条 sitemap、20 篇案例和 38 个旧 `noindex` 作为已看到的历史起点；接手时若不一致，列出差异和原因，不覆盖历史分母。任何看不到的私有状态标 `Unknown`。
 - **本轮 HC-01 实际核验（2026-12-14）：** Cloudflare production deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` 对应 `main` commit `193cac776efe389773aea2db2bcd55de6d871496`；公网 production sitemap 返回 200，共 32 条 URL、20 个 `/records/` 详情。接手时分支 `codex/homecalc-sample-quality-20261214` 的站点内容 commit 为 `63a5929306076d37013bd038ec3573472c4cfa26`；本地 sitemap XML 可解析，共 34 条 URL、22 个案例详情，74 个 `index.html`、39 个 `noindex` 文件。对应 Pages Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态 success，不算生产。`adsense-site-auditor` reference 与既有拒审审计逐项匹配 73/73 个唯一 ID。两份未跟踪历史审计保持未暂存、未修改。AdSense/Search Console 私有后台和真实 Google 抓取仍为 Unknown。
-- **生产已知差异：** 生产地板正文没有 `#flooring-order-record` CTA，生产工作表脚本未包含 22.4 sq ft/carton 的修复预设；故修复当前仅在分支/Preview，原始生产分母保持 20。生产按新门槛验收计数 `0/2,000`。
+- **生产已知差异（2026-12-14 历史快照）：** 当时生产地板正文没有 `#flooring-order-record` CTA，生产工作表脚本未包含 22.4 sq ft/carton 修复预设，按新门槛计数为`0/2,000`。随后已选择性发布一篇独立验收的新内容，当前分子为`1/2,000`；原20篇基线尚未逐篇重验，不能自动计入。
 - 工作表几何边界补了回归：10×10 ft 房间减去 12×5 ft 扣除项，面积函数可算出 40 sq ft / 4 箱；页面同时明确其不检查扣除项能否放入房间、不检查重叠或排版。该测试验证“只按面积算、不得声称几何可行”，不是几何布局验证功能。
 
 ## HC-02 · P0：修复文章与计算器契约
@@ -176,3 +176,4 @@
 - 来源为Trex Protect官方product guidance与U.S. installation sheet，查验日期2026-12-15。该任务与KERDI-BAND装箱区分：KERDI-BAND宽度固定、核心为连续条卷材切料；本页的核心是deck表面分类和宽度SKU错配审计。
 - 新增逐段录入、分宽结果表、CSV、原创width-map SVG、目录及sitemap。Node 63/63、模块语法和`git diff --check`通过；Edge桌面/375px验证动态改分类、库存短缺、无效输入清除CSV；结果表可横向滚动，整页无溢出或脚本错误。
 - 最终版提交`78126ead24779972a36443c929f461352c7f76b9`已推送，独立复核ACCEPT（仅代表内容/来源归属复核）。全站Node 63/63、相关模块语法与`git diff --check`通过。Cloudflare Pages Preview deployment`0a45deaa-073f-4243-b667-ffa899604082`对应相同SHA且success（`https://0a45deaa.homecalc-xyz.pages.dev`）；正文、数学/交互模块、CSV、SVG、记录索引和sitemap均HTTP 200，May 2022官方Trex PDF经HTTP HEAD核验200。Edge 375px检查已有先前同代码验证，最终修订未改计算器交互。生产canonical路由仍404；没有生产抓取、真实读者任务或AdSense回执，不计入`0/2,000`。
+- **生产发布（2026-12-15）**：为避免合并含134个提交的大分支，基于`main`单独组装此一篇已ACCEPT内容，PR [#2](https://github.com/RuthlessCreature/SSQ/pull/2) squash合并为`a4b34e8fbb329e2ffab017c1a1f2f06208e65bfb`。Cloudflare Pages production deployment `7465a544-f56e-428b-bc0b-a558d84a09c7` success。生产canonical正文、math/calculator/CSV/SVG、索引、sitemap和两个内部关联页共9个HTTP GET均200，canonical与sitemap entry存在。Edge 375×844验证默认分宽输出、新增singleJoist行、置零库存显示36 ft短缺、页面无横向溢出/JS错误。此页现按目标口径计1篇；Google真实抓取、目标读者实测和AdSense后台仍Unknown/未完成；没有申请复审。

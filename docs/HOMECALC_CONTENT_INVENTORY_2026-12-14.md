@@ -1,6 +1,6 @@
 # HomeCalc 现有案例内容盘点（2026-12-14）
 
-本盘点保留原始生产基线 20 个 `/records/` 页面，并于 2026-12-14 重新核对生产与接手时的站点内容快照：Cloudflare 生产 deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` 对应 `main` SHA `193cac776efe389773aea2db2bcd55de6d871496`，生产 sitemap 为 32 条 URL、20 个案例详情；接手时站点内容 commit `63a5929306076d37013bd038ec3573472c4cfa26`（分支 `codex/homecalc-sample-quality-20261214`）的 sitemap 为 34 条 URL、22 个案例详情，本地共有 74 个 `index.html` 和 39 个 `noindex` 页面。该站点内容 SHA 的 Pages Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态为 success；Preview 不计入生产数量。表中正文词数是剥除标签后的粗略计数，只用于排序检查，不是质量分或长度门槛。页面在站或在预览不代表质量验收完成。本表没有独立领域审核、权利证明、现场读者测试或 Google 对页面的定因；**生产已按新门槛验收的数量仍为 0/2,000**。
+本盘点保留原始生产基线 20 个 `/records/` 页面；2026-12-14 接手时的生产/站点快照详见历史记录。截至2026-12-15，PR #2新增的一篇deck-tape采购决策已独立复核并生产验证；原始20篇尚未逐篇重验，故按目标标准当前仅`1/2,000`篇合格。其他分支内容虽已存在或预览，不自动计数。表中正文词数是剥除标签后的粗略计数，只用于排序检查，不是质量分或长度门槛。页面在站或在预览不代表质量验收完成。本表仍无足够的真实目标读者任务样本，也没有Google对页面具体拒审原因的定因。
 
 ## 逐页处置
 
@@ -186,7 +186,7 @@
 
 - 新增`/records/audit-deck-joist-tape-widths/`：根据Trex Protect公开分类，将single joist、double-beam、rim/stair/flat-blocking线性段分入1-5/8、3-1/8、11 in宽度，再核对各宽度50 ft卷的总长度容量。与防水带裁切装箱不同，本页处理deck框架表面分类与宽度SKU错配检查，不做结构选型。原稿将3-1/8 in扩大写成泛称beams；来源核对后已限制到官方所述all double beams。由于较早安装单和当前产品页对double joist表述不一致，页面/工具排除该类别并要求人工核对当前书面说明。
 - 构造输入2×12 ft single joists、1×16 ft double beam、1×16 ft rim，需求24/16/16 ft；3/1/1卷库存的长度容量150/50/50 ft，名义余量126/34/34 ft。总长度下限不证明多段裁切可行；宽度间余量不能互换。页面限定Trex产品示例，明确RainEscape不兼容及不代替安装/规范审查。
-- 来源为Trex Protect官方product guidance、May 2022和2020年U.S. installation sheets，查验日期2026-12-15；May 2022 PDF的实际官方文件名已核准并HTTP 200。当前产品页仅用于宽度与卷长；RainEscape不兼容归于May 2022安装单；double-joist旧版差异明确披露，算法排除该类别。独立复核先REVISE 84、83，修正范围、HTML alt、台账、有效来源URL及RainEscape归属后，于提交`78126ead24779972a36443c929f461352c7f76b9`给出ACCEPT。全站Node 63/63、语法/diff-check通过；Cloudflare Preview `0a45deaa-073f-4243-b667-ffa899604082` success，正文、模块、CSV、SVG、索引、sitemap HTTP 200；生产canonical route仍404，无真实读者任务或生产抓取证据，不计入`0/2,000`。
+- 来源为Trex Protect官方product guidance、May 2022和2020年U.S. installation sheets，查验日期2026-12-15；May 2022 PDF的实际官方文件名已核准并HTTP 200。当前产品页仅用于宽度与卷长；RainEscape不兼容归于May 2022安装单；double-joist旧版差异明确披露，算法排除该类别。独立复核先REVISE 84、83，修正范围、HTML alt、台账、有效来源URL及RainEscape归属后，于提交`78126ead24779972a36443c929f461352c7f76b9`给出ACCEPT。生产发布PR #2合并至`main` SHA `a4b34e8fbb329e2ffab017c1a1f2f06208e65bfb`；Cloudflare production deployment `7465a544-f56e-428b-bc0b-a558d84a09c7` success，canonical route/模块/CSV/SVG/records index/sitemap及两个关联页均HTTP 200；375px Edge验证默认值、dynamic row、库存短缺和无溢出/JS错误。此页计入生产达标数，累计`1/2,000`。无真实读者任务和Google抓取证据。
 
 ### 2026-12-15 solid stair concrete takeoff candidate
 
