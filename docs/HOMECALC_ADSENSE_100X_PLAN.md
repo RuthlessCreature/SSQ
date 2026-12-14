@@ -93,6 +93,12 @@
 - 新单测曾发现非法字符串可被 truthy 判断误当成“允许拼接”，已改为只接收布尔输入；补了整根长度和极短输入的浮点边界断言。当前 18/18 测试通过，`git diff --check` 通过。
 - 页面提交 `7838e97264e8e783ff3600774a8382906a50757b` 已推送。Cloudflare Pages Preview deployment `b1851e79-5e3e-4aba-9ee8-9a65b03df095` 状态 `success`，URL `https://b1851e79.homecalc-xyz.pages.dev`；案例正文、两个 JS 模块和 CSV 均经公网 GET 返回 HTTP 200。浏览器验证了默认箱数和拼缝关闭时的不可行状态，随后恢复默认值。该重写不增加 23 个案例 URL 总数；手机视口、独立瓷砖专业复核、真实读者测试及生产验证仍待完成，不计质量通过数。
 
+### Takeoff Handoff Audit 重写（2026-12-14，本地待预览）
+
+- 重写既有 `/records/validate-room-takeoff/`，不增加 URL。案例围绕已披露的 flooring order inputs 建立批准行；工具逐项比较 net area/allowance、SKU/coverage、worksheet 显示箱数与其输入重算结果。替代 23.64 sq ft/carton SKU 本身算术可成立，但输出必须判为不同订单，不能沿用批准行的箱数。
+- 新增匹配默认行、替代 SKU、错误显示箱数和无效字段的自动断言；本地 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 19/19 通过，`git diff --check` 通过。它验证订单行契约，不验证真实场地测量、SKU 标签真实性或铺设布局。
+- 当前仅本地工作，尚未推送、Preview、公网/浏览器验证、独立编辑复核或读者测试；不增加 23 个案例 URL 总数，不计质量通过数。
+
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
 执行入口：[任务卡](HOMECALC_ADSENSE_100X_TASKS.md) | [Luna 接手提示词](HOMECALC_LUNA_HANDOFF_PROMPT.md) | [既有 73 项审计](2026-12-07-homecalc-adsense-rejection-audit.md)。

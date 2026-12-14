@@ -5,6 +5,34 @@ import { calculateOrder, examples, orderCsv } from "../public/assets/order-math.
 import { calculateGrout } from "../public/assets/grout-math.mjs";
 import { comparePrimerScopes } from "../public/assets/primer-scope-math.mjs";
 import { calculateSeparatedTileLines } from "../public/assets/tile-lines-math.mjs";
+import { auditOrderHandoff } from "../public/assets/takeoff-handoff-math.mjs";
+
+test("order handoff audit catches a valid calculation for the wrong carton SKU", async () => {
+  const reference = { netArea: 192.5, allowance: 10, sku: "Illustrative plank SKU", coverage: 22.4 };
+  const matching = auditOrderHandoff({ reference, worksheet: { ...reference, displayedCartons: 10 } });
+  assert.deepEqual(matching.checks, { scopeMatches: true, productMatches: true, worksheetMathMatches: true, sameOrder: true });
+  assert.equal(matching.approved.adjustedArea.toFixed(2), "211.75");
+  assert.equal(matching.approved.purchasedArea, 224);
+
+  const mismatch = auditOrderHandoff({ reference, worksheet: { netArea: 192.5, allowance: 10, sku: "Alternate flooring SKU", coverage: 23.64, displayedCartons: 9 } });
+  assert.equal(mismatch.loaded.cartons, 9);
+  assert.equal(mismatch.loaded.purchasedArea.toFixed(2), "212.76");
+  assert.deepEqual(mismatch.checks, { scopeMatches: true, productMatches: false, worksheetMathMatches: true, sameOrder: false });
+  assert.equal(auditOrderHandoff({ reference, worksheet: { ...reference, displayedCartons: 9 } }).checks.worksheetMathMatches, false);
+  assert.throws(() => auditOrderHandoff({ reference, worksheet: { ...reference, displayedCartons: "ten" } }), RangeError);
+
+  const [article, tool, csv] = await Promise.all([
+    readFile(new URL("../public/records/validate-room-takeoff/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/takeoff-handoff-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/takeoff-handoff-audit-example.csv", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /data-handoff-form/);
+  assert.match(article, /192\.5/);
+  assert.match(article, /23\.64/);
+  assert.match(article, /Load mismatch demonstration/);
+  assert.match(tool, /worksheetMathMatches/);
+  assert.match(csv, /Each line rounds correctly for its own coverage but they do not describe the same product order/);
+});
 
 test("separate tile surface order keeps carton SKUs distinct and rejects an unspliced short profile", async () => {
   const order = calculateSeparatedTileLines({ floorArea: 46, floorAllowance: 10, floorCarton: 12, wallArea: 41, wallAllowance: 15, wallCarton: 9.8, profileRun: 11, profileStock: 8, jointsAllowed: true });

@@ -1,0 +1,9 @@
+check,approved takeoff,loaded worksheet,review result
+Net area,192.50 sq ft,192.50 sq ft,Match
+Allowance,10%,10%,Match
+Product identifier,Illustrative plank SKU,Alternate flooring SKU,Flag: different order line
+Carton coverage,22.40 sq ft,23.64 sq ft,Flag: do not reuse approved count
+Adjusted area,211.75 sq ft,211.75 sq ft,Match
+Cartons,10,9,Each line rounds correctly for its own coverage but they do not describe the same product order
+Purchased coverage,224.00 sq ft,212.76 sq ft,Worksheet line is not the approved takeoff
+Review action,Confirm exact product label and prefilled worksheet,Replace inputs or revise approved line,Do not order until identifiers and quantities agree
