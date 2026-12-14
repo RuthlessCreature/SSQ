@@ -1,0 +1,8 @@
+scenario,face,face_width_ft,face_height_ft,gross_area_sq_ft,stock_width_ft,stock_length_ft,nominal_sheet_area_sq_ft,area_only_sheets,allocation_note,limit
+stock-size,Face A,10,8,80,4,8,32,3,"Two full 8x4 pieces plus two 2x4 cut pieces from shared fifth sheet (2.5 sheet-equivalents)","Geometry only; do not treat as supported joint layout"
+stock-size,Face B,10,8,80,4,8,32,3,"Two full 8x4 pieces plus two 2x4 cut pieces from shared fifth sheet (2.5 sheet-equivalents)","Cut sharing assumes compatible same-stock material"
+stock-size,Both faces,10,8,160,4,8,32,5,"Four full 8x4 pieces and four 2x4 pieces cut from sheet five","Joint support and staggering not verified"
+stock-size,Both faces,10,8,160,4,10,40,4,"Two 10x4 panels per face","Exact product availability, assembly, and route not verified"
+room-schedule,Walls,NA,NA,303,4,8,32,11,"336 gross less 21 sq ft door and 12 sq ft window; 10 percent allowance","Area-only count; layout not verified"
+room-schedule,Ceiling,12,9,108,4,8,32,4,"Separate plane; 10 percent allowance","Area-only count; not a ceiling cut plan"
+room-schedule,Ceiling,12,9,108,4,12,48,3,"Nominal area lower bound with 10 percent allowance","Room layout, support, and product use not verified"
