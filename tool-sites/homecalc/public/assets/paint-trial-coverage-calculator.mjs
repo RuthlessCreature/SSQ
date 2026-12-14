@@ -4,9 +4,16 @@ const form = document.querySelector("[data-paint-trial-form]");
 const result = document.querySelector("[data-paint-trial-result]");
 const status = document.querySelector("[data-paint-trial-status]");
 const download = document.querySelector("[data-paint-trial-csv]");
+let csvObjectUrl;
 
 form.addEventListener("submit", event => {
   event.preventDefault();
+  result.replaceChildren();
+  download.hidden = true;
+  download.removeAttribute("href");
+  if (csvObjectUrl) URL.revokeObjectURL(csvObjectUrl);
+  csvObjectUrl = undefined;
+  status.textContent = "Correct the highlighted values before relying on a new projection.";
   if (!form.reportValidity()) return;
   try {
     const value = name => Number(form.elements[name].value);
@@ -27,7 +34,8 @@ form.addEventListener("submit", event => {
     table.className = "info-table";
     table.innerHTML = `<caption>Paint trial projection</caption><tbody>${values.map(([label, value]) => `<tr><th scope="row">${label}</th><td>${value}</td></tr>`).join("")}</tbody>`;
     result.replaceChildren(table);
-    download.href = URL.createObjectURL(new Blob([paintTrialCsv(data)], { type: "text/csv;charset=utf-8" }));
+    csvObjectUrl = URL.createObjectURL(new Blob([paintTrialCsv(data)], { type: "text/csv;charset=utf-8" }));
+    download.href = csvObjectUrl;
     download.hidden = false;
     status.textContent = "Projection calculated from the entered trial. Confirm the product, surface, preparation, application method, and required finish coats before ordering.";
   } catch (error) {
