@@ -27,6 +27,7 @@ import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/as
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
 import { auditSidingCarton, sidingCartonCsv } from "../public/assets/siding-carton-math.mjs";
+import { calculateRoofPlaneArea, roofPlaneCsv } from "../public/assets/roof-plane-area-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -1336,4 +1337,23 @@ test("siding carton audit subtracts profile overlap before comparing whole-carto
   assert.match(article, /threshold sensitivity/);
   assert.match(index, /check-vinyl-siding-carton-coverage/);
   assert.match(sitemap, /check-vinyl-siding-carton-coverage\/<\/loc>/);
+});
+
+test("roof plane takeoff converts projected rectangles with pitch and preserves the example CSV", async () => {
+  const result = calculateRoofPlaneArea([{ label: "Plane 1", ridgeLengthFt: 50, horizontalRunFt: 18, pitchRiseIn: 6 }, { label: "Plane 2", ridgeLengthFt: 50, horizontalRunFt: 18, pitchRiseIn: 6 }]);
+  assert.equal(result.projectedTotalFt2, 1800);
+  assert.equal(result.planes[0].slopeFactor, Math.sqrt(1.25));
+  assert.ok(Math.abs(result.slopedTotalFt2 - 2012.4611797498) < 1e-8);
+  assert.throws(() => calculateRoofPlaneArea([{ ridgeLengthFt: 50, horizontalRunFt: 18, pitchRiseIn: -1 }]), /nonnegative pitch/);
+  const [article, csv, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/convert-roof-projection-to-surface-area/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/roof-plane-area-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(roofPlaneCsv(result).replaceAll("\r\n", "\n"), csv.replaceAll("\r\n", "\n"));
+  assert.match(article, /include relevant eave overhang/);
+  assert.match(article, /For dormers, hips, valleys/);
+  assert.match(index, /convert-roof-projection-to-surface-area/);
+  assert.match(sitemap, /convert-roof-projection-to-surface-area\/<\/loc>/);
 });
