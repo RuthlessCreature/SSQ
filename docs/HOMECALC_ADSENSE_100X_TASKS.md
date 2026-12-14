@@ -130,4 +130,4 @@
 - 新增 `/records/estimate-sealant-volume-by-joint-size/`，对用户已核准的接缝横截面和长度分别计算矩形近似体积，再按用户输入的包装净容量向上取整。它不设计接缝、不选择密封胶，也不认可施工。
 - 独立复核曾 REJECT：修复多段十进制值在整包边界的浮点多算，改用定点 BigInt；去除不准确的29 fl oz换算说法，换成纯假设800 mL包装值；例子改为不暗示产品批准尺寸；加固CSV前导空白公式转义，并对30行上限给出禁用态提示。
 - 构造样例：20×10 mm×10 m=2,000 mL；26×13 mm×10 m=3,380 mL；总5,380 mL。按假设800 mL/包为7包、名义剩余220 mL。
-- 当前状态：第三轮独立复核 ACCEPT；全站 Node 回归53/53、两个模块语法检查、`git diff --check`通过。Edge本地375×844及1280×900无溢出；样例为5,380 mL/7包/余220 mL，整包边界及最小0.0001 mL输入正确。等待 GitHub 推送后的Cloudflare Preview与公网核验。生产达标计数不变。
+- 当前状态：第三轮独立复核 ACCEPT；全站 Node 回归53/53、两个模块语法检查、`git diff --check`通过。提交`f1d43f0eea3aefba190e01d8178d333d773e0ed1`已推送；Cloudflare Preview `e816ee9e-97b5-48c2-b0cb-5e6206f14e5c` success（`https://e816ee9e.homecalc-xyz.pages.dev`）。页面、模块、CSV、索引和sitemap公网HTTP 200；Edge真实Preview 375×844及1280×900无溢出/页面错误，样例5,380 mL/7包/余220 mL，400 mL整包边界2包、402 mL为3包，CSV含402 mL输出，最小0.0001 mL精度已回归。sitemap共56 URLs/44个详情记录。生产canonical路由返回404，未上线，不计生产达标数。
