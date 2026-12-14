@@ -171,4 +171,4 @@
 
 - 新增 `/records/count-drip-edge-stock-by-run/`，对每条连续屋檐/山墙边分别按`max(1,ceil((L-J)/(S-J)))`计算库存金属滴水边数量；不同边段余料不跨段复用。与roof shingle packages/roof-plane area不同，是线性库存件及搭接计量决策。
 - Owens Corning Drip Edge Installation Technical Bulletin 10022496-C（2024-02）支持相邻滴水边接头至少搭接2 in的特定厂家示例，并注明当地规范与Florida variation。网页将lap留作用户输入，不外推为普遍法规。公开来源链接已HTTP 200。
-- 构造运行32/28/24/24 ft、stock 10 ft、lap 2 in：13根、9个接头，108 ft净长、130 ft购买长度、1.50 ft lap、20.50 ft理论剩余。无现场测量、项目报价或切料复用证据。首轮独立复核因大数JS整数失精REJECT，按每个运行/库存/搭接值的共同上限1,000,000加校验，换用整数单位向上取整；补入搭接超上限断言后第二轮ACCEPT。全站54/54，JS语法、diff-check通过；Edge本地375×844/1280×900默认、单段10.01ft边界无溢出/JS错误。Preview和公网验证待完成，不计生产合格数。
+- 构造运行32/28/24/24 ft、stock 10 ft、lap 2 in：13根、9个接头，108 ft净长、130 ft购买长度、1.50 ft lap、20.50 ft理论剩余。无现场测量、项目报价或切料复用证据。首轮独立复核发现大数JS整数失精，按run/stock/lap上限1,000,000加入校验，改用整数单位ceil，补足lap超界断言后第二轮ACCEPT。全站54/54，JS语法、diff-check通过。提交`a7f52ae3d85c0cae8aaa7cf3214e1d2fee50b52b`的Preview `45f8d921-caf9-4e5a-ae63-eba93c9982ea` success；页面、模块、CSV、索引、sitemap公网200。Edge真实预览375×844/1280×900默认13根/108ft/1.50ft接头搭接，单段改为10.01ft后11根/86.01ft，CSV一致，无溢出/页面错误。sitemap57 URLs/45详情；生产路由404，不计生产质量合格数。
