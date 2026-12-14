@@ -315,6 +315,16 @@ test("flooring record CTA resolves to its matching worksheet fixture", async () 
 });
 
 test("purchase worksheet discloses that area arithmetic is not geometric layout validation", async () => {
+  const impossibleFootprint = calculateOrder({
+    zones: [
+      { label: "Room", sign: 1, length: 10, width: 10 },
+      { label: "Oversized deduction", sign: -1, length: 12, width: 5 }
+    ],
+    allowance: 0,
+    products: [{ label: "Illustrative carton", coverage: 10, price: 0, reference: "Constructed boundary case" }]
+  });
+  assert.deepEqual([impossibleFootprint.net, impossibleFootprint.options[0].cartons], [40, 4]);
+
   const worksheet = await readFile(new URL("../public/tools/material-order/index.html", import.meta.url), "utf8");
   assert.match(worksheet, /does not check whether a deduction fits inside an included room/);
   assert.match(worksheet, /whether areas overlap/);

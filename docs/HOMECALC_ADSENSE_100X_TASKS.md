@@ -7,13 +7,16 @@
 - 执行：Luna，依赖无。读 `adsense-site-auditor` 及其要求、既有 73 项审计、README、源码和当前 Git diff；核对 sitemap、旧页和 Cloudflare 生产项目。保留本地改动和未跟踪报告。
 - 产出：仓库/生产 SHA 或部署 ID、URL 分类及证据日期、内容台账起点、未完成任务及权限清单。为每个现有案例标记 `保留 / 重写 / 合并 / 下线` 与理由。
 - 验收：32 条 sitemap、20 篇案例和 38 个旧 `noindex` 作为已看到的历史起点；接手时若不一致，列出差异和原因，不覆盖历史分母。任何看不到的私有状态标 `Unknown`。
+- **本轮 HC-01 实际核验（2026-12-14）：** Cloudflare production deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` 对应 `main` commit `193cac776efe389773aea2db2bcd55de6d871496`；公网 production sitemap 返回 200，共 32 条 URL、20 个 `/records/` 详情。当前分支 `codex/homecalc-sample-quality-20261214` HEAD `63a5929306076d37013bd038ec3573472c4cfa26`；本地 sitemap XML 可解析，共 34 条 URL、22 个案例详情，74 个 `index.html`、39 个 `noindex` 文件。Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态 success，不算生产。`adsense-site-auditor` reference 与既有拒审审计逐项匹配 73/73 个唯一 ID。两份未跟踪历史审计保持未暂存、未修改。AdSense/Search Console 私有后台和真实 Google 抓取仍为 Unknown。
+- **生产已知差异：** 生产地板正文没有 `#flooring-order-record` CTA，生产工作表脚本未包含 22.4 sq ft/carton 的修复预设；故修复当前仅在分支/Preview，原始生产分母保持 20。生产按新门槛验收计数 `0/2,000`。
+- 工作表几何边界补了回归：10×10 ft 房间减去 12×5 ft 扣除项，面积函数可算出 40 sq ft / 4 箱；页面同时明确其不检查扣除项能否放入房间、不检查重叠或排版。该测试验证“只按面积算、不得声称几何可行”，不是几何布局验证功能。
 
 ## HC-02 · P0：修复文章与计算器契约
 
 - 执行：Luna，依赖 HC-01。接住已有地板修复，核对所有核心案例按钮及页面静态算式；明确工作表的面积算法与布局限制。可证明不可能的输入做校验，无法判断的情况在输入/结果处标出边界。
 - 产出：修复、测试和运行记录。若实现能判断矩形包含关系的模式，用明确单间或分区输入；不要用简单边长比较误拦可能旋转放入的矩形。
 - 验收：从地板正文点击链接，真实载入 22.4 sq ft/箱、10% allowance、三间尺寸，得到 211.75 sq ft、10 箱、224 sq ft；CSV 一致。独立 Shaw 对比仍是不同预设。覆盖 `10 × 10 ft` 与 `12 × 5 ft` 反例（拒绝或明确标为未经几何验证的估算，不能声称可铺）。原有 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 及新增跨页测试通过。
-- 2026-12-14 Preview 实测：从 `/records/flooring-order-record/` 点击“Recalculate this example”后进入 `/tools/material-order/#flooring-order-record`。浏览器实际读取三个 Include 区域 `13.5×11`、`5×2.5`、`9×3.5 ft`，10% allowance、22.4 sq ft/carton；页面显示净面积 192.5 sq ft、含 allowance 211.75 sq ft、10 cartons、采购面积 224 sq ft、超出 12.25 sq ft。此证据验证的是 Preview 当前提交，不代表生产已修复；CSV 一致性仍以既有自动测试为证，本次没有另行下载核对。
+- 2026-12-14 Preview 实测：从 `/records/flooring-order-record/` 点击“Recalculate this example”后进入 `/tools/material-order/#flooring-order-record`。浏览器实际读取三个 Include 区域 `13.5×11`、`5×2.5`、`9×3.5 ft`，10% allowance、22.4 sq ft/carton；页面显示净面积 192.5 sq ft、含 allowance 211.75 sq ft、10 cartons、采购面积 224 sq ft、超出 12.25 sq ft。2026-12-14 复测的 Preview commit `63a5929306076d37013bd038ec3573472c4cfa26` / deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 从正文 CTA 再次点击并显示同一结果。`orderCsv` 自动断言包含 `"Illustrative flooring carton",22.4,0,10,224,12.25,0`，由同一预设对象计算。下载文件本身本轮未另行实读，因此 CSV 文件端到端仍待核验；生产仍未修复。
 
 ## HC-03 · P0：治理遗留内容与可信入口
 
