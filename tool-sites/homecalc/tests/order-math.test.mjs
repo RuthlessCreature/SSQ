@@ -1280,6 +1280,9 @@ test("post-hole estimator rejects impossible geometry and CSV reproduces the exa
   assert.match(article, /not a footing design/);
   assert.match(article, /data-post-hole-form/);
   assert.match(article, /0\.60 cu ft/);
+  assert.match(article, /fixed post\/hole pairs: 2\/6, 3\/9, 4\/12 and 6\/18 inches/);
+  assert.match(article, /not a benchmark against it/);
+  assert.match(article, /different product from the Fast-Setting Concrete/);
   assert.match(calculator, /estimatePostHoleConcrete/);
   assert.match(example, /"net_concrete_total","10\.114306","cu ft"/);
   assert.match(example, /"whole_bags","17","bags"/);
