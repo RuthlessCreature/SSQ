@@ -76,6 +76,7 @@
 - 页面数据采用构造算例，不是现场经验；USG 指引不能替代防火系统的 fire-test design、当地规范或具体面板说明。该候选未经独立复核、手机/读者测试，也未进入预览或生产，因此不计入质量门槛和 2,000 目标。
 - 本轮新增前分支有25个案例页，本地增加1页为26；当前 sitemap 为38条 URL。Commit `9341f60919f3186c0805ce15e2e840e343f9c28b` 已推送，Cloudflare Pages Preview deployment `5699c952-19e7-45e5-b2d7-ef4aa987009b` success；正文、模块、CSV、records index 与 sitemap 均公网 HTTP 200。该页未进生产，独立复核、手机/读者测试仍缺；累计按生产可访问且逐篇验收的唯一 URL 统计仍为0/2,000。
 - 后续批次新增 `/records/deck-face-fastener-count/`：按用户实数板材—龙骨交点计数，限定 Trex 面钉指导，两颗/交点，依实物包装数向上取整。Commit `2b192a03ef2aafb4fb5525d2c9110fa882e65097` 对应 Cloudflare Pages Preview deployment `685aff7b-f1ae-43e8-a918-583cd840748b` success；页面、JS、CSV、索引和 sitemap 均 HTTP 200；浏览器核对180交点→360颗→4包及51交点→102颗→2包。分支 sitemap 39条 URL、27个案例详情。只验桌面，独立领域复核、读者/手机验证和生产抓取仍缺；累计生产达标仍0/2,000。
+- 新增屋面订单页 `/records/separate-roofing-component-orders/`，使用 Owens Corning 三种匹配产品资料分别计算主瓦面积包、Starter Strip Plus 边缘长度包和 RIZERidge 屋脊/斜脊长度包；构造例结果63/2/3包。包含可编辑覆盖率、三行结果和原始输入CSV；本地全回归33/33，边界含三个不同包装阈值。提交前待检查完整页面和生产/Preview状态；不计入合格数量。
 
 以下部署证据对应此前已验证批次；文档更新本身可能触发新的 Pages 预览。后续接手时仍须重新读取最新分支 SHA 和部署状态。
 

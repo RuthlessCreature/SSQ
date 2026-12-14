@@ -18,6 +18,7 @@ import { estimateJointCompound, jointCompoundCsv } from "../public/assets/joint-
 import { caulkCoverageCsv, estimateCaulkPackages } from "../public/assets/caulk-coverage-math.mjs";
 import { drywallFastenerCsv, estimateDrywallFasteners } from "../public/assets/drywall-fastener-math.mjs";
 import { deckFaceFastenerCsv, estimateDeckFaceFasteners } from "../public/assets/deck-face-fastener-math.mjs";
+import { estimateRoofingComponents, roofingComponentsCsv } from "../public/assets/roofing-component-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -81,6 +82,48 @@ test("deck face-screw estimate counts physical intersections and rounds the labe
   assert.match(records, /Estimate face screws from board crossings/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/deck-face-fastener-count\/<\/loc>/);
   assert.equal(deckFaceFastenerCsv(example).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 3), true);
+});
+
+test("roofing takeoff keeps field, starter, and hip-ridge bundles on separate coverage lines", async () => {
+  const input = {
+    roofAreaSqFt: 1850,
+    fieldCoveragePerBundleSqFt: 32.8,
+    fieldAllowancePct: 10,
+    starterEdgeLengthFt: 200,
+    starterCoveragePerBundleFt: 105,
+    hipRidgeLengthFt: 70,
+    hipRidgeCoveragePerBundleFt: 33.3
+  };
+  const result = estimateRoofingComponents(input);
+  assert.deepEqual([result.fieldAreaWithAllowance, result.fieldBundles, result.fieldPurchasedCoverageSqFt], [2035, 63, 2066.4]);
+  assert.deepEqual([result.starterBundles, result.starterPurchasedCoverageFt], [2, 210]);
+  assert.deepEqual([result.hipRidgeBundles, result.hipRidgePurchasedCoverageFt], [3, 99.9]);
+  assert.equal(estimateRoofingComponents({ ...input, roofAreaSqFt: 984, fieldAllowancePct: 0 }).fieldBundles, 30);
+  assert.equal(estimateRoofingComponents({ ...input, roofAreaSqFt: 984.01, fieldAllowancePct: 0 }).fieldBundles, 31);
+  assert.equal(estimateRoofingComponents({ ...input, starterEdgeLengthFt: 210 }).starterBundles, 2);
+  assert.equal(estimateRoofingComponents({ ...input, starterEdgeLengthFt: 210.01 }).starterBundles, 3);
+  assert.equal(estimateRoofingComponents({ ...input, hipRidgeLengthFt: 66.6 }).hipRidgeBundles, 2);
+  assert.equal(estimateRoofingComponents({ ...input, hipRidgeLengthFt: 66.61 }).hipRidgeBundles, 3);
+  assert.throws(() => estimateRoofingComponents({ ...input, roofAreaSqFt: 0 }), /Measured sloped roof area/);
+  assert.throws(() => estimateRoofingComponents({ ...input, fieldAllowancePct: 101 }), /Field-shingle allowance/);
+  assert.throws(() => estimateRoofingComponents({ ...input, starterCoveragePerBundleFt: 0 }), /Starter coverage/);
+  assert.throws(() => estimateRoofingComponents({ ...input, hipRidgeLengthFt: -1 }), /Measured hip-and-ridge length/);
+
+  const [article, examples, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/separate-roofing-component-orders/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/roofing-components-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /98\.4 sq ft per square and 3 bundles per square/);
+  assert.match(article, /approximately 105 linear ft per bundle/);
+  assert.match(article, /approximately 33\.3 linear ft per bundle/);
+  assert.match(article, /not a roof layout or installation plan/);
+  assert.match(article, /data-roofing-components-form/);
+  assert.match(examples, /field shingles,2035,sq ft,32\.8,sq ft per bundle,63,2066\.4/);
+  assert.match(records, /Separate field, starter, and hip-ridge orders/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/separate-roofing-component-orders\/<\/loc>/);
+  assert.equal(roofingComponentsCsv(result).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 8), true);
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {

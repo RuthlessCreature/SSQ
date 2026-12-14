@@ -37,7 +37,7 @@
 
 ## 汇总和下一步
 
-- 原始/当前生产 sitemap 基线案例：20；2026-12-14 生产核对为 32 条 sitemap URL、20 个案例详情。当前工作分支本地快照为 39 条 URL、27 个案例详情；相较接手时内容快照增加5个案例 URL。新增内容仍属候选/预览，不得计入生产合格数。
+- 原始/当前生产 sitemap 基线案例：20；2026-12-14 生产核对为 32 条 sitemap URL、20 个案例详情。当前工作分支本地快照为 40 条 URL、28 个案例详情；相较接手时内容快照增加6个案例 URL。新增内容仍属候选/预览，不得计入生产合格数。
 - 初步重叠热点：油漆覆盖率阈值与油漆主案例；石膏板面积与 stock-plan 三页；矩形分区工具与 L 形测量；地板箱量、方向和过渡材料需清楚划分决策边界。
 - 外部来源稀少不能单独判为低质。两篇油漆案例已由 2018 BEHR TDS 更新为 BEHR 当前公开覆盖率指引，并标注查验日；瓷砖案例中 Daltile EC1 文件则确认标注 ©2012 (2/12)，页面已把它限为历史算例依据，当前规格需实物标签/供应商确认。
 - 当前已获得生产以外的可复算门槛；15 项测试覆盖的只是指定算式/链接契约与构造算例，尚不能替代逐篇作者之外复核、手机浏览、来源权利核验和生产抓取。
@@ -55,3 +55,9 @@
 - 新增 `/records/deck-face-fastener-count/`，任务是已确定板材排布后，依据实际 board-piece-to-joist crossings 和螺丝包装数计算面钉采购量。构造例180个交点×2=360颗，按示例100颗/包向上取整为4包、购买400颗。
 - 依据 Trex 2024 Decking Installation Guide 的面钉两颗/每个龙骨交点指导及兼容材料表；明确不适用于 Hideaway hidden clips、plug systems、楼梯、fascia 或其他板材/框架系统，要求先核对当前产品说明。含公式模块、交互计算器、阈值 CSV 和测试。
 - 本地回归 32/32 通过、JS 语法检查和 `git diff --check` 通过。Commit `2b192a03ef2aafb4fb5525d2c9110fa882e65097` 对应 Pages Preview deployment `685aff7b-f1ae-43e8-a918-583cd840748b` success；正文、计算模块、CSV、records index、sitemap及同批drywall页均公网 HTTP 200。浏览器实测默认180交点→360颗→4包，改成51交点后动态显示102颗→2包；仅桌面视口。本页仍非生产部署，独立复核、读者/手机测试未完成，不计生产合格数量。当前本地 sitemap 39条 URL、27个案例详情，生产合格数0/2,000。
+
+### 2026-12-14 roofing component order candidate
+
+- 新增 `/records/separate-roofing-component-orders/`，把坡面主瓦、檐口/山墙起始瓦、屋脊/斜脊瓦作为不同的测量单位和包装线核算。产品依据为 Owens Corning Duration（98.4 sq ft/square，3 bundles/square）、Starter Strip Plus（约105 linear ft/bundle）和 RIZERidge（约33.3 linear ft/bundle）；按各自来源分开向上取整。
+- 构造示例为1,850 sq ft斜面面积+10%情境allowance、200 linear ft starter edges、70 linear ft hip/ridge，分别得63、2、3包。allowance是可改的情景输入，不能当厂家建议；正文强调这些尺寸不是现场实测，计算器不推断屋面几何、不替代waste/layout、code、warranty或安全施工判断。
+- 提供三线计算器、原始输入CSV和边界检查。当前 `node --test` 33/33，JS语法和 `git diff --check`通过。本页尚未独立复核、浏览器/手机/读者验收或部署；不计生产合格数。当前 sitemap 40条 URL、28个案例详情；累计仍0/2,000。
