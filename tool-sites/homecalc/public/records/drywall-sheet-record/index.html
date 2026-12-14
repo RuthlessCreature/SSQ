@@ -56,10 +56,11 @@
     <section class="content-section"><div class="panel">
       <h2>4. Compare sheet lengths without mistaking area for an approved layout</h2>
       <p>Take two separate, unobstructed wall faces, each 10 ft wide by 8 ft high: 160 sq ft total. This constructed geometry example has no openings, corners, returns, or damaged board. It compares nominal stock coverage before reserve.</p>
-      <figure class="room-figure stock-geometry">
-        <img src="/assets/drywall-stock-size-geometry.svg" width="900" height="390" alt="Two wall-face diagrams: two 4-by-8 courses across a 10-by-8 face can be area-tiled by four full 8-by-4 pieces and four 2-by-4 cut pieces from a fifth sheet; two 4-by-10 panels per face give four panels total">
-        <figcaption>Constructed stock geometry only. It does not verify framing, supported joints, required joint staggering, board orientation, or handling.</figcaption>
-      </figure>
+      <div class="stock-size-grid">
+        <figure><img src="/assets/drywall-layout-4x8.svg" width="440" height="400" alt="One 10-by-8-foot face drawn as two 8-by-4 full panels and two 2-by-4 cut pieces. A second face shares the remaining two cut pieces from the fifth 4-by-8 sheet."><figcaption>4 x 8: five sheets cover two faces by area, before joint and cut checks.</figcaption></figure>
+        <figure><img src="/assets/drywall-layout-4x10.svg" width="440" height="400" alt="One 10-by-8-foot face drawn as two 10-by-4 panels, requiring two 4-by-10 sheets per face."><figcaption>4 x 10: four sheets cover two faces by area, if the exact stock and handling route work.</figcaption></figure>
+      </div>
+      <p class="note">Constructed stock geometry only. It does not verify framing, supported joints, required joint staggering, board orientation, or handling.</p>
       <table class="info-table"><caption>Nominal material comparison for both 10 ft by 8 ft faces</caption><thead><tr><th scope="col">Stock assumption</th><th scope="col">Area lower bound</th><th scope="col">Geometric allocation</th><th scope="col">Still needs checking</th></tr></thead><tbody>
         <tr><th scope="row">4 x 8 ft</th><td>ceil(160 / 32) = 5 sheets</td><td>Four 8 x 4 course pieces plus four 2 x 4 pieces cut from sheet five</td><td>Cut loss, joint backing/stagger, board edges, opening/corner details</td></tr>
         <tr><th scope="row">4 x 10 ft</th><td>ceil(160 / 40) = 4 sheets</td><td>Two 10 x 4 panels per face</td><td>Exact SKU availability, permitted joint/support arrangement, route and lifting</td></tr>

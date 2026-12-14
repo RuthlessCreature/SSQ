@@ -129,14 +129,35 @@ a {
   margin: 20px 0;
 }
 
-.room-figure.stock-geometry {
+.stock-size-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   max-width: 100%;
+  margin: 20px 0;
 }
 
-.room-figure.stock-geometry img {
+.stock-size-grid figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.stock-size-grid img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.stock-size-grid figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+@media (max-width: 700px) {
+  .stock-size-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .room-figure figcaption {
