@@ -7,7 +7,7 @@ const result = document.querySelector("[data-deck-tape-result]");
 const csv = document.querySelector("[data-deck-tape-csv]");
 const addButton = document.querySelector("[data-deck-tape-add]");
 
-function addRow({ id = "", type = "joist", lengthFt = "" } = {}) {
+function addRow({ id = "", type = "singleJoist", lengthFt = "" } = {}) {
   const row = document.createElement("fieldset");
   row.className = "order-row";
   row.innerHTML = `<legend>Measured framing run</legend><div class="order-fields"><div class="field"><label>Run label<input name="runId" maxlength="50" required></label></div><div class="field"><label>Surface type<select name="surfaceType">${DECK_TAPE_TYPES.map(item => `<option value="${item.id}">${item.label} (${item.widthIn} in tape)</option>`).join("")}</select></label></div><div class="field"><label>Continuous length (ft)<input name="lengthFt" type="number" min="0.001" max="1000000" step="0.001" required></label></div><div class="field"><button type="button" class="secondary" data-deck-tape-remove>Remove run</button></div></div>`;

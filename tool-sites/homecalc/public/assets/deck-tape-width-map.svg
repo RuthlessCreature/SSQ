@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
   <title id="title">Deck framing tape-width classification</title>
-  <desc id="desc">Three separate measured-run ledgers map joists to 1 and 5 eighth inch tape, all double beams to 3 and 1 eighth inch tape, and rims or blocking to 11 inch tape.</desc>
+  <desc id="desc">Three separate measured-run ledgers map single joists to 1 and 5 eighth inch tape, all double beams to 3 and 1 eighth inch tape, and rims or blocking to 11 inch tape. Double joists are excluded because the cited public instructions differ.</desc>
   <rect width="900" height="330" fill="#f7f8f7"/>
   <g font-family="Arial, sans-serif" fill="#182321">
     <text x="35" y="43" font-size="24" font-weight="700">Keep length demand split by the selected product width</text>
@@ -9,7 +9,7 @@
     <rect x="615" y="78" width="250" height="202" rx="6" fill="#fff" stroke="#547b91" stroke-width="2"/>
     <text x="55" y="112" font-size="18" font-weight="700">JOISTS</text>
     <text x="55" y="150" font-size="27" font-weight="700">1-5/8 in</text>
-    <text x="55" y="184" font-size="16">Joist tape family</text>
+    <text x="55" y="184" font-size="16">Single-joist tape family</text>
     <text x="55" y="239" font-size="15">Do not merge its footage</text>
     <text x="55" y="261" font-size="15">with another width.</text>
     <text x="345" y="112" font-size="18" font-weight="700">DOUBLE BEAMS</text>
