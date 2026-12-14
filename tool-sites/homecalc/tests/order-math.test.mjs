@@ -2080,6 +2080,7 @@ test("deck tape audit keeps measured framing demand and roll stock separate by w
   assert.match(article, /Single joists only/);
   assert.match(article, /alt="Single joists use the narrow tape example/);
   assert.match(article, /Trex-Protect-Installation-Sheet-US-May-2022-English-A\.pdf/);
+  assert.match(article, /current width families and 50-foot roll example\), the <a href="https:\/\/trexprotect\.com\/wp-content\/uploads\/2022\/05\/Trex-Protect-Installation-Sheet-US-May-2022-English-A\.pdf"[^>]*>May 2022 Trex Protect U\.S\. installation sheet<\/a> \(3-1\/8-inch Beam Tape on all double beams and incompatibility with Trex RainEscape\)/);
   assert.match(article, /joist-tape-widths/);
   assert.match(diagram, /3-1\/8 in/);
   assert.match(diagram, /all double beams to 3 and 1 eighth inch tape/);
