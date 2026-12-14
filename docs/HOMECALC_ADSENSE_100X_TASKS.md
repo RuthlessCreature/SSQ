@@ -13,6 +13,7 @@
 - 执行：Luna，依赖 HC-01。接住已有地板修复，核对所有核心案例按钮及页面静态算式；明确工作表的面积算法与布局限制。可证明不可能的输入做校验，无法判断的情况在输入/结果处标出边界。
 - 产出：修复、测试和运行记录。若实现能判断矩形包含关系的模式，用明确单间或分区输入；不要用简单边长比较误拦可能旋转放入的矩形。
 - 验收：从地板正文点击链接，真实载入 22.4 sq ft/箱、10% allowance、三间尺寸，得到 211.75 sq ft、10 箱、224 sq ft；CSV 一致。独立 Shaw 对比仍是不同预设。覆盖 `10 × 10 ft` 与 `12 × 5 ft` 反例（拒绝或明确标为未经几何验证的估算，不能声称可铺）。原有 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 及新增跨页测试通过。
+- 2026-12-14 Preview 实测：从 `/records/flooring-order-record/` 点击“Recalculate this example”后进入 `/tools/material-order/#flooring-order-record`。浏览器实际读取三个 Include 区域 `13.5×11`、`5×2.5`、`9×3.5 ft`，10% allowance、22.4 sq ft/carton；页面显示净面积 192.5 sq ft、含 allowance 211.75 sq ft、10 cartons、采购面积 224 sq ft、超出 12.25 sq ft。此证据验证的是 Preview 当前提交，不代表生产已修复；CSV 一致性仍以既有自动测试为证，本次没有另行下载核对。
 
 ## HC-03 · P0：治理遗留内容与可信入口
 
