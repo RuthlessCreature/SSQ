@@ -97,7 +97,7 @@
 
 - 重写既有 `/records/validate-room-takeoff/`，不增加 URL。案例围绕已披露的 flooring order inputs 建立批准行；工具逐项比较 net area/allowance、SKU/coverage、worksheet 显示箱数与其输入重算结果。替代 23.64 sq ft/carton SKU 本身算术可成立，但输出必须判为不同订单，不能沿用批准行的箱数。
 - 新增匹配默认行、替代 SKU、错误显示箱数和无效字段的自动断言；本地 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 19/19 通过，`git diff --check` 通过。它验证订单行契约，不验证真实场地测量、SKU 标签真实性或铺设布局。
-- 当前仅本地工作，尚未推送、Preview、公网/浏览器验证、独立编辑复核或读者测试；不增加 23 个案例 URL 总数，不计质量通过数。
+- 内容提交 `535b859b7d4f54d2833424c3a12f79a0b2b50981` 已推送。Cloudflare Pages Preview deployment `058db6de-8e8b-414b-9c3e-2b5bec531642` 状态 `success`，URL `https://058db6de.homecalc-xyz.pages.dev`；案例、计算器模块和 CSV 均经公网 GET 返回 HTTP 200。浏览器验证了 MATCH→HOLD（替代 SKU 的独立算式仍正确）→恢复 MATCH。此项不增加 23 个案例 URL 总数；仍待独立编辑复核、读者任务测试、手机视口和生产验证，不计质量通过数。
 
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
