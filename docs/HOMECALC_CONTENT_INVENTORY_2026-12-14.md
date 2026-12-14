@@ -174,3 +174,10 @@
 - 新增 `/records/count-drip-edge-stock-by-run/`，对每条连续屋檐/山墙边分别按`max(1,ceil((L-J)/(S-J)))`计算库存金属滴水边数量；不同边段余料不跨段复用。与roof shingle packages/roof-plane area不同，是线性库存件及搭接计量决策。
 - Owens Corning Drip Edge Installation Technical Bulletin 10022496-C（2024-02）支持相邻滴水边接头至少搭接2 in的特定厂家示例，并注明当地规范与Florida variation。网页将lap留作用户输入，不外推为普遍法规。公开来源链接已HTTP 200。
 - 构造运行32/28/24/24 ft、stock 10 ft、lap 2 in：13根、9个接头，108 ft净长、130 ft购买长度、1.50 ft lap、20.50 ft理论剩余。无现场测量、项目报价或切料复用证据。首轮独立复核发现大数JS整数失精，按run/stock/lap上限1,000,000加入校验，改用整数单位ceil，补足lap超界断言后第二轮ACCEPT。全站54/54，JS语法、diff-check通过。提交`a7f52ae3d85c0cae8aaa7cf3214e1d2fee50b52b`的Preview `45f8d921-caf9-4e5a-ae63-eba93c9982ea` success；页面、模块、CSV、索引、sitemap公网200。Edge真实预览375×844/1280×900默认13根/108ft/1.50ft接头搭接，单段改为10.01ft后11根/86.01ft，CSV一致，无溢出/页面错误。sitemap57 URLs/45详情；生产路由404，不计生产质量合格数。
+
+### 2026-12-15 cylindrical post-hole concrete bag estimate
+
+- 新增 `/records/estimate-post-hole-concrete-bags/`，对应“孔尺寸、填充深度和柱体排量已测/核准后，按所选袋装产品yield估算采购袋数”。它从几何推导体积，与已知体积下比较袋装/预拌报价的案例不同。仅建模直圆柱孔、全深方/圆柱post；不判断结构、设计孔深、土壤、规范或施工方法。
+- 构造样例：6个12in直径、30in混凝土填充深的圆孔，减去居中4in方柱；净体积10.114306 cu ft，按QUIKRETE Concrete Mix 80lb袋近似yield 0.60 cu ft得17袋，名义yield余0.085694 cu ft。不是现场尺寸或现场余量。官方资料还确认QUIKRETE Fast-Setting计算器的固定post/hole组合对应不同产品；本页不把它当同产品报价基准。
+- 独立复核第一轮REVISE 82.5/100：指出CSV缺公式及单孔6位舍入结果乘数与总计存在0.000002 cu ft差。已增加CSV scope和gross/post/net/whole-bag规则、统一公式字段变量名，明确总数使用未舍入的单孔结果；修复无post模式的FormData缺省、撤销旧Blob URL，以及窄浮点边界误进位。第二轮独立复核ACCEPT 89/100（实用18.5/20、原创21/25、复算22/25、来源19/20、体验8.5/10）。
+- 全套Node测试60/60、两个模块语法和`git diff --check`通过。Edge本地375×844/1280×900验证默认17袋、无post排量20袋、正好两袋与略超边界进位为3袋；动态CSV有全套公式/参数/结果，无页面脚本错误及横向溢出。当前工作树还未提交/本轮Preview尚未部署，待公网验收；真实读者测试和生产验证未做，生产合格数不变`0/2,000`。

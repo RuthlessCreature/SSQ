@@ -16,7 +16,7 @@ export function estimatePostHoleConcrete({ holeCount, holeDiameterIn, fillDepthI
   const depth = positive(fillDepthIn, "Concrete fill depth");
   const postSize = nonnegative(postSizeIn, "Post size");
   const yieldPerBag = positive(bagYieldFt3, "Bag yield");
-  if (!Number.isInteger(count)) throw new RangeError("Hole count must be a whole number");
+  if (!Number.isSafeInteger(count)) throw new RangeError("Hole count must be a safe whole number");
   if (!["none", "round", "square"].includes(postShape)) throw new RangeError("Choose none, round or square for post shape");
   if (postShape === "none" && postSize !== 0) throw new RangeError("Post size must be zero when no post is entered");
   if (postShape !== "none" && postSize <= 0) throw new RangeError("Post size must be greater than zero for a post");
@@ -36,7 +36,14 @@ export function estimatePostHoleConcrete({ holeCount, holeDiameterIn, fillDepthI
   const totalPostVolumeFt3 = postVolumePerFt3 * count;
   const netVolumeFt3 = netVolumePerFt3 * count;
   const bagRatio = netVolumeFt3 / yieldPerBag;
-  const bags = Math.ceil(bagRatio - 1e-12 * Math.max(1, bagRatio));
+  const nearestWholeBag = Math.round(bagRatio);
+  const floatingTolerance = Number.EPSILON * Math.max(1, Math.abs(bagRatio)) * 8;
+  const bags = Math.abs(bagRatio - nearestWholeBag) <= floatingTolerance
+    ? nearestWholeBag
+    : Math.ceil(bagRatio);
+  if (![holeVolumePerFt3, postVolumePerFt3, netVolumeFt3, bagRatio].every(Number.isFinite) || !Number.isSafeInteger(bags)) {
+    throw new RangeError("Calculated volume or bag count exceeds the supported numeric range");
+  }
 
   return {
     holeCount: count,
@@ -60,6 +67,11 @@ export function estimatePostHoleConcrete({ holeCount, holeDiameterIn, fillDepthI
 export function postHoleCsv(result) {
   const rows = [
     ["metric", "value", "unit"],
+    ["calculation_scope", "Identical straight cylindrical holes; post occupies the full concrete fill depth", ""],
+    ["gross_volume_formula", "pi*(hole_diameter_in/24)^2*(concrete_fill_depth_in/12)", "cu ft per hole"],
+    ["post_displacement_formula", "square:(post_size_in/12)^2*(concrete_fill_depth_in/12); round:pi*(post_size_in/24)^2*(concrete_fill_depth_in/12); none:0", "cu ft per hole"],
+    ["net_volume_formula", "(gross_volume_each-post_displacement_each)*hole_count", "cu ft total"],
+    ["bag_count_rule", "ceil(net_volume_total/bag_yield)", "bags; floating-point noise at an exact boundary is ignored"],
     ["hole_count", result.holeCount, "holes"],
     ["hole_diameter", result.holeDiameterIn, "in"],
     ["concrete_fill_depth", result.fillDepthIn, "in"],

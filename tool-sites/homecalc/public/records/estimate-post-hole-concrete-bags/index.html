@@ -9,14 +9,14 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css?v=20261214-post-hole">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Concrete Bags for Cylindrical Post Holes","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/estimate-post-hole-concrete-bags/"}
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Concrete Bags for Cylindrical Post Holes","dateModified":"2026-12-15","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/estimate-post-hole-concrete-bags/"}
   </script>
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
     <header class="record-head">
-      <p class="eyebrow">Constructed geometry and package-yield example | Updated December 14, 2026</p>
+      <p class="eyebrow">Constructed geometry and package-yield example | Updated December 15, 2026</p>
       <h1>Estimate bagged concrete for cylindrical post holes</h1>
       <p class="lead">A hole's cylindrical volume is not automatically the amount of concrete to buy: the buried post occupies part of that space. This worked calculation separates gross excavation volume, post displacement, net concrete volume and whole-bag rounding.</p>
       <div class="record-meta"><span>Decision: estimate package quantity</span><span>Geometry: straight circular holes</span><span>Evidence: deterministic constructed example</span></div>
@@ -30,11 +30,11 @@
         <tr><th>Gross cylinder, each</th><td>π × (12 ÷ 24)² × (30 ÷ 12)</td><td>1.963495 cu ft</td></tr>
         <tr><th>Square post, each</th><td>(4 ÷ 12)² × (30 ÷ 12)</td><td>0.277778 cu ft</td></tr>
         <tr><th>Net concrete, each</th><td>1.963495 − 0.277778</td><td>1.685718 cu ft</td></tr>
-        <tr><th>Six holes</th><td>1.685718 × 6</td><td>10.114306 cu ft</td></tr>
+        <tr><th>Six holes</th><td>Unrounded net volume per hole × 6</td><td>10.114306 cu ft</td></tr>
         <tr><th>Whole bags</th><td>ceil(10.114306 ÷ 0.60)</td><td>17 bags</td></tr>
         <tr><th>Nominal yield surplus</th><td>(17 × 0.60) − 10.114306</td><td>0.085694 cu ft</td></tr>
       </tbody></table>
-      <p>The 0.60 cu ft yield shown is the approximate published yield for an 80 lb bag of QUIKRETE Concrete Mix, not a universal concrete-bag yield. Confirm the selected product, bag size and current package data before using the result. Actual yield and placed volume can vary; the small mathematical surplus is not a field contingency.</p>
+      <p>The 0.60 cu ft yield shown is the approximate published yield for an 80 lb bag of QUIKRETE Concrete Mix, not a universal concrete-bag yield. Confirm the selected product, bag size and current package data before using the result. Totals use unrounded per-hole values; displayed values are rounded to six decimals. Actual yield and placed volume can vary; the small mathematical surplus is not a field contingency.</p>
       <p>Compare this page with <a href="/records/compare-bagged-concrete-ready-mix/">bagged-concrete versus ready-mix quote comparison</a>: that page starts from a known volume and compares purchase options; this one derives a simplified volume from post-hole geometry.</p>
     </section>
 
@@ -80,7 +80,7 @@
       <h2>Sources and calculation method</h2>
       <p>QUIKRETE's <a href="https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf">Concrete Mix technical data sheet</a> lists approximate yields by bag size, including 0.60 cu ft for an 80 lb bag. The value is used here only to demonstrate package rounding; verify the exact product data in force for the purchase.</p>
       <p>QUIKRETE's <a href="https://www.quikrete.com/athome/settingposts.asp">post-setting instructions</a> describe a specific installation method, including an example hole diameter, gravel base and concrete fill. The method is not treated as a general footing rule here. Hole and fill dimensions must come from the project's actual approved plan or measurement. Manufacturer pages checked December 15, 2026.</p>
-      <p>For diameter D and fill depth H in inches, gross cylinder volume is π × (D ÷ 24)² × (H ÷ 12) cubic feet. Post displacement is its cross-sectional area in square feet × (H ÷ 12). Net volume is the difference multiplied by hole count; whole bags are the ceiling of net volume divided by the selected bag yield. The provided <a href="/assets/post-hole-concrete-example.csv" download>constructed input/output CSV</a> records every value in the table.</p>
+      <p>For diameter D and fill depth H in inches, gross cylinder volume is π × (D ÷ 24)² × (H ÷ 12) cubic feet. Post displacement is its cross-sectional area in square feet × (H ÷ 12). Net volume is the difference multiplied by hole count; whole bags are the ceiling of net volume divided by the selected bag yield. The provided <a href="/assets/post-hole-concrete-example.csv" download>constructed input/output CSV</a> includes the inputs, formula rules, outputs and units so the example can be checked without this page.</p>
       <div class="related-links"><a class="button secondary" href="/records/compare-bagged-concrete-ready-mix/">Compare concrete supply options</a><a class="button secondary" href="/records/">All planning records</a></div>
     </section>
   </main>

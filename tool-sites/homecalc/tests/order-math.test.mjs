@@ -1529,6 +1529,11 @@ test("post-hole bag estimate subtracts post displacement before whole-bag roundi
   assert.equal(result.bags, 17);
   assert.equal(result.nominalSurplusFt3.toFixed(6), "0.085694");
 
+  const exactTwoBagYield = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 24, postShape: "none", postSizeIn: 0, bagYieldFt3: (Math.PI * 0.5 ** 2 * 2) / 2 });
+  assert.equal(exactTwoBagYield.bags, 2);
+  const barelyOverTwoBagYield = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 24, postShape: "none", postSizeIn: 0, bagYieldFt3: (Math.PI * 0.5 ** 2 * 2) / (2 + 5e-13) });
+  assert.equal(barelyOverTwoBagYield.bags, 3);
+
   const roundPost = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "round", postSizeIn: 4, bagYieldFt3: 0.6 });
   const noPost = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "none", postSizeIn: 0, bagYieldFt3: 0.6 });
   assert.ok(roundPost.netVolumeFt3 > result.netVolumePerFt3);
@@ -1548,6 +1553,7 @@ test("post-hole estimator rejects impossible geometry and CSV reproduces the exa
   assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 5, fillDepthIn: 30, postShape: "round", postSizeIn: 5, bagYieldFt3: 0.6 }), /smaller than hole/);
   assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 5, fillDepthIn: 30, postShape: "square", postSizeIn: 4, bagYieldFt3: 0.6 }), /corners must fit/);
   assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "none", postSizeIn: 4, bagYieldFt3: 0.6 }), /must be zero/);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: Number.MAX_SAFE_INTEGER + 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "none", postSizeIn: 0, bagYieldFt3: 0.6 }), /safe whole number/);
   assert.match(article, /not a footing design/);
   assert.match(article, /data-post-hole-form/);
   assert.match(article, /0\.60 cu ft/);
@@ -1555,8 +1561,14 @@ test("post-hole estimator rejects impossible geometry and CSV reproduces the exa
   assert.match(article, /not a benchmark against it/);
   assert.match(article, /different product from the Fast-Setting Concrete/);
   assert.match(calculator, /estimatePostHoleConcrete/);
+  assert.match(calculator, /if \(values\.postShape === "none"\) values\.postSizeIn = "0"/);
+  assert.match(calculator, /URL\.revokeObjectURL\(csvObjectUrl\)/);
   assert.match(example, /"net_concrete_total","10\.114306","cu ft"/);
   assert.match(example, /"whole_bags","17","bags"/);
+  assert.match(example, /"gross_volume_formula"/);
+  assert.match(example, /"post_displacement_formula"/);
+  assert.match(example, /"bag_count_rule"/);
+  assert.match(article, /Totals use unrounded per-hole values/);
   const csv = postHoleCsv(estimatePostHoleConcrete({ holeCount: 6, holeDiameterIn: 12, fillDepthIn: 30, postShape: "square", postSizeIn: 4, bagYieldFt3: 0.6 }));
   assert.equal(csv.replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
   assert.match(index, /estimate-post-hole-concrete-bags/);
