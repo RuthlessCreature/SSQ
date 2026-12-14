@@ -60,4 +60,4 @@
 
 - 新增 `/records/separate-roofing-component-orders/`，把坡面主瓦、檐口/山墙起始瓦、屋脊/斜脊瓦作为不同的测量单位和包装线核算。产品依据为 Owens Corning Duration（98.4 sq ft/square，3 bundles/square）、Starter Strip Plus（约105 linear ft/bundle）和 RIZERidge（约33.3 linear ft/bundle）；按各自来源分开向上取整。
 - 构造示例为1,850 sq ft斜面面积+10%情境allowance、200 linear ft starter edges、70 linear ft hip/ridge，分别得63、2、3包。allowance是可改的情景输入，不能当厂家建议；正文强调这些尺寸不是现场实测，计算器不推断屋面几何、不替代waste/layout、code、warranty或安全施工判断。
-- 提供三线计算器、原始输入CSV和边界检查。当前 `node --test` 33/33，JS语法和 `git diff --check`通过。本页尚未独立复核、浏览器/手机/读者验收或部署；不计生产合格数。当前 sitemap 40条 URL、28个案例详情；累计仍0/2,000。
+- 提供三线计算器、原始输入CSV和边界检查。当前 `node --test` 33/33，JS语法和 `git diff --check`通过。显示舍入问题已修复：`984.01 sq ft` 在生产包阈值结果中保留两位小数。最终内容 commit `fb5b64d2d16aef8926cd1d42b756d8738728dcb6` 对应 Preview deployment `4bbab5aa-e3b5-472b-8e56-89292162c454` success；正文、模块、CSV、records index和sitemap均HTTP 200。浏览器确认默认63/2/3包及984.01 sq ft→31 field bundles；桌面检查通过。尚无独立复核、手机/读者测试或生产部署；不计生产合格数。当前 sitemap 40条 URL、28个案例详情；累计仍0/2,000。
