@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import test from "node:test";
@@ -43,4 +43,38 @@ test("sitemap is parseable, unique, canonical-host-only and resolves to static d
 test("sitemap locations are literal XML text and contain no malformed loc nodes", () => {
   assert.equal((xml.match(/<loc>/g) || []).length, locations.length);
   assert.equal((xml.match(/<\/loc>/g) || []).length, locations.length);
+});
+
+async function htmlFiles(directory, prefix = "") {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const relative = path.posix.join(prefix, entry.name);
+    if (entry.isDirectory()) files.push(...await htmlFiles(path.join(directory, entry.name), relative));
+    else if (entry.isFile() && entry.name.toLowerCase().endsWith(".html")) files.push(relative);
+  }
+  return files;
+}
+
+test("all local HTML href and src references resolve inside the public directory", async () => {
+  const failures = [];
+  for (const relativeHtml of await htmlFiles(publicDir)) {
+    const html = await readFile(path.join(publicDir, relativeHtml), "utf8");
+    const pageUrl = new URL(`/${relativeHtml.replaceAll("\\", "/")}`, "https://homecalc.xyz/");
+    for (const match of html.matchAll(/\b(?:href|src)\s*=\s*(["'])(.*?)\1/gi)) {
+      const value = match[2].trim();
+      if (!value || value.startsWith("#") || /^(?:data:|mailto:|tel:|javascript:)/i.test(value)) continue;
+      let target;
+      try { target = new URL(value, pageUrl); } catch { failures.push(`${relativeHtml}: invalid URL ${value}`); continue; }
+      if (target.origin !== "https://homecalc.xyz") continue;
+      let pathname;
+      try { pathname = decodeURIComponent(target.pathname); } catch { failures.push(`${relativeHtml}: malformed URL encoding ${value}`); continue; }
+      const relativeTarget = pathname === "/" ? "index.html" : `${pathname.slice(1)}${pathname.endsWith("/") ? "index.html" : ""}`;
+      const diskTarget = path.resolve(publicDir, relativeTarget);
+      if (!diskTarget.startsWith(path.resolve(publicDir) + path.sep)) { failures.push(`${relativeHtml}: path escapes public root ${value}`); continue; }
+      try { await access(diskTarget); }
+      catch { failures.push(`${relativeHtml}: missing local target ${value}`); }
+    }
+  }
+  assert.deepEqual(failures, []);
 });
