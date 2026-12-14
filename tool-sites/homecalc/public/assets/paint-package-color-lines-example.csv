@@ -1,0 +1,4 @@
+line,area_sq_ft,coats,label_coverage_sq_ft_per_gal,extra_volume_gal,theoretical_gal,target_gal,large_pack_gal,large_pack_quote_usd,small_pack_gal,small_pack_quote_usd,selected_large_packs,selected_small_packs,purchased_gal,selected_cost_usd,large_only_packs,large_only_cost_usd,evidence_status,notes
+Base-color finish,260,2,350,0,1.485714,1.485714,1,42,0.25,16,1,2,1.5,74,2,84,Constructed example,Illustrative package sizes and prices; replace with measured scope and a current quote
+Accent-color finish,84,2,350,0,0.48,0.48,1,42,0.25,16,0,2,0.5,32,1,42,Constructed example,Illustrative package sizes and prices; replace with measured scope and a current quote
+Primer,42,1,250,0,0.168,0.168,1,42,0.25,16,0,1,0.25,16,1,42,Constructed example,Illustrative package sizes and prices; primer use must follow the selected coating system

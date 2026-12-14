@@ -7,6 +7,47 @@ import { comparePrimerScopes } from "../public/assets/primer-scope-math.mjs";
 import { calculateSeparatedTileLines } from "../public/assets/tile-lines-math.mjs";
 import { auditOrderHandoff } from "../public/assets/takeoff-handoff-math.mjs";
 import { calculateSlopedPaint } from "../public/assets/sloped-ceiling-math.mjs";
+import { comparePaintPackageLines } from "../public/assets/paint-package-lines-math.mjs";
+
+test("paint package comparison keeps product lines separate and minimizes entered quote cost", async () => {
+  const input = [
+    { id: "base", label: "Base-color finish", areaSqFt: 260, coats: 2, coverageSqFtPerGal: 350, reserveGal: 0, largeSizeGal: 1, largePrice: 42, smallSizeGal: 0.25, smallPrice: 16 },
+    { id: "accent", label: "Accent-color finish", areaSqFt: 84, coats: 2, coverageSqFtPerGal: 350, reserveGal: 0, largeSizeGal: 1, largePrice: 42, smallSizeGal: 0.25, smallPrice: 16 },
+    { id: "primer", label: "Primer", areaSqFt: 42, coats: 1, coverageSqFtPerGal: 250, reserveGal: 0, largeSizeGal: 1, largePrice: 42, smallSizeGal: 0.25, smallPrice: 16 }
+  ];
+  const lines = comparePaintPackageLines(input);
+  assert.deepEqual(lines.map(line => [line.id, line.theoreticalGal.toFixed(3), line.largeCount, line.smallCount, line.cost]), [
+    ["base", "1.486", 1, 2, 74],
+    ["accent", "0.480", 0, 2, 32],
+    ["primer", "0.168", 0, 1, 16]
+  ]);
+  assert.equal(lines[0].largeOnlyCost, 84);
+  assert.equal(lines[0].savingsVsLargeOnly, 10);
+  const withReserve = comparePaintPackageLines([{ ...input[0], reserveGal: 0.25 }])[0];
+  assert.deepEqual([withReserve.largeCount, withReserve.smallCount, withReserve.cost], [2, 0, 84]);
+  assert.equal(comparePaintPackageLines([{ ...input[0], smallPrice: 25 }])[0].largeCount, 2);
+  assert.throws(() => comparePaintPackageLines([{ ...input[0], reserveGal: -0.1 }]), RangeError);
+  assert.throws(() => comparePaintPackageLines([{ ...input[0], smallSizeGal: 1 }]), RangeError);
+  assert.throws(() => comparePaintPackageLines([{ ...input[0], largeSizeGal: 0.25 }]), RangeError);
+  assert.throws(() => comparePaintPackageLines([{ ...input[0], coats: 1.5 }]), RangeError);
+
+  const [article, calculator, csv, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/paint-package-and-color-lines/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/paint-package-lines-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/paint-package-color-lines-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /data-paint-lines-form/);
+  assert.match(article, /data-paint-lines-result/);
+  assert.match(article, /one gallon plus two quarts totals 1\.5 gallons for \$74/);
+  assert.match(article, /different colors, products, bases, sheens/);
+  assert.match(article, /paint-package-color-lines-example\.csv/);
+  assert.match(calculator, /comparePaintPackageLines/);
+  assert.match(csv, /Base-color finish,260,2,350,0,1\.485714,1\.485714,1,42,0\.25,16,1,2,1\.5,74,2,84/);
+  assert.match(records, /href="\/records\/paint-package-and-color-lines\/"/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/paint-package-and-color-lines\/<\//);
+});
 
 test("sloped ceiling and gable takeoff reproduces separate surfaces and rejects impossible deductions", async () => {
   const input = {
