@@ -25,6 +25,7 @@ import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/
 import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence-picket-math.mjs";
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
+import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -1290,4 +1291,26 @@ test("post-hole estimator rejects impossible geometry and CSV reproduces the exa
   assert.equal(csv.replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
   assert.match(index, /estimate-post-hole-concrete-bags/);
   assert.match(sitemap, /estimate-post-hole-concrete-bags\/<\/loc>/);
+});
+
+test("self-leveler zones add separate area-depth volumes before rounding bags", async () => {
+  const result = estimateLevelerVolume({ zones: [{ label: "Zone 1", areaFt2: 120, thicknessIn: 0.125 }, { label: "Zone 2", areaFt2: 80, thicknessIn: 0.375 }], bagYieldFt3: 0.520833 });
+  assert.equal(result.zones[0].volumeFt3, 1.25);
+  assert.equal(result.zones[1].volumeFt3, 2.5);
+  assert.equal(result.volumeFt3, 3.75);
+  assert.equal(result.bags, 8);
+  assert.equal(result.nominalSurplusFt3.toFixed(6), "0.416664");
+  assert.throws(() => estimateLevelerVolume({ zones: [{ areaFt2: 0, thicknessIn: 0.25 }], bagYieldFt3: 0.5 }), /Zone 1/);
+  assert.throws(() => estimateLevelerVolume({ zones: [], bagYieldFt3: 0.5 }), /at least one zone/);
+  const [article, csv, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/estimate-self-leveler-by-zone/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/leveler-zone-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(levelerVolumeCsv(result).replaceAll("\r\n", "\n"), csv.replaceAll("\r\n", "\n"));
+  assert.match(article, /surface texture/);
+  assert.match(article, /does not determine floor flatness/);
+  assert.match(index, /estimate-self-leveler-by-zone/);
+  assert.match(sitemap, /estimate-self-leveler-by-zone\/<\/loc>/);
 });
