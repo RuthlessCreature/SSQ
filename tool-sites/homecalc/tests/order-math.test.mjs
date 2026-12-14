@@ -24,6 +24,7 @@ import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concre
 import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/ab-wallpaper-order-math.mjs";
 import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence-picket-math.mjs";
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
+import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -1244,4 +1245,46 @@ test("CSV carries the source, original dimensions and sanitized user-entered tex
   assert.match(csv, /"Fixed vanity","Deduct",2\.5,1\.75,-4\.375/);
   assert.match(csv, /"Area including layout allowance \(sq ft\)",62\.3\r\n/);
   assert.match(csv, /digitalassets\.daltile\.com/);
+});
+
+test("post-hole bag estimate subtracts post displacement before whole-bag rounding", async () => {
+  const result = estimatePostHoleConcrete({
+    holeCount: 6, holeDiameterIn: 12, fillDepthIn: 30,
+    postShape: "square", postSizeIn: 4, bagYieldFt3: 0.6
+  });
+  assert.equal(result.holeVolumePerFt3.toFixed(6), "1.963495");
+  assert.equal(result.postVolumePerFt3.toFixed(6), "0.277778");
+  assert.equal(result.netVolumeFt3.toFixed(6), "10.114306");
+  assert.equal(result.bags, 17);
+  assert.equal(result.nominalSurplusFt3.toFixed(6), "0.085694");
+
+  const roundPost = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "round", postSizeIn: 4, bagYieldFt3: 0.6 });
+  const noPost = estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "none", postSizeIn: 0, bagYieldFt3: 0.6 });
+  assert.ok(roundPost.netVolumeFt3 > result.netVolumePerFt3);
+  assert.equal(noPost.postVolumePerFt3, 0);
+  assert.equal(estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 24, postShape: "none", postSizeIn: 0, bagYieldFt3: 0.6 }).bags, 3);
+});
+
+test("post-hole estimator rejects impossible geometry and CSV reproduces the example", async () => {
+  const [article, calculator, example, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/estimate-post-hole-concrete-bags/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/post-hole-concrete-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/post-hole-concrete-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: 0, holeDiameterIn: 12, fillDepthIn: 30, postShape: "square", postSizeIn: 4, bagYieldFt3: 0.6 }), /greater than zero/);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 5, fillDepthIn: 30, postShape: "round", postSizeIn: 5, bagYieldFt3: 0.6 }), /smaller than hole/);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 5, fillDepthIn: 30, postShape: "square", postSizeIn: 4, bagYieldFt3: 0.6 }), /corners must fit/);
+  assert.throws(() => estimatePostHoleConcrete({ holeCount: 1, holeDiameterIn: 12, fillDepthIn: 30, postShape: "none", postSizeIn: 4, bagYieldFt3: 0.6 }), /must be zero/);
+  assert.match(article, /not a footing design/);
+  assert.match(article, /data-post-hole-form/);
+  assert.match(article, /0\.60 cu ft/);
+  assert.match(calculator, /estimatePostHoleConcrete/);
+  assert.match(example, /"net_concrete_total","10\.114306","cu ft"/);
+  assert.match(example, /"whole_bags","17","bags"/);
+  const csv = postHoleCsv(estimatePostHoleConcrete({ holeCount: 6, holeDiameterIn: 12, fillDepthIn: 30, postShape: "square", postSizeIn: 4, bagYieldFt3: 0.6 }));
+  assert.equal(csv.replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(index, /estimate-post-hole-concrete-bags/);
+  assert.match(sitemap, /estimate-post-hole-concrete-bags\/<\/loc>/);
 });

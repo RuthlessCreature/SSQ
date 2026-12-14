@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Concrete Bags for Cylindrical Post Holes | HomeCalc Tools</title>
+  <meta name="description" content="Estimate bagged concrete from cylindrical post-hole dimensions, concrete fill depth, post displacement and the selected product's stated yield.">
+  <link rel="canonical" href="https://homecalc.xyz/records/estimate-post-hole-concrete-bags/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-post-hole">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Concrete Bags for Cylindrical Post Holes","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/estimate-post-hole-concrete-bags/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed geometry and package-yield example | Updated December 14, 2026</p>
+      <h1>Estimate bagged concrete for cylindrical post holes</h1>
+      <p class="lead">A hole's cylindrical volume is not automatically the amount of concrete to buy: the buried post occupies part of that space. This worked calculation separates gross excavation volume, post displacement, net concrete volume and whole-bag rounding.</p>
+      <div class="record-meta"><span>Decision: estimate package quantity</span><span>Geometry: straight circular holes</span><span>Evidence: deterministic constructed example</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Worked example: six equal holes</h2>
+      <p>Assume six straight cylindrical holes, each 12 in in diameter, with 30 in of concrete fill around a centered 4 in square post. These are constructed dimensions to demonstrate the arithmetic; they are not a recommended hole size, embedment depth, or field measurement.</p>
+      <figure><img src="/assets/post-hole-volume.svg" alt="Cross-section of a circular hole containing a square post; net concrete area is the circle less the square post area." loading="lazy"><figcaption>Cross-section only. Actual excavations may taper, bell out, contain irregular voids, or require a design not represented here.</figcaption></figure>
+      <table class="info-table"><caption>Reproducible example, using a stated 0.60 cu ft bag yield</caption><thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
+        <tr><th>Gross cylinder, each</th><td>π × (12 ÷ 24)² × (30 ÷ 12)</td><td>1.963495 cu ft</td></tr>
+        <tr><th>Square post, each</th><td>(4 ÷ 12)² × (30 ÷ 12)</td><td>0.277778 cu ft</td></tr>
+        <tr><th>Net concrete, each</th><td>1.963495 − 0.277778</td><td>1.685718 cu ft</td></tr>
+        <tr><th>Six holes</th><td>1.685718 × 6</td><td>10.114306 cu ft</td></tr>
+        <tr><th>Whole bags</th><td>ceil(10.114306 ÷ 0.60)</td><td>17 bags</td></tr>
+        <tr><th>Nominal yield surplus</th><td>(17 × 0.60) − 10.114306</td><td>0.085694 cu ft</td></tr>
+      </tbody></table>
+      <p>The 0.60 cu ft yield shown is the approximate published yield for an 80 lb bag of QUIKRETE Concrete Mix, not a universal concrete-bag yield. Confirm the selected product, bag size and current package data before using the result. Actual yield and placed volume can vary; the small mathematical surplus is not a field contingency.</p>
+      <p>Compare this page with <a href="/records/compare-bagged-concrete-ready-mix/">bagged-concrete versus ready-mix quote comparison</a>: that page starts from a known volume and compares purchase options; this one derives a simplified volume from post-hole geometry.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter one group of matching holes</h2>
+      <p>Use a separate calculation for each group with different hole diameter, concrete fill depth, post shape or product yield. For this model, hole diameter is the inside excavation diameter, fill depth is the vertical depth actually occupied by concrete, and the post dimension describes the cross-section inside that same depth.</p>
+      <div class="layout">
+        <div class="panel">
+          <form class="calculator" data-post-hole-form>
+            <div class="field"><label for="post-hole-count">Number of matching holes</label><input id="post-hole-count" name="holeCount" type="number" min="1" step="1" value="6" required></div>
+            <div class="field"><label for="post-hole-diameter">Hole inside diameter (in)</label><input id="post-hole-diameter" name="holeDiameterIn" type="number" min="0.01" step="any" value="12" required></div>
+            <div class="field"><label for="post-hole-depth">Concrete fill depth (in)</label><input id="post-hole-depth" name="fillDepthIn" type="number" min="0.01" step="any" value="30" required></div>
+            <div class="field"><label for="post-hole-shape">Post cross-section</label><select id="post-hole-shape" name="postShape"><option value="square" selected>Square</option><option value="round">Round</option><option value="none">No post displacement</option></select></div>
+            <div class="field"><label for="post-hole-size">Post width or diameter (in)</label><input id="post-hole-size" name="postSizeIn" type="number" min="0" step="any" value="4" required></div>
+            <div class="field"><label for="post-hole-yield">Selected bag yield (cu ft/bag)</label><input id="post-hole-yield" name="bagYieldFt3" type="number" min="0.001" step="any" value="0.6" required></div>
+            <div class="button-row"><button type="submit">Recalculate bags</button></div>
+          </form>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Volume and order estimate</p><h3>Net fill</h3><p data-post-hole-result></p><a data-post-hole-csv href="/assets/post-hole-concrete-example.csv" download="post-hole-concrete-calculation.csv">Download this calculation as CSV</a></aside>
+      </div>
+      <p class="note">The post is treated as a centered square or round prism through the full fill depth. A post only partly inside the concrete depth needs a separate displacement length; this tool does not model that case. CSV records the entered geometry and arithmetic, not a product order or site survey.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Model limits that change the result</h2>
+      <ol class="checklist">
+        <li><strong>Hole shape:</strong> the formula assumes a straight cylinder. A flared base, tapered wall, collapsed soil or over-excavation changes volume. Measure or model the actual geometry rather than treating a nominal drill diameter as exact.</li>
+        <li><strong>Post displacement:</strong> a square post is subtracted by its square cross-sectional area; a round post by its circular area. The entered post size must fit inside the circular hole. Off-center placement does not change ideal area subtraction, but may affect actual concrete cover and design suitability.</li>
+        <li><strong>Partial embedment:</strong> only the portion of the post within the concrete fill occupies concrete volume. This page assumes the post occupies the entire entered fill depth; do not use it when fill height and post-in-concrete height differ.</li>
+        <li><strong>Bag yield:</strong> package yield depends on the exact product and bag. Replace the example 0.60 cu ft with the selected product's current data sheet or package value. Whole-bag rounding is arithmetic, not a recommendation to proceed without a contingency plan.</li>
+        <li><strong>Engineering and installation:</strong> no part of this calculation determines footing diameter/depth, frost protection, lateral capacity, reinforcement, drainage, concrete cover, mix type, post treatment, code compliance or structural adequacy. Follow approved plans and local requirements.</li>
+      </ol>
+    </section>
+
+    <section class="order-section">
+      <h2>Sources and calculation method</h2>
+      <p>QUIKRETE's <a href="https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf">Concrete Mix technical data sheet</a> lists approximate yields by bag size, including 0.60 cu ft for an 80 lb bag. The value is used here only to demonstrate package rounding; verify the exact product data in force for the purchase.</p>
+      <p>QUIKRETE's <a href="https://www.quikrete.com/athome/video-setting-posts.asp">post-setting instructions</a> describe an example hole diameter in relation to a post for that installation method. That product instruction is not treated as a general footing rule here. Hole and fill dimensions must come from the project's actual approved plan or measurement.</p>
+      <p>For diameter D and fill depth H in inches, gross cylinder volume is π × (D ÷ 24)² × (H ÷ 12) cubic feet. Post displacement is its cross-sectional area in square feet × (H ÷ 12). Net volume is the difference multiplied by hole count; whole bags are the ceiling of net volume divided by the selected bag yield. The provided <a href="/assets/post-hole-concrete-example.csv" download>constructed input/output CSV</a> records every value in the table.</p>
+      <div class="related-links"><a class="button secondary" href="/records/compare-bagged-concrete-ready-mix/">Compare concrete supply options</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Constructed geometry example; not a footing design.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/post-hole-concrete-calculator.mjs"></script>
+</body>
+</html>

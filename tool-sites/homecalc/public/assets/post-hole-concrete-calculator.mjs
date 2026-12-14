@@ -1,0 +1,39 @@
+import { estimatePostHoleConcrete, postHoleCsv } from "./post-hole-concrete-math.mjs";
+
+const form = document.querySelector("[data-post-hole-form]");
+const output = document.querySelector("[data-post-hole-result]");
+const shape = form.elements.postShape;
+const size = form.elements.postSizeIn;
+
+function render() {
+  try {
+    const result = estimatePostHoleConcrete(Object.fromEntries(new FormData(form)));
+    output.replaceChildren();
+    const summary = document.createElement("p");
+    summary.textContent = `${result.netVolumeFt3.toFixed(3)} cu ft net concrete; ${result.bags} whole bags at ${result.bagYieldFt3.toFixed(3)} cu ft per bag.`;
+    const detail = document.createElement("p");
+    detail.textContent = `Each hole: ${result.holeVolumePerFt3.toFixed(3)} cu ft gross less ${result.postVolumePerFt3.toFixed(3)} cu ft post displacement. Nominal purchased-yield surplus: ${result.nominalSurplusFt3.toFixed(3)} cu ft.`;
+    output.append(summary, detail);
+    const csv = document.querySelector("[data-post-hole-csv]");
+    csv.href = URL.createObjectURL(new Blob([postHoleCsv(result)], { type: "text/csv;charset=utf-8" }));
+    csv.hidden = false;
+  } catch (error) {
+    output.textContent = error.message;
+    const csv = document.querySelector("[data-post-hole-csv]");
+    csv.hidden = true;
+    csv.removeAttribute("href");
+  }
+}
+
+function updateShape() {
+  const hasPost = shape.value !== "none";
+  size.disabled = !hasPost;
+  size.value = hasPost ? (size.value || "4") : "0";
+  if (hasPost && Number(size.value) === 0) size.value = "4";
+  render();
+}
+
+form.addEventListener("input", render);
+shape.addEventListener("change", updateShape);
+form.addEventListener("submit", event => { event.preventDefault(); render(); });
+render();
