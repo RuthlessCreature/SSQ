@@ -223,6 +223,8 @@ test("concrete quote comparison checks package yield, bag weight, and ready-mix 
   assert.match(article, /not a claim that truck delivery is generally cheaper/);
   assert.match(article, /does not choose concrete strength, mix type, reinforcement/);
   assert.match(article, /data-concrete-quote-form/);
+  const calculator = await readFile(new URL("../public/assets/concrete-quote-calculator.mjs", import.meta.url), "utf8");
+  assert.match(calculator, /output\.readyAdequate \? `\$\{format\(output\.readyMixSurplusCuFt\)\} cu ft` : "Not enough quoted volume"/);
   assert.match(article, /QUIKRETE Concrete Mix technical data sheet/);
   assert.match(article, /after the required volume and specified mix are known/);
   assert.match(existingGuide, /Compare current bag and delivery quotes/);

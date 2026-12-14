@@ -21,7 +21,7 @@ if (form && status && result && csv) {
       const rows = [
         ["Volume required, including entered allowance", `${format(output.requiredCuFt)} cu ft`, `${format(output.requiredCuFt)} cu ft`],
         ["Quoted package / volume", `${output.bags} bags at ${output.bagSizeLb} lb`, `${format(output.readyMixQuoteYards)} cu yd (${format(output.readyMixSupplyCuFt)} cu ft)`],
-        ["Material above comparison volume", `${format(output.baggedSurplusCuFt)} cu ft`, output.readyMixAdequate ? `${format(output.readyMixSurplusCuFt)} cu ft` : "Not enough quoted volume"],
+        ["Material above comparison volume", `${format(output.baggedSurplusCuFt)} cu ft`, output.readyAdequate ? `${format(output.readyMixSurplusCuFt)} cu ft` : "Not enough quoted volume"],
         ["Total bag weight", `${format(output.bagWeightLb)} lb`, "Not calculated"],
         ["Entered landed total", dollars(output.bagLandedTotal), dollars(output.readyMixLandedTotal)],
         ["Adequate for comparison volume?", "Yes, by published bag yield", output.readyAdequate ? "Yes, by entered quote volume" : "No"]
