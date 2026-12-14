@@ -3,20 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Separate floor tile, wall tile and edge trim | HomeCalc Tools</title>
-  <meta name="description" content="Calculate independent tile carton lines and edge-trim stock for a two-finish room using the original measurements and package labels.">
+  <title>Order floor tile, wall tile and edge profiles separately | HomeCalc Tools</title>
+  <meta name="description" content="Build separate tile and edge-profile order lines from measured floor area, wall area, carton coverage and usable stock length. Includes a joint-feasibility check and CSV.">
   <link rel="canonical" href="https://homecalc.xyz/records/separate-wall-and-floor-tile-orders/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-separated-tile-lines">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Separate floor tile, wall tile and edge trim</h1><p class="lead">A bathroom plan can contain a floor field, a wall field and a linear edge. Give each product its own buying unit.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Draw the finish boundary for each product</h2><p>In this illustrative scope, the floor receives one SKU across 46 sq ft. A dry-area half-height wall gets a separate SKU along an 11 ft run at a height of 4 ft. A 2 ft by 1.5 ft access panel is excluded from the wall finish. The wall field is 44 - 3 = 41 sq ft. The top edge needs 11 ft of a specified profile, assuming no interruptions or returns.</p><p>The access panel is a deduction from the vertical finish only. It does not change the floor. Mark inside returns and exposed ends if the wall design calls for them. Give a niche, accent strip or other tile size a separate row. For a wet area, use a project-specific system specification before making an order.</p></section>
-    <section class="order-section"><h2>Compute three purchase lines</h2><table class="info-table"><caption>Illustrative values. Substitute the exact cartons and usable profile lengths.</caption><thead><tr><th scope="col">Product line</th><th scope="col">Quantity to cover</th><th scope="col">Package basis</th><th scope="col">Purchase result</th></tr></thead><tbody><tr><th scope="row">Floor tile</th><td>46 x 1.10 = 50.6 sq ft</td><td>12 sq ft per carton</td><td>5 cartons</td></tr><tr><th scope="row">Wall tile</th><td>41 x 1.15 = 47.15 sq ft</td><td>9.8 sq ft per carton</td><td>5 cartons</td></tr><tr><th scope="row">Top profile</th><td>11 ft in the drawing</td><td>8 ft stock length</td><td>At least 2 pieces if a joint is acceptable</td></tr></tbody></table><p>Ten cartons in total tells the buyer how many packages to collect, but no carton can be moved between these tile lines. Two 8 ft lengths cover the total on paper. If the design requires one continuous profile, verify that an 11 ft or longer piece can be sourced and transported. Ask the installer to confirm the detailing.</p><p>Inventory may create a different purchasing decision for each line. A shade mismatch on the wall is a separate supplier issue from floor carton coverage. Keep the visual approvals, batch codes, lead times, return terms, and approved substitutions with their own line items.</p></section>
-    <section class="order-section"><h2>Save separate worksheets</h2><p>Run the floor and wall as two projects in the <a href="/tools/material-order/">carton worksheet</a>. Keep each allowance and price on its own export. Record the profile length on the separate <a href="/records/flooring-transition-schedule/">linear-stock schedule</a>.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed order-planning example | Updated December 14, 2026</p>
+      <h1>Keep tile and edge profiles on separate order lines</h1>
+      <p class="lead">A room can require area-based cartons for the floor, different cartons for a wall finish, and linear stock for an exposed edge. Adding the quantities together makes an order look simpler while hiding the part that can actually be wrong.</p>
+      <div class="record-meta"><span>Scope: dry-area bathroom example</span><span>Units: sq ft and linear ft</span><span>Evidence: constructed takeoff and package arithmetic</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Draw one boundary per finish and product</h2>
+      <p>This constructed scope uses 46 sq ft for a floor field with one tile SKU. A dry-area half-height wall covers an 11 ft run at 4 ft high, or 44 sq ft gross. A 2 x 1.5 ft access panel removes 3 sq ft from that wall finish, leaving 41 sq ft net. The panel does not reduce the floor quantity. The exposed top edge follows the 11 ft wall run; in this simple sketch there are no interruptions, returns, or extra end pieces.</p>
+      <table class="info-table"><caption>Takeoff separated by surface and purchase unit</caption><thead><tr><th scope="col">Line</th><th scope="col">Measured quantity</th><th scope="col">How it is derived</th><th scope="col">What must remain separate</th></tr></thead><tbody>
+        <tr><th scope="row">Floor tile</th><td>46 sq ft</td><td>Floor field from the constructed plan</td><td>Floor SKU, carton coverage, finish approval</td></tr>
+        <tr><th scope="row">Wall tile</th><td>41 sq ft</td><td>(11 ft x 4 ft) - (2 ft x 1.5 ft access panel)</td><td>Wall SKU, wall allowance, carton coverage</td></tr>
+        <tr><th scope="row">Top edge profile</th><td>11 linear ft</td><td>Measured exposed edge length in the sketch</td><td>Profile type, usable stock length, permitted joints and returns</td></tr>
+      </tbody></table>
+      <p>Keep separate rows even if a supplier quote shows everything on one invoice. Two tile products are interchangeable only when the actual SKU, size, finish, shade and batch requirements match. Square footage does not convert an edge profile into tile cartons.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Round each tile product on its own</h2>
+      <p>The example applies a 10% floor allowance and 15% wall allowance as explicit planning assumptions. They are not recommended rates. Use the selected layout, cut plan, product instructions and future-reorder risk to set each line's allowance independently.</p>
+      <table class="info-table"><caption>Illustrative package math using separate product labels</caption><thead><tr><th scope="col">Order line</th><th scope="col">Adjusted area</th><th scope="col">Carton coverage</th><th scope="col">Cartons</th><th scope="col">Coverage purchased</th><th scope="col">Nominal excess</th></tr></thead><tbody>
+        <tr><th scope="row">Floor tile</th><td>46 x 1.10 = 50.60 sq ft</td><td>12.00 sq ft</td><td>5</td><td>60.00 sq ft</td><td>9.40 sq ft</td></tr>
+        <tr><th scope="row">Wall tile</th><td>41 x 1.15 = 47.15 sq ft</td><td>9.80 sq ft</td><td>5</td><td>49.00 sq ft</td><td>1.85 sq ft</td></tr>
+      </tbody></table>
+      <p>The invoice has ten cartons total, but the floor line's 9.40 sq ft of nominal coverage excess cannot fill a shortage in the separate wall SKU. Keep each line's source measurement, allowance, carton label, color/batch, quoted price and return terms together. If a quote changes, recompute only the affected product line and preserve the prior version for comparison.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Treat the profile as a length and fit problem</h2>
+      <p>The edge is 11 linear ft. With illustrative 8 ft stock and an allowed joint, two sticks provide 16 nominal ft, leaving 5 ft before saw kerf, end trimming, damage or unusable offcuts. That is a quantity estimate only: it does not prove that a joint can be placed at an acceptable location, that stock pieces can be joined, or that returns and corners are covered.</p>
+      <p>If the design requires one uninterrupted 11 ft piece, an 8 ft maximum stock length cannot satisfy the run. The remedy is not to order two and pretend the seam disappeared; ask the supplier about a longer usable piece or revise the specified detail with the installer/designer. Confirm actual usable length, finish-specific accessories, corners, end caps, joint placement, delivery and damage replacement before ordering.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Build the three order lines</h3>
+          <form class="calculator" data-tile-lines-form>
+            <div class="field"><label for="line-floor-area">Net floor tile area (sq ft)</label><input id="line-floor-area" name="floorArea" type="number" min="0.01" step="any" value="46" required></div>
+            <div class="field"><label for="line-floor-waste">Floor allowance (%)</label><input id="line-floor-waste" name="floorAllowance" type="number" min="0" max="100" step="any" value="10" required></div>
+            <div class="field"><label for="line-floor-carton">Floor carton coverage (sq ft)</label><input id="line-floor-carton" name="floorCarton" type="number" min="0.01" step="any" value="12" required></div>
+            <div class="field"><label for="line-wall-area">Net wall tile area (sq ft)</label><input id="line-wall-area" name="wallArea" type="number" min="0.01" step="any" value="41" required></div>
+            <div class="field"><label for="line-wall-waste">Wall allowance (%)</label><input id="line-wall-waste" name="wallAllowance" type="number" min="0" max="100" step="any" value="15" required></div>
+            <div class="field"><label for="line-wall-carton">Wall carton coverage (sq ft)</label><input id="line-wall-carton" name="wallCarton" type="number" min="0.01" step="any" value="9.8" required></div>
+            <div class="field"><label for="line-profile-run">Exposed profile run (linear ft)</label><input id="line-profile-run" name="profileRun" type="number" min="0.01" step="any" value="11" required></div>
+            <div class="field"><label for="line-profile-stock">Usable profile stock length (ft)</label><input id="line-profile-stock" name="profileStock" type="number" min="0.01" step="any" value="8" required></div>
+            <div class="field wide"><label><input name="jointsAllowed" type="checkbox" checked> A joint is allowed on this edge run</label></div>
+            <div class="button-row"><button type="submit">Recalculate order lines</button></div>
+          </form>
+          <p class="note">Use separate product labels and verified usable stock lengths. The joint checkbox is a project constraint you provide; the calculator cannot choose an acceptable joint location.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Purchase estimate</p><h3>Floor, wall and profile</h3><p data-tile-lines-result></p></aside>
+      </div>
+      <p><a href="/assets/separate-tile-surface-order-example.csv" download>Download the three-line tile order CSV</a>. The template keeps carton coverage, profile lengths and excess stock on separate lines.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Confirm scope before requesting the order</h2>
+      <ol class="checklist">
+        <li>Label every surface on the sketch: floor, wall, niche, access panel, return and exposed edge.</li>
+        <li>Record net area or linear length, unit, product/SKU and the source of each package-size value.</li>
+        <li>Choose each area allowance separately; do not hide a cut/layout issue in a combined percentage.</li>
+        <li>Check carton rounding and profile continuity. A valid total-length quantity may still fail the actual cut or joint constraint.</li>
+        <li>Ask the installer to verify transitions, wet-area assembly details, movement joints and profile compatibility before purchase.</li>
+        <li>Keep quote, shade/batch approval, delivery count, damaged stock and return terms against the matching order line.</li>
+      </ol>
+      <div class="callout"><strong>Scope limit:</strong> The example is a dry-area quantity illustration, not a tile installation specification. It does not establish wet-area waterproofing, substrate preparation, movement-joint design, product compatibility or code compliance.</div>
+      <div class="related-links"><a class="button secondary" href="/records/tile-order-record/">Review a floor-carton calculation</a><a class="button secondary" href="/records/flooring-transition-schedule/">Schedule linear transitions separately</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Source and method</h2>
+      <p>All dimensions, allowance rates, carton coverages and profile lengths in this scenario are constructed inputs, not a field survey, current SKU quote or product recommendation. The calculations are: adjusted tile area = net area x (1 + allowance / 100); cartons = round up adjusted area / carton coverage; profile sticks = round up exposed run / usable stock length only when the user confirms joints are acceptable. Replace every package value with the selected product's current label and supplier quote.</p>
+      <p>CSV and calculator reproduce the stated arithmetic. Neither validates room geometry, physical tile layout, reuse of offcuts, joint placement, edge detailing, stock condition, color/batch match or the installer-approved assembly.</p>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Constructed quantity record, not a site survey.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/tile-lines-calculator.mjs"></script>
 </body>
 </html>

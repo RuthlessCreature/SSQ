@@ -4,6 +4,31 @@ import test from "node:test";
 import { calculateOrder, examples, orderCsv } from "../public/assets/order-math.mjs";
 import { calculateGrout } from "../public/assets/grout-math.mjs";
 import { comparePrimerScopes } from "../public/assets/primer-scope-math.mjs";
+import { calculateSeparatedTileLines } from "../public/assets/tile-lines-math.mjs";
+
+test("separate tile surface order keeps carton SKUs distinct and rejects an unspliced short profile", async () => {
+  const order = calculateSeparatedTileLines({ floorArea: 46, floorAllowance: 10, floorCarton: 12, wallArea: 41, wallAllowance: 15, wallCarton: 9.8, profileRun: 11, profileStock: 8, jointsAllowed: true });
+  assert.equal(order.floor.adjustedArea.toFixed(2), "50.60");
+  assert.deepEqual([order.floor.cartons, order.floor.purchasedArea.toFixed(2), order.floor.leftoverArea.toFixed(2)], [5, "60.00", "9.40"]);
+  assert.equal(order.wall.adjustedArea.toFixed(2), "47.15");
+  assert.deepEqual([order.wall.cartons, order.wall.purchasedArea.toFixed(2), order.wall.leftoverArea.toFixed(2)], [5, "49.00", "1.85"]);
+  assert.deepEqual([order.profile.pieces, order.profile.purchasedFt, order.profile.nominalRemainderFt], [2, 16, 5]);
+  assert.equal(calculateSeparatedTileLines({ floorArea: 46, floorAllowance: 10, floorCarton: 12, wallArea: 41, wallAllowance: 15, wallCarton: 9.8, profileRun: 11, profileStock: 8, jointsAllowed: false }).profile.pieces, null);
+  assert.equal(calculateSeparatedTileLines({ floorArea: 46, floorAllowance: 10, floorCarton: 12, wallArea: 41, wallAllowance: 15, wallCarton: 9.8, profileRun: 16, profileStock: 8, jointsAllowed: true }).profile.pieces, 2);
+  assert.equal(calculateSeparatedTileLines({ floorArea: 46, floorAllowance: 10, floorCarton: 12, wallArea: 41, wallAllowance: 15, wallCarton: 9.8, profileRun: 0.00000000001, profileStock: 8, jointsAllowed: true }).profile.pieces, 1);
+  assert.throws(() => calculateSeparatedTileLines({ floorArea: 46, floorAllowance: 10, floorCarton: 12, wallArea: 41, wallAllowance: 15, wallCarton: 9.8, profileRun: 11, profileStock: 8, jointsAllowed: "false" }), RangeError);
+
+  const [article, csv, calculator] = await Promise.all([
+    readFile(new URL("../public/records/separate-wall-and-floor-tile-orders/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/separate-tile-surface-order-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/tile-lines-calculator.mjs", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /data-tile-lines-form/);
+  assert.match(article, /floorArea: 46|46 sq ft/);
+  assert.match(calculator, /No feasible stick count/);
+  assert.match(article, /separate-tile-surface-order-example\.csv/);
+  assert.match(csv, /Wall tile,41 sq ft,15%,47\.15 sq ft,9\.80 sq ft\/carton,5 cartons/);
+});
 
 test("primer scope comparison exposes coverage-driven package uncertainty", async () => {
   const result = comparePrimerScopes({ patchAreaSqFt: 48, fullAreaSqFt: 286, coverageLow: 250, coverageHigh: 400, patchPackageGal: 0.25, fullPackageGal: 1 });

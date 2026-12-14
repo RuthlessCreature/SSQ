@@ -87,6 +87,12 @@
 - 引用 Sherwin-Williams 表面准备指导作为品牌特定例子，明确它不是所有底漆/墙面通用规范；是否点涂或整面处理必须依据所选系统，不由面积计算器裁决。
 - `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 17/17 通过，`git diff --check` 通过。页面提交 `90dfd86ff414d8851eeeab57878581fd65d8e866` 已推送。Cloudflare Pages Preview deployment `ad7c1186-0fa3-4627-b3c3-03da35863a96` 状态 `success`，URL `https://ad7c1186.homecalc-xyz.pages.dev`；案例正文、两个 JS 模块和 CSV 均经公网 GET 返回 HTTP 200。浏览器默认值及包装规格改动后的动态结果已验证。此项重写旧候选，不增加 23 个案例 URL 总数；手机视口、独立专业复核、真实读者测试及生产验证仍未完成，不计质量通过数。
 
+### Tile Surface Order Lines 重写（2026-12-14，本地待预览）
+
+- 重写既有 `/records/separate-wall-and-floor-tile-orders/`，不新增 URL。页面和工具分别计算 floor tile、wall tile 两个 SKU 的 carton rounding，以及 edge profile 的线性库存/拼缝可行性；增加可复算 CSV 和下单核对清单。
+- 新单测曾发现非法字符串可被 truthy 判断误当成“允许拼接”，已改为只接收布尔输入；补了整根长度和极短输入的浮点边界断言。当前 18/18 测试通过，`git diff --check` 通过。
+- 当前新增候选尚未推送和部署；仍需公网/桌面/手机实测、独立瓷砖专业复核与真实读者测试。该重写不增加 23 个案例 URL 总数，仍不计质量通过数。
+
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
 执行入口：[任务卡](HOMECALC_ADSENSE_100X_TASKS.md) | [Luna 接手提示词](HOMECALC_LUNA_HANDOFF_PROMPT.md) | [既有 73 项审计](2026-12-07-homecalc-adsense-rejection-audit.md)。
