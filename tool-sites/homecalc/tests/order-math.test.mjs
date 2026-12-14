@@ -1947,6 +1947,8 @@ test("paint trial coverage projects measured consumption to package thresholds a
   assert.match(article, /It does not prove that another wall/is);
   assert.match(article, /paint-coverage-threshold/);
   assert.match(article, /paint-trial-coverage\.svg/);
+  assert.match(article, /id="paint-label-low"[^>]*min="0\.01"[^>]*step="0\.01"/);
+  assert.match(article, /id="paint-label-high"[^>]*min="0\.01"[^>]*step="0\.01"/);
   assert.match(diagram, /342\.86 sq ft\/gal\/coat/);
   assert.match(index, /record-observed-paint-coverage/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/record-observed-paint-coverage\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
