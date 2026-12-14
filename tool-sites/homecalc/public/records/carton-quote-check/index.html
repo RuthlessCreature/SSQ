@@ -7,22 +7,79 @@
   <meta name="description" content="Compare supplier quotes using carton coverage, freight, returns, matching stock, and the cost of a spare box.">
   <link rel="canonical" href="https://homecalc.xyz/records/carton-quote-check/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-carton-quotes">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Compare carton quotes at checkout</h1><p class="lead">Use a supplier's complete carton quote to compare delivered cost for exactly the same room.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Start with an order quantity, then price it</h2>
-    <p>A price per square foot is a rate. The amount charged depends on whole cartons, which can disagree even when two products are quoted for the same area. Record the label coverage and the supplier's actual carton price. If the quote only shows a rate, ask the supplier to confirm the extended carton price after rounding money and applying any discounts.</p>
-    <p>For a 124 sq ft target, product A covers 19.5 sq ft per box and costs $48.50. It needs seven boxes, so the material is $339.50. Product B covers 21 sq ft per box and costs $55. It needs six boxes, or $330. Both cover the job, but A purchases 136.5 sq ft versus B's 126 sq ft. The extra stock may be useful or may be charged and wasted. All figures on this page are illustrative.</p>
-    <table class="info-table"><caption>Illustrative quotes before tax</caption><thead><tr><th scope="col">Line</th><th scope="col">Quote A</th><th scope="col">Quote B</th></tr></thead><tbody><tr><th scope="row">Material</th><td>$339.50</td><td>$330.00</td></tr><tr><th scope="row">Delivery</th><td>$0 for collection</td><td>$29</td></tr><tr><th scope="row">Subtotal</th><td>$339.50</td><td>$359.00</td></tr><tr><th scope="row">Above target</th><td>12.5 sq ft</td><td>2 sq ft</td></tr></tbody></table></section>
-    <section class="order-section"><h2>Write the conditions beside each price</h2>
-    <p>Ask for the style and color code, label coverage, number of unopened cartons available together, expected arrival date, and whether collection or delivery is included. Record whether an unopened box may be returned, the deadline, and who pays freight. Keep the quote date because a later order can come from a different batch or price list.</p>
-    <p>If A lets you return unopened cartons, the seventh carton is still needed for the estimate. Six boxes provide only 117 sq ft, seven square feet short of the target. A possible future return has zero value in your initial order budget. Record it as a separate scenario after installation, once you know which units remained sealed.</p>
-    <p>Compare required accessories and product suitability separately. A low carton total can hide a needed transition profile or an accessory that is unavailable from the supplier. Bring the product's identifier and room dimensions to the installer or counter so changes can be traced to one line.</p></section>
-    <section class="order-section"><h2>Keep the quote with the calculation</h2><p>Download the dimensions, allowance, purchased area and material subtotal from the <a href="/tools/material-order/">purchase worksheet</a>. Add delivery, tax, extras and return terms to the supplier quote before choosing. The <a href="/records/tile-order-record/">bathroom comparison</a> shows how carton coverage alone can change the order.</p></section>
+    <header class="record-head"><p class="eyebrow">Constructed supplier comparison | Updated December 14, 2026</p><h1>Compare carton quotes at checkout</h1><p class="lead">Compare the quantity needed, confirmed matching stock, and checkout charges for the same approved material scope. A low price per square foot is not a complete order total.</p><div class="record-meta"><span>Decision: supplier quote before ordering</span><span>Units: sq ft and whole cartons</span><span>Evidence: constructed quote example</span></div></header>
+
+    <section class="order-section">
+      <h2>1. Keep the product decision separate from the price decision</h2>
+      <p>Start with the net coverage already approved for the room, including the allowance chosen by the project owner or installer. Do not add an allowance again in this comparison. For each quote, use the coverage printed on the exact carton and the carton price after confirmed discounts. A price-per-square-foot rate alone is not enough to reproduce the supplier's extended charge after whole-carton rounding.</p>
+      <p>Compare only products that have already been judged suitable for the installation. Record manufacturer, exact SKU, format, finish, and any required shade, caliber, or lot match separately. If the needed quantity is not confirmed available together, treat that quote as not currently feasible rather than assuming a partial shipment can be combined with a later batch.</p>
+      <p>Use a common cost basis: include quoted tax and unavoidable order fees in the entered total, and include either delivery or a realistic collection cost for each supplier. If a cost is already included in the carton price, do not enter it twice. These figures are illustrative; the tool does not fetch supplier stock, verify a quote, or calculate tax.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Reproduce the carton and checkout comparison</h2>
+      <p>The example uses 124 sq ft of approved net coverage. Quote A covers 19.5 sq ft per carton at $48.50, so it needs 7 cartons and buys 136.5 sq ft. Quote B covers 21 sq ft at $55, so it needs 6 cartons and buys 126 sq ft. With the example's entered $0 collection cost for A and $29 delivery for B, the pre-tax totals are $339.50 and $359.00. A is $19.50 lower only on that narrow basis; any real pickup cost, tax, or additional fee changes the comparison.</p>
+      <table class="info-table"><caption>Constructed example before tax and other fees</caption><thead><tr><th scope="col">Line</th><th scope="col">Quote A</th><th scope="col">Quote B</th></tr></thead><tbody>
+        <tr><th scope="row">Approved net coverage</th><td>124 sq ft</td><td>124 sq ft</td></tr>
+        <tr><th scope="row">Label coverage / carton</th><td>19.5 sq ft</td><td>21 sq ft</td></tr>
+        <tr><th scope="row">Cartons required</th><td>7</td><td>6</td></tr>
+        <tr><th scope="row">Matching cartons confirmed available</th><td>7</td><td>6</td></tr>
+        <tr><th scope="row">Material subtotal</th><td>$339.50</td><td>$330.00</td></tr>
+        <tr><th scope="row">Delivery or collection cost entered</th><td>$0.00</td><td>$29.00</td></tr>
+        <tr><th scope="row">Tax and other checkout fees entered</th><td>$0.00</td><td>$0.00</td></tr>
+        <tr><th scope="row">Comparison total</th><td>$339.50</td><td>$359.00</td></tr>
+        <tr><th scope="row">Purchased coverage / excess</th><td>136.5 / 12.5 sq ft</td><td>126 / 2 sq ft</td></tr>
+      </tbody></table>
+      <div class="layout quote-layout">
+        <div class="panel">
+          <h3>Enter two written quotes</h3>
+          <form class="quote-calculator" data-carton-quote-form>
+            <div class="field"><label for="quote-required-area">Approved net coverage for this order (sq ft)</label><input id="quote-required-area" name="requiredArea" type="number" min="0.01" step="0.01" value="124" required></div>
+            <div class="quote-options">
+              <fieldset class="quote-option"><legend>Supplier A</legend>
+                <div class="field"><label for="quote-a-coverage">Label coverage per carton (sq ft)</label><input id="quote-a-coverage" name="aCoverage" type="number" min="0.01" step="0.01" value="19.5" required></div>
+                <div class="field"><label for="quote-a-price">Net carton price after discount ($)</label><input id="quote-a-price" name="aPrice" type="number" min="0" step="0.01" value="48.5" required></div>
+                <div class="field"><label for="quote-a-stock">Matching cartons confirmed available</label><input id="quote-a-stock" name="aStock" type="number" min="0" step="1" value="7" required></div>
+                <div class="field"><label for="quote-a-transport">Delivery or collection cost ($)</label><input id="quote-a-transport" name="aTransport" type="number" min="0" step="0.01" value="0" required></div>
+                <div class="field"><label for="quote-a-extras">Tax and other checkout fees ($)</label><input id="quote-a-extras" name="aExtras" type="number" min="0" step="0.01" value="0" required></div>
+              </fieldset>
+              <fieldset class="quote-option"><legend>Supplier B</legend>
+                <div class="field"><label for="quote-b-coverage">Label coverage per carton (sq ft)</label><input id="quote-b-coverage" name="bCoverage" type="number" min="0.01" step="0.01" value="21" required></div>
+                <div class="field"><label for="quote-b-price">Net carton price after discount ($)</label><input id="quote-b-price" name="bPrice" type="number" min="0" step="0.01" value="55" required></div>
+                <div class="field"><label for="quote-b-stock">Matching cartons confirmed available</label><input id="quote-b-stock" name="bStock" type="number" min="0" step="1" value="6" required></div>
+                <div class="field"><label for="quote-b-transport">Delivery or collection cost ($)</label><input id="quote-b-transport" name="bTransport" type="number" min="0" step="0.01" value="29" required></div>
+                <div class="field"><label for="quote-b-extras">Tax and other checkout fees ($)</label><input id="quote-b-extras" name="bExtras" type="number" min="0" step="0.01" value="0" required></div>
+              </fieldset>
+            </div>
+            <div class="button-row"><button type="submit">Compare feasible totals</button></div>
+          </form>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Same-scope order check</p><h3 data-carton-quote-status>Compare the entered quotes</h3><div data-carton-quote-result></div><p class="note">Stock availability and product compatibility are user-entered assumptions. Confirm them with the seller before ordering.</p></aside>
+      </div>
+      <p><a href="/assets/carton-quote-check-example.csv" download>Download the quote comparison worksheet (CSV)</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Capture the terms that do not belong in the carton formula</h2>
+      <p>Before comparing totals, ask each supplier to confirm the same product identifier, required carton count, quantities available from the same compatible batch, price expiry, promised pickup or delivery date, and the exact charge basis. Write down who bears the cost if collection is delayed or a delivery is split. A quote is not a stock reservation unless the supplier confirms that in writing.</p>
+      <p>Record returnability in a separate note: eligible unopened quantity, deadline, restocking fee, return freight, and whether the material is special-order or clearance. Do not subtract a possible future refund from today's required order total. First the job needs enough cartons; only after installation can you count which full cartons remain sealed. For that later closeout decision, use the <a href="/records/tile-batch-spares/">tile reserve and return comparison</a>.</p>
+      <ol>
+        <li>Copy the approved net coverage from the worksheet; preserve the allowance and scope version that produced it.</li>
+        <li>Read coverage and price from the exact quote and carton label; do not substitute a product-family average.</li>
+        <li>Confirm enough matching cartons are available at once; if not, flag the quote as infeasible until the supply plan is resolved.</li>
+        <li>Enter delivery or collection cost on the same basis, including a buyer-estimated pickup cost if relevant; enter only taxes and fees not already included.</li>
+        <li>Compare the feasible totals, then retain the dated quotes and terms beside the quantity worksheet.</li>
+      </ol>
+      <div class="callout"><strong>Planning limit:</strong> The calculator rounds carton quantities and adds entered charges. It does not decide whether two products are interchangeable, confirm stock or batch identity, estimate installation waste, determine tax, or judge return terms. Replace the constructed inputs with current written quotes and a confirmed project takeoff.</div>
+      <p>For dimensions, allowance, and purchased-area calculation, use the <a href="/tools/material-order/">purchase worksheet</a>. The <a href="/records/tile-order-record/">bathroom comparison</a> illustrates why label coverage can change whole-carton quantities.</p>
+    </section>
   </main>
   <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/carton-quote-check.mjs"></script>
 </body>
 </html>

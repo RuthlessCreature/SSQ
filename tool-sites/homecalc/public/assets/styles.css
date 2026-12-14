@@ -395,6 +395,33 @@ p {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.quote-calculator {
+  display: grid;
+  gap: 18px;
+}
+
+.quote-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quote-option {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #cbd7d1;
+  border-radius: 6px;
+}
+
+.quote-option legend {
+  padding: 0 6px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
 .field {
   display: grid;
   gap: 6px;
@@ -709,6 +736,10 @@ button:hover,
   }
 
   .calculator {
+    grid-template-columns: 1fr;
+  }
+
+  .quote-options {
     grid-template-columns: 1fr;
   }
 

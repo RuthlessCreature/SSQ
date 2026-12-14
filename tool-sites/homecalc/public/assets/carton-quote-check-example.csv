@@ -1,0 +1,4 @@
+record_type,required_approved_net_sq_ft,supplier,coverage_per_carton_sq_ft,net_carton_price_usd,confirmed_matching_cartons,delivery_or_collection_usd,tax_and_other_fees_usd,cartons_required,purchased_area_sq_ft,excess_area_sq_ft,material_subtotal_usd,comparison_total_usd,feasibility,comparison_status,notes
+constructed_example,124,A,19.5,48.50,7,0,0,7,136.5,12.5,339.50,339.50,feasible,SUPPLIER_A_LOWER,Pickup cost is intentionally zero only in this constructed comparison
+constructed_example,124,B,21,55.00,6,29,0,6,126,2,330.00,359.00,feasible,SUPPLIER_A_LOWER,Delivery cost entered; constructed values are not live quotes
+blank_project_record,,,,,,,,,,,,,,,replace with matching written quote and approved net coverage

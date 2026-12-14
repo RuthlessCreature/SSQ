@@ -9,6 +9,7 @@ import { auditOrderHandoff } from "../public/assets/takeoff-handoff-math.mjs";
 import { calculateSlopedPaint } from "../public/assets/sloped-ceiling-math.mjs";
 import { comparePaintPackageLines } from "../public/assets/paint-package-lines-math.mjs";
 import { comparePhaseOrders } from "../public/assets/phased-floor-order-math.mjs";
+import { compareCartonQuotes } from "../public/assets/carton-quote-check.mjs";
 
 test("phased flooring order carries usable cartons forward and compares expected purchase costs", async () => {
   const input = {
@@ -464,6 +465,49 @@ test("tile closeout reserve preserves full matching pieces when considering whol
   assert.match(register, /constructed_example,2,10,3,4,true,23,1,13,9,100,15,10,0,145,75,70/);
   assert.match(recordsIndex, /Choose a tile repair reserve before returning cartons/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/tile-batch-spares\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
+test("carton quote comparison rounds each supplier to whole boxes and excludes unavailable quotes", async () => {
+  const input = {
+    requiredArea: 124,
+    quoteA: { coveragePerCarton: 19.5, cartonPrice: 48.5, availableCartons: 7, transportCost: 0, checkoutFees: 0 },
+    quoteB: { coveragePerCarton: 21, cartonPrice: 55, availableCartons: 6, transportCost: 29, checkoutFees: 0 }
+  };
+  const result = compareCartonQuotes(input);
+  assert.equal(result.status, "SUPPLIER A HAS THE LOWER ENTERED TOTAL");
+  assert.deepEqual(result.quotes.map(({ cartonCount, purchasedArea, excessArea, materialSubtotal, total, feasible }) => [cartonCount, purchasedArea, excessArea, materialSubtotal, total, feasible]), [
+    [7, 136.5, 12.5, 339.5, 339.5, true],
+    [6, 126, 2, 330, 359, true]
+  ]);
+  const supplierBOnly = compareCartonQuotes({ ...input, quoteA: { ...input.quoteA, availableCartons: 6 } });
+  assert.equal(supplierBOnly.status, "ONLY SUPPLIER B MEETS THE ENTERED STOCK LIMIT");
+  assert.equal(supplierBOnly.quotes[0].shortageArea, 7);
+  const noneAvailable = compareCartonQuotes({ ...input, quoteA: { ...input.quoteA, availableCartons: 6 }, quoteB: { ...input.quoteB, availableCartons: 5 } });
+  assert.equal(noneAvailable.status, "NO FEASIBLE QUOTE AT CONFIRMED STOCK");
+  const tie = compareCartonQuotes({ ...input, quoteB: { ...input.quoteB, transportCost: 9.5 } });
+  assert.equal(tie.status, "FEASIBLE QUOTES TIE ON ENTERED COSTS");
+  assert.throws(() => compareCartonQuotes({ ...input, requiredArea: 0 }), RangeError);
+  assert.throws(() => compareCartonQuotes({ ...input, quoteA: { ...input.quoteA, coveragePerCarton: 0 } }), RangeError);
+  assert.throws(() => compareCartonQuotes({ ...input, quoteB: { ...input.quoteB, availableCartons: 5.5 } }), RangeError);
+
+  const [article, csv, records, sitemap, styles] = await Promise.all([
+    readFile(new URL("../public/records/carton-quote-check/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/carton-quote-check-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /approved net coverage/);
+  assert.match(article, /data-carton-quote-form/);
+  assert.match(article, /Do not subtract a possible future refund/);
+  assert.match(article, /carton-quote-check-example\.csv/);
+  assert.match(article, /tile-batch-spares/);
+  assert.match(csv, /constructed_example,124,A,19\.5,48\.50,7,0,0,7,136\.5,12\.5,339\.50,339\.50,feasible,SUPPLIER_A_LOWER/);
+  assert.match(csv, /constructed_example,124,B,21,55\.00,6,29,0,6,126,2,330\.00,359\.00,feasible,SUPPLIER_A_LOWER/);
+  assert.equal(new Set(csv.trim().split("\n").map((row) => row.split(",").length)).size, 1);
+  assert.match(records, /href="\/records\/carton-quote-check\/"/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/carton-quote-check\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  assert.match(styles, /\.quote-options\s*\{[\s\S]*grid-template-columns: 1fr/);
 });
 
 test("delivery reconciliation separates shipment count from matching usable coverage", async () => {
