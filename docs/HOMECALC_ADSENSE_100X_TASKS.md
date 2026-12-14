@@ -142,7 +142,7 @@
 
 - 新增`/records/estimate-roof-underlayment-rolls/`，按分开的坡面面积求和，再除以所选产品标签上的有效单卷覆盖率并取整；不以裸卷长×宽替代含搭接覆盖，不估算独立自粘保护层或屋面安装方式。
 - 来源Owens Corning DeckDefense官方产品页：250×48 in规格及937 sq ft/roll（with 3-in overlap）。构造算例1,100+774=1,874 sq ft，恰好2卷；超出0.01 sq ft成为3卷。
-- 全套Node测试56/56通过，脚本语法、CSV fixture和链接/sitemap静态检查通过。尚未独立领域复核、目标读者测试、提交推送或Preview/生产验证；当前只为本地候选，不计入生产合格总数。
+- 全套Node测试56/56通过，脚本语法、CSV fixture和链接/sitemap静态检查通过。Commit`a6edc21acd50acdda4af596864b9a52f09627f93`已推送，Cloudflare Preview deployment`e7b18ab0-bfc4-4f08-87a7-0738f32cb1e0`success。正文、模块、CSV、索引、sitemap HTTP 200。Edge真实预览375×844及1280×900验证1,874 sq ft→2卷、1,874.01 sq ft→3卷、CSV与正文输入一致，无溢出/页面错误。生产canonical route 404。独立领域复核及目标读者测试仍缺，此候选不计入生产合格数。
 
 ## 2026-12-15 新增候选记录：Drip-Edge Stock by Run
 
