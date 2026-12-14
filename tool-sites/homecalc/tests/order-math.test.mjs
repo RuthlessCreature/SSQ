@@ -191,6 +191,30 @@ test("flooring scope revisions preserve baseline and recalculate carton boundari
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/flooring-scope-change-check\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
 });
 
+test("baseboard record reconciles measured wall runs with stock cut maps", async () => {
+  const [article, register, recordsIndex, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/baseboard-run-cut-plan/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/baseboard-run-cut-plan-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  const perimeter = 2 * (12 + 10);
+  const finishedRuns = 12 + (12 - 5) + 10 + ((10 - 3) / 2) * 2;
+  assert.equal(perimeter, 44);
+  assert.equal(finishedRuns, 36);
+  assert.equal(Math.ceil(finishedRuns * 1.1 / 12), 4);
+  assert.equal(Math.ceil(finishedRuns * 1.1 / 16), 3);
+  assert.match(article, /2 x \(12 \+ 10\) = 44 linear ft/);
+  assert.match(article, /12 ft, 7 ft, 10 ft, 3\.5 ft, and 3\.5 ft: 36 linear ft/);
+  assert.match(article, /leaves 2 ft, 1\.5 ft, and 8\.5 ft unassigned/);
+  assert.match(article, /12 \+ 3\.5 \| 10 \+ 3\.5 \| 7/);
+  assert.match(article, /href="\/assets\/baseboard-run-cut-plan-example\.csv" download/);
+  assert.match(register, /stock-plan,12 ft sticks,"12 \| 10 \| 7 \+ 3\.5 \| 3\.5",,12,4,48/);
+  assert.match(register, /stock-plan,16 ft sticks,"12 \+ 3\.5 \| 10 \+ 3\.5 \| 7",,16,3,48/);
+  assert.match(recordsIndex, /Plan baseboard stock from measured wall runs/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/baseboard-run-cut-plan\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
 test("exact boundaries do not add a carton because of floating-point error", () => {
   const zones = [{ label: "Room", sign: 1, length: 16, width: 11 }];
   const project = { zones, allowance: 10, products: [{ label: "Sample", coverage: 24.2, price: 1, reference: "" }] };
