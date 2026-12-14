@@ -138,6 +138,12 @@
 - 样例按12ft/$18、16ft/$24、10ft/$15匹配5行，共5板/$99、名义余2.75ft。价格只接受美分精度，长度到0.01ft；不跨行使用尾料，不拼接、不含运费税费。来源Trex官方安装指南，只支撑具体品牌间隙边界，不推广通用规格。
 - 首轮全套测试55项中候选用例发现CSV fixture格式/标签与实际示例不同；修复后全站Node测试55/55、模块语法检查及`git diff --check`通过。Commit`05994c053b4d9cc9b3416aaeb40845b9624429fb`已推送；Cloudflare Preview deployment`3af89427-c5ff-40fa-8ea5-e248a875f803`success。页面、计算模块、CSV、索引、sitemap HTTP 200。Edge实测375×844及1280×900默认结果均为5行、5块、$99、2.75ft，无横向溢出；仅Cloudflare Insights RUM跨域请求失败，不影响计算器。生产canonical route 404。独立领域复核及目标读者任务未完成，故为Preview candidate，仍不计生产合格数。
 
+## 2026-12-15 新增候选记录：Roof Underlayment Roll Quantity
+
+- 新增`/records/estimate-roof-underlayment-rolls/`，按分开的坡面面积求和，再除以所选产品标签上的有效单卷覆盖率并取整；不以裸卷长×宽替代含搭接覆盖，不估算独立自粘保护层或屋面安装方式。
+- 来源Owens Corning DeckDefense官方产品页：250×48 in规格及937 sq ft/roll（with 3-in overlap）。构造算例1,100+774=1,874 sq ft，恰好2卷；超出0.01 sq ft成为3卷。
+- 全套Node测试56/56通过，脚本语法、CSV fixture和链接/sitemap静态检查通过。尚未独立领域复核、目标读者测试、提交推送或Preview/生产验证；当前只为本地候选，不计入生产合格总数。
+
 ## 2026-12-15 新增候选记录：Drip-Edge Stock by Run
 
 - 新增 `/records/count-drip-edge-stock-by-run/`，基于每段单独长度、库存件长与搭接，逐段求最少整根数，再求和。避免把多个物理分离的屋顶边缘合并成“总周长除以件长”。不同边缘余料不跨段复用，故不是全局下料优化。

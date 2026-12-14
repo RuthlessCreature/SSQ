@@ -26,6 +26,7 @@ import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concre
 import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/ab-wallpaper-order-math.mjs";
 import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence-picket-math.mjs";
 import { compareDeckBoardOptions, deckBoardCompareCsv } from "../public/assets/deck-board-compare.mjs";
+import { estimateUnderlaymentRolls, underlaymentRollCsv } from "../public/assets/roof-underlayment-math.mjs";
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
@@ -1775,4 +1776,29 @@ test("deck board quote comparison assigns the lowest fitting price independently
   assert.match(index, /compare-deck-board-stock-options/);
   assert.match(sitemap, /compare-deck-board-stock-options\/<\/loc><lastmod>2026-12-15/);
   assert.match(deckBoardCompareCsv(compareDeckBoardOptions({ rows: [{ label: "=SUM(A1)", lengthFt: 1 }], options: [{ label: "12 ft", lengthFt: 12, price: 4 }] })), /'\=SUM\(A1\)/);
+});
+
+test("roof underlayment rounds combined sloped area using published coverage per roll", async () => {
+  const result = estimateUnderlaymentRolls({ planes: [{ label: "North plane", areaSqFt: 1100 }, { label: "South plane", areaSqFt: 774 }], coveragePerRollSqFt: 937 });
+  assert.equal(result.totalAreaSqFt, 1874);
+  assert.equal(result.rolls, 2);
+  assert.equal(result.nominalRemainingSqFt, 0);
+  assert.equal(estimateUnderlaymentRolls({ planes: [{ label: "Plane", areaSqFt: 1874.01 }], coveragePerRollSqFt: 937 }).rolls, 3);
+  assert.equal(estimateUnderlaymentRolls({ planes: [{ label: "Plane", areaSqFt: 936.99 }], coveragePerRollSqFt: 937 }).rolls, 1);
+  assert.equal(estimateUnderlaymentRolls({ planes: [{ label: "A", areaSqFt: 300 }, { label: "B", areaSqFt: 637 }], coveragePerRollSqFt: 937 }).rolls, 1);
+  assert.throws(() => estimateUnderlaymentRolls({ planes: [{ label: "Plane", areaSqFt: 0 }], coveragePerRollSqFt: 937 }), /greater than zero/);
+  assert.throws(() => estimateUnderlaymentRolls({ planes: [{ label: "Plane", areaSqFt: 1.001 }], coveragePerRollSqFt: 937 }), /0.01 sq ft/);
+  assert.throws(() => estimateUnderlaymentRolls({ planes: [{ label: "Plane", areaSqFt: 1 }, { label: "plane", areaSqFt: 2 }], coveragePerRollSqFt: 937 }), /unique/);
+  const [article, example, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/estimate-roof-underlayment-rolls/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/roof-underlayment-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(underlaymentRollCsv(result).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(article, /937 sq ft[\s\S]*3-in\. overlap/);
+  assert.match(article, /does not add separate eave\/valley membranes/);
+  assert.match(index, /estimate-roof-underlayment-rolls/);
+  assert.match(sitemap, /estimate-roof-underlayment-rolls\/<\/loc><lastmod>2026-12-15/);
+  assert.match(underlaymentRollCsv(estimateUnderlaymentRolls({ planes: [{ label: "=SUM(A1)", areaSqFt: 1 }], coveragePerRollSqFt: 2 })), /'\=SUM\(A1\)/);
 });

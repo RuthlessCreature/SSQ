@@ -1029,6 +1029,17 @@ button:hover,
   align-items: end;
 }
 
+.underlayment-plane-list {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 22px;
+}
+
+.underlayment-plane-list .order-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+}
+
 @media (max-width: 860px) {
   .page-head,
   .layout,
