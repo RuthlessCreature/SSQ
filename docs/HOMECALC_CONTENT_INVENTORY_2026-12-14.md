@@ -66,4 +66,4 @@
 
 - 新增 `/records/compare-atticat-insulation-bags/`，按实测阁楼面积并排比较 Owens Corning AttiCat R-30/R-38/R-49/R-60 chart rows。每个 rating 分别按 bags/1,000 sq ft 和 maximum sq ft/bag 计算，再以较大的整袋数量显示，暴露厂家表格取整造成的差异；1200 sq ft构造例分别为18、23、31、38袋，R-49的两个源列分别得30与31袋。
 - 正文明确不建议当地R值、不测现有保温层补足量、不代替安装；引用的AttiCat机器/产品覆盖率不外推至其他松散填充材料，并明确本表排除Minnesota-specific additional-bag列。
-- 本地回归现为34/34，覆盖四个档位、包装边界、R-49不一致、页面/sitemap和CSV列数。未独立复核、未浏览器或手机/读者验收、未部署，不计入生产合格数。当前本地sitemap 41条URL、29个案例详情；生产达标仍0/2,000。
+- 本地回归现为34/34，覆盖四个档位、包装边界、R-49不一致、页面/sitemap和CSV列数。内容提交 `61fe4094294013f84075c6859531edc4c8b0c2f7` 已推送；Cloudflare Pages Preview deployment `31c5cee9-e2ee-463a-a42c-5597b73a7fc6` 对应此 SHA 且状态 success，URL 为 `https://31c5cee9.homecalc-xyz.pages.dev`。案例页、两个计算模块、CSV、records index 与 sitemap 公网 GET 均 HTTP 200。浏览器复核默认1,200 sq ft输出18/23/31/38袋及68.5 sq ft边界处 R-30 按两个舍入列分别得2和1袋、最终采用较高数量；该实测页面输入是功能验收，不是现场测量。尚无独立复核、手机/真实读者测试或生产部署，不计生产合格数。当前本地 sitemap 41条URL、29个案例详情；生产达标仍0/2,000。
