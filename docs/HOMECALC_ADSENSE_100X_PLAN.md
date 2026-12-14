@@ -106,11 +106,11 @@
 - `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 20/20 通过；覆盖几何算例、过大开口拒绝、非整数涂层拒绝、页面/CSV/索引/sitemap 契约。`git diff --check` 通过；PowerShell XML 解析通过，sitemap 共 35 条 URL。桌面本地浏览器已确认页面渲染及默认计算值，尚未验证手机断点。
 - 提交 `f7e738e69974c45e10a152aba14c74d9ce8e23d8` 已推送至草稿 PR #1。Cloudflare Pages Preview deployment `16d74b5f-0bcd-4d1b-b47e-5b5e3969250a` 状态 `success`，URL `https://16d74b5f.homecalc-xyz.pages.dev`；页面、JS 模块、SVG 图、CSV 和 sitemap 均经公网 GET 返回 HTTP 200。桌面本地浏览器核对页面内容和默认动态结果。Production 仍为 `main` 的 `193cac776efe389773aea2db2bcd55de6d871496`；本次未部署生产。仍需手机视口、独立测量/涂装复核和真实读者任务记录，不计质量通过内容。
 
-### Paint Package / Color Lines 重写（2026-12-14，本地候选）
+### Paint Package / Color Lines 重写（2026-12-14，PR Preview 已验证）
 
 - 重写既有 `/records/paint-package-and-color-lines/`，不增加案例 URL。将“颜色/产品不能混单”变成三条独立订单线，并用用户可替换的覆盖率、面积、涂层、余量、两种包装规格和报价比较最低成本整数件组合。
 - 默认构造报价给出主色 1.486 gal：一加仑加两夸脱共 $74，对照两加仑 $84；强调色 0.480 gal：两夸脱 $32，对照一加仑 $42；primer 0.168 gal：一夸脱 $16，对照一加仑 $42。额外 0.25 gal 会将主色最低成本选择改为两加仑 $84。价格和包装规格均非零售调查；不合并颜色/SKU。
-- 当前 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 21/21，覆盖分线、成本最小组合、额外量改变决策、非法规格顺序和页面/CSV/sitemap 契约；官方 BEHR coverage guide 已现场核对，并仅作为产品特定例子。该本地候选尚未 Preview/生产部署、独立采购复核、手机检查或真实读者测试，仍不计合格内容。
+- 当前 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 21/21，覆盖分线、成本最小组合、额外量改变决策、非法规格顺序和页面/CSV/sitemap 契约；官方 BEHR coverage guide 已现场核对，并仅作为产品特定例子。提交 `828bde8c3624efe940f2f154f0a87f814ccb5438` 已推送；Cloudflare Preview deployment `961c26b8-bcd4-4005-be22-9e024b09176f` 成功，URL `https://961c26b8.homecalc-xyz.pages.dev`，案例/模块/CSV/索引/sitemap 均 HTTP 200。Production 未更新。仍待独立采购/涂装复核、手机视口和真实读者测试，不计合格内容。
 
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
