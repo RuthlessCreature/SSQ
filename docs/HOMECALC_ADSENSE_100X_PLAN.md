@@ -63,7 +63,7 @@
 
 ## 已验证进展（2026-12-14 最新内容批次）
 
-以下部署证据对应本轮站点内容提交；文档更新本身可能触发新的 Pages 预览。后续接手时仍须重新读取最新分支 SHA 和部署状态。
+以下部署证据对应此前已验证批次；文档更新本身可能触发新的 Pages 预览。后续接手时仍须重新读取最新分支 SHA 和部署状态。
 
 - 内容基线仍是原有 20 个案例；当前 PR 分支 sitemap 为 34 条 URL、其中 22 个案例 URL，包含 2 个新候选页面 `/records/flooring-scope-change-check/` 和 `/records/baseboard-run-cut-plan/`。**通过新质量门槛且生产验证的累计数为 0/2,000**，不把样板、预览或内容扩写冒充合格篇数。
 - GitHub 草稿 PR：[RuthlessCreature/SSQ#1](https://github.com/RuthlessCreature/SSQ/pull/1)，分支 `codex/homecalc-sample-quality-20261214`。本轮最新站点内容提交 `b1e4c9a73d1cf5fd3da78b90b692d5178d090542` 已推送。
@@ -72,6 +72,12 @@
 - 当前 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 15/15 通过；`git diff --check` 通过；sitemap XML 可解析且共 34 条 URL。测试覆盖有限的静态契约和算例，不代替浏览器全流程、独立专业复核或真实读者测试。
 - Daltile EC1 链接文件标注 ©2012 (2/12)，因此只作历史算例数据引用；两篇油漆页面的 BEHR 覆盖范围已换为当前官方公开指引并注明查验日。实物规格仍需现场标签核对。
 - 两份未跟踪的历史审计文档留在工作区，未纳入 PR。Google Search Console 与 AdSense 后台当前状态仍未重新验证，未申请复审。
+
+### 本地内容批次（2026-12-14，待预览核验）
+
+- 新增 `/records/grout-package-threshold/`，包含可交互计算器、公式单位转换、示范阈值算例、CSV、来源和适用边界。页面所用 MAPEI 公式与官方资料一致；K 系数、reserve 和包装规格均明确为需按具体产品/项目核验的输入。
+- `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 16/16 通过，`git diff --check` 通过。测试证明代码算例和静态页面契约，不构成独立专业复核或读者测试。
+- 当前工作区 sitemap 35 条 URL、其中 23 个案例页；合格内容仍为 0/2,000。此批仅本地开发状态，尚无提交 SHA、Pages 预览部署或公网抓取证据，生产部署和 AdSense 状态没有变化。
 
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 

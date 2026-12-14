@@ -2,6 +2,33 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { calculateOrder, examples, orderCsv } from "../public/assets/order-math.mjs";
+import { calculateGrout } from "../public/assets/grout-math.mjs";
+
+test("grout threshold example reproduces the manufacturer formula and package boundary", async () => {
+  const result = calculateGrout({ areaSqFt: 323, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.125, factor: 1.6, allowancePct: 10, packageKg: 5 });
+  assert.equal(result.kgPerSqM.toFixed(5), "0.15875");
+  assert.equal(result.netKg.toFixed(3), "4.764");
+  assert.equal(result.plannedKg.toFixed(3), "5.240");
+  assert.equal(result.packageCount, 2);
+  assert.equal(calculateGrout({ areaSqFt: 323, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.125, factor: 1.6, allowancePct: 0, packageKg: 5 }).packageCount, 1);
+  assert.throws(() => calculateGrout({ areaSqFt: 0, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.125, factor: 1.6, allowancePct: 10, packageKg: 5 }), RangeError);
+
+  const [article, csv, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/grout-package-threshold/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/grout-package-threshold-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /data-grout-form/);
+  assert.match(article, /0\.15875 kg\/m/);
+  assert.match(article, /4\.764 kg/);
+  assert.match(article, /5\.240 kg/);
+  assert.match(article, /MAPEI/);
+  assert.match(article, /grout-package-threshold-example\.csv/);
+  assert.match(csv, /Packages to buy,2/);
+  assert.match(records, /href="\/records\/grout-package-threshold\/"/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/grout-package-threshold\/<\//);
+});
 
 test("bathroom record preserves a fractional deduction and compares two quotes", () => {
   const result = calculateOrder(examples["tile-bath"]);
