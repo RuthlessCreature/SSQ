@@ -1,6 +1,6 @@
 # HomeCalc 现有案例内容盘点（2026-12-14）
 
-本盘点保留原始生产基线 20 个 `/records/` 页面，并于 2026-12-14 重新核对生产与当前分支：Cloudflare 生产 deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` 对应 `main` SHA `193cac776efe389773aea2db2bcd55de6d871496`，生产 sitemap 为 32 条 URL、20 个案例详情；当前分支 `codex/homecalc-sample-quality-20261214` HEAD `63a5929306076d37013bd038ec3573472c4cfa26` 的 sitemap 为 34 条 URL、22 个案例详情，本地共有 74 个 `index.html` 和 39 个 `noindex` 页面。该 SHA 的 Pages Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态为 success；Preview 不计入生产数量。表中正文词数是剥除标签后的粗略计数，只用于排序检查，不是质量分或长度门槛。页面在站或在预览不代表质量验收完成。本表没有独立领域审核、权利证明、现场读者测试或 Google 对页面的定因；**生产已按新门槛验收的数量仍为 0/2,000**。
+本盘点保留原始生产基线 20 个 `/records/` 页面，并于 2026-12-14 重新核对生产与接手时的站点内容快照：Cloudflare 生产 deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` 对应 `main` SHA `193cac776efe389773aea2db2bcd55de6d871496`，生产 sitemap 为 32 条 URL、20 个案例详情；接手时站点内容 commit `63a5929306076d37013bd038ec3573472c4cfa26`（分支 `codex/homecalc-sample-quality-20261214`）的 sitemap 为 34 条 URL、22 个案例详情，本地共有 74 个 `index.html` 和 39 个 `noindex` 页面。该站点内容 SHA 的 Pages Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态为 success；Preview 不计入生产数量。表中正文词数是剥除标签后的粗略计数，只用于排序检查，不是质量分或长度门槛。页面在站或在预览不代表质量验收完成。本表没有独立领域审核、权利证明、现场读者测试或 Google 对页面的定因；**生产已按新门槛验收的数量仍为 0/2,000**。
 
 ## 逐页处置
 

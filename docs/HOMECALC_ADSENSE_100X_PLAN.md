@@ -22,7 +22,7 @@
 
 ### HC-01 接手复核（2026-12-14）
 
-- 当前分支：`codex/homecalc-sample-quality-20261214`，HEAD `63a5929306076d37013bd038ec3573472c4cfa26`；Cloudflare Pages Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态 `success`。Preview 不代表生产。
+- 接手时站点内容快照：分支 `codex/homecalc-sample-quality-20261214`，内容 commit `63a5929306076d37013bd038ec3573472c4cfa26`；其 Cloudflare Pages Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态 `success`。Preview 不代表生产。
 - 当前生产：Cloudflare Pages deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc`，`main` commit `193cac776efe389773aea2db2bcd55de6d871496`。公网生产 sitemap 为 32 条 URL、20 个案例详情；当前工作分支 sitemap 为 34 条 URL、22 个案例详情。分支源有 74 个 `index.html`、39 个 `noindex` 页面。
 - 地板修复尚未进入生产：生产正文缺少 `/tools/material-order/#flooring-order-record` 深链，生产工作表脚本未包含 22.4 sq ft/carton 预设。分支 Preview 从正文点击重算后已实测 192.5 sq ft 净面积、211.75 sq ft 含 allowance、22.4 sq ft/carton、10 箱、224 sq ft；同一预设的自动 CSV 测试断言结果行 `"Illustrative flooring carton",22.4,0,10,224,12.25,0`。本轮没有实读下载文件，不能写成 CSV 文件端到端已验收。
 - `adsense-site-auditor` 已加载；requirements reference 与 2026-12-07 审计均有 73 个唯一 ID，集合完全相同。两份未跟踪历史审计文件未修改、未暂存。AdSense/Search Console 私有状态及真实 Google 抓取仍 Unknown；当前生产按新标准验收计数为 `0/2,000`。
