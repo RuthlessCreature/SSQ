@@ -16,13 +16,14 @@
     <div class="record-head order-head">
       <h1>Tile and flooring purchase worksheet</h1>
       <p class="lead">Measure the area once, then compare two carton quotes for the same scope.</p>
-      <div class="button-row"><button type="button" class="secondary" data-example="tile-bath">Load bathroom example</button><button type="button" class="secondary" data-example="flooring-rooms">Load connected rooms example</button></div>
+      <div class="button-row"><button type="button" class="secondary" data-example="tile-bath">Load bathroom example</button><button type="button" class="secondary" data-example="flooring-rooms">Load connected rooms comparison</button><button type="button" class="secondary" data-example="flooring-order-record">Load flooring record</button></div>
       <noscript><p>This worksheet requires JavaScript. The <a href="/records/tile-order-record/">bathroom calculation</a> and <a href="/records/flooring-order-record/">flooring calculation</a> are available as text.</p></noscript>
     </div>
     <form id="order-form" class="order-form">
       <div class="order-section">
         <h2>Measure the surfaces</h2>
         <p>Use feet with decimals. Split L-shaped areas into non-overlapping rectangles and deduct only footprints that will remain uncovered.</p>
+        <p class="callout"><strong>Area takeoff only:</strong> this worksheet adds and subtracts rectangle areas. It does not check whether a deduction fits inside an included room, whether areas overlap, or how material can be laid out or cut. Verify the sketch separately before treating the result as an order.</p>
         <div id="order-zones"></div>
         <button type="button" class="secondary" id="add-zone">Add area</button>
       </div>

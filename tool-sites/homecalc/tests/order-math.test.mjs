@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { calculateOrder, examples, orderCsv } from "../public/assets/order-math.mjs";
 
@@ -14,6 +15,105 @@ test("flooring price ranking changes across a carton boundary", () => {
   const project = examples["flooring-rooms"];
   assert.deepEqual(calculateOrder(project).options.map(({ cartons, cost }) => [cartons, cost]), [[9, 576], [9, 603]]);
   assert.deepEqual(calculateOrder({ ...project, allowance: 10.6 }).options.map(({ cartons, cost }) => [cartons, cost]), [[10, 640], [9, 603]]);
+});
+
+test("flooring record link reproduces the published 22.4 sq ft carton calculation", () => {
+  const result = calculateOrder(examples["flooring-order-record"]);
+  assert.equal(result.net, 192.5);
+  assert.equal(result.adjusted.toFixed(2), "211.75");
+  assert.deepEqual(result.options.map(({ cartons, purchased }) => [cartons, purchased]), [[10, 224]]);
+});
+
+test("flooring record CTA resolves to its matching worksheet fixture", async () => {
+  const [record, worksheet] = await Promise.all([
+    readFile(new URL("../public/records/flooring-order-record/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/tools/material-order/index.html", import.meta.url), "utf8")
+  ]);
+  const href = record.match(/href="\/tools\/material-order\/#([a-z-]+)">Recalculate this example<\/a>/)?.[1];
+  assert.ok(href, "record must expose the labeled recalculation CTA");
+  assert.match(worksheet, new RegExp(`data-example="${href}"`));
+  const fixture = examples[href];
+  assert.ok(fixture, `worksheet must define ${href}`);
+  const result = calculateOrder(fixture);
+  assert.equal(result.net, 192.5);
+  assert.equal(result.adjusted.toFixed(2), "211.75");
+  assert.equal(result.options[0].cartons, 10);
+  assert.equal(Number((result.options[0].purchased - result.adjusted).toFixed(2)), 12.25);
+  const csv = orderCsv(result);
+  assert.match(csv, /"Illustrative flooring carton",22\.4,0,10,224,12\.25,0/);
+});
+
+test("purchase worksheet discloses that area arithmetic is not geometric layout validation", async () => {
+  const worksheet = await readFile(new URL("../public/tools/material-order/index.html", import.meta.url), "utf8");
+  assert.match(worksheet, /does not check whether a deduction fits inside an included room/);
+  assert.match(worksheet, /whether areas overlap/);
+  assert.match(worksheet, /how material can be laid out or cut/);
+});
+
+test("tile record inputs reproduce the carton counts shown in its comparison", async () => {
+  const record = await readFile(new URL("../public/records/tile-order-record/index.html", import.meta.url), "utf8");
+  const result = calculateOrder(examples["tile-bath"]);
+  assert.match(record, /55\.625 sq ft/);
+  assert.match(record, /62\.30 sq ft/);
+  assert.match(record, /href="\/tools\/material-order\/#tile-bath">Recalculate this order<\/a>/);
+  assert.deepEqual(result.options.map(({ cartons, purchased, cost }) => [cartons, purchased, cost]), [
+    [5, 77.45, 290],
+    [6, 69.72, 300]
+  ]);
+});
+
+test("paint and drywall sample CTAs load the same area assumptions as their records", async () => {
+  const [paintRecord, paintTool, drywallRecord, drywallTool, app] = await Promise.all([
+    readFile(new URL("../public/records/paint-room-takeoff/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/tools/paint-calculator/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/drywall-sheet-record/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/tools/drywall-calculator/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/app.js", import.meta.url), "utf8")
+  ]);
+  assert.match(paintRecord, /286 sq ft/);
+  assert.match(paintRecord, /#bedroom-finish/);
+  assert.match(paintTool, /name="coats"[^>]*value="2"/);
+  assert.match(paintTool, /name="coverage"[^>]*value="350"/);
+  assert.match(app, /paint: \["#bedroom-finish", 286\]/);
+  assert.equal(Math.ceil(286 * 2 / 350), 2);
+
+  assert.match(drywallRecord, /214 sq ft/);
+  assert.match(drywallRecord, /#partition-faces/);
+  assert.match(drywallTool, /name="waste"[^>]*value="10"/);
+  assert.match(drywallTool, /name="sheetWidth"[^>]*value="4"/);
+  assert.match(drywallTool, /name="sheetHeight"[^>]*value="8"/);
+  assert.match(app, /drywall: \["#partition-faces", 214\]/);
+  assert.equal(Math.ceil(214 * 1.1 / (4 * 8)), 8);
+});
+
+test("tile cut-layout record keeps its constructed edge-count comparison auditable", async () => {
+  const [article, register] = await Promise.all([
+    readFile(new URL("../public/records/tile-layout-cut-register/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/tile-edge-layout-example.csv", import.meta.url), "utf8")
+  ]);
+  const areaSqFt = 118 * 96 / 144;
+  const moduleSqFt = 24 * 24 / 144;
+  const areaOnlyTilesWithTenPercent = Math.ceil(areaSqFt * 1.1 / moduleSqFt);
+  const rows = Math.ceil(96 / 24);
+  const fullTilesPerRow = Math.floor(118 / 24);
+  const alignedCutTiles = rows * Math.ceil((118 - fullTilesPerRow * 24) / 24);
+  const centeredCutTiles = rows * Math.ceil((2 * ((118 - fullTilesPerRow * 24) / 2)) / 24);
+  const layoutTiles = rows * fullTilesPerRow + alignedCutTiles;
+
+  assert.equal(areaSqFt.toFixed(2), "78.67");
+  assert.equal(areaOnlyTilesWithTenPercent, 22);
+  assert.equal(alignedCutTiles, 4);
+  assert.equal(centeredCutTiles, 4);
+  assert.equal(layoutTiles, 20);
+  assert.match(article, /118 x 96 \/ 144 = 78\.67 sq ft/);
+  assert.match(article, /16 full \+ 4 cut-source = 20/);
+  assert.match(article, /pair of 11 in strips comes from one 24 in tile/);
+  assert.match(article, /21\.64 tiles and therefore 22 whole tiles/);
+  assert.match(article, /href="\/assets\/tile-edge-layout-example\.csv" download/);
+  assert.match(register, /Centered,Left edge cut,11,24,4,4 source tiles shared with right edge/);
+  assert.match(register, /Centered,Right edge cut,11,24,4,Same 4 source tiles as left edge/);
+  assert.match(register, /Unassigned remainder,2,24,4/);
+  assert.match(article, /not a job-site measurement, product test, or installation instruction/);
 });
 
 test("exact boundaries do not add a carton because of floating-point error", () => {
