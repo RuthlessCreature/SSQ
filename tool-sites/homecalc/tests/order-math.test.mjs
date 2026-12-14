@@ -211,11 +211,12 @@ test("concrete quote comparison checks package yield, bag weight, and ready-mix 
   assert.throws(() => compareConcreteQuotes({ projectVolumeCuFt: 0, allowancePercent: 0, bagSizeLb: 80, bagPriceEach: 1, bagFlatCharges: 0, readyMixQuoteYards: 1, readyMixLandedTotal: 1 }), /greater than 0/);
   assert.throws(() => compareConcreteQuotes({ projectVolumeCuFt: 1, allowancePercent: 101, bagSizeLb: 80, bagPriceEach: 1, bagFlatCharges: 0, readyMixQuoteYards: 1, readyMixLandedTotal: 1 }), /Allowance percent/);
 
-  const [article, sample, records, sitemap] = await Promise.all([
+  const [article, sample, records, sitemap, existingGuide] = await Promise.all([
     readFile(new URL("../public/records/compare-bagged-concrete-ready-mix/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/concrete-quote-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
-    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/guides/concrete-bag-vs-ready-mix/index.html", import.meta.url), "utf8")
   ]);
   assert.match(article, /checked December 14, 2026/);
   assert.match(article, /141\.75, so the order rounds up to 142 bags/);
@@ -223,6 +224,8 @@ test("concrete quote comparison checks package yield, bag weight, and ready-mix 
   assert.match(article, /does not choose concrete strength, mix type, reinforcement/);
   assert.match(article, /data-concrete-quote-form/);
   assert.match(article, /QUIKRETE Concrete Mix technical data sheet/);
+  assert.match(article, /after the required volume and specified mix are known/);
+  assert.match(existingGuide, /Compare current bag and delivery quotes/);
   assert.match(sample, /81,5,85\.05,80,0\.6,142,85\.2,0\.150,11360,1078\.00,3\.5,94\.5,9\.450,900\.00,true,Ready-mix delivery/);
   assert.match(records, /Compare bagged concrete and ready-mix quotes/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/compare-bagged-concrete-ready-mix\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
