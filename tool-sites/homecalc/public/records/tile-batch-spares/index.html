@@ -47,7 +47,20 @@
     </section>
 
     <section class="order-section">
-      <h2>3. Test your closeout count</h2>
+      <h2>3. Record enough detail to identify the installed tile later</h2>
+      <p>A product name or color alone may not identify a visually matching replacement. RAKO's technical catalogue describes production-batch differences in shade and declared size, and asks buyers to check package markings. Marazzi likewise notes that a later purchase may not be available in the original shade (dye lot). These are manufacturer-specific statements, not a guarantee that every product uses the same label fields or matching rules.</p>
+      <table class="info-table"><caption>Closeout identification record</caption><thead><tr><th scope="col">Record field</th><th scope="col">Where to check</th><th scope="col">Why retain it</th></tr></thead><tbody>
+        <tr><th scope="row">Manufacturer and exact product / SKU</th><td>Invoice, order confirmation, carton label</td><td>Separates similar names, formats, finishes, and trim profiles</td></tr>
+        <tr><th scope="row">Shade / nuance and caliber / size code</th><td>Carton label or manufacturer documentation, when supplied</td><td>Some makers identify shade and size separately; do not assume the codes mean the same thing across brands</td></tr>
+        <tr><th scope="row">Lot / batch / production code</th><td>Carton or pallet label, when supplied</td><td>Gives a seller or manufacturer a concrete identifier when checking later availability</td></tr>
+        <tr><th scope="row">Receipt, date, room, and count by condition</th><td>Purchase record and physical closeout count</td><td>Supports return eligibility and distinguishes sealed cartons from loose pieces</td></tr>
+      </tbody></table>
+      <p>Photograph the full label before disposing of packaging; store the image with the room name and purchase record. If the original identifier is missing, mark the replacement match as unverified instead of combining it with confirmed stock.</p>
+      <p>Sources checked December 14, 2026: <a href="https://www.rako.cz/file/edee/katalogy/2020/2020_technicky-katalog_en_v2.pdf#page=7" target="_blank" rel="noopener">RAKO technical catalogue, production-batch identification</a>; <a href="https://www.marazziusa.com/style-and-design/resources/faqs" target="_blank" rel="noopener">Marazzi USA tile FAQ</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Test your closeout count</h2>
       <p>Use one exact product and format per calculation. Enter the number of tiles in a sealed carton from its label, the loose intact matching pieces on hand, and your own minimum reserve. Check the return box only after the seller's terms confirm that an unopened carton is eligible.</p>
       <div class="layout">
         <div class="panel">
@@ -68,7 +81,29 @@
     </section>
 
     <section class="order-section">
-      <h2>4. Make the storage and return decision explicit</h2>
+      <h2>5. Compare a return credit with a possible replacement purchase</h2>
+      <p>First calculate the refund after seller deductions. Then compare that credit with the price you would face if a matching carton had to be bought later. This is a price comparison, not an expected-value forecast: the calculator does not estimate the chance of needing a repair, whether the old batch will still exist, or the inconvenience of storage.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>One-carton economics</h3>
+          <form class="calculator" data-tile-economics-form>
+            <div class="field"><label for="tile-carton-credit">Carton amount eligible for refund ($)</label><input id="tile-carton-credit" name="cartonCredit" type="number" min="0" step="0.01" value="100" required></div>
+            <div class="field"><label for="tile-restock-percent">Restocking fee (%)</label><input id="tile-restock-percent" name="restockingPercent" type="number" min="0" max="100" step="0.1" value="15" required></div>
+            <div class="field"><label for="tile-other-fees">Other fixed fees per carton ($)</label><input id="tile-other-fees" name="fixedFees" type="number" min="0" step="0.01" value="10" required></div>
+            <div class="field"><label for="tile-return-freight">Return freight per carton ($)</label><input id="tile-return-freight" name="returnFreight" type="number" min="0" step="0.01" value="0" required></div>
+            <div class="field"><label for="tile-replacement-cost">Possible later matching-carton price ($)</label><input id="tile-replacement-cost" name="replacementCost" type="number" min="0" step="0.01" value="145" required></div>
+            <div class="button-row"><button type="submit">Compare the amounts</button></div>
+          </form>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Illustrative comparison</p><h3 data-tile-economics-status>Estimate net refund</h3><div data-tile-economics-result></div><p class="note">Enter actual seller deductions and a current quote. This arithmetic does not value the probability or impact of a future repair.</p></aside>
+      </div>
+      <p>As a policy example, The Tile Shop's published policy says eligible full-box returns are subject to a 15% restocking fee effective August 1, 2026, and original delivery/freight charges are nonrefundable. Wayne Tile publishes a different example: a 20% handling charge, a 30-day window, full unopened cartons, and customer-paid return shipping. Policies vary by seller, order, and product; read the terms for your actual transaction before entering values. <a href="https://www.tileshop.com/customer-service/returns-exchanges" target="_blank" rel="noopener">The Tile Shop return policy</a>; <a href="https://www.waynetile.com/help-center/what-is-your-return-policy/" target="_blank" rel="noopener">Wayne Tile return policy</a>. Checked December 14, 2026.</p>
+      <p>Constructed arithmetic inputs: $100 eligible carton amount, 15% restocking fee, $10 other fees, $0 return freight, and a $145 possible later replacement quote. Net credit is $75; the later quote is $70 higher than that credit. Replace every amount with your own written return quote and current replacement quote. The $10 and $145 values are invented for the example, not market prices.</p>
+      <p><a href="/assets/tile-batch-spares-example.csv" download>Download the closeout and return-economics worksheet (CSV)</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>6. Make the storage and return decision explicit</h2>
       <ol>
         <li>Match the remaining stock to the installed product using the identifiers and markings available on the product and carton. A similar product name is not enough to combine inventory lines.</li>
         <li>Separate unopened cartons from loose full pieces and from cutoffs. Record counts, condition, date, room, and storage location.</li>

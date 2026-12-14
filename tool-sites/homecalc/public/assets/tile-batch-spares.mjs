@@ -31,6 +31,18 @@ export function planTileSpareReturns({ unopenedCartons, tilesPerCarton, looseFul
   };
 }
 
+export function compareTileReturnEconomics({ cartonCredit, restockingPercent, fixedFees, returnFreight, replacementCost }) {
+  const amounts = [cartonCredit, restockingPercent, fixedFees, returnFreight, replacementCost];
+  if (!amounts.every(Number.isFinite) || cartonCredit < 0 || restockingPercent < 0 || restockingPercent > 100 || fixedFees < 0 || returnFreight < 0 || replacementCost < 0) {
+    throw new RangeError("Enter non-negative prices and fees; the restocking fee must be between 0 and 100 percent.");
+  }
+  const roundMoney = (amount) => Math.round((amount + Number.EPSILON) * 100) / 100;
+  const restockingFee = roundMoney(cartonCredit * restockingPercent / 100);
+  const netReturnAmount = roundMoney(cartonCredit - restockingFee - fixedFees - returnFreight);
+  const replacementPremium = roundMoney(replacementCost - netReturnAmount);
+  return { restockingFee, netReturnAmount, replacementPremium };
+}
+
 if (typeof document !== "undefined") {
   const form = document.querySelector("[data-tile-spare-form]");
   const result = document.querySelector("[data-tile-spare-result]");
@@ -53,6 +65,43 @@ if (typeof document !== "undefined") {
         ];
         if (plan.reserveShortfall > 0) lines.push(`Short of your chosen minimum by ${plan.reserveShortfall} full tile(s); do not return stock based on this count.`);
         else lines.push(`${plan.bufferAboveReserve} full tile(s) above the chosen minimum after the maximum return.`);
+        result.replaceChildren(...lines.map((line) => {
+          const paragraph = document.createElement("p");
+          paragraph.textContent = line;
+          return paragraph;
+        }));
+      } catch (error) {
+        status.textContent = "CHECK INPUTS";
+        const message = document.createElement("p");
+        message.textContent = error.message;
+        result.replaceChildren(message);
+      }
+    };
+
+    form.addEventListener("input", update);
+    form.addEventListener("submit", update);
+    update();
+  }
+}
+
+if (typeof document !== "undefined") {
+  const form = document.querySelector("[data-tile-economics-form]");
+  const result = document.querySelector("[data-tile-economics-result]");
+  const status = document.querySelector("[data-tile-economics-status]");
+
+  if (form && result && status) {
+    const update = (event) => {
+      event?.preventDefault();
+      const values = Object.fromEntries(new FormData(form).entries());
+      for (const key of ["cartonCredit", "restockingPercent", "fixedFees", "returnFreight", "replacementCost"]) values[key] = Number(values[key]);
+      try {
+        const comparison = compareTileReturnEconomics(values);
+        status.textContent = "PRICE DIFFERENCE ONLY";
+        const lines = [
+          `Restocking fee: $${comparison.restockingFee.toFixed(2)}.`,
+          `Net amount after entered return deductions: $${comparison.netReturnAmount.toFixed(2)}.`,
+          `Later replacement quote minus net return amount: $${comparison.replacementPremium.toFixed(2)}.`
+        ];
         result.replaceChildren(...lines.map((line) => {
           const paragraph = document.createElement("p");
           paragraph.textContent = line;
