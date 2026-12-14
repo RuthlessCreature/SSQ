@@ -77,3 +77,8 @@
 
 - 新增 `/records/estimate-ab-wallpaper-paired-rolls/`，仅解决明确标为 A/B、按两种 roll 交替且需等量订购的产品，在已经确认 drop count 和每卷可用 drops 后的平衡订货问题。依据 Graham & Brown 当前 A/B guide（2026-12-14核对），普通壁纸不套用此规则。交互工具按 A 起始的序列将 11 drops 分为 A=6、B=5；每卷经用户确认可用3 drops时，平衡为 A/B各2卷、总4卷、容量余1 drop。构造输入价格 $55/$60 加一次 $18 固定费用，报价算术为 $248；不是市场调查。页面明确不计算房间 strip layout、repeat/cuts、墙高或每卷 yield。
 - 提供纯计算模块、交互表单和14列CSV；测试覆盖奇偶drop数、roll-yield边界、错误输入、结果及正文/索引/sitemap/CSV契约。完整 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 36/36通过，JS语法与 `git diff --check`通过。桌面预览互动检查抓到并修正了“1 drops”单复数问题，新增回归后复测通过。最终内容提交 `6d89464c28d0ed3cf07cc2506c1f6975d2c55ae1` 对应 Pages Preview deployment `958517cd-649c-4fed-bf3c-d714e59407bb`，状态 success；正文、两个模块、CSV、记录索引和 sitemap 均 HTTP 200。浏览器确认默认11 drops→A/B各2卷、总4卷、$248；改为13 drops后即时更新为A/B各3卷、总6卷、容量余5 drops。仅桌面功能验证；手机视口、独立壁纸施工复核、真实读者任务和生产部署未完成，因此不计生产质量合格数。候选分支 sitemap 为43条URL、31个案例详情，生产达标内容仍为0/2,000。
+
+### 2026-12-14 flooring article-to-worksheet P0 verification
+
+- 在最终候选 Preview `https://b34a7780.homecalc-xyz.pages.dev` 上，从 `/records/flooring-order-record/` 点击 “Recalculate this example” 到 `/tools/material-order/#flooring-order-record`，重新加载深链后确认该 hash 自动载入同一算例：13.5×11、5×2.5、9×3.5 ft，10% allowance，22.4 sq ft/carton。页面显示 net 192.5 sq ft、adjusted 211.75 sq ft、10 cartons、224 sq ft purchased、12.25 sq ft extra。
+- 页面 CSV 下载按钮与当前 `lastResult` 调用同一 `orderCsv` 生成器；自动测试断言 worksheet fixture 的 CSV 行包含 `22.4,0,10,224,12.25,0`，对应覆盖率、示例单价、箱数、购买面积、向上取整余量和小计。`node --test tool-sites/homecalc/tests/order-math.test.mjs` 全套36/36通过。此为 Cloudflare Preview 的桌面端端到端核验，不是生产验证；地板修复仍未部署到 `homecalc.xyz`，也未计为生产合格篇数。
