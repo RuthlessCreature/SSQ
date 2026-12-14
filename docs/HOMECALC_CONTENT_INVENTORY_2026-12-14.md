@@ -27,7 +27,7 @@
 | `/records/compare-patch-and-full-primer-quantities/` | 比较不重叠修补区与整面墙底漆范围，并判断厂家覆盖区间是否跨整桶边界 | 重写 PR 候选；Preview 已验证，待独立复核 | 使用 KILZ PVA 公布的 250–400 sq ft/gal 覆盖区间和构造面积，48 sq ft patch scope 为 0.120–0.192 gal；286 sq ft full-wall scope 为 0.715–1.144 gal，示例 1 gal 包装数因此为 1–2。新增双情境计算器和 CSV；引用 Sherwin-Williams 的具体表面准备意见并声明不可泛化，数量工具不决定应做哪种处理。17 项测试通过；Preview `ad7c1186` 的正文、JS 模块和 CSV 均 HTTP 200，浏览器复算及包装规格修改验证通过。手机视口、独立涂装专业复核和读者测试仍待做，不计质量通过数。 |
 | `/records/check-plank-direction-before-quoting/` | 用每排起点、尾块和边料测试地板铺设方向 | 保留或与主地板案例拆章 | 与 floor area/transition 不同，但与主地板记录重复风险高；只有真实可复算的两方向 cut register 才独立保留。 |
 | `/records/schedule-wall-and-ceiling-panels/` | 墙和天花板板材分开计数/下单 | 合并候选 | 与 drywall-sheet-record/stock-sheet-check 有范围重叠；比较板规格、方向或独立搬运约束证明新决策。 |
-| `/records/combine-phased-carton-orders/` | 判断跨施工阶段合箱还是分次采购 | 保留候选 | 是时间/退货/批次风险决策；需量化补货、运费、退货期限和未施工面积的不确定性。 |
+| `/records/combine-phased-carton-orders/` | 判断跨施工阶段一次买齐还是分次采购 | 重写 PR 候选；本轮已补库存结转和预期采购成本模型 | 修正旧文将两个阶段分别整箱向上取整、未明确第一阶段余料结转的误导比较。构造例：88+74 sq ft、10% allowance、20 sq ft/carton 得合计 9 箱，首阶段 5 箱，若同 SKU 且余箱可用，后续只需 4 箱。新增输入式模型，比较当前/未来报价、分次配送、存储、主观完工概率和取消时书面退货回收值；示例预期成本为 all-now $538、staged $559.25。附 CSV、边界说明及 22 项总回归中的专门测试。仍待 PR Preview 公网验证、独立复核、桌面/手机检查及真实读者任务，不计质量通过数。 |
 | `/records/reconcile-material-delivery/` | 将采购单、承运记录、现场实数、标签匹配数和可用覆盖量分开核对 | 保留候选；本轮扩写待独立复核 | 复用瓷砖页公开箱规做构造到货例：5 箱报告/实数，4 箱确认匹配，覆盖 61.96 sq ft，对 62.30 目标差 0.34；第五箱维持未核验状态。附订单行 CSV，提醒按供应商流程处理异常。13 项本地测试通过；待领域独立复核、桌面/手机预览和生产抓取。未计入质量通过数。 |
 
 ## 汇总和下一步

@@ -8,6 +8,49 @@ import { calculateSeparatedTileLines } from "../public/assets/tile-lines-math.mj
 import { auditOrderHandoff } from "../public/assets/takeoff-handoff-math.mjs";
 import { calculateSlopedPaint } from "../public/assets/sloped-ceiling-math.mjs";
 import { comparePaintPackageLines } from "../public/assets/paint-package-lines-math.mjs";
+import { comparePhaseOrders } from "../public/assets/phased-floor-order-math.mjs";
+
+test("phased flooring order carries usable cartons forward and compares expected purchase costs", async () => {
+  const input = {
+    phase1Area: 88, phase2Area: 74, allowancePct: 10, coveragePerCarton: 20,
+    todayPrice: 60, futurePrice: 66, deliveryNow: 35, deliveryLater: 35,
+    storageMonthly: 2, storageMonths: 4, completionPct: 75, returnRecovery: 45
+  };
+  const result = comparePhaseOrders(input);
+  assert.deepEqual(
+    [result.totalCartons, result.phase1Cartons, result.laterCartons],
+    [9, 5, 4]
+  );
+  assert.equal(result.allNowBaseCost, 583);
+  assert.equal(result.cancellationCredit, 45);
+  assert.equal(result.allNowExpectedCost, 538);
+  assert.equal(result.phase1Cost, 335);
+  assert.equal(result.phase2CostIfCompleted, 299);
+  assert.equal(result.stagedExpectedCost, 559.25);
+  assert.equal(result.lowerExpectedCost, "all-now");
+  assert.equal(comparePhaseOrders({ ...input, completionPct: 100 }).stagedExpectedCost, 634);
+  assert.equal(comparePhaseOrders({ ...input, completionPct: 0 }).stagedExpectedCost, 335);
+  assert.equal(comparePhaseOrders({ ...input, completionPct: 0, returnRecovery: 0 }).allNowExpectedCost, 583);
+  assert.throws(() => comparePhaseOrders({ ...input, coveragePerCarton: 0 }), RangeError);
+  assert.throws(() => comparePhaseOrders({ ...input, completionPct: 101 }), RangeError);
+
+  const [article, csv, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/combine-phased-carton-orders/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/phased-floor-order-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /later order is four cartons, not a fresh five-carton round-up/);
+  assert.match(article, /Expected purchasing cost/);
+  assert.match(article, /return recovery/);
+  assert.match(article, /constructed arithmetic comparison/);
+  assert.match(article, /phased-floor-order-calculator\.mjs/);
+  assert.match(article, /N2 = max\(0, N - N1\)/);
+  assert.match(csv, /result,all_now_expected_after_cancellation_credit,538,USD/);
+  assert.match(csv, /result,staged_expected_cost,559\.25,USD/);
+  assert.match(records, /Compare one-time and staged flooring orders with inventory carryover/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/combine-phased-carton-orders\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
 
 test("paint package comparison keeps product lines separate and minimizes entered quote cost", async () => {
   const input = [

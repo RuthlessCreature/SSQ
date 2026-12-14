@@ -3,20 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Decide whether to buy a phased floor order together | HomeCalc Tools</title>
-  <meta name="description" content="Compare combined and separate carton rounding for two phases, with stock, storage and repair tradeoffs.">
+  <title>Buy flooring for two project phases now or later? | HomeCalc Tools</title>
+  <meta name="description" content="Compare one combined flooring purchase with a staged order using carryover cartons, separate delivery fees, later prices, storage, and cancellation risk.">
   <link rel="canonical" href="https://homecalc.xyz/records/combine-phased-carton-orders/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-phased-orders">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Decide whether to buy a phased floor order together</h1><p class="lead">Combining phases can save a carton. Separate buying can matter when the second room is uncertain.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Calculate both purchase schedules from the same assumptions</h2><p>Two rooms use the same selected boxed product with 20 sq ft per carton. Phase 1 is 88 sq ft and phase 2 is 82. An illustrative 10% allowance gives 96.8 and 90.2 sq ft. Separately they need five cartons each. Combined they need 187 sq ft, which takes ten cartons too. In these measurements there is no package saving from combining.</p><p>Now suppose the second room drops to 74 sq ft when a closet stays outside the scope. With the same assumption, it needs 81.4 sq ft and still rounds to five cartons. The combined 178.2 sq ft fits in nine cartons. The choice is one carton against the terms for holding or reordering stock.</p><table class="info-table"><caption>Illustrative packaging at 20 sq ft per box</caption><thead><tr><th scope="col">Phase 2 area</th><th scope="col">Separate</th><th scope="col">Combined</th><th scope="col">Potential saving</th></tr></thead><tbody><tr><th scope="row">82 sq ft</th><td>5 + 5</td><td>10</td><td>0 cartons</td></tr><tr><th scope="row">74 sq ft</th><td>5 + 5</td><td>9</td><td>1 carton</td></tr></tbody></table></section>
-    <section class="order-section"><h2>Check whether leftovers can actually cross phases</h2><p>A combined estimate assumes both areas use the same SKU and that material left from phase 1 can be stored and reused. Record production information and planned storage. Track sealed cartons separately from pieces. When the second phase begins, count usable inventory already on hand and subtract it once, with a separate quote for any shortfall.</p><p>If the second phase may be canceled, model the cost of stock that cannot be returned within the stated window. With a $60 carton, combining the smaller plan avoids $60 at the original price if both phases happen. If the second phase falls through and four unopened cartons cannot be returned, carrying unused stock can tie up $240. Ask whether the seller can reserve matching stock or honor a written split delivery.</p></section>
-    <section class="order-section"><h2>Record the combined decision</h2><p>Save both room rows in the <a href="/tools/material-order/">purchase worksheet</a>. Keep a dated note on included phases and any guaranteed reserve, and compare delivery using the <a href="/records/carton-quote-check/">quote checklist</a>.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed purchase-planning scenario | Updated December 14, 2026</p>
+      <h1>Buy flooring for two project phases now or later?</h1>
+      <p class="lead">Compare the cost of buying all cartons at today's quote with ordering only the first phase now. The model carries compatible unopened stock forward instead of rounding each phase as if no material remained.</p>
+      <div class="record-meta"><span>Scenario: one flooring SKU, two phases</span><span>Units: sq ft and US dollars</span><span>Evidence: constructed arithmetic comparison</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Start with stock flow, not two independent round-ups</h2>
+      <p>Suppose phase 1 covers 88 sq ft and phase 2 covers 74 sq ft. With an illustrative 10% allowance and 20 sq ft per carton, phase 1 needs <code>ceil(88 x 1.10 / 20) = 5</code> cartons. Both phases together need <code>ceil((88 + 74) x 1.10 / 20) = 9</code> cartons. If the same SKU is used and sealed cartons are stored in usable condition, the later order is four cartons, not a fresh five-carton round-up.</p>
+      <table class="info-table"><caption>Constructed quantity example; no retailer or job-site data</caption><thead><tr><th scope="col">Purchase plan</th><th scope="col">Phase 1</th><th scope="col">Phase 2 order</th><th scope="col">Total cartons</th></tr></thead><tbody>
+        <tr><th scope="row">All at once</th><td>9 bought now</td><td>0</td><td>9</td></tr>
+        <tr><th scope="row">Staged, carry stock forward</th><td>5 bought now</td><td>4 if phase 2 proceeds</td><td>9 if completed</td></tr>
+        <tr><th scope="row">Incorrect no-carry comparison</th><td>5</td><td>5</td><td>10</td></tr>
+      </tbody></table>
+      <p>The third row is not a valid staged plan when phase-1 leftovers are available and compatible. It can describe a real constraint only if the first-phase stock is unavailable, damaged, incompatible, or deliberately reserved for another use. Count usable inventory before calculating a reorder.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Compare purchase timing under your actual quotes</h2>
+      <p>Enter the same product's carton coverage and allowance for both areas. Add the current and expected later carton quotes, delivery fees per shipment, estimated storage cost, months held, the chance phase 2 proceeds, and the seller's written return recovery for each unused deferred carton. The probability is your planning assumption, not a forecast supplied by this tool.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Two-phase order comparison</h3>
+          <form class="calculator" data-phase-order-form>
+            <fieldset><legend>Scope and package</legend>
+              <div class="field"><label for="phase1-area">Phase 1 area (sq ft)</label><input id="phase1-area" name="phase1Area" type="number" min="0.01" step="any" value="88" required></div>
+              <div class="field"><label for="phase2-area">Phase 2 area (sq ft)</label><input id="phase2-area" name="phase2Area" type="number" min="0.01" step="any" value="74" required></div>
+              <div class="field"><label for="phase-allowance">Planning allowance (%)</label><input id="phase-allowance" name="allowancePct" type="number" min="0" max="100" step="any" value="10" required></div>
+              <div class="field"><label for="carton-coverage">Label coverage (sq ft/carton)</label><input id="carton-coverage" name="coveragePerCarton" type="number" min="0.01" step="any" value="20" required></div>
+            </fieldset>
+            <fieldset><legend>Quotes and carrying assumptions</legend>
+              <div class="field"><label for="today-price">Today's price per carton ($)</label><input id="today-price" name="todayPrice" type="number" min="0" step="any" value="60" required></div>
+              <div class="field"><label for="future-price">Expected phase-2 price per carton ($)</label><input id="future-price" name="futurePrice" type="number" min="0" step="any" value="66" required></div>
+              <div class="field"><label for="delivery-now">Delivery fee per order now ($)</label><input id="delivery-now" name="deliveryNow" type="number" min="0" step="any" value="35" required></div>
+              <div class="field"><label for="delivery-later">Delivery fee for phase 2 ($)</label><input id="delivery-later" name="deliveryLater" type="number" min="0" step="any" value="35" required></div>
+              <div class="field"><label for="storage-monthly">Storage cost per month ($)</label><input id="storage-monthly" name="storageMonthly" type="number" min="0" step="any" value="2" required></div>
+              <div class="field"><label for="storage-months">Months held before phase 2</label><input id="storage-months" name="storageMonths" type="number" min="0" step="1" value="4" required></div>
+              <div class="field"><label for="completion-probability">Estimated chance phase 2 proceeds (%)</label><input id="completion-probability" name="completionPct" type="number" min="0" max="100" step="any" value="75" required></div>
+              <div class="field"><label for="return-recovery">Return credit per unused deferred carton ($)</label><input id="return-recovery" name="returnRecovery" type="number" min="0" step="any" value="45" required></div>
+            </fieldset>
+            <div class="button-row"><button type="submit">Compare purchase plans</button></div>
+          </form>
+          <p class="note">The example prices, delivery fees, storage cost, timing, completion chance, and return credit are invented inputs for demonstrating the arithmetic. Replace them with written quotes and the seller's actual return terms; enter $0 recovery if returns are unavailable.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Estimate</p><h3>Expected purchasing cost</h3><div data-phase-order-result></div><p class="note">Expected cost weights the phase-2 purchase by your stated completion chance. It is a planning comparison, not a recommendation or quote.</p></aside>
+      </div>
+      <p><a href="/assets/phased-floor-order-example.csv" download>Download the constructed inputs and worked calculation (CSV)</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: what changes the decision?</h2>
+      <p>Using the default inputs, nine cartons cover both phases and five cover phase 1, leaving four cartons to order only if phase 2 proceeds. Buying all nine now costs $575 before storage: 9 x $60 plus one $35 delivery. Four months of modeled storage adds $8. If phase 2 is canceled, the example assumes four unopened cartons can be returned for $45 each; cancellation recovery is $180.</p>
+      <p>The staged plan costs $335 for phase 1 (5 x $60 plus $35 delivery). If phase 2 proceeds, four cartons at $66 plus the second $35 delivery bring the completed purchase to $634. At a stated 75% chance of proceeding, expected staged cost is $559.25. The all-now expected cost, after the stated storage and cancellation-recovery assumptions, is $538.00. Those expected totals are close enough that replacing an assumed price, return credit, or delivery term can reverse the comparison; inspect the inputs, not just the highlighted total.</p>
+      <p>This comparison separates total expected purchasing outlay from timing. It does not assign value to having matching stock reserved, the inconvenience of a second delivery, borrowing cost, or the risk that a later production lot looks different. Add those costs explicitly to your own decision rather than treating them as measured facts.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Before splitting a flooring order</h2>
+      <ol>
+        <li><strong>Confirm exact compatibility.</strong> Record manufacturer, collection, SKU, color, finish, thickness, locking profile, and carton coverage. A similar name is not proof that products can be mixed.</li>
+        <li><strong>Ask about production lots.</strong> Get the seller's process for reserving or matching cartons and what happens if replacement stock comes from a later lot. Do not assume the seller can reserve it.</li>
+        <li><strong>Check storage conditions.</strong> Confirm the product instructions, dry/flat storage requirements, unopened-carton rules, and whether storage space actually exists. Do not stack or condition material contrary to its instructions.</li>
+        <li><strong>Read the return terms before paying.</strong> Verify the return window, restocking fee, freight, minimum return quantity, and whether opened or special-order cartons are excluded. Use the net recoverable dollars, not the shelf price.</li>
+        <li><strong>Recount at the phase boundary.</strong> Separate installed material, damaged pieces, sealed usable cartons, and pieces that cannot cover the next room. Apply the same-stock inventory once; do not subtract it both from the area and from the carton count.</li>
+      </ol>
+      <div class="callout"><strong>Decision rule:</strong> if both phases are certain, compare the same total carton quantity under one versus two deliveries, including price changes and carrying costs. If phase 2 is uncertain, compare cancellation exposure and the actual refund/reorder terms. If the SKU or lot cannot be matched, the carryover assumption is invalid.</div>
+      <div class="related-links"><a class="button secondary" href="/records/flooring-order-record/">Recalculate a connected-room flooring order</a><a class="button secondary" href="/records/carton-quote-check/">Compare carton quotes and delivery terms</a><a class="button secondary" href="/records/flooring-scope-change-check/">Recalculate after a scope change</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Method and limits</h2>
+      <p>Let <code>N = ceil((A1 + A2) x (1 + w) / C)</code>, <code>N1 = ceil(A1 x (1 + w) / C)</code>, and <code>N2 = max(0, N - N1)</code>. Here A1/A2 are measured phase areas, w is the entered allowance, and C is the selected carton coverage. The combined plan's modeled cost is <code>N x current price + first delivery + storage - (1 - p) x N2 x return recovery</code>. The staged plan's expected cost is <code>N1 x current price + first delivery + p x (N2 x later price + later delivery)</code>, where p is the entered probability that phase 2 proceeds.</p>
+      <p>These equations assume both phases use one compatible SKU, leftover unopened cartons carry forward, the later order can be bought in whole cartons, and all entered costs are comparable in the same currency. The allowance is not a layout or installation validation. Irregular room shape, plank direction, defects, stairs, transitions, minimum order rules, taxes, financing, actual return eligibility, and availability are outside the calculation.</p>
+      <p>No external price or product-compatibility claim is made here. Use current product packaging and written supplier terms; the example is a deterministic constructed scenario, not a site measurement, retailer quote, flooring installation instruction, or forecast.</p>
+      <p><a href="/methodology/">Read HomeCalc's calculation and review method</a>.</p>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Constructed order comparison, not a retailer quote.</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/phased-floor-order-calculator.mjs"></script>
 </body>
 </html>
