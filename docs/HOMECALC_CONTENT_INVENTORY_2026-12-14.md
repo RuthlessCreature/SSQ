@@ -152,5 +152,5 @@
 ### 2026-12-15 laminate joint-sequence candidate
 
 - 新增 `/records/check-plank-joint-sequence/`，补充现有 plank direction 页未验证相邻排端缝错开的具体任务。输入一条矩形净跨、实测 plank length、来自所选产品说明的最小端裁长度/最小错缝值和逐排起始裁切长度；逐排输出余端、全板、相邻排最小端缝距离及不复用尾料的粗板坯数量。Pergo Installation Guide v07.2026 的 >200 mm 首尾板长度与至少300 mm相邻排错缝仅作该品牌示例，不外推为行业规则；工具默认取图示更严格口径11.82 in（严格高于300 mm），不是将11.81 in当作精确换算。
-- 构造示例 192 in run、48 in plank、starts 24/36/24/36 in 得20粗板坯、最小相邻排错缝12 in；starts第二排改30 in后错缝6 in，小于11.81 in输入阈值。值不代表现场测量、安装放样或下单记录。没有优化跨排余料、没有 carton conversion。
+- 构造示例 192 in run、48 in plank、starts 24/36/24/36 in 得20粗板坯、最小相邻排错缝12 in；starts第二排改30 in后错缝6 in，小于所选11.82 in阈值。值不代表现场测量、安装放样或下单记录。没有优化跨排余料、没有 carton conversion。
 - 两轮独立复核确认算术与差异化成立，并发现11.81 in略低于300 mm及一处残留旧值；默认值已改为11.82 in、说明改为图示严格高于300 mm的保守口径，并清理旧文案。全套Node测试51/51。Preview `1f3de83c-efa0-4e6e-a1f1-bfd432f3d584` success；页面、计算模块、样式、索引、sitemap均HTTP 200。Edge在375×844和1280×900实测无横向溢出；默认结果20粗板坯，CSV下载内容为5行并与表格一致。Sitemap共54 URL、42个详情页（不含索引）；生产canonical route仍404，且无真实读者任务证据，质量达标计数仍0/2,000。
