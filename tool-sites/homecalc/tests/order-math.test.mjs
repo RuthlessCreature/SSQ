@@ -427,11 +427,12 @@ test("flooring transition schedule separates profile groups and matches its exam
 });
 
 test("delivery reconciliation separates shipment count from matching usable coverage", async () => {
-  const [article, register, recordsIndex, sitemap] = await Promise.all([
+  const [article, register, recordsIndex, sitemap, calculatorSource] = await Promise.all([
     readFile(new URL("../public/records/reconcile-material-delivery/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/material-delivery-reconciliation-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
-    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    import("../public/assets/delivery-reconciliation.mjs")
   ]);
   const orderedCoverage = 5 * 15.49;
   const confirmedCoverage = 4 * 15.49;
@@ -444,7 +445,18 @@ test("delivery reconciliation separates shipment count from matching usable cove
   assert.match(article, /Physical count/);
   assert.match(article, /Matching and usable confirmed/);
   assert.match(article, /not yet a missing-delivery finding/);
+  assert.match(article, /confirmed coverage = matching, condition-checked cartons x verified label coverage/);
   assert.match(article, /href="\/assets\/material-delivery-reconciliation-example\.csv" download/);
+  assert.match(article, /data-delivery-check-form/);
+  assert.match(article, /src="\/assets\/delivery-reconciliation\.mjs"/);
+  assert.equal(calculatorSource.reconcileDelivery({ orderedCartons: 5, reportedCartons: 5, physicalCartons: 5, matchingUsableCartons: 4, coveragePerCarton: 15.49, planningTarget: 62.3 }).status, "HOLD EXCEPTION");
+  const resolved = calculatorSource.reconcileDelivery({ orderedCartons: 5, reportedCartons: 5, physicalCartons: 5, matchingUsableCartons: 5, coveragePerCarton: 15.49, planningTarget: 62.3 });
+  assert.equal(resolved.status, "COUNTS MATCH; AREA CHECK COVERED");
+  assert.equal(resolved.confirmedCoverage.toFixed(2), "77.45");
+  const countMismatch = calculatorSource.reconcileDelivery({ orderedCartons: 6, reportedCartons: 5, physicalCartons: 5, matchingUsableCartons: 5, coveragePerCarton: 15.49, planningTarget: 62.3 });
+  assert.equal(countMismatch.status, "RECONCILE COUNTS");
+  assert.throws(() => calculatorSource.reconcileDelivery({ orderedCartons: 5, reportedCartons: 5, physicalCartons: 4, matchingUsableCartons: 5, coveragePerCarton: 15.49, planningTarget: 62.3 }), /matching usable cartons cannot exceed/);
+  assert.throws(() => calculatorSource.reconcileDelivery({ orderedCartons: 5.5, reportedCartons: 5, physicalCartons: 5, matchingUsableCartons: 5, coveragePerCarton: 15.49, planningTarget: 62.3 }), /whole-carton counts/);
   assert.match(register, /EXAMPLE-01,Constructed tile line,5,5,5,4,15\.49,77\.45,61\.96,62\.30,0\.34,Open/);
   assert.match(recordsIndex, /Reconcile a material delivery before using the takeoff/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/reconcile-material-delivery\/<\/loc><lastmod>2026-12-14<\/lastmod>/);

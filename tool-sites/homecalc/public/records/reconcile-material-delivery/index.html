@@ -45,7 +45,33 @@
     </section>
 
     <section class="order-section">
-      <h2>3. Record exceptions while the evidence is easy to retrieve</h2>
+      <h2>3. Run your own receiving check</h2>
+      <p>Enter the counts from the purchase order, delivery paperwork, physical count, and verified labels. The checker keeps count exceptions separate from the area comparison so a split delivery or an unverified substitute is not silently treated as usable stock.</p>
+      <p>The area arithmetic is <code>confirmed coverage = matching, condition-checked cartons x verified label coverage</code> and <code>gap = max(0, planning target - confirmed coverage)</code>. The tool reports a hold when any physical carton is not confirmed, then flags order-versus-delivery and paperwork-versus-physical differences separately. Only when the counts reconcile does it label the area comparison short or covered. A covered area result is not a layout check.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>One order line</h3>
+          <form class="calculator" data-delivery-check-form>
+            <fieldset><legend>Recorded and counted cartons</legend>
+              <div class="field"><label for="delivery-ordered">Ordered cartons</label><input id="delivery-ordered" name="orderedCartons" type="number" min="0" step="1" value="5" required></div>
+              <div class="field"><label for="delivery-reported">Cartons on delivery record</label><input id="delivery-reported" name="reportedCartons" type="number" min="0" step="1" value="5" required></div>
+              <div class="field"><label for="delivery-physical">Cartons physically counted</label><input id="delivery-physical" name="physicalCartons" type="number" min="0" step="1" value="5" required></div>
+              <div class="field"><label for="delivery-matching">Matching, condition-checked cartons</label><input id="delivery-matching" name="matchingUsableCartons" type="number" min="0" step="1" value="4" required></div>
+            </fieldset>
+            <fieldset><legend>Coverage comparison</legend>
+              <div class="field"><label for="delivery-coverage">Verified label coverage (sq ft/carton)</label><input id="delivery-coverage" name="coveragePerCarton" type="number" min="0.01" step="any" value="15.49" required></div>
+              <div class="field"><label for="delivery-target">Planning target (sq ft)</label><input id="delivery-target" name="planningTarget" type="number" min="0.01" step="any" value="62.30" required></div>
+            </fieldset>
+            <div class="button-row"><button type="submit">Reconcile this line</button></div>
+          </form>
+          <p class="note">Use counts from one product line only. Keep a substitute, damaged carton, or uncertain label outside the matching usable count. Do not use a historical coverage figure in place of the current carton label.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Receiving check</p><h3 data-delivery-status>Hold one carton for verification</h3><div data-delivery-check-result></div><p class="note">A count or area match is not proof of compatibility, shipment completion, installation suitability, or a valid claim.</p></aside>
+      </div>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Record exceptions while the evidence is easy to retrieve</h2>
       <ul class="checklist">
         <li>Photograph the order line, carton label, visible damage, and delivery record for your own project file; keep identifiers with the corresponding line.</li>
         <li>Write separate counts for ordered, reported delivered, physically counted, label-matched, and condition-verified units.</li>
@@ -57,12 +83,13 @@
     </section>
 
     <section class="order-section">
-      <h2>4. Close the loop with the current inventory</h2>
+      <h2>5. Close the loop with the current inventory</h2>
       <p>Once the exception is resolved, update the confirmed carton count and re-run the material requirement if the product, coverage, or room scope changed. Preserve the original order quantity and delivery evidence so the revision is traceable. If a product was substituted, keep its label and coverage on a separate line until compatibility and the quantity calculation are confirmed.</p>
       <div class="callout"><strong>Planning limit:</strong> This example cannot verify a shipment, diagnose damage, determine product compatibility, or interpret the purchase contract. Follow the supplier's terms and obtain project-specific guidance when the discrepancy affects suitability or safe use.</div>
       <div class="related-links"><a class="button" href="/records/tile-order-record/">Review the tile quantity calculation</a><a class="button secondary" href="/records/tile-batch-spares/">Record matching stock after the job</a></div>
     </section>
   </main>
   <footer class="footer"><div class="footer-inner"><span>Illustrative calculation record, not a delivery inspection.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/delivery-reconciliation.mjs"></script>
 </body>
 </html>
