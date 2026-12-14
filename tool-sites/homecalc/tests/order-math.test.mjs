@@ -376,9 +376,10 @@ test("drywall guide consolidates area, stock geometry, and wall-ceiling takeoffs
 });
 
 test("tile cut-layout record keeps its constructed edge-count comparison auditable", async () => {
-  const [article, register] = await Promise.all([
+  const [article, register, diagram] = await Promise.all([
     readFile(new URL("../public/records/tile-layout-cut-register/index.html", import.meta.url), "utf8"),
-    readFile(new URL("../public/assets/tile-edge-layout-example.csv", import.meta.url), "utf8")
+    readFile(new URL("../public/assets/tile-edge-layout-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/tile-edge-layout-comparison.svg", import.meta.url), "utf8")
   ]);
   const areaSqFt = 118 * 96 / 144;
   const moduleSqFt = 24 * 24 / 144;
@@ -399,10 +400,15 @@ test("tile cut-layout record keeps its constructed edge-count comparison auditab
   assert.match(article, /pair of 11 in strips comes from one 24 in tile/);
   assert.match(article, /21\.64 tiles and therefore 22 whole tiles/);
   assert.match(article, /href="\/assets\/tile-edge-layout-example\.csv" download/);
+  assert.match(article, /src="\/assets\/tile-edge-layout-comparison\.svg"/);
+  assert.match(article, /the choice turns on edge appearance, cut quality, layout constraints/);
   assert.match(register, /Centered,Left edge cut,11,24,4,4 source tiles shared with right edge/);
   assert.match(register, /Centered,Right edge cut,11,24,4,Same 4 source tiles as left edge/);
   assert.match(register, /Unassigned remainder,2,24,4/);
   assert.match(article, /not a job-site measurement, product test, or installation instruction/);
+  assert.match(diagram, /viewBox="0 0 900 410"/);
+  assert.match(diagram, /118 in/);
+  assert.match(diagram, /11 in/);
 });
 
 test("flooring transition schedule separates profile groups and matches its example CSV", async () => {

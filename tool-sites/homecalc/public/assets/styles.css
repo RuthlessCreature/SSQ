@@ -166,6 +166,23 @@ a {
   font-size: .9rem;
 }
 
+.tile-layout-figure {
+  max-width: 900px;
+  margin: 20px 0;
+}
+
+.tile-layout-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tile-layout-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
 .takeoff-sketch {
   aspect-ratio: 15 / 16;
   max-width: 260px;

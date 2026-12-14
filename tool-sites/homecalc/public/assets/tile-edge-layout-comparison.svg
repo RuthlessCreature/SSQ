@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+  <title id="title">Aligned and centered tile edge layouts</title>
+  <desc id="desc">A 118 by 96 inch field split into four 24-inch rows. The aligned version has a 22-inch edge piece in each row. The centered version has two 11-inch edge pieces in each row, paired from one source tile.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #23312f; }
+      .heading { font-size: 20px; font-weight: 700; }
+      .label { font-size: 15px; }
+      .small { font-size: 13px; }
+      .full { fill: #dcece7; stroke: #49645d; stroke-width: 1.5; }
+      .edge { fill: #ffd98f; stroke: #8b5a00; stroke-width: 1.5; }
+      .field { fill: none; stroke: #23312f; stroke-width: 2; }
+      .dimension { stroke: #23312f; stroke-width: 1.4; }
+      .source { fill: none; stroke: #a54436; stroke-width: 2; stroke-dasharray: 7 5; }
+    </style>
+  </defs>
+  <text class="heading" x="45" y="30">Aligned at one wall</text>
+  <text class="heading" x="500" y="30">Centered in the field</text>
+  <text class="label" x="44" y="53">118 in wide x 96 in long</text>
+  <text class="label" x="499" y="53">118 in wide x 96 in long</text>
+
+  <g aria-label="Aligned layout">
+    <rect class="full" x="48" y="70" width="72" height="72"/><rect class="full" x="120" y="70" width="72" height="72"/><rect class="full" x="192" y="70" width="72" height="72"/><rect class="full" x="264" y="70" width="72" height="72"/><rect class="edge" x="336" y="70" width="66" height="72"/>
+    <rect class="full" x="48" y="142" width="72" height="72"/><rect class="full" x="120" y="142" width="72" height="72"/><rect class="full" x="192" y="142" width="72" height="72"/><rect class="full" x="264" y="142" width="72" height="72"/><rect class="edge" x="336" y="142" width="66" height="72"/>
+    <rect class="full" x="48" y="214" width="72" height="72"/><rect class="full" x="120" y="214" width="72" height="72"/><rect class="full" x="192" y="214" width="72" height="72"/><rect class="full" x="264" y="214" width="72" height="72"/><rect class="edge" x="336" y="214" width="66" height="72"/>
+    <rect class="full" x="48" y="286" width="72" height="72"/><rect class="full" x="120" y="286" width="72" height="72"/><rect class="full" x="192" y="286" width="72" height="72"/><rect class="full" x="264" y="286" width="72" height="72"/><rect class="edge" x="336" y="286" width="66" height="72"/>
+    <rect class="field" x="48" y="70" width="354" height="288"/>
+    <text class="small" x="342" y="220" transform="rotate(-90 342 220)">22 in edge cuts</text>
+  </g>
+
+  <g aria-label="Centered layout">
+    <rect class="edge" x="498" y="70" width="33" height="72"/><rect class="full" x="531" y="70" width="72" height="72"/><rect class="full" x="603" y="70" width="72" height="72"/><rect class="full" x="675" y="70" width="72" height="72"/><rect class="full" x="747" y="70" width="72" height="72"/><rect class="edge" x="819" y="70" width="33" height="72"/>
+    <rect class="edge" x="498" y="142" width="33" height="72"/><rect class="full" x="531" y="142" width="72" height="72"/><rect class="full" x="603" y="142" width="72" height="72"/><rect class="full" x="675" y="142" width="72" height="72"/><rect class="full" x="747" y="142" width="72" height="72"/><rect class="edge" x="819" y="142" width="33" height="72"/>
+    <rect class="edge" x="498" y="214" width="33" height="72"/><rect class="full" x="531" y="214" width="72" height="72"/><rect class="full" x="603" y="214" width="72" height="72"/><rect class="full" x="675" y="214" width="72" height="72"/><rect class="full" x="747" y="214" width="72" height="72"/><rect class="edge" x="819" y="214" width="33" height="72"/>
+    <rect class="edge" x="498" y="286" width="33" height="72"/><rect class="full" x="531" y="286" width="72" height="72"/><rect class="full" x="603" y="286" width="72" height="72"/><rect class="full" x="675" y="286" width="72" height="72"/><rect class="full" x="747" y="286" width="72" height="72"/><rect class="edge" x="819" y="286" width="33" height="72"/>
+    <rect class="field" x="498" y="70" width="354" height="288"/>
+    <text class="small" x="499" y="383">11 in</text>
+    <text class="small" x="815" y="383">11 in</text>
+    <path class="source" d="M514 70 C470 48 470 379 514 358 M836 70 C880 48 880 379 836 358"/>
+  </g>
+
+  <text class="small" x="45" y="395">4 full columns + 1 source tile per row for the edge</text>
+  <text class="small" x="499" y="395">Paired edge strips share 1 source tile per row</text>
+</svg>
