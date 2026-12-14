@@ -26,6 +26,7 @@ import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
+import { auditSidingCarton, sidingCartonCsv } from "../public/assets/siding-carton-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -1313,4 +1314,26 @@ test("self-leveler zones add separate area-depth volumes before rounding bags", 
   assert.match(article, /does not determine floor flatness/);
   assert.match(index, /estimate-self-leveler-by-zone/);
   assert.match(sitemap, /estimate-self-leveler-by-zone\/<\/loc>/);
+});
+
+test("siding carton audit subtracts profile overlap before comparing whole-carton thresholds", async () => {
+  const result = auditSidingCarton({ wallAreaFt2: 347.8, panelLengthIn: 150, exposureIn: 7, overlapIn: 1.25, piecesPerCarton: 24, statedCoverageFt2: 174 });
+  assert.equal(result.effectiveRunIn, 3571.25);
+  assert.ok(Math.abs(result.geometryCoverageFt2 - 173.6024305556) < 1e-9);
+  assert.equal(result.statedCartons, 2);
+  assert.equal(result.geometryCartons, 3);
+  assert.equal(result.cartonsDiffer, true);
+  assert.throws(() => auditSidingCarton({ wallAreaFt2: 100, panelLengthIn: 150, exposureIn: 7, overlapIn: 150, piecesPerCarton: 24, statedCoverageFt2: 174 }), /less than panel length/);
+  assert.throws(() => auditSidingCarton({ wallAreaFt2: 100, panelLengthIn: 150, exposureIn: 7, overlapIn: 1, piecesPerCarton: 2.5, statedCoverageFt2: 174 }), /whole number/);
+  const [article, csv, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/check-vinyl-siding-carton-coverage/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/siding-carton-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(sidingCartonCsv(result).replaceAll("\r\n", "\n"), csv.replaceAll("\r\n", "\n"));
+  assert.match(article, /not a universal overlap rule/);
+  assert.match(article, /threshold sensitivity/);
+  assert.match(index, /check-vinyl-siding-carton-coverage/);
+  assert.match(sitemap, /check-vinyl-siding-carton-coverage\/<\/loc>/);
 });
