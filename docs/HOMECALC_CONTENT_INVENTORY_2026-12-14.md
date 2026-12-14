@@ -116,3 +116,9 @@
 - 提供交互式逐 bay 检查、可行整数计数、CSV、原始构造输入 CSV、原创布局图。全套 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 37/37通过，JS语法和 `git diff --check`通过。浏览器实测把首 bay 数量改为14时产生1.4615 in gap并明确提示超出范围；恢复12后显示29根、三 bay 均在范围内。首次桌面截图发现 bay 卡片继承通用四列网格，标签字段被挤窄；随后两次 CSS 修复，最终 Preview 桌面截图确认各 bay 独占一行、三字段清晰。没有真实窄屏 viewport 验收。
 - 页面提交 `a9eb15a1dfab9171299f26d8d4c4536e85647f18` 首次预览后，经截图发现布局问题；修订提交 `7bdf56dde22cc96f38f25d95f513e75ddbf29062` 后仍发现外层列数未覆盖；最终代码提交 `4104d37ca4c581a5c069493d6702568c1d41a48f` 对应 Cloudflare Pages Preview `3764d7d4-2508-4ddb-94c5-b0813faa9529`，环境 `preview`、部署 `success`。盘点文档提交 `feaf1f16f2f5a89a566369a0b868739e3fe81032` 也触发 Preview `36e272ef-3c20-4cb3-9490-deedec32e141`，状态 `success`。最终候选页面、样式、两个计算模块、CSV、原创 SVG、记录索引和 sitemap 均 HTTP 200。生产部署和生产抓取未做。
 - 仍缺围栏/木工独立专业复核、真实用户任务观察、真实窄屏尺寸验证和生产核对；此内容仅为 Preview 候选，不计入质量通过数。当前工作分支 sitemap 为44条 URL、32个案例详情；生产合格数维持0/2,000。
+
+### 2026-12-15 batt package count candidate
+
+- 新增 `/records/count-batt-packs-by-product-line/`，处理多种预选 fiberglass batt SKU 混在一个项目时，按实际 piece count 和每包片数分别向上取整、登记各 SKU 余数的采购核对任务。它与 AttiCat 的 attic-area/coverage-chart 对比不同：此页只处理离散 batts 且要求先有按 SKU 分组的数量清单；不从面积反推空腔尺寸或产品兼容性。
+- Knauf Performance+ EcoBatt 官方产品表用来说明不同框架类型和型号可能对应不同尺寸，并明确区域供应差异；默认示例中的 R 值标签、需求片数与每包片数都标为构造输入，绝非 Knauf 规格或现场测量。页面包含计算器、逐 SKU 公式、CSV 和购买前边界检查。
+- 全站 `node --test tool-sites/homecalc/tests/*.test.mjs` 47/47 通过，覆盖分 SKU 整包边界、各行余数、零数量、非法小数、重复标签、CSV 与静态页面/Sitemap 契约。没有进行浏览器交互、手机断点、独立专业复核或真实用户任务测试；也未生产部署。本页仍为候选，不计 2,000 合格篇数。

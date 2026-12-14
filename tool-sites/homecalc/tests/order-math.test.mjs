@@ -28,6 +28,7 @@ import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hol
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
 import { auditSidingCarton, sidingCartonCsv } from "../public/assets/siding-carton-math.mjs";
 import { calculateRoofPlaneArea, roofPlaneCsv } from "../public/assets/roof-plane-area-math.mjs";
+import { battPackCsv, calculateBattPacks } from "../public/assets/batt-pack-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -1356,4 +1357,32 @@ test("roof plane takeoff converts projected rectangles with pitch and preserves 
   assert.match(article, /For dormers, hips, valleys/);
   assert.match(index, /convert-roof-projection-to-surface-area/);
   assert.match(sitemap, /convert-roof-projection-to-surface-area\/<\/loc>/);
+});
+
+test("batt package counts round independently by product line and retain line-specific leftovers", async () => {
+  const result = calculateBattPacks([
+    { sku: "R-13 / nominal 15 in cavity group", piecesNeeded: 34, piecesPerPack: 12 },
+    { sku: "R-19 / nominal 23 in cavity group", piecesNeeded: 18, piecesPerPack: 8 },
+    { sku: "R-30 / nominal 16 in cavity group", piecesNeeded: 11, piecesPerPack: 5 }
+  ]);
+  assert.deepEqual(result.lines.map(({ packs, piecesPurchased, leftover }) => ({ packs, piecesPurchased, leftover })), [
+    { packs: 3, piecesPurchased: 36, leftover: 2 },
+    { packs: 3, piecesPurchased: 24, leftover: 6 },
+    { packs: 3, piecesPurchased: 15, leftover: 4 }
+  ]);
+  assert.deepEqual(result.totals, { piecesNeeded: 63, packs: 9, piecesPurchased: 75, leftover: 12 });
+  assert.throws(() => calculateBattPacks([{ sku: "A", piecesNeeded: 1, piecesPerPack: 0 }]), /positive whole number/);
+  assert.throws(() => calculateBattPacks([{ sku: "A", piecesNeeded: 1.5, piecesPerPack: 2 }]), /nonnegative whole number/);
+  assert.throws(() => calculateBattPacks([{ sku: "A", piecesNeeded: 1, piecesPerPack: 2 }, { sku: "a", piecesNeeded: 1, piecesPerPack: 2 }]), /labels must be unique/);
+  const [article, csv, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/count-batt-packs-by-product-line/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/batt-pack-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(battPackCsv(result).replaceAll("\r\n", "\n"), csv.replaceAll("\r\n", "\n"));
+  assert.match(article, /does not choose a thermal target/);
+  assert.match(article, /different lines are never pooled/i);
+  assert.match(index, /count-batt-packs-by-product-line/);
+  assert.match(sitemap, /count-batt-packs-by-product-line\/<\/loc><lastmod>2026-12-15/);
 });

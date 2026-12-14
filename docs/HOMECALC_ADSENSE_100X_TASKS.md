@@ -58,6 +58,8 @@
 - 新增 `/records/joint-compound-pail-estimate/`：按 USG FAQ 近似覆盖率估算整桶 joint compound；构造 480 sq ft→1桶、520 sq ft→2桶，静态正文说明估算近似及可能改变材料量的因素，含输入式算量和CSV。
 - 新增 `/records/caulk-cartridge-coverage/`：按 DAP ALEX PLUS 技术表的3/16 in珠径覆盖率比较10.1 fl oz cartridge与5.5 fl oz tube；126 lf分别为3支与5支，并列明产品不适用条件和覆盖量近似性，含计算器与CSV。三页由现有完整 Node 回归 30/30 覆盖，含整包装边界及动态CSV列数检查。提交 `94985dbc74fe5daec863030dc842184099d973b6` 对应 Preview deployment `406b9cc9-135c-48c8-8ad0-f4ebe91346d9` success（`https://406b9cc9.homecalc-xyz.pages.dev`）；两篇页面、工具模块、CSV、records index 和 sitemap 公网均 HTTP 200。浏览器默认 USG例520→4.68 gal/2桶，480→4.32 gal/1桶；DAP例126→3 cartridges/5 tubes，166→4/6。未测手机视口；两新页尚待独立领域复核、真实读者任务和生产验证，不计2,000合格篇数。生产仍为main commit `193cac776efe389773aea2db2bcd55de6d871496`，未更新。
 
+- 当前推进（2026-12-15）：新增 `/records/count-batt-packs-by-product-line/`，解决离散 batt piece count 按不同 SKU/包装分别整包舍入并追踪规格内余数；Knauf 官方表格佐证不同框架类型对应的产品尺寸组合，示范包装数量是构造输入而非 Knauf 规格。包含交互计算器、CSV、source/boundary checklist。全套 Node 回归 47/47 通过，含3条独立 SKU 算例、整包舍入、非法数量、重复标签与正文/CSV/sitemap 一致性。尚未做浏览器/手机验收、独立保温专业复核、真实读者任务或生产部署，不计合格篇数；当前仍为候选。
+
 ## HC-06 · P1：建立构建与内容验收检查
 
 - 执行：Luna、独立 QA，依赖 HC-02、HC-05。检测 canonical、sitemap、链接、重算片段、相似内容、来源字段、CSV 值和恶意公式文本处理；浏览器在至少一档桌面和一档手机宽度执行主流程。

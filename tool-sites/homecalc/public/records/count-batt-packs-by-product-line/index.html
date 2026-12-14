@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Count Batt Insulation Packs by Product Line | HomeCalc Tools</title>
+  <meta name="description" content="Round fiberglass batt piece counts to whole packages separately for each selected product or cavity group, and see the leftover pieces.">
+  <link rel="canonical" href="https://homecalc.xyz/records/count-batt-packs-by-product-line/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-batt-pack">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Count Batt Insulation Packs by Product Line","dateModified":"2026-12-15","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/count-batt-packs-by-product-line/"}</script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Batt package takeoff | Updated December 15, 2026</p>
+      <h1>Count batt insulation packs by product line</h1>
+      <p class="lead">A total wall area is not enough to round packages when the takeoff contains different batt widths, thicknesses, facings, or product SKUs. Keep piece counts separate by the exact line you intend to buy, then round each line to its own package size.</p>
+      <div class="record-meta"><span>Material: pre-cut fiberglass batt insulation</span><span>Units: individual pieces and packages</span><span>Decision: whole packages per selected product line</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Why separate the lines</h2>
+      <p>Manufacturers publish multiple batt widths, thicknesses, R-values, and facing options. Knauf's Performance+ EcoBatt reference lists different options for wood and metal framing, and notes that availability varies by region. A package for one product is not interchangeable with a different width or rating just because both packages cover the same nominal area.</p>
+      <p>This worksheet starts after the installer or project specification has identified the required product and the takeoff has counted the pieces needed for each product line. It does not choose a thermal target, infer the correct batt from nominal stud spacing, or validate a cavity fit. Check the actual product label, dimensions, facing, and installation instructions before ordering.</p>
+      <p>Primary reference: <a href="https://www.knaufnorthamerica.com/en-us/products/batts-insulation/performance-plus-ecobatt">Knauf Performance+ EcoBatt product page</a>, checked December 15, 2026. Its forms table distinguishes wood-frame and metal-frame offerings and states that availability varies by region. The listed product families are examples of why the takeoff should preserve the selected SKU; the example below is constructed and is not a current Knauf package specification.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Round each SKU independently</h2>
+      <p>Enter the required individual pieces from your verified cavity schedule and the number of matching pieces printed on each package. Use a unique label for each line. The result is <code>ceil(pieces needed ÷ pieces per package)</code>; different lines are never pooled to reduce package counts.</p>
+      <form class="order-form" data-batt-pack-form>
+        <div class="order-fields">
+          <fieldset data-batt-line><legend>Line 1</legend><div class="field"><label for="batt-sku-1">Product/SKU or cavity group</label><input id="batt-sku-1" name="sku" value="R-13 / nominal 15 in cavity group" required></div><div class="field"><label for="batt-needed-1">Pieces needed</label><input id="batt-needed-1" name="needed" type="number" min="0" step="1" value="34" required></div><div class="field"><label for="batt-pack-1">Pieces per package</label><input id="batt-pack-1" name="pack" type="number" min="1" step="1" value="12" required></div></fieldset>
+          <fieldset data-batt-line><legend>Line 2</legend><div class="field"><label for="batt-sku-2">Product/SKU or cavity group</label><input id="batt-sku-2" name="sku" value="R-19 / nominal 23 in cavity group" required></div><div class="field"><label for="batt-needed-2">Pieces needed</label><input id="batt-needed-2" name="needed" type="number" min="0" step="1" value="18" required></div><div class="field"><label for="batt-pack-2">Pieces per package</label><input id="batt-pack-2" name="pack" type="number" min="1" step="1" value="8" required></div></fieldset>
+          <fieldset data-batt-line><legend>Line 3</legend><div class="field"><label for="batt-sku-3">Product/SKU or cavity group</label><input id="batt-sku-3" name="sku" value="R-30 / nominal 16 in cavity group" required></div><div class="field"><label for="batt-needed-3">Pieces needed</label><input id="batt-needed-3" name="needed" type="number" min="0" step="1" value="11" required></div><div class="field"><label for="batt-pack-3">Pieces per package</label><input id="batt-pack-3" name="pack" type="number" min="1" step="1" value="5" required></div></fieldset>
+        </div>
+        <div class="button-row"><button type="submit">Calculate package counts</button><a class="button secondary" data-batt-pack-csv hidden download="batt-pack-takeoff.csv">Download this takeoff (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-batt-pack-status>Enter and verify each product line, then calculate.</div>
+      <div data-batt-pack-result></div>
+      <p class="note">The line labels and counts in the default example are illustrative only. Do not treat the R-value or nominal cavity-width text as a product recommendation or compatibility check.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: package rounding can dominate the leftover</h2>
+      <div class="table-scroll"><table class="info-table"><caption>Constructed piece-count example; package sizes are hypothetical inputs</caption><thead><tr><th>Product line</th><th>Pieces needed</th><th>Pieces/package</th><th>Packages</th><th>Pieces bought</th><th>Left over</th></tr></thead><tbody>
+        <tr><th>R-13 / nominal 15 in group</th><td>34</td><td>12</td><td>3</td><td>36</td><td>2</td></tr><tr><th>R-19 / nominal 23 in group</th><td>18</td><td>8</td><td>3</td><td>24</td><td>6</td></tr><tr><th>R-30 / nominal 16 in group</th><td>11</td><td>5</td><td>3</td><td>15</td><td>4</td></tr><tr><th>Total</th><td>63</td><td>Separate by SKU</td><td>9</td><td>75</td><td>12</td></tr>
+      </tbody></table></div>
+      <p>The combined count of 63 pieces does not tell a buyer how many packages to order. Each product line rounds independently: <code>ceil(34/12)=3</code>, <code>ceil(18/8)=3</code>, and <code>ceil(11/5)=3</code>. The 12 leftover pieces remain assigned to their line; they are not a fungible reserve for another width or rating. Reconcile this worksheet to a measured framing/cavity schedule and the exact package label.</p>
+      <p><a class="button secondary" href="/assets/batt-pack-example.csv" download>Download the example takeoff (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Checks before placing the order</h2>
+      <ol class="checklist"><li>Have the required insulation type and thermal performance selected by the responsible designer, local code process, or qualified professional; this count tool does not choose them.</li><li>Group only pieces that share the exact product/SKU and package configuration. Separate different widths, thicknesses, facings, or product lines.</li><li>Count pieces from verified cavity measurements and the selected manufacturer's installation instructions. Do not infer clear opening dimensions solely from nominal framing labels.</li><li>Record surplus by SKU and confirm return eligibility with the seller; this worksheet does not assume cut pieces or opened packages are returnable.</li><li>Follow manufacturer handling, cutting, protective-equipment, fire, moisture, and vapor-control guidance. Package arithmetic is not an installation approval.</li></ol>
+      <p>This page is a purchasing arithmetic worksheet, not an energy audit, code analysis, thermal design, site inspection, or insulation installation guide.</p>
+    </section>
+    <script type="module" src="/assets/batt-pack-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
