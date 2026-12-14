@@ -1,0 +1,4 @@
+line,measured quantity,allowance,quantity to cover,package basis,purchase count,nominal purchase remainder,decision boundary
+Floor tile,46 sq ft,10%,50.60 sq ft,12.00 sq ft/carton,5 cartons,9.40 sq ft,Floor SKU cartons cannot cover the wall line unless the exact product is identical
+Wall tile,41 sq ft,15%,47.15 sq ft,9.80 sq ft/carton,5 cartons,1.85 sq ft,Keep separate SKU and finish approval
+Top edge profile,11 linear ft,none,11 linear ft,8.00 linear ft/stick,2 sticks if a joint is allowed,5.00 linear ft before saw cuts,One 8 ft stick cannot satisfy an 11 ft continuous run

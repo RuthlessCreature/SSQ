@@ -1,0 +1,21 @@
+input,value,unit,notes
+Ridge length,14,ft,Constructed example dimension
+Horizontal span,10,ft,Eave to eave; centered ridge assumed
+Rise,3,ft,Wall top to ridge
+Ceiling openings,0,sq ft,Constructed example input
+Gable openings,12,sq ft,Combined opening area across both gable ends
+Ceiling label coverage,350,sq ft per gallon,Illustrative input; replace with selected product label
+Ceiling coats,2,coats,Illustrative input
+Ceiling package size,1,gallon,Illustrative input; verify local package
+Gable label coverage,350,sq ft per gallon,Illustrative input; replace with selected product label
+Gable coats,2,coats,Illustrative input
+Gable package size,1,gallon,Illustrative input; verify local package
+Slope length,5.830951895,ft,sqrt((span / 2)^2 + rise^2)
+Gross ceiling faces,163.266653,sq ft,2 x ridge length x slope length
+Net ceiling faces,163.266653,sq ft,Gross ceiling faces less ceiling openings
+Gross gable triangles,30,sq ft,span x rise for both triangular ends
+Net gable triangles,18,sq ft,Gross gable triangles less gable openings
+Theoretical ceiling paint,0.9329523,gallons,Net ceiling area x coats / coverage
+Ceiling packages,1,packages,Round ceiling line up to package size
+Theoretical gable paint,0.1028571,gallons,Net gable area x coats / coverage
+Gable packages,1,packages,Round gable line up to package size

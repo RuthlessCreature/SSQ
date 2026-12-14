@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Drywall Fasteners from Framing Rows | HomeCalc Tools</title>
+  <meta name="description" content="Estimate drywall fastener quantities from measured fastening rows, panel length, edge offset, and a stated maximum spacing. Verify the applicable assembly before ordering.">
+  <link rel="canonical" href="https://homecalc.xyz/records/drywall-fastener-count/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Drywall Fasteners from Actual Framing Rows","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/drywall-fastener-count/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Fastener takeoff | Updated December 14, 2026</p>
+      <h1>Estimate drywall fasteners from actual framing rows</h1>
+      <p class="lead">Panel area does not determine screw count by itself. This worksheet counts positions along the fastening rows you identify from the framing plan, then shows how the maximum spacing changes the package estimate.</p>
+      <div class="record-meta"><span>Material: gypsum-panel screws</span><span>Units: inches and count</span><span>Decision: estimate fasteners for a known panel and row layout</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Begin with the assembly, not a generic screw-per-sheet rule</h2>
+      <p>USG's guidance for non-fire-rated applications lists screws at maximum 16-inch spacing on walls and 12-inch spacing on ceilings when attached to wood or steel framing. USG also states that fastener type and spacing for a fire-rated assembly must be determined from the relevant fire test. These are manufacturer examples, not universal code requirements.</p>
+      <p>The calculation below cannot infer framing locations from sheet area. Count the actual fastening rows the panel will land on, including supported edges and any backing required by the applicable design. It places fasteners along each entered row no farther apart than the spacing value and keeps the entered end offset. It does not calculate panel layout, fastener length, framing capacity, edge distances other than the end offset, or code compliance.</p>
+      <p>Primary sources: <a href="https://assemblies-tools.usg.com/content/usgcom/en/resource-center/faqs/1594.html">USG FAQ on gypsum-panel fastener spacing</a>; <a href="https://www.usg.com/content/dam/USG/pdpmovedocuments/sheetrock-gypsum-panels-installation-guide-en-J371.pdf">USG Sheetrock Brand Installation and Finishing Guide, J371</a>, fastener instructions. Checked December 14, 2026. Confirm the current instructions for the exact panel, framing, jurisdiction, and assembly.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Estimate positions from measured rows</h2>
+      <p>Enter one panel length, the number of actual fastening rows crossing it, the maximum spacing for the intended application, and the end offset. The result is an order estimate for that panel scope; use the same calculation for each different panel/layout condition.</p>
+      <form class="order-form" data-drywall-fastener-form>
+        <div class="order-fields">
+          <div class="field"><label for="drywall-scope">Application example</label><select id="drywall-scope" name="scope"><option value="USG wall screw-spacing example">USG wall screw-spacing example (16 in max)</option><option value="USG ceiling screw-spacing example">USG ceiling screw-spacing example (12 in max)</option></select></div>
+          <div class="field"><label for="drywall-length">Panel length along each row (in)</label><input id="drywall-length" name="panelLengthIn" type="number" min="1" max="1000" step="0.01" value="96" required></div>
+          <div class="field"><label for="drywall-rows">Fastening rows from framing plan</label><input id="drywall-rows" name="fasteningRows" type="number" min="1" max="100" step="1" value="4" required></div>
+          <div class="field"><label for="drywall-spacing">Maximum fastener spacing (in)</label><input id="drywall-spacing" name="maxSpacingIn" type="number" min="0.01" max="48" step="0.01" value="16" required></div>
+          <div class="field"><label for="drywall-edge">End offset at each end (in)</label><input id="drywall-edge" name="edgeOffsetIn" type="number" min="0" max="48" step="0.01" value="0.375" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Estimate fastener count</button><a class="button secondary" data-drywall-fastener-csv hidden download="drywall-fastener-estimate.csv">Download this estimate (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-drywall-fastener-status>Loading estimate...</div>
+      <div data-drywall-fastener-result></div>
+      <p class="note">This is a quantity aid, not an installation instruction. If the assembly, fire rating, framing, or product documentation specifies a different pattern, use that design instead.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: 96-inch panel, four rows</h2>
+      <p>For the example, the panel has four supported fastening rows and a 3/8-inch offset at both ends. The usable span is 96 − 2 × 0.375 = 95.25 inches.</p>
+      <div class="table-scroll"><table class="info-table"><caption>Same panel dimensions; different source spacing examples</caption><thead><tr><th scope="col">Scope</th><th scope="col">Max spacing</th><th scope="col">Positions per row</th><th scope="col">Rows</th><th scope="col">Estimated fasteners</th></tr></thead><tbody>
+        <tr><th scope="row">Wall screw example</th><td>16 in</td><td>ceiling(95.25 ÷ 16) + 1 = 7</td><td>4</td><td>28</td></tr>
+        <tr><th scope="row">Ceiling screw example</th><td>12 in</td><td>ceiling(95.25 ÷ 12) + 1 = 9</td><td>4</td><td>36</td></tr>
+      </tbody></table></div>
+      <p>Seven positions create six intervals, so the exact wall-spacing boundary is 6 × 16 = 96 inches of usable span. At 96 inches, seven positions still comply; any longer span requires an eighth position to keep every interval at or below 16 inches. Package size and additional fasteners for cuts or field conditions are not included.</p>
+      <p><a class="button secondary" href="/assets/drywall-fastener-example.csv" download>Download the example calculations (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Check before placing the order</h2>
+      <ol class="checklist">
+        <li>Confirm panel orientation and mark the framing and supported panel edges; count the rows for each sheet condition.</li>
+        <li>Read the installation instructions for the exact board, framing material, layer count, and application. Do not transfer a non-fire-rated example to a rated assembly.</li>
+        <li>Confirm screw type, length, edge/end distances, and any fastening pattern required by the tested design or local authority.</li>
+        <li>Estimate fasteners by each distinct panel/layout condition, add only a clearly disclosed handling reserve, then compare the result with package quantities.</li>
+      </ol>
+      <p>The <a href="/records/drywall-sheet-record/">drywall sheet record</a> compares board-area and stock-size takeoffs. It does not infer fastening rows; this page addresses only fastener quantity after those rows are known.</p>
+      <p>This is a constructed calculation using published manufacturer guidance, not a field installation, inspection, code interpretation, or product endorsement.</p>
+    </section>
+    <script type="module" src="/assets/drywall-fastener-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

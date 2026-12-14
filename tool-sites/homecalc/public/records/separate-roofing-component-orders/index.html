@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Roof Field, Starter, and Hip-Ridge Shingles Separately | HomeCalc Tools</title>
+  <meta name="description" content="Build three separate roofing material lines from sloped roof area, starter-edge lengths, and hip/ridge lengths using Owens Corning example package coverage.">
+  <link rel="canonical" href="https://homecalc.xyz/records/separate-roofing-component-orders/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Separate Roof Field, Starter, and Hip-Ridge Shingle Orders","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/separate-roofing-component-orders/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Roofing material takeoff | Updated December 14, 2026</p>
+      <h1>Keep roof shingles, starter, and hip-ridge caps on separate order lines</h1>
+      <p class="lead">A roof-area total does not order every roofing component. Field shingles are measured in roof area; starter and cap products are ordered by different linear runs and have their own package coverage.</p>
+      <div class="record-meta"><span>Material: asphalt roof shingles and components</span><span>Units: square feet, linear feet, bundles</span><span>Decision: produce separate package counts from three measured scopes</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Use matching product data for each line</h2>
+      <p>This example combines Owens Corning Duration field shingles, Starter Strip Plus, and RIZERidge hip-and-ridge shingles. The Duration page lists 98.4 sq ft per square and 3 bundles per square, or 32.8 sq ft per bundle. Starter Strip Plus lists approximately 105 linear ft per bundle and is intended for shingles with exposure up to 6 inches; Duration's listed exposure is 5 5/8 inches. RIZERidge lists approximately 33.3 linear ft per bundle and 6-inch exposure.</p>
+      <p>These are three different quantities and are rounded separately. The 10% field allowance in the example is an editable scenario, not a manufacturer recommendation. Starter length is the measured total of the edge runs that require starter under the exact installation/warranty instructions; hip-and-ridge length is measured separately. Do not add these lineal lengths to roof area or convert them using the field-shingle bundle coverage.</p>
+      <p>Primary sources, checked December 14, 2026: Owens Corning <a href="https://www.owenscorning.com/en-us/roofing/shingles/trudefinition-duration?shingle-color=estate-gray">Duration specifications</a>, <a href="https://www.owenscorning.com/en-us/roofing/components/products/starter-strip-plus">Starter Strip Plus specifications</a> and <a href="https://www.owenscorning.com/en-us/roofing/install-instructions/starter-strip">installation instructions</a>, and <a href="https://www.owenscorning.com/en-us/roofing/components/products/rizeridge-hip-ridge">RIZERidge specifications</a>. Always check the current wrapper, product compatibility, and installation instructions before ordering.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter measured area and component runs</h2>
+      <p>Enter roof surface area measured along the sloped planes, not the building footprint. Enter edge and cap lengths from the roof takeoff. Package coverage values are prefilled from the cited Owens Corning products but remain editable to match the exact label and region.</p>
+      <form class="order-form" data-roofing-components-form>
+        <div class="order-fields">
+          <div class="field"><label for="roof-area">Measured sloped roof area (sq ft)</label><input id="roof-area" name="roofAreaSqFt" type="number" min="0.01" max="1000000" step="any" value="1850" required></div>
+          <div class="field"><label for="field-coverage">Field coverage per bundle (sq ft)</label><input id="field-coverage" name="fieldCoveragePerBundleSqFt" type="number" min="0.01" max="1000" step="any" value="32.8" required></div>
+          <div class="field"><label for="field-allowance">Field-shingle allowance (%)</label><input id="field-allowance" name="fieldAllowancePct" type="number" min="0" max="100" step="any" value="10" required></div>
+          <div class="field"><label for="starter-length">Measured starter-edge length (linear ft)</label><input id="starter-length" name="starterEdgeLengthFt" type="number" min="0" max="1000000" step="any" value="200" required></div>
+          <div class="field"><label for="starter-coverage">Starter coverage per bundle (linear ft)</label><input id="starter-coverage" name="starterCoveragePerBundleFt" type="number" min="0.01" max="1000" step="any" value="105" required></div>
+          <div class="field"><label for="cap-length">Measured hip-and-ridge length (linear ft)</label><input id="cap-length" name="hipRidgeLengthFt" type="number" min="0" max="1000000" step="any" value="70" required></div>
+          <div class="field"><label for="cap-coverage">Hip/ridge coverage per bundle (linear ft)</label><input id="cap-coverage" name="hipRidgeCoveragePerBundleFt" type="number" min="0.01" max="1000" step="any" value="33.3" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Calculate separate order lines</button><a class="button secondary" data-roofing-components-csv hidden download="roofing-component-order-lines.csv">Download this takeoff (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-roofing-components-status>Loading takeoff...</div>
+      <div data-roofing-components-result></div>
+      <p class="note">The calculator does not derive roof geometry, waste, valleys, flashing, underlayment, fasteners, ventilation, or code/warranty compliance. Confirm these separately with the current roof plan and manufacturer requirements.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: three independent lines</h2>
+      <div class="table-scroll"><table class="info-table"><caption>Constructed measurements with cited product coverage</caption><thead><tr><th scope="col">Component</th><th scope="col">Requirement</th><th scope="col">Coverage per bundle</th><th scope="col">Bundles</th><th scope="col">Purchased coverage</th></tr></thead><tbody>
+        <tr><th scope="row">Duration field shingles</th><td>1,850 sq ft + 10% = 2,035 sq ft</td><td>32.8 sq ft</td><td>ceiling(2,035 ÷ 32.8) = 63</td><td>2,066.4 sq ft</td></tr>
+        <tr><th scope="row">Starter Strip Plus</th><td>120 ft eaves + 80 ft rakes = 200 ft</td><td>approximately 105 ft</td><td>ceiling(200 ÷ 105) = 2</td><td>approximately 210 ft</td></tr>
+        <tr><th scope="row">RIZERidge hip and ridge</th><td>70 ft combined</td><td>approximately 33.3 ft</td><td>ceiling(70 ÷ 33.3) = 3</td><td>approximately 99.9 ft</td></tr>
+      </tbody></table></div>
+      <p>The example dimensions are constructed, not measured from a house. Nominal component coverage is approximate and can be affected by edge details, cuts, overlaps, and the exact installation method. The calculation is a first-pass order worksheet, not a roof layout or installation plan.</p>
+      <p><a class="button secondary" href="/assets/roofing-components-example.csv" download>Download the example calculations (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Check each scope before checkout</h2>
+      <ol class="checklist">
+        <li>Confirm the roof-plane areas are measured on slope and identify the exact shingle profile and regional package coverage.</li>
+        <li>Check whether starter is required along each eave and rake for the intended installation and warranty; confirm exposure compatibility and product restrictions.</li>
+        <li>Measure hips and ridges separately, then use the cap product's own lineal coverage per bundle.</li>
+        <li>Review valleys, flashing, underlayment, drip edge, ventilation, fasteners, local requirements, and the installer’s waste/cut plan as separate material and design scopes.</li>
+      </ol>
+      <p>This source-based estimate does not establish whether a roof is safe to access or whether a roofing assembly meets local code. Roof work has fall hazards; have measurements and installation reviewed by a qualified roofing professional.</p>
+      <p>This is a constructed calculation from manufacturer specifications, not a field survey, quote, contractor estimate, or endorsement.</p>
+    </section>
+    <script type="module" src="/assets/roofing-components-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" role="img" aria-labelledby="title desc">
+  <title id="title">4 by 8 drywall stock geometry</title>
+  <desc id="desc">One 10-foot by 8-foot wall face filled by two 8-foot by 4-foot panels and two 2-foot by 4-foot cut pieces.</desc>
+  <rect width="440" height="400" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#17252d">
+    <text x="24" y="32" font-size="20" font-weight="700">4 x 8 stock | 5 sheets for two faces</text>
+    <rect x="40" y="54" width="360" height="288" fill="#f4f7f7" stroke="#26383f" stroke-width="2"/>
+    <rect x="40" y="54" width="288" height="144" fill="#d8e8e2" stroke="#26383f" stroke-width="2"/>
+    <rect x="328" y="54" width="72" height="144" fill="#f4dca3" stroke="#26383f" stroke-width="2"/>
+    <rect x="40" y="198" width="288" height="144" fill="#d8e8e2" stroke="#26383f" stroke-width="2"/>
+    <rect x="328" y="198" width="72" height="144" fill="#f4dca3" stroke="#26383f" stroke-width="2"/>
+    <text x="142" y="132" font-size="18">8 x 4 whole</text>
+    <text x="142" y="276" font-size="18">8 x 4 whole</text>
+    <text x="334" y="114" font-size="14">2 x 4</text>
+    <text x="334" y="134" font-size="14">cut piece</text>
+    <text x="334" y="258" font-size="14">2 x 4</text>
+    <text x="334" y="278" font-size="14">cut piece</text>
+    <text x="40" y="374" font-size="15">One face shown; a second face shares the fifth sheet's cuts.</text>
+  </g>
+</svg>

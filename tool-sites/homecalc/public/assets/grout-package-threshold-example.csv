@@ -1,0 +1,14 @@
+input,value,unit,notes
+Net tiled area,323,sq ft,Constructed example not a site measurement
+Tile length,24,in,Rectangular tile
+Tile width,24,in,Rectangular tile
+Tile thickness,0.375,in,Assumption to verify from product
+Joint width,0.125,in,Assumption to verify after setting
+Product factor,1.6,manufacturer formula factor,MAPEI example only; verify selected grout technical sheet
+Allowance,10,percent,Illustrative reserve only not a universal recommendation
+Package size,5,kg,Example package size; replace with current selected product label
+Formula consumption,0.158333333,kg per sq m,((A+B)/(A*B))*C*D*factor with A-D converted to mm
+Area,30.00768192,sq m,323 sq ft converted using 0.09290304
+Net grout,4.751216304,kg,Formula rate multiplied by metric area
+Planned grout,5.226337934,kg,Net grout multiplied by 1.10
+Packages to buy,2,packages,Ceiling planned grout divided by 5 kg package size

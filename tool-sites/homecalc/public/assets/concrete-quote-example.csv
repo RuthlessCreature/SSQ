@@ -1,0 +1,2 @@
+project_volume_cu_ft,allowance_percent,volume_to_cover_cu_ft,bag_size_lb,published_yield_cu_ft_per_bag,bags_to_buy,bagged_volume_cu_ft,bagged_surplus_cu_ft,total_bag_weight_lb,bagged_landed_total,ready_mix_quote_cu_yd,ready_mix_volume_cu_ft,ready_mix_surplus_cu_ft,ready_mix_landed_total,ready_mix_adequate,lower_landed_quote
+81,5,85.05,80,0.6,142,85.2,0.150,11360,1078.00,3.5,94.5,9.450,900.00,true,Ready-mix delivery

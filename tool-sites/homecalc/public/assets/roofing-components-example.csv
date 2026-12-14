@@ -1,0 +1,7 @@
+component,measured_or_adjusted_requirement,unit,package_coverage,unit,whole_packages,purchased_coverage,unit,scope
+field shingles,2035,sq ft,32.8,sq ft per bundle,63,2066.4,sq ft,"1850 sq ft measured sloped area plus 10% illustrative allowance; Owens Corning Duration example"
+Starter Strip Plus,200,linear ft,105,linear ft per bundle,2,210,linear ft,"120 ft eaves plus 80 ft rakes; approximate label coverage"
+RIZERidge hip and ridge,70,linear ft,33.3,linear ft per bundle,3,99.9,linear ft,"Measured combined hip and ridge length; approximate label coverage"
+field-exact-boundary,984,sq ft,32.8,sq ft per bundle,30,984,sq ft,"Constructed package boundary with zero allowance"
+starter-exact-boundary,210,linear ft,105,linear ft per bundle,2,210,linear ft,"Constructed approximate-coverage threshold"
+cap-over-boundary,66.61,linear ft,33.3,linear ft per bundle,3,99.9,linear ft,"Constructed threshold; verify actual product label"

@@ -1,0 +1,13 @@
+item,value,unit,notes
+Total net wall area,286,sq ft,Constructed example
+Non-overlapping patch area,48,sq ft,Four 2x3 ft plus two 3x4 ft rectangles
+Coverage low end,250,sq ft per gallon,KILZ PVA product page range; check current label and intended use
+Coverage high end,400,sq ft per gallon,KILZ PVA product page range; depends on texture porosity and application
+Patch primer theoretical gallons at 400 coverage,0.12,gallon,48 / 400
+Patch primer theoretical gallons at 250 coverage,0.192,gallon,48 / 250
+Whole-area theoretical gallons at 400 coverage,0.715,gallon,286 / 400
+Whole-area theoretical gallons at 250 coverage,1.144,gallon,286 / 250
+Patch example package size,0.25,gallon,Illustrative quart-size input; verify package exists for selected product
+Patch package count across coverage range,1 to 1,packages,Ceiling theoretical gallons divided by 0.25
+Full-surface example package size,1,gallon,Illustrative one-gallon size; compare local label and availability
+Full-surface package count across coverage range,1 to 2,packages,Coverage endpoint changes the result when buying only one-gallon units

@@ -1,0 +1,4 @@
+record_type,orientation,room_run_in,room_cross_width_in,plank_length_in,plank_face_width_in,rows,pieces_per_row,balanced_first_last_row_in,balanced_first_last_piece_in,rough_blanks_no_offcut_reuse,area_lower_bound_planks,rough_blanks_above_area_lower_bound,boundary_size_screen,adjacent_row_joint_offset,assumptions
+constructed_example,planks_along_long_room_dimension,204.7,161.4,54.3,7.5,22,4,5.70,48.05,88,82,6,pass,not_checked,"Pergo laminate guide v07.2026 minimums entered as 1.97 in row and >7.88 in end piece; no offcut reuse or seam sequence"
+constructed_example,planks_along_short_room_dimension,161.4,204.7,54.3,7.5,28,3,4.85,53.55,84,82,2,pass,not_checked,"Pergo laminate guide v07.2026 minimums entered as 1.97 in row and >7.88 in end piece; no offcut reuse or seam sequence"
+blank_project_record,,,,,,,,,,,,,,,"replace with measured clear dimensions and selected product-guide requirements"

@@ -1,0 +1,3 @@
+line_id,description,ordered_cartons,delivery_record_cartons,physical_count_cartons,matching_usable_cartons,coverage_per_carton_sq_ft,ordered_coverage_sq_ft,confirmed_coverage_sq_ft,planning_target_sq_ft,gap_to_target_sq_ft,status,exception_note
+EXAMPLE-01,Constructed tile line,5,5,5,4,15.49,77.45,61.96,62.30,0.34,Open,One physical carton label is unverified; do not count as matching stock yet
+,,,,,,,,,,,,Blank project row; replace with verified order and label data

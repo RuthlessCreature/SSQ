@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Roof Underlayment Rolls from Published Coverage | HomeCalc Tools</title>
+  <meta name="description" content="Sum measured sloped roof-plane areas and round once using the selected underlayment product's published coverage per roll, including stated overlaps.">
+  <link rel="canonical" href="https://homecalc.xyz/records/estimate-roof-underlayment-rolls/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-roof-underlayment">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Roofing underlayment quantity | Updated December 15, 2026</p>
+      <h1>Estimate underlayment rolls from published coverage</h1>
+      <p class="lead">Roof underlayment roll dimensions do not always equal the area available after installation laps. Sum the measured sloped roof planes, then use the selected product's stated coverage per roll to calculate the whole-roll order.</p>
+      <div class="record-meta"><span>Decision: roll quantity</span><span>Units: square feet</span><span>Example: constructed measurements</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Use the selected product's coverage figure</h2>
+      <p>Owens Corning lists DeckDefense roll dimensions of 250 ft by 48 in and coverage of 937 sq ft “with 3-in. overlap.” The raw rectangle is 1,000 sq ft, so dividing by nominal roll dimensions would overstate that product's published coverage by 63 sq ft per roll. Use the coverage stated for the exact product rather than deriving it from nominal dimensions.</p>
+      <p>Primary source: <a href="https://www.owenscorning.com/en-us/roofing/components/products/deck-defense">Owens Corning DeckDefense product page</a> and its linked product data sheet. Checked December 15, 2026. The cited 937 sq ft figure applies only to DeckDefense under the stated 3-in overlap condition. Other products, lap instructions, orientations, slopes, regions, and roof assemblies may differ.</p>
+      <p>This is a quantity screen, not an installation plan or code check. Confirm the required underlayment type, number of layers, lap pattern, fastening, exposed duration, and local requirements with the roof-covering and underlayment instructions.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter measured roof-plane areas</h2>
+      <p>Enter actual sloped surface areas, not horizontal projections. If starting from projected rectangles, calculate pitch-adjusted surface area first; see <a href="/records/convert-roof-projection-to-surface-area/">roof projection to surface area</a>. Keep each plane visible so another person can check the area ledger.</p>
+      <form class="order-form" data-underlayment-form>
+        <div class="field"><label for="underlayment-coverage">Published coverage per roll for selected product (sq ft)</label><input id="underlayment-coverage" name="coveragePerRollSqFt" type="number" min="0.01" max="1000000" step="0.01" value="937" required></div>
+        <div class="underlayment-plane-list" data-underlayment-planes></div>
+        <div class="button-row"><button type="button" class="secondary" data-add-underlayment-plane>Add roof plane</button><button type="submit">Calculate whole rolls</button><a class="button secondary" data-underlayment-csv hidden download="roof-underlayment-takeoff.csv">Download takeoff (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-underlayment-status>Enter sloped plane areas and the selected product's published per-roll coverage.</p>
+      <div data-underlayment-result></div>
+      <p class="note">The calculation assumes one layer over all entered roof planes, uses the entered published coverage uniformly, and rounds after summing all plane areas. It does not add separate eave/valley membranes, calculate edge details, decide between underlayment types, or assign waste, damage, reserve, price, or delivery quantities.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: two planes at a roll boundary</h2>
+      <p>Constructed input ledger: north plane 1,100 sq ft plus south plane 774 sq ft equals 1,874 sq ft. At the DeckDefense example coverage of 937 sq ft per roll, 1,874 ÷ 937 = exactly 2 rolls, with zero nominal remainder under the entered coverage model.</p>
+      <div class="table-scroll"><table class="info-table"><caption>Whole-roll threshold check</caption><thead><tr><th>Total measured area</th><th>Published coverage per roll</th><th>Rolls</th><th>Nominal remaining</th></tr></thead><tbody><tr><th>1,874.00 sq ft</th><td>937 sq ft</td><td>2</td><td>0.00 sq ft</td></tr><tr><th>1,874.01 sq ft</th><td>937 sq ft</td><td>3</td><td>936.99 sq ft</td></tr></tbody></table></div>
+      <p>That one-hundredth-square-foot increase crosses the arithmetic package boundary. It does not imply that measuring to 0.01 sq ft is physically achievable; it shows why an order estimate near an exact threshold should be checked against measurement precision, actual product coverage, and a project-approved reserve rather than hidden by premature rounding.</p>
+      <p>Download the <a href="/assets/roof-underlayment-example.csv" download>original plane-area ledger and calculation (CSV)</a>. These dimensions are illustrative, not a survey, quote, or job record.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Calculation and limits</h2>
+      <p>Convert every entered area A to hundredths of a square foot, sum to A<sub>total</sub>, and convert the selected product coverage C to the same units. Required rolls = <code>ceil(A<sub>total</sub> ÷ C)</code>. The nominal remaining coverage shown is rolls × C − A<sub>total</sub>. It is a package-arithmetic remainder, not a claim that physical offcuts can cover the remaining geometry.</p>
+      <ol class="checklist"><li>Verify the product name and coverage basis on the current package label or manufacturer documents; replace 937 if the chosen material differs.</li><li>Measure each sloped plane separately and reconcile the sum with a roof drawing or takeoff.</li><li>Keep self-adhered eave/valley protection, starter materials, and field underlayment on distinct lines when their products or coverage rules differ.</li><li>Ask the responsible roofer or supplier to resolve exact-threshold quantities, roof details, local code, weather exposure, and any required reserve before purchasing.</li></ol>
+      <p>The <a href="/records/separate-roofing-component-orders/">shingle component record</a> covers field, starter, and hip/ridge product package lines; this page estimates only the selected underlayment roll count from its published coverage.</p>
+      <p>See the <a href="/methodology/">methodology</a> for source, example, and estimate limitations.</p>
+    </section>
+    <script type="module" src="/assets/roof-underlayment-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

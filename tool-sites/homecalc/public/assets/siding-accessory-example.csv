@@ -1,0 +1,7 @@
+accessory_line,linear_feet,basis
+Starter strip,160,Measured along building base
+Outside cornerpost,40,Measured outside corners
+Inside cornerpost,0,Not selected; two J-channels selected
+J-channel other runs,96,Constructed opening and eave/rake runs
+J-channel at inside corners,36,Two channels x 18 linear feet of inside corners
+J-channel total,132,96 + 36

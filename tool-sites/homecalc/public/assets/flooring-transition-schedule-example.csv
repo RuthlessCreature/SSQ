@@ -1,0 +1,3 @@
+location_ids,locations,profile_group,example_sku,required_cuts_in,cut_total_in,stock_length_in,stock_count,nominal_remainder_in,site_verified,notes
+T-01;T-02,Bedroom to hall; Closet opening,A,A-96,32;32,64,96,1,32,no,Illustrative grouped cuts; confirm actual profile and fit
+T-03,Hall to tile,B,B-96,38,38,96,1,58,no,Separate profile group; do not combine with A stock

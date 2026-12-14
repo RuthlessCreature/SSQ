@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 210" role="img" aria-labelledby="title desc">
+  <title id="title">Fence bay spacing fit check</title>
+  <desc id="desc">A measured clear bay contains pickets at a selected face width, with equal gaps between neighboring pickets. The first and last pickets align to the bay boundaries.</desc>
+  <rect width="800" height="210" fill="#fff"/>
+  <text x="40" y="35" fill="#1d3834" font-family="Arial, sans-serif" font-size="20" font-weight="700">Clear measured bay</text>
+  <line x1="55" y1="58" x2="745" y2="58" stroke="#607d75" stroke-width="2"/>
+  <line x1="55" y1="49" x2="55" y2="68" stroke="#607d75" stroke-width="2"/>
+  <line x1="745" y1="49" x2="745" y2="68" stroke="#607d75" stroke-width="2"/>
+  <text x="400" y="51" text-anchor="middle" fill="#314b46" font-family="Arial, sans-serif" font-size="14">bay width is measured between the two boundary edges</text>
+  <rect x="55" y="78" width="45" height="82" fill="#40645b"/>
+  <rect x="159" y="78" width="45" height="82" fill="#40645b"/>
+  <rect x="263" y="78" width="45" height="82" fill="#40645b"/>
+  <rect x="367" y="78" width="45" height="82" fill="#40645b"/>
+  <rect x="471" y="78" width="45" height="82" fill="#40645b"/>
+  <rect x="575" y="78" width="45" height="82" fill="#40645b"/>
+  <rect x="679" y="78" width="45" height="82" fill="#40645b"/>
+  <line x1="100" y1="118" x2="159" y2="118" stroke="#bd5c37" stroke-width="2"/>
+  <line x1="100" y1="109" x2="100" y2="127" stroke="#bd5c37" stroke-width="2"/>
+  <line x1="159" y1="109" x2="159" y2="127" stroke="#bd5c37" stroke-width="2"/>
+  <text x="129" y="145" text-anchor="middle" fill="#7e341d" font-family="Arial, sans-serif" font-size="13">gap</text>
+  <line x1="55" y1="178" x2="745" y2="178" stroke="#607d75" stroke-width="2"/>
+  <line x1="55" y1="168" x2="55" y2="188" stroke="#607d75" stroke-width="2"/>
+  <line x1="745" y1="168" x2="745" y2="188" stroke="#607d75" stroke-width="2"/>
+  <text x="400" y="202" text-anchor="middle" fill="#314b46" font-family="Arial, sans-serif" font-size="14">illustration only; check end-picket and corner details for the actual build</text>
+</svg>

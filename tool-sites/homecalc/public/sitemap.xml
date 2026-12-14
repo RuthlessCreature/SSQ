@@ -6,28 +6,60 @@
   <url><loc>https://homecalc.xyz/tools/tile-calculator/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://homecalc.xyz/tools/flooring-calculator/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://homecalc.xyz/tools/drywall-calculator/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/tools/material-order/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/paint-room-takeoff/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/tile-order-record/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/flooring-order-record/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/drywall-sheet-record/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/carton-quote-check/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://homecalc.xyz/tools/material-order/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/paint-room-takeoff/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/tile-order-record/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/flooring-order-record/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/drywall-sheet-record/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/carton-quote-check/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://homecalc.xyz/records/measure-l-shaped-floor/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/paint-coverage-threshold/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/drywall-stock-sheet-check/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/tile-layout-cut-register/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/tile-batch-spares/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/flooring-transition-schedule/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/paint-package-and-color-lines/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/paint-coverage-threshold/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/record-observed-paint-coverage/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/tile-layout-cut-register/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/tile-batch-spares/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/flooring-transition-schedule/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/flooring-scope-change-check/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/baseboard-run-cut-plan/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/grout-package-threshold/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/thinset-mortar-bag-range/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/paint-package-and-color-lines/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://homecalc.xyz/records/validate-room-takeoff/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://homecalc.xyz/records/separate-wall-and-floor-tile-orders/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://homecalc.xyz/records/measure-sloped-ceiling-for-paint/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://homecalc.xyz/records/compare-patch-and-full-primer-quantities/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/check-plank-direction-before-quoting/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/schedule-wall-and-ceiling-panels/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/combine-phased-carton-orders/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://homecalc.xyz/records/reconcile-material-delivery/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/check-plank-direction-before-quoting/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/check-plank-joint-sequence/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/combine-phased-carton-orders/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/reconcile-material-delivery/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/laminate-expansion-clearance/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/joint-compound-pail-estimate/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-drywall-tape-rolls/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-sealant-volume-by-joint-size/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/caulk-cartridge-coverage/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/drywall-fastener-count/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/deck-face-fastener-count/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/separate-roofing-component-orders/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/compare-atticat-insulation-bags/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/count-batt-packs-by-product-line/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/compare-bagged-concrete-ready-mix/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-post-hole-concrete-bags/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-solid-stair-concrete/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-self-leveler-by-zone/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/check-vinyl-siding-carton-coverage/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/siding-accessory-linear-takeoff/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/curtain-pattern-repeat-yardage/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/kerdi-band-roll-takeoff/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/convert-roof-projection-to-surface-area/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/count-drip-edge-stock-by-run/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/compare-deck-board-stock-options/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/audit-deck-joist-tape-widths/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-roof-underlayment-rolls/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/compare-bagged-bulk-mulch-purchases/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/match-flooring-offcuts-to-row-starts/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/fence-picket-bay-count/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-ab-wallpaper-paired-rolls/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://homecalc.xyz/records/estimate-wallpaper-rolls-by-drops/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://homecalc.xyz/about/</loc><lastmod>2026-08-24</lastmod></url>
   <url><loc>https://homecalc.xyz/methodology/</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://homecalc.xyz/contact/</loc><lastmod>2026-11-26</lastmod></url>

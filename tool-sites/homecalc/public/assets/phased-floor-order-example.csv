@@ -1,0 +1,21 @@
+section,field,value,unit_or_note
+inputs,phase_1_area,88,sq ft constructed
+inputs,phase_2_area,74,sq ft constructed
+inputs,allowance,10,percent illustrative
+inputs,carton_coverage,20,sq ft per carton illustrative
+inputs,current_carton_price,60,USD illustrative quote
+inputs,future_carton_price,66,USD illustrative quote
+inputs,delivery_now,35,USD illustrative fee
+inputs,delivery_later,35,USD illustrative fee
+inputs,storage_monthly,2,USD per month illustrative
+inputs,storage_months,4,months illustrative
+inputs,phase_2_completion_chance,75,percent subjective input
+inputs,return_recovery,45,USD per unused deferred carton illustrative
+calculation,total_if_both_phases,9,cartons
+calculation,phase_1_order,5,cartons
+calculation,phase_2_order_if_completed,4,cartons after carryover
+result,all_now_base_before_return_credit,583,USD includes storage
+result,all_now_expected_after_cancellation_credit,538,USD
+result,staged_expected_cost,559.25,USD
+boundary,source_type,constructed_example,not site measurement or retailer quote
+boundary,phase_2_allocation,subtract sealed compatible stock found at phase boundary before reordering,model does not infer actual leftover inventory

@@ -58,6 +58,17 @@ export const examples = {
       { label: "Shaw Distinction Plus 2045V-07065", coverage: 23.64, price: 64, reference: "Illustrative quote. https://shawfloors.com/en-us/vinyl/distinction-plus-ash-oak-7-/2045v-07065" },
       { label: "Shaw Starting Line 3060V-01182", coverage: 23.69, price: 67, reference: "Illustrative quote. https://shawfloors.com/en-us/vinyl/starting-line-moonstone-grey-7-/3060v-01182" }
     ]
+  },
+  "flooring-order-record": {
+    zones: [
+      { label: "Bedroom", sign: 1, length: 13.5, width: 11 },
+      { label: "Closet", sign: 1, length: 5, width: 2.5 },
+      { label: "Hall", sign: 1, length: 9, width: 3.5 }
+    ],
+    allowance: 10,
+    products: [
+      { label: "Illustrative flooring carton", coverage: 22.4, price: 0, reference: "Constructed example: confirm exact product coverage and quote." }
+    ]
   }
 };
 

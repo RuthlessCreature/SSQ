@@ -3,20 +3,118 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Combine paint only when the product matches | HomeCalc Tools</title>
-  <meta name="description" content="Separate primer, finish and accent products, compare stocked container sizes, and see how small color changes alter an order.">
+  <title>Compare paint packages without mixing product lines | HomeCalc Tools</title>
+  <meta name="description" content="Keep primer, base color, and accent color separate, then compare user-entered gallon and quart quotes for the lowest-cost package combination.">
   <link rel="canonical" href="https://homecalc.xyz/records/paint-package-and-color-lines/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-paint-lines">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Combine paint only when the product matches</h1><p class="lead">Group surfaces by the product that actually goes into the cart. Round each line to available containers.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Give each finish its own line</h2><p>For this constructed job, the entry needs 260 sq ft of a base-color wall finish, an alcove needs 84 sq ft of an accent finish, and patches totaling 42 sq ft may need a separate primer. At two finish coats and 350 sq ft per gallon, the wall lines need about 1.486 and 0.480 gallons. The 42 sq ft of primer takes 0.168 gallons if the selected label says 250 sq ft per gallon for that use.</p><p>Choose the product and confirm the coating system before combining any of the lines. A primer purchased separately has a different purpose and may have its own coverage. A partial accent can need a separate purchase even when the paint type and sheen match the larger wall line.</p></section>
-    <section class="order-section"><h2>Compare stocked sizes and retained material</h2><table class="info-table"><caption>Illustrative package availability with 1 gal and 1 qt units</caption><thead><tr><th scope="col">Line</th><th scope="col">Need before reserve</th><th scope="col">Example purchase</th></tr></thead><tbody><tr><th scope="row">Base finish</th><td>1.486 gal</td><td>Two 1 gal cans or one 1 gal can plus two quarts</td></tr><tr><th scope="row">Accent finish</th><td>0.480 gal</td><td>Two quarts, with 0.020 gal above the estimate</td></tr><tr><th scope="row">Primer</th><td>0.168 gal</td><td>One quart if available and appropriate</td></tr></tbody></table><p>At a hypothetical $42 per gallon and $16 per quart for the base finish, two gallons cost $84. A gallon and two quarts cost $74 and supply 1.5 gallons. That leaves only about 0.014 gallons above the base estimate. If the budget includes a 0.25-gallon reserve for that color, the need rises to about 1.736 gallons, so the cheaper package combination must be changed.</p><p>Do the same comparison for each finish. Record compatible leftovers only after confirming the label, condition and usable quantity. Product, color, sheen and tint compatibility matter before relying on a can from a previous project. Ask the supplier about return options for tinted containers before assuming that an unused can can be credited.</p></section>
-    <section class="order-section"><h2>Bring a decision sheet to the counter</h2><p>Bring the area, number of coats, coverage rate, theoretical volume, package choices and desired spare for each row. Use the <a href="/tools/paint-calculator/">paint calculator</a> to estimate one finish at a time. The <a href="/records/paint-coverage-threshold/">coverage bracket guide</a> shows how to test the pack decision when the label lists a range.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed checkout comparison | Updated December 14, 2026</p>
+      <h1>Compare paint packages without mixing product lines</h1>
+      <p class="lead">A base color, an accent color, and primer are separate purchasing decisions. Compare package combinations within each line using the coverage, pack sizes, and prices actually offered to you.</p>
+      <div class="record-meta"><span>Scenario: three distinct paint lines</span><span>Units: US gallons and US dollars</span><span>Evidence: constructed arithmetic comparison</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Define a purchasable line before comparing containers</h2>
+      <p>A package combination is only interchangeable within a compatible product line. Keep separate records for different colors, products, bases, sheens, and primer systems. A quart of the wrong finish does not cover a shortage in the base-color line, even if both cans contain paint.</p>
+      <table class="info-table"><caption>Example scope ledger</caption><thead><tr><th scope="col">Line</th><th scope="col">Area and coating</th><th scope="col">Separate because</th></tr></thead><tbody>
+        <tr><th scope="row">Base-color finish</th><td>260 sq ft, two coats</td><td>Main room color</td></tr>
+        <tr><th scope="row">Accent finish</th><td>84 sq ft, two coats</td><td>Different tint/color</td></tr>
+        <tr><th scope="row">Primer</th><td>42 sq ft, one coat</td><td>Different purpose and product</td></tr>
+      </tbody></table>
+      <p>These areas and coat counts are constructed example inputs. The primer quantity does not decide whether those patches need primer; follow the selected coating system and surface instructions.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Compare package cost for each line</h2>
+      <p>Enter your measured area, coats, label coverage, any deliberate extra volume, and the current quote for the two package sizes. The calculator searches whole-number combinations of the larger and smaller pack and selects the lowest entered cost that meets the gallon target. It never pools one color or product with another.</p>
+      <p>Reserve is an explicit number of gallons, not an automatic waste percentage. Set it to zero unless you have a reason to plan extra material. Package sizes and prices below are invented demonstration values, not a retailer quote or claim that these sizes are stocked in your area.</p>
+      <div class="layout">
+        <form data-paint-lines-form>
+          <fieldset class="panel">
+            <legend>Base-color finish line</legend>
+            <div class="calculator">
+              <div class="field"><label for="base-area">Area (sq ft)</label><input id="base-area" name="baseArea" type="number" min="0.01" step="any" value="260" required></div>
+              <div class="field"><label for="base-coats">Coats</label><input id="base-coats" name="baseCoats" type="number" min="1" step="1" value="2" required></div>
+              <div class="field"><label for="base-coverage">Label coverage (sq ft/gal)</label><input id="base-coverage" name="baseCoverage" type="number" min="0.01" step="any" value="350" required></div>
+              <div class="field"><label for="base-reserve">Extra volume (gal)</label><input id="base-reserve" name="baseReserve" type="number" min="0" step="any" value="0" required></div>
+              <div class="field"><label for="base-large-size">Large pack (gal)</label><input id="base-large-size" name="baseLargeSize" type="number" min="0.001" step="any" value="1" required></div>
+              <div class="field"><label for="base-large-price">Large pack quote ($)</label><input id="base-large-price" name="baseLargePrice" type="number" min="0.01" step="any" value="42" required></div>
+              <div class="field"><label for="base-small-size">Small pack (gal)</label><input id="base-small-size" name="baseSmallSize" type="number" min="0.001" step="any" value="0.25" required></div>
+              <div class="field"><label for="base-small-price">Small pack quote ($)</label><input id="base-small-price" name="baseSmallPrice" type="number" min="0.01" step="any" value="16" required></div>
+            </div>
+          </fieldset>
+          <fieldset class="panel">
+            <legend>Accent-color finish line</legend>
+            <div class="calculator">
+              <div class="field"><label for="accent-area">Area (sq ft)</label><input id="accent-area" name="accentArea" type="number" min="0.01" step="any" value="84" required></div>
+              <div class="field"><label for="accent-coats">Coats</label><input id="accent-coats" name="accentCoats" type="number" min="1" step="1" value="2" required></div>
+              <div class="field"><label for="accent-coverage">Label coverage (sq ft/gal)</label><input id="accent-coverage" name="accentCoverage" type="number" min="0.01" step="any" value="350" required></div>
+              <div class="field"><label for="accent-reserve">Extra volume (gal)</label><input id="accent-reserve" name="accentReserve" type="number" min="0" step="any" value="0" required></div>
+              <div class="field"><label for="accent-large-size">Large pack (gal)</label><input id="accent-large-size" name="accentLargeSize" type="number" min="0.001" step="any" value="1" required></div>
+              <div class="field"><label for="accent-large-price">Large pack quote ($)</label><input id="accent-large-price" name="accentLargePrice" type="number" min="0.01" step="any" value="42" required></div>
+              <div class="field"><label for="accent-small-size">Small pack (gal)</label><input id="accent-small-size" name="accentSmallSize" type="number" min="0.001" step="any" value="0.25" required></div>
+              <div class="field"><label for="accent-small-price">Small pack quote ($)</label><input id="accent-small-price" name="accentSmallPrice" type="number" min="0.01" step="any" value="16" required></div>
+            </div>
+          </fieldset>
+          <fieldset class="panel">
+            <legend>Primer line, if required by the selected system</legend>
+            <div class="calculator">
+              <div class="field"><label for="primer-area">Area (sq ft)</label><input id="primer-area" name="primerArea" type="number" min="0.01" step="any" value="42" required></div>
+              <div class="field"><label for="primer-coats">Coats</label><input id="primer-coats" name="primerCoats" type="number" min="1" step="1" value="1" required></div>
+              <div class="field"><label for="primer-coverage">Label coverage (sq ft/gal)</label><input id="primer-coverage" name="primerCoverage" type="number" min="0.01" step="any" value="250" required></div>
+              <div class="field"><label for="primer-reserve">Extra volume (gal)</label><input id="primer-reserve" name="primerReserve" type="number" min="0" step="any" value="0" required></div>
+              <div class="field"><label for="primer-large-size">Large pack (gal)</label><input id="primer-large-size" name="primerLargeSize" type="number" min="0.001" step="any" value="1" required></div>
+              <div class="field"><label for="primer-large-price">Large pack quote ($)</label><input id="primer-large-price" name="primerLargePrice" type="number" min="0.01" step="any" value="42" required></div>
+              <div class="field"><label for="primer-small-size">Small pack (gal)</label><input id="primer-small-size" name="primerSmallSize" type="number" min="0.001" step="any" value="0.25" required></div>
+              <div class="field"><label for="primer-small-price">Small pack quote ($)</label><input id="primer-small-price" name="primerSmallPrice" type="number" min="0.01" step="any" value="16" required></div>
+            </div>
+          </fieldset>
+          <div class="button-row"><button type="submit">Compare package combinations</button></div>
+        </form>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Quote comparison</p><h3>Separate line decisions</h3><div data-paint-lines-result></div></aside>
+      </div>
+      <p><a href="/assets/paint-package-color-lines-example.csv" download>Download the constructed quote comparison (CSV)</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. What the example comparison says</h2>
+      <table class="info-table"><caption>Results using the default demonstration inputs</caption><thead><tr><th scope="col">Line</th><th scope="col">Theoretical need</th><th scope="col">Lowest-cost example purchase</th><th scope="col">Cost</th></tr></thead><tbody>
+        <tr><th scope="row">Base finish</th><td>1.486 gal</td><td>1 x 1 gal + 2 x 0.25 gal</td><td>$74</td></tr>
+        <tr><th scope="row">Accent finish</th><td>0.480 gal</td><td>2 x 0.25 gal</td><td>$32</td></tr>
+        <tr><th scope="row">Primer</th><td>0.168 gal</td><td>1 x 0.25 gal</td><td>$16</td></tr>
+      </tbody></table>
+      <p>For the base line, two 1-gallon packs cost $84, while one gallon plus two quarts totals 1.5 gallons for $74. The latter has only about 0.014 gallon above the theoretical estimate, before real application losses. If the reader enters an explicit 0.25-gallon extra-volume amount, the target becomes about 1.736 gallons; with these example quotes, two 1-gallon packs at $84 are cheaper than one gallon plus three quarts at $90.</p>
+      <p>The minimum-cost result is conditional on the exact quote inputs, package availability, and entered coverage. It is not a recommendation to buy the cheapest coating or to reduce a product-required coat count.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Check compatibility and leftovers before checkout</h2>
+      <ul class="checklist">
+        <li>Use coverage from the exact product label or technical data and verify it applies to your surface condition and application.</li>
+        <li>Compare prices for the same product, base, sheen, tint, and unit. Taxes, delivery, discounts, and return terms are not included unless you fold them into your quote inputs.</li>
+        <li>Do not combine tinted colors or primer into one line. Distinct product lines are rounded and costed independently.</li>
+        <li>Check whether a small package is actually available in the selected tint base and whether the quoted price is current. The example uses hypothetical $42/gallon and $16/quart values only.</li>
+        <li>Leftover volume is not automatically usable reserve: record the container, product, color formula, sheen, date, and condition if you plan later touch-ups.</li>
+      </ul>
+      <div class="callout"><strong>Decision rule:</strong> first settle the coating system and color boundaries; then compare package sizes within each line. A lower checkout total is useful only if every line still meets the specified coverage and coat requirements.</div>
+      <div class="related-links"><a class="button secondary" href="/records/paint-room-takeoff/">Review a wall-by-wall paint takeoff</a><a class="button secondary" href="/records/compare-patch-and-full-primer-quantities/">Compare primer scope quantities</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Calculation method and evidence boundary</h2>
+      <p>For each line, theoretical gallons = area x coats / coverage + explicit extra volume. The tool evaluates whole-number counts of the two entered package sizes and chooses the lowest cost that supplies at least that volume. If costs tie, it prefers less purchased surplus, then fewer containers. Prices and package sizes are user inputs.</p>
+      <p>The measurements, coverage values, pack availability, and quotes in the worked example are constructed for a reproducible comparison. They are not a field record, product test, or current local price survey. The tool does not assess substrate preparation, tint compatibility, product suitability, or the correct number of coats.</p>
+      <p>Manufacturer instructions take precedence over this quantity comparison. As one product-specific example, BEHR states that one gallon of BEHR ULTRA Interior Paint and Primer or BEHR PREMIUM PLUS Interior Paint &amp; Primer covers 250 to 400 sq ft with one coat; its guide also notes quarts and five-gallon pails for some quantities. That range is not universal for other brands, primers, or surfaces. See <a href="https://www.behr.com/how-to/interior/determine-how-much-interior-paint-to-buy">BEHR's interior paint coverage guidance</a> and use the selected product's current label. Checked December 14, 2026.</p>
+      <p><a href="/methodology/">Read HomeCalc's calculation and review method</a>.</p>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Constructed quote comparison, not a retailer quote.</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/paint-package-lines-calculator.mjs"></script>
 </body>
 </html>

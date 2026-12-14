@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Caulk Cartridges from Joint Length | HomeCalc Tools</title>
+  <meta name="description" content="Use one DAP technical-sheet example to compare package counts for measured joint length at the stated 3/16-inch bead size, without treating yield as universal.">
+  <link rel="canonical" href="https://homecalc.xyz/records/caulk-cartridge-coverage/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Caulk Cartridges from Joint Length","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/caulk-cartridge-coverage/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Product-specific linear coverage | Updated December 14, 2026</p>
+      <h1>Estimate caulk packages from measured joint length</h1>
+      <p class="lead">Caulk coverage depends on the product and bead size. This worked example uses one DAP technical sheet's stated yield, then compares cartridge and squeeze-tube rounding for the same measured run.</p>
+      <div class="record-meta"><span>Material: DAP ALEX PLUS example</span><span>Units: linear feet and fluid ounces</span><span>Decision: compare package counts at one stated bead size</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Start with an allowed joint and the exact product label</h2>
+      <p>The linked DAP ALEX PLUS technical data sheet lists approximately 55 linear ft per 10.1 fl oz cartridge and 30 linear ft per 5.5 fl oz squeeze tube at a 3/16 in bead diameter. It also says the product is not for expansion joints, butt joints, continuous underwater use, surface defects, or tuck-pointing. Joint size limits and backer-rod instructions are in the same sheet.</p>
+      <p>These coverage figures are not transferable to silicone, kitchen/bath sealant, another caulk, or a different bead size. First confirm that the selected product is appropriate for the joint and substrate. Then measure the actual eligible run and use its own current label or technical sheet.</p>
+      <p>Primary source: <a href="https://alex.dap.com/media/3430/alex-plus-acrylic-latex-caulk-white_tds_2919.pdf">DAP ALEX PLUS Acrylic Latex Caulk Plus Silicone technical data sheet</a>, coverage table and application limits. The linked sheet is dated February 25, 2019; checked December 14, 2026.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Compare package rounding at the stated bead diameter</h2>
+      <p>Measure each eligible run along the joint and add the lengths. Enter the total below. The result applies the source's 55 ft and 30 ft package figures directly and rounds each package type independently.</p>
+      <form class="order-form" data-caulk-coverage-form>
+        <div class="order-fields">
+          <div class="field"><label for="caulk-length">Total measured joint length (linear ft)</label><input id="caulk-length" name="lengthFt" type="number" min="0.1" max="100000" step="0.1" value="126" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Compare package counts</button><a class="button secondary" data-caulk-coverage-csv hidden download="caulk-package-comparison.csv">Download this comparison (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-caulk-coverage-status>Loading comparison...</div>
+      <div data-caulk-coverage-result></div>
+      <p class="note">The page does not estimate or normalize coverage for another bead size. The product sheet calls coverage approximate; application technique, joint geometry, tooling, and waste can change actual yield.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: 126 linear ft</h2>
+      <div class="table-scroll"><table class="info-table"><caption>Same run, two package forms, stated 3/16 in bead</caption><thead><tr><th scope="col">Package</th><th scope="col">Labeled example coverage</th><th scope="col">Arithmetic</th><th scope="col">Whole packages</th><th scope="col">Nominal coverage bought</th></tr></thead><tbody>
+        <tr><th scope="row">10.1 fl oz cartridge</th><td>55 linear ft</td><td>ceiling(126 ÷ 55)</td><td>3</td><td>165 linear ft</td></tr>
+        <tr><th scope="row">5.5 fl oz squeeze tube</th><td>30 linear ft</td><td>ceiling(126 ÷ 30)</td><td>5</td><td>150 linear ft</td></tr>
+      </tbody></table></div>
+      <p>Package counts alone do not show which option is cheaper or easier to apply. Compare current prices, tool compatibility, color availability, and remaining material using the actual retailer and product details. No price or market survey is assumed.</p>
+      <p><a class="button secondary" href="/assets/caulk-coverage-example.csv" download>Download the example calculations (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Measure and screen before buying</h2>
+      <ol class="checklist">
+        <li>List each joint separately and record its measured length. Add only joints that the product is approved for.</li>
+        <li>Verify the product's use, substrate compatibility, joint dimensions, movement classification, bead size, and current coverage table.</li>
+        <li>Round package counts up independently for the package you will buy. A tube and a cartridge are not interchangeable based only on volume.</li>
+        <li>Recheck the total after excluding joints that need a different sealant, backer rod, or a designed movement-joint system.</li>
+      </ol>
+      <p>The <a href="/records/baseboard-run-cut-plan/">baseboard cut-plan record</a> estimates trim stock from wall runs; it does not determine where sealant is suitable. Follow the sealant manufacturer and assembly instructions for that decision.</p>
+      <p>This is a constructed arithmetic example from a dated product sheet, not a field yield test, installation recommendation, or quote.</p>
+    </section>
+    <script type="module" src="/assets/caulk-coverage-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

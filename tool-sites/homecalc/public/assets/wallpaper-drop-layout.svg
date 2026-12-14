@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" role="img" aria-labelledby="title desc">
+  <title id="title">Wallpaper drop count and roll-yield diagram</title>
+  <desc id="desc">Four separate wall widths are divided into full-width vertical drops. A straight pattern repeat increases each cut length, which reduces the number of complete drops from a roll.</desc>
+  <rect width="920" height="360" fill="#f6f8f5"/>
+  <g font-family="Arial, sans-serif" fill="#24342f">
+    <text x="36" y="42" font-size="22" font-weight="700">1. Count full-width drops on each wall</text>
+    <rect x="38" y="68" width="360" height="118" rx="4" fill="#fff" stroke="#65766f" stroke-width="2"/>
+    <path d="M110 68v118M182 68v118M254 68v118M326 68v118" stroke="#1f7a70" stroke-width="3"/>
+    <text x="38" y="211" font-size="16">Each partial width rounds up on that wall.</text>
+    <text x="38" y="236" font-size="16">Then add the wall drop counts.</text>
+    <path d="M424 128h56" stroke="#56655f" stroke-width="3"/>
+    <path d="m480 128-12-8v16z" fill="#56655f"/>
+    <text x="520" y="42" font-size="22" font-weight="700">2. Check complete drops per roll</text>
+    <rect x="522" y="68" width="160" height="220" rx="4" fill="#fff" stroke="#65766f" stroke-width="2"/>
+    <rect x="540" y="88" width="48" height="92" fill="#d8ece6" stroke="#1f7a70" stroke-width="2"/>
+    <rect x="594" y="88" width="48" height="92" fill="#d8ece6" stroke="#1f7a70" stroke-width="2"/>
+    <rect x="648" y="88" width="24" height="92" fill="#f1e2b8" stroke="#a77a2e" stroke-width="2"/>
+    <path d="M540 198h102M540 210h102" stroke="#a44b3c" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="540" y="237" font-size="15">Cut length = height</text>
+    <text x="540" y="258" font-size="15">+ trim + repeat</text>
+    <text x="540" y="310" font-size="15">Count full drops only</text>
+    <path d="M708 128h56" stroke="#56655f" stroke-width="3"/>
+    <path d="m764 128-12-8v16z" fill="#56655f"/>
+    <text x="796" y="42" font-size="22" font-weight="700">3. Order</text>
+    <rect x="794" y="68" width="92" height="220" rx="4" fill="#e7efeb" stroke="#65766f" stroke-width="2"/>
+    <text x="810" y="112" font-size="17">Base</text>
+    <text x="810" y="140" font-size="24" font-weight="700">rolls</text>
+    <text x="810" y="188" font-size="17">+ your</text>
+    <text x="810" y="214" font-size="17">spare</text>
+    <text x="810" y="246" font-size="17">+ pack</text>
+    <text x="810" y="270" font-size="17">rounding</text>
+  </g>
+</svg>

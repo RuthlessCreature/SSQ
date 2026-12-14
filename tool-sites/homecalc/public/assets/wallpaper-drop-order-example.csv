@@ -1,0 +1,6 @@
+row_type,wall_label,wall_width_in,wall_drops,wall_height_in,total_trim_allowance_in,match_type,pattern_repeat_applied_in,roll_width_in,roll_length_in,drop_cut_length_in,full_drops_per_roll,total_drops,base_rolls,extra_whole_rolls,requested_rolls,rolls_per_package,packages_to_buy,roll_equivalents_in_packages,surplus_drop_capacity
+wall,North,120,6,90,6,straight,25,20.5,393.7,121,3,28,10,1,11,2,6,12,8
+wall,East,144,8,90,6,straight,25,20.5,393.7,121,3,28,10,1,11,2,6,12,8
+wall,South,120,6,90,6,straight,25,20.5,393.7,121,3,28,10,1,11,2,6,12,8
+wall,West,144,8,90,6,straight,25,20.5,393.7,121,3,28,10,1,11,2,6,12,8
+summary,,,,90,6,straight,25,20.5,393.7,121,3,28,10,1,11,2,6,12,8

@@ -3,21 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Check a material takeoff before a second person orders | HomeCalc Tools</title>
-  <meta name="description" content="A handoff procedure with written measurements, tested assumptions and a small set of checks around package boundaries.">
+  <title>Audit a material takeoff before placing an order | HomeCalc Tools</title>
+  <meta name="description" content="Compare an approved takeoff with a prefilled order worksheet. Detect mismatched room scope, carton coverage, SKU identity and displayed package count before ordering.">
   <link rel="canonical" href="https://homecalc.xyz/records/validate-room-takeoff/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-takeoff-audit">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Check a material takeoff before a second person orders</h1><p class="lead">A buyer should be able to explain any order line using the measured surface, package label and allowance.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Freeze measurements and quote inputs separately</h2><p>Give every room, wall or adjustment a reference. Record measured dimensions and units, finish boundary, and each exclusion with its reason. On a separate sheet record the seller, package, price, quote date and stock. This lets a buyer replace a quote without rewriting the measurement, or revise a room without obscuring which products were originally compared.</p><p>Check the finish at perimeter returns, recesses, and the far side of each doorway. Confirm which faces need coating or board. A floor sketch with gross room dimensions does not contain wall heights or openings, so it cannot act as a paint or drywall estimate by itself. Add separate face measurements when the purchase line needs them.</p></section>
-    <section class="order-section"><h2>Ask a second person to check the nearest package boundary</h2><p>For 176 sq ft with 10% allowance, the purchase target is 193.6 sq ft. Eight cartons at 24.2 sq ft cover exactly 193.6. An unrecorded 1 sq ft threshold increases the target to 194.7 and calls for nine. If the cartons actually say 24.18 sq ft, eight supply 193.44 and are already short. Both differences are small enough to disappear if the numbers are rounded too early.</p>
-    <table class="info-table"><caption>Minimal checks for the sample order</caption><thead><tr><th scope="col">Input to verify</th><th scope="col">Source</th><th scope="col">Result to repeat</th></tr></thead><tbody><tr><th scope="row">176 sq ft</th><td>Room drawing and entries</td><td>Each included area and deduction</td></tr><tr><th scope="row">10%</th><td>Layout and handling notes</td><td>193.6 sq ft target</td></tr><tr><th scope="row">24.2 sq ft</th><td>Exact carton label</td><td>Eight cartons at the threshold</td></tr><tr><th scope="row">Comparable cost</th><td>Supplier quote</td><td>Whole-carton subtotal, plus separate other costs</td></tr></tbody></table></section>
-    <section class="order-section"><h2>Keep a short revision trail</h2><p>Write the date, changed input and revised result after a decision. For example, a new product label can change the carton count without changing the room or layout. A new transition can change the area even when the product price stays the same. If asking someone else to order, include a check on current availability and agreement on any substitutions.</p><p>Download the underlying rows from the <a href="/tools/material-order/">purchase worksheet</a>. Keep the supplier quote with the download and deliver the package count in the same unit as the quote. If a downloadable link is shared, omit private identifiers from its input fields.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed handoff audit | Updated December 14, 2026</p>
+      <h1>Verify the order line, not just the arithmetic</h1>
+      <p class="lead">A worksheet can calculate correctly and still be the wrong order. Before handing off a purchase, compare the approved scope and product label with the inputs actually loaded in the worksheet.</p>
+      <div class="record-meta"><span>Scope: one flooring order line</span><span>Units: sq ft and cartons</span><span>Evidence: reproducible mismatch test</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Freeze one approved line before opening a quote</h2>
+      <p>Use this constructed flooring example. The bedroom is 13.5 x 11 ft (148.5 sq ft), closet is 5 x 2.5 ft (12.5 sq ft), and hall is 9 x 3.5 ft (31.5 sq ft). If all three are in the same continuous order, the measured total is 192.5 sq ft. The chosen planning allowance is 10%, so the takeoff target is 211.75 sq ft.</p>
+      <p>The approved product line in this demonstration is labelled “Illustrative plank SKU” with 22.40 sq ft per carton. Its calculation is 211.75 / 22.40 = 9.453 cartons, rounded up to 10. Ten cartons list 224.00 sq ft, which is 12.25 sq ft above the target. These inputs are a constructed QA example, not a current product quote or field measurement.</p>
+      <table class="info-table"><caption>Approved line to hand off</caption><thead><tr><th scope="col">Check</th><th scope="col">Approved value</th><th scope="col">Recalculation</th></tr></thead><tbody>
+        <tr><th scope="row">Included areas</th><td>Bedroom 148.50; closet 12.50; hall 31.50 sq ft</td><td>148.50 + 12.50 + 31.50 = 192.50 sq ft</td></tr>
+        <tr><th scope="row">Allowance</th><td>10% planning assumption</td><td>192.50 x 1.10 = 211.75 sq ft</td></tr>
+        <tr><th scope="row">Product and carton</th><td>Illustrative plank SKU; 22.40 sq ft/carton</td><td>211.75 / 22.40 = 9.453 cartons</td></tr>
+        <tr><th scope="row">Order quantity</th><td>10 cartons</td><td>9 cartons cover 201.60 sq ft, 10.15 short; 10 cover 224.00 sq ft</td></tr>
+      </tbody></table>
+      <p>This record checks the numbers passed between two people and a worksheet. It does not prove that the measured zones physically fit, are non-overlapping, or can be installed with the assumed cut layout. Those need a dimensioned sketch and a separate layout review.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Test a worksheet that is mathematically correct but not the same order</h2>
+      <p>Keep the 192.50 sq ft scope and 10% allowance, but change the loaded carton coverage to 23.64 sq ft and label it as an alternate SKU. That line calculates to 9 cartons: 211.75 / 23.64 = 8.953, rounded up. The worksheet math is valid for that input. It is not a match for the approved 22.40 sq ft carton line. Nine alternate cartons list 212.76 sq ft; an approved 10-carton order lists 224.00 sq ft.</p>
+      <p>This is the failure a handoff check must catch: looking only at the carton count can hide a SKU substitution, and checking only the formula can miss that the form was prefilled with another product. A different product is not automatically wrong, but it needs an explicit quote comparison and approval before replacing the approved line.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Compare approved line and worksheet</h3>
+          <form class="calculator" data-handoff-form>
+            <h4 class="field wide">Approved takeoff</h4>
+            <div class="field"><label for="audit-reference-area">Net area (sq ft)</label><input id="audit-reference-area" name="referenceArea" type="number" min="0.01" step="any" value="192.5" required></div>
+            <div class="field"><label for="audit-reference-allowance">Allowance (%)</label><input id="audit-reference-allowance" name="referenceAllowance" type="number" min="0" max="100" step="any" value="10" required></div>
+            <div class="field"><label for="audit-reference-sku">Approved product/SKU label</label><input id="audit-reference-sku" name="referenceSku" type="text" maxlength="100" value="Illustrative plank SKU" required></div>
+            <div class="field"><label for="audit-reference-coverage">Coverage per carton (sq ft)</label><input id="audit-reference-coverage" name="referenceCoverage" type="number" min="0.01" step="any" value="22.4" required></div>
+            <h4 class="field wide">Loaded worksheet</h4>
+            <div class="field"><label for="audit-worksheet-area">Net area (sq ft)</label><input id="audit-worksheet-area" name="worksheetArea" type="number" min="0.01" step="any" value="192.5" required></div>
+            <div class="field"><label for="audit-worksheet-allowance">Allowance (%)</label><input id="audit-worksheet-allowance" name="worksheetAllowance" type="number" min="0" max="100" step="any" value="10" required></div>
+            <div class="field"><label for="audit-worksheet-sku">Worksheet product/SKU label</label><input id="audit-worksheet-sku" name="worksheetSku" type="text" maxlength="100" value="Illustrative plank SKU" required></div>
+            <div class="field"><label for="audit-worksheet-coverage">Coverage per carton (sq ft)</label><input id="audit-worksheet-coverage" name="worksheetCoverage" type="number" min="0.01" step="any" value="22.4" required></div>
+            <div class="field"><label for="audit-worksheet-cartons">Cartons displayed by worksheet</label><input id="audit-worksheet-cartons" name="worksheetCartons" type="number" min="1" step="1" value="10" required></div>
+            <div class="button-row"><button type="submit">Audit handoff</button><button class="secondary" type="button" data-load-mismatch>Load mismatch demonstration</button><button class="secondary" type="button" data-reset-match>Restore matching line</button></div>
+          </form>
+          <p class="note">The comparison uses the identifiers and values you enter. It cannot inspect a supplier's actual label, quote, batch, or product suitability.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Handoff check</p><h3>Order identity and quantity</h3><p data-handoff-result>Match: the loaded worksheet matches this takeoff. Approved takeoff: 211.75 sq ft, 10 cartons at 22.40 sq ft/carton. Worksheet: 211.75 sq ft, 10 calculated cartons, 224.00 sq ft purchased. Scope matches. Product identifier and carton coverage match. Worksheet calculation matches its inputs.</p></aside>
+      </div>
+      <p><a href="/assets/takeoff-handoff-audit-example.csv" download>Download the handoff audit example CSV</a>. It preserves the approved and alternate lines so a second reviewer can reproduce the mismatch.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Use a three-pass review before someone places the order</h2>
+      <ol class="checklist">
+        <li><strong>Scope pass:</strong> match included rooms, deductions, units, allowance and measurement version. A different scope requires a revised approval.</li>
+        <li><strong>Product pass:</strong> read the exact package label or quote. Confirm product/SKU, listed coverage per carton, finish and any approved substitute. A matching carton count alone is not enough.</li>
+        <li><strong>Calculation pass:</strong> independently multiply net area by the stated allowance, divide by listed carton coverage, round up, and compare the worksheet's displayed count. Preserve the unrounded values until the final step.</li>
+      </ol>
+      <p>When one check fails, do not average the quantities or silently select the lower carton count. Record which input changed, who approved the change, and the new output. A valid alternative product can be compared as a new quote line, but it should not masquerade as the already approved SKU.</p>
+      <div class="callout"><strong>Not a geometry certification:</strong> this audit compares order-line identity and arithmetic. It cannot detect overlapping room measurements, impossible deductions, cut-layout failures, installation requirements, stock damage, or whether the label belongs to the delivered cartons.</div>
+      <div class="related-links"><a class="button secondary" href="/records/flooring-order-record/">Review the worked flooring takeoff</a><a class="button secondary" href="/tools/material-order/#flooring-order-record">Open the matching worksheet preset</a><a class="button secondary" href="/records/carton-quote-check/">Compare supplier quote terms</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Sources and method</h2>
+      <p>The dimensions and product lines are constructed QA data. The baseline reproduces the published flooring record's disclosed 192.50 sq ft, 10% allowance and 22.40 sq ft/carton assumptions; those values calculate to 10 cartons. The alternate 23.64 sq ft/carton line demonstrates a different order identity and calculates to 9 cartons from the same area. No current quote, purchase, installation, or user outcome is claimed.</p>
+      <p>The audit checks numeric scope, product identifier, package coverage, and displayed carton count as separate invariants. Exact product identity and physical site measurements still require checking against the actual approved takeoff and supplier documents.</p>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Constructed handoff test, not a supplier order.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/takeoff-handoff-calculator.mjs"></script>
 </body>
 </html>

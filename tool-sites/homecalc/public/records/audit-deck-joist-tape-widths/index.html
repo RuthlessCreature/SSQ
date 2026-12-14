@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Deck Joist Tape Widths and Roll Length | HomeCalc Tools</title>
+  <meta name="description" content="Separate measured deck-framing tape runs by the width assigned in Trex Protect guidance and check length-only roll capacity without treating it as a cut plan.">
+  <link rel="canonical" href="https://homecalc.xyz/records/audit-deck-joist-tape-widths/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-deck-tape-audit">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed deck-framing takeoff | Checked December 15, 2026</p>
+      <h1>Audit deck joist-tape widths before ordering rolls</h1>
+      <p class="lead">A correct footage total can still be assigned to the wrong product width. Classify each measured framing run first, then compare demand and on-hand roll length within each width family.</p>
+      <div class="record-meta"><span>Decision: width-specific demand and stock check</span><span>Product example: Trex Protect</span><span>Evidence: manufacturer instructions plus constructed schedule</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Why the width split matters</h2>
+      <p>Trex Protect publishes separate tape widths for different framing surfaces: 1-5/8 in joist tape, 3-1/8 in beam tape for all double beams, and 11 in rim tape for rim joists, stairs, and flat blocking. A 50-foot roll of one width does not replace an equal-length roll of another width. This worksheet keeps those product lines separate instead of hiding them in one perimeter or deck-area total.</p>
+      <figure class="content-figure"><img src="/assets/deck-tape-width-map.svg" alt="Single joists use the narrow tape example, double beams use wider tape, and rim or blocking uses broad tape; double joists are excluded pending current product instructions"><figcaption>Product-family map from the cited manufacturer guidance; it is a takeoff classification aid, not a framing or installation drawing.</figcaption></figure>
+      <table class="info-table"><caption>Trex Protect width categories used in this example</caption><thead><tr><th scope="col">Measured surface category</th><th scope="col">Tape width</th><th scope="col">Manufacturer example</th></tr></thead><tbody>
+        <tr><th scope="row">Single joists only</th><td>1-5/8 in</td><td>Joist tape</td></tr>
+        <tr><th scope="row">Double beams</th><td>3-1/8 in</td><td>Beam tape</td></tr>
+        <tr><th scope="row">Rim joists, stairs, and flat blocking</th><td>11 in</td><td>Rim tape</td></tr>
+      </tbody></table>
+      <p>Scope boundary: the calculator accepts single-joist runs, double-beam runs, and rim/stair/flat-blocking runs only. Trex's 2020 U.S. installation sheet says 3-1/8-inch Beam Tape is used on double joists and beams; the current Trex Protect product page says all double beams but does not repeat the double-joist detail. Because those public references do not resolve that case consistently, double joists are excluded here. Confirm the current written instructions for the exact product before assigning tape. Trex Protect also states it cannot be used with Trex RainEscape. This worksheet does not approve a deck assembly.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: three width-specific ledgers</h2>
+      <p>The initial worksheet schedule is constructed, not a site measurement: two 12-foot single-joist runs, one 16-foot double-beam run, and one 16-foot rim run. This assigns 24 feet to 1-5/8-inch tape, 16 feet to 3-1/8-inch tape, and 16 feet to 11-inch tape. Each line uses 50-foot rolls for this comparison.</p>
+      <p>By total length alone, one roll of each width is the lower bound. With three joist rolls, one beam roll, and one rim roll entered as on hand, the ledgers show 126, 34, and 34 feet of nominal length surplus by width. Those surpluses cannot transfer between widths, and total footage does not prove a cut fit.</p>
+      <p><a href="/assets/deck-tape-width-example.csv" download>Download the measured-run schedule and width summary (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Audit a measured framing schedule</h2>
+      <p>Enter separate continuous runs from the project takeoff and count only rolls of the matching width. Roll stock is treated as 50 feet here, matching the cited U.S. example. The calculator totals linear feet by width; it does not nest cuts. A positive length surplus is a capacity check, not proof that remaining fragments can produce every listed run.</p>
+      <form class="order-form" data-deck-tape-form>
+        <div data-deck-tape-runs>
+          <fieldset class="order-row"><legend>Measured framing run</legend><div class="order-fields"><div class="field"><label>Run label<input name="runId" maxlength="50" value="Single Joist A" required></label></div><div class="field"><label>Surface type<select name="surfaceType"><option value="singleJoist" selected>Single joists (1.625 in tape)</option><option value="doubleBeam">Double beams (3.125 in tape)</option><option value="rim">Rim joist, stair, or flat blocking (11 in tape)</option></select></label></div><div class="field"><label>Continuous length (ft)<input name="lengthFt" type="number" min="0.001" max="1000000" step="0.001" value="12" required></label></div><div class="field"><button type="button" class="secondary" data-deck-tape-remove>Remove run</button></div></div></fieldset>
+          <fieldset class="order-row"><legend>Measured framing run</legend><div class="order-fields"><div class="field"><label>Run label<input name="runId" maxlength="50" value="Single Joist B" required></label></div><div class="field"><label>Surface type<select name="surfaceType"><option value="singleJoist" selected>Single joists (1.625 in tape)</option><option value="doubleBeam">Double beams (3.125 in tape)</option><option value="rim">Rim joist, stair, or flat blocking (11 in tape)</option></select></label></div><div class="field"><label>Continuous length (ft)<input name="lengthFt" type="number" min="0.001" max="1000000" step="0.001" value="12" required></label></div><div class="field"><button type="button" class="secondary" data-deck-tape-remove>Remove run</button></div></div></fieldset>
+          <fieldset class="order-row"><legend>Measured framing run</legend><div class="order-fields"><div class="field"><label>Run label<input name="runId" maxlength="50" value="Double Beam A" required></label></div><div class="field"><label>Surface type<select name="surfaceType"><option value="singleJoist">Single joists (1.625 in tape)</option><option value="doubleBeam" selected>Double beams (3.125 in tape)</option><option value="rim">Rim joist, stair, or flat blocking (11 in tape)</option></select></label></div><div class="field"><label>Continuous length (ft)<input name="lengthFt" type="number" min="0.001" max="1000000" step="0.001" value="16" required></label></div><div class="field"><button type="button" class="secondary" data-deck-tape-remove>Remove run</button></div></div></fieldset>
+          <fieldset class="order-row"><legend>Measured framing run</legend><div class="order-fields"><div class="field"><label>Run label<input name="runId" maxlength="50" value="Rim A" required></label></div><div class="field"><label>Surface type<select name="surfaceType"><option value="singleJoist">Single joists (1.625 in tape)</option><option value="doubleBeam">Double beams (3.125 in tape)</option><option value="rim" selected>Rim joist, stair, or flat blocking (11 in tape)</option></select></label></div><div class="field"><label>Continuous length (ft)<input name="lengthFt" type="number" min="0.001" max="1000000" step="0.001" value="16" required></label></div><div class="field"><button type="button" class="secondary" data-deck-tape-remove>Remove run</button></div></div></fieldset>
+        </div>
+        <div class="button-row"><button type="button" data-deck-tape-add>Add measured run</button></div>
+        <div class="order-fields">
+          <div class="field"><label>1-5/8 in, 50-ft single-joist rolls on hand<input name="rolls-singleJoist" type="number" min="0" max="1000000" step="1" value="3" required></label></div>
+          <div class="field"><label>3-1/8 in, 50-ft double-beam rolls on hand<input name="rolls-doubleBeam" type="number" min="0" max="1000000" step="1" value="1" required></label></div>
+          <div class="field"><label>11 in, 50-ft rim rolls on hand<input name="rolls-rim" type="number" min="0" max="1000000" step="1" value="1" required></label></div>
+        </div>
+        <div class="button-row"><a class="button secondary" data-deck-tape-csv href="/assets/deck-tape-width-example.csv" hidden download="deck-tape-width-audit.csv">Download this audit (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-deck-tape-status></p><div data-deck-tape-result></div>
+    </section>
+
+    <section class="order-section">
+      <h2>What this arithmetic does not establish</h2>
+      <ul class="checklist">
+        <li>It does not design a deck, select member sizes, or decide whether a surface belongs in the framing plan.</li>
+        <li>It does not prove that cuts fit into rolls. The total-length roll count is a lower bound; discrete offcuts and cut sequence can require more material.</li>
+        <li>It does not include lapping, patching, damaged material, or extra tape unless those lengths appear in your approved takeoff.</li>
+        <li>It does not confirm compatibility with Trex RainEscape or other drainage systems. Follow the exact product/system instructions.</li>
+        <li>It does not establish code compliance, moisture performance, warranty coverage, fastener sealing, or structural safety.</li>
+      </ul>
+      <p>Sources checked December 15, 2026: <a href="https://trexprotect.com/what-is-butyl-tape/" target="_blank" rel="noopener">Trex Protect: What Is Butyl Tape?</a> (current width families and 50-foot roll example), the <a href="https://trexprotect.com/wp-content/uploads/2022/05/Trex-Protect-Installation-Sheet-US-May-2022-English-A.pdf" target="_blank" rel="noopener">May 2022 Trex Protect U.S. installation sheet</a> (3-1/8-inch Beam Tape on all double beams and incompatibility with Trex RainEscape), and the <a href="https://documents.trex.com/is/content/Trex/trex-protect-box-instruction-sheet-us-2020.pdf" target="_blank" rel="noopener">2020 Trex Protect U.S. installation sheet</a> (older wording that includes double joists and beams). Because the public references use different scope language, this page excludes the disputed double-joist case and defers to current written product instructions.</p>
+      <p>For other deck-material decisions, see <a href="/records/compare-deck-board-stock-options/">deck-board stock lengths</a> and <a href="/records/deck-face-fastener-count/">face-fastener counts</a>.</p>
+    </section>
+    <script type="module" src="/assets/deck-tape-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Constructed framing takeoff; not an installation approval.</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Bagged Concrete and Ready-Mix Quotes | HomeCalc Tools</title>
+  <meta name="description" content="Compare bagged QUIKRETE Concrete Mix with a ready-mix delivery quote using your measured volume, current prices, delivery charges, and quoted quantity.">
+  <link rel="canonical" href="https://homecalc.xyz/records/compare-bagged-concrete-ready-mix/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Compare Bagged Concrete and Ready-Mix Quotes","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/compare-bagged-concrete-ready-mix/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Concrete purchasing comparison | Updated December 14, 2026</p>
+      <h1>Compare bagged concrete with a ready-mix delivery quote</h1>
+      <p class="lead">A low price per bag does not tell you the delivered cost of a large pour. This worksheet converts one measured volume into a bag count and weight, then checks whether a local ready-mix quote supplies enough volume before comparing the two landed totals.</p>
+      <div class="record-meta"><span>Material: QUIKRETE Concrete Mix and ready-mix quote</span><span>Units: cubic feet, bags, pounds, cubic yards, USD</span><span>Decision: compare two adequate purchase options from your own quotes</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>What this comparison does and does not decide</h2>
+      <p>The existing <a href="/guides/concrete-bag-vs-ready-mix/">bagged concrete versus ready-mix guide</a> covers the general pros and constraints of each method. This worksheet handles the next, narrower decision: after the required volume and specified mix are known, do two actual supplier quotes cover the same amount, and which adequate option has the lower entered cash total?</p>
+      <p>Enter the concrete volume you measured from the project forms, not a guessed area. The bag option uses the approximate finished yield published for the selected QUIKRETE Concrete Mix package. The delivery option uses the volume and all-in price on a current supplier quote. An undersized truck quote is marked inadequate and cannot win merely because its price is lower.</p>
+      <p>The calculation does not choose concrete strength, mix type, reinforcement, footing geometry, placement method, set time, or structural suitability. QUIKRETE describes its Concrete Mix as intended for placements at least 2 inches thick and lists uses including footings and slabs, but the product must match the design and local requirements. Confirm the specified mix with the project designer or supplier before ordering.</p>
+      <p>The allowance field is a scenario input, not a recommended waste factor. Use the amount your project plan supports; irregular excavation, over-excavation, spillage, form movement, and placement constraints can change actual demand. This tool cannot inspect or measure those conditions.</p>
+      <p>Primary yield source: <a href="https://www.quikrete.com/pdfs/data_sheet-concrete%20mix%201101.pdf">QUIKRETE Concrete Mix technical data sheet</a>, checked December 14, 2026. It lists approximate yields of 0.30, 0.375, 0.45, 0.60, and 0.675 cu ft for 40, 50, 60, 80, and 90 lb bags respectively; 90 lb availability is regional. Yield is product-specific and approximate. Do not transfer this table to a different mix, brand, or package without checking that product's current documentation.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter your project volume and current quotes</h2>
+      <p>Use the same volume requirement for both options. Enter the bagged product's quoted price per bag including applicable item tax, plus any other fixed charges as one all-in amount. Enter the ready-mix quote total including its delivery, minimum-load, fuel, environmental, and tax charges. Confirm what each supplier quote includes before comparing.</p>
+      <form class="order-form" data-concrete-quote-form>
+        <div class="order-fields">
+          <div class="field"><label for="concrete-project-volume">Measured form volume before allowance (cu ft)</label><input id="concrete-project-volume" name="projectVolumeCuFt" type="number" min="0.01" max="100000" step="any" value="81" required></div>
+          <div class="field"><label for="concrete-allowance">Planning allowance for this scenario (%)</label><input id="concrete-allowance" name="allowancePercent" type="number" min="0" max="100" step="any" value="5" required></div>
+          <div class="field"><label for="concrete-bag-size">QUIKRETE bag size used in quote</label><select id="concrete-bag-size" name="bagSizeLb"><option value="40">40 lb</option><option value="50">50 lb</option><option value="60">60 lb</option><option value="80" selected>80 lb</option><option value="90">90 lb (regional availability)</option></select></div>
+          <div class="field"><label for="concrete-bag-price">All-in item price per bag ($, including item tax)</label><input id="concrete-bag-price" name="bagPriceEach" type="number" min="0" max="1000000" step="0.01" value="6.50" required></div>
+          <div class="field"><label for="concrete-bag-charges">Other bag-order charges ($, all-in)</label><input id="concrete-bag-charges" name="bagFlatCharges" type="number" min="0" max="100000000" step="0.01" value="155" required></div>
+          <div class="field"><label for="concrete-ready-yards">Ready-mix volume on quote (cu yd)</label><input id="concrete-ready-yards" name="readyMixQuoteYards" type="number" min="0" max="100000" step="any" value="3.5" required></div>
+          <div class="field"><label for="concrete-ready-total">Ready-mix landed quote total ($, all-in)</label><input id="concrete-ready-total" name="readyMixLandedTotal" type="number" min="0" max="100000000" step="0.01" value="900" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Compare the quotes</button><a class="button secondary" data-concrete-quote-csv hidden download="concrete-quote-comparison.csv">Download this comparison (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-concrete-quote-status>Loading quote comparison...</div>
+      <div data-concrete-quote-result></div>
+      <p class="note">The sample prices and fees are constructed inputs, not local market research or a supplier offer. Replace them with comparable written quotes. The bag price is multiplied by the calculated bag count; fixed bag charges are added once.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: a 3-cubic-yard form takeoff</h2>
+      <p>Start with a measured 81 cu ft form volume and enter a 5% planning scenario. Required comparison volume is 81 × 1.05 = 85.05 cu ft. With the cited 80 lb bag yield of about 0.60 cu ft, 85.05 ÷ 0.60 = 141.75, so the order rounds up to 142 bags. Those bags weigh 11,360 lb before packaging. The estimated bagged yield is 85.20 cu ft, leaving 0.15 cu ft above the scenario volume.</p>
+      <p>In this constructed quote example, the entered bag item price is $6.50 each and fixed bag-order charges are $155, giving $1,078 total. The ready-mix quote is 3.5 cu yd, or 94.5 cu ft, with an all-in total of $900. Both cover the entered comparison volume, so the lower entered total is the ready-mix quote by $178. This is not a claim that truck delivery is generally cheaper: your local bag prices, order fees, minimum load, access charges, quote quantity, and tax treatment can reverse the result.</p>
+      <p><a class="button secondary" href="/assets/concrete-quote-example.csv" download>Download the worked example (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Check before placing the order</h2>
+      <ol class="checklist">
+        <li>Confirm that both options quote the same specified mix class, strength, aggregate, and required volume. A matching volume does not make different concrete specifications interchangeable.</li>
+        <li>Ask the ready-mix supplier to state minimum load, short-load, delivery window, access, waiting-time, and returned-concrete charges in writing; enter the complete landed total and quoted quantity.</li>
+        <li>For bagged material, verify package yield and availability on the current label. Plan handling, protected dry storage, mixing capacity, water supply, and placement labor. A very large bag count may not be practical even when its arithmetic price is lower.</li>
+        <li>Use the required design and local building requirements for structural work. This price worksheet is not an engineering design, code check, mix recommendation, site inspection, or placement plan.</li>
+      </ol>
+      <p>The quote comparison is only as reliable as the volume measurement and quote details entered. It assumes all stated charges are included in the entered landed totals and does not assign a dollar value to leftover material, labor, equipment, delay risk, or convenience.</p>
+    </section>
+    <script type="module" src="/assets/concrete-quote-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

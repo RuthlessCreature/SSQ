@@ -1,0 +1,3 @@
+record_type,unopened_matching_cartons,full_tiles_per_carton,loose_matching_full_tiles,owner_minimum_reserve,return_allowed,total_matching_full_tiles,max_cartons_within_reserve,tiles_retained_after_max_return,buffer_above_reserve,carton_refund_amount,restocking_percent,fixed_fees,return_freight,possible_replacement_quote,net_return_amount,replacement_quote_minus_net_return,notes
+constructed_example,2,10,3,4,true,23,1,13,9,100,15,10,0,145,75,70,Invented prices; tile count example; verify exact product label and current written seller terms
+blank_project_record,,,,,,,,,,,,,,,,,Replace example counts and prices with one identified tile line and current seller quote

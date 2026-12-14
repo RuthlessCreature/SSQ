@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Concrete for a Solid Stair Run | HomeCalc Tools</title>
+  <meta name="description" content="Convert approved equal-step dimensions for a solid formed stair profile into cubic feet and whole concrete bags, with formulas and a reproducible CSV.">
+  <link rel="canonical" href="https://homecalc.xyz/records/estimate-solid-stair-concrete/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-solid-stair">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Concrete for a Solid Stair Run","dateModified":"2026-12-15","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/estimate-solid-stair-concrete/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed geometry and package-yield example | Updated December 15, 2026</p>
+      <h1>Estimate concrete for a solid stair run</h1>
+      <p class="lead">If approved drawings specify a solid stepped concrete mass with equal rises and tread runs, this takeoff sums the stacked step layers before converting volume to whole bags. It does not design stairs, a supporting slab or a footing.</p>
+      <div class="record-meta"><span>Decision: estimate concrete quantity</span><span>Geometry: equal solid steps</span><span>Evidence: constructed calculation</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Worked example: five equal steps</h2>
+      <p>Assume five steps, each 7.25 in high and 10 in deep, across a 48 in width. These are constructed dimensions for the arithmetic, not recommended stair proportions or jobsite measurements.</p>
+      <figure><img src="/assets/solid-stair-profile.svg" alt="Cross-section of a five-step solid concrete mass. Equal tread runs and rises create stacked rectangular layers with heights one through five times the rise."><figcaption>For this solid profile, the cross-section is one rise-high layer for the first tread, two rise-high layers for the second, and so on. The diagram is not a structural detail.</figcaption></figure>
+      <div class="table-scroll"><table class="info-table"><caption>Reproducible volume and package calculation</caption><thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead><tbody>
+        <tr><th>Sum of layer heights</th><td>1 + 2 + 3 + 4 + 5</td><td>15 rises</td></tr>
+        <tr><th>Cross-section</th><td>10 in tread × 7.25 in rise × 15</td><td>1,087.5 sq in</td></tr>
+        <tr><th>Solid volume</th><td>1,087.5 sq in × 48 in ÷ 1,728 cu in/cu ft</td><td>30.208333 cu ft</td></tr>
+        <tr><th>Whole 60 lb bags</th><td>ceil(30.208333 ÷ 0.45)</td><td>68 bags</td></tr>
+        <tr><th>Nominal package-yield surplus</th><td>(68 × 0.45) − 30.208333</td><td>0.391667 cu ft</td></tr>
+      </tbody></table></div>
+      <p>The 0.45 cu ft yield is the approximate published yield for a 60 lb QUIKRETE Concrete Mix No. 1101-60 bag. It is a product-specific example, not a generic bag yield; verify the selected product and current bag label. Nominal surplus is only arithmetic and does not include irregular forms, placement loss, spillage or a project-specific reserve.</p>
+      <p>This decision differs from <a href="/records/estimate-post-hole-concrete-bags/">estimating concrete for post holes</a>, which subtracts a post's displaced volume from a cylindrical excavation. It also differs from <a href="/records/compare-bagged-concrete-ready-mix/">comparing bagged and ready-mix quotes</a>, which starts with a known volume rather than deriving one from a stepped cross-section.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter one group of identical steps</h2>
+      <p>Enter dimensions taken from the approved form or project drawing. Use a separate calculation for a run with different rises, tread runs or width; this model has one repeated step profile.</p>
+      <div class="layout">
+        <div class="panel">
+          <form class="calculator" data-solid-stair-form>
+            <div class="field"><label for="solid-stair-count">Number of equal steps</label><input id="solid-stair-count" name="stepCount" type="number" min="1" step="1" value="5" required></div>
+            <div class="field"><label for="solid-stair-rise">Rise per step (in)</label><input id="solid-stair-rise" name="riseIn" type="number" min="0.001" step="any" value="7.25" required></div>
+            <div class="field"><label for="solid-stair-run">Tread run per step (in)</label><input id="solid-stair-run" name="treadRunIn" type="number" min="0.001" step="any" value="10" required></div>
+            <div class="field"><label for="solid-stair-width">Stair width (in)</label><input id="solid-stair-width" name="widthIn" type="number" min="0.001" step="any" value="48" required></div>
+            <div class="field"><label for="solid-stair-yield">Selected bag yield (cu ft/bag)</label><input id="solid-stair-yield" name="bagYieldFt3" type="number" min="0.001" step="any" value="0.45" required></div>
+            <div class="button-row"><button type="submit">Recalculate volume and bags</button><a class="button secondary" data-solid-stair-csv href="/assets/solid-stair-concrete-example.csv" download="solid-stair-concrete-calculation.csv">Download calculation CSV</a></div>
+          </form>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Volume and package estimate</p><h3>Solid stepped profile</h3><p data-solid-stair-result></p></aside>
+      </div>
+    </section>
+
+    <section class="order-section">
+      <h2>Formula and limits</h2>
+      <p>For n equal steps, rise r, tread run t and width w, the solid side profile is the sum of n rectangular layers: cross-section = t × r × (1 + 2 + … + n) square inches. Multiply by w and divide by 1,728 to convert cubic inches to cubic feet. Whole bags are the ceiling of total volume divided by the selected label yield. The <a href="/assets/solid-stair-concrete-example.csv" download>constructed example CSV</a> includes the scope, method, inputs and outputs.</p>
+      <ul class="checklist">
+        <li><strong>Shape:</strong> assumes concrete fills the full solid stepped mass shown. It does not represent a thin stair slab, hollow or framed steps, an underside slope, landings, edge beams, footings, piers or voids.</li>
+        <li><strong>Dimensions:</strong> assumes every rise, tread run and width is identical. It does not validate code-required stair geometry, fit, drainage, reinforcing or constructability.</li>
+        <li><strong>Purchase quantity:</strong> bag yield is approximate and product-specific. This model does not compare delivery access, mixing capacity, labor, waste or the cost of ready-mix. Use a supplier quote for that decision.</li>
+        <li><strong>Structural use:</strong> no output is a design, construction detail or approval. Follow the engineer's drawings, local requirements and the selected product instructions.</li>
+      </ul>
+    </section>
+
+    <section class="order-section">
+      <h2>Source</h2>
+      <p>QUIKRETE's <a href="https://www.quikrete.com/PDFs/DATA_SHEET-Concrete%20Mix%201101.pdf">Concrete Mix No. 1101 data sheet</a>, revised October 2022, lists an approximate 0.45 cu ft yield for the 60 lb No. 1101-60 package. The example uses that product-specific yield only to demonstrate package rounding; the stair dimensions are constructed inputs. Source checked December 15, 2026.</p>
+      <div class="related-links"><a class="button secondary" href="/records/estimate-post-hole-concrete-bags/">Estimate post-hole concrete</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Constructed quantity example; not a stair design.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/solid-stair-concrete-calculator.mjs"></script>
+</body>
+</html>

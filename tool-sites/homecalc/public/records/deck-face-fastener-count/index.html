@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Deck Face Screws from Board-to-Joist Crossings | HomeCalc Tools</title>
+  <meta name="description" content="Count a face-screw order from the measured board-to-joist intersections and package size. The example is limited to Trex face-screw guidance; hidden-fastener systems differ.">
+  <link rel="canonical" href="https://homecalc.xyz/records/deck-face-fastener-count/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Deck Face Screws from Board-to-Joist Intersections","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/deck-face-fastener-count/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Deck fastening takeoff | Updated December 14, 2026</p>
+      <h1>Estimate face screws from counted board-to-joist crossings</h1>
+      <p class="lead">A board-foot or deck-area estimate cannot tell you how many fasteners your actual board layout creates. Count the planned board-to-joist crossings, apply the stated face-screw rule, then round to the package sold.</p>
+      <div class="record-meta"><span>Material: deck face screws</span><span>Units: intersections, screws, packages</span><span>Decision: estimate a face-screw purchase from a confirmed board layout</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Limit the calculation to the fastening system it describes</h2>
+      <p>The 2024 Trex Decking Installation Guide states two screws per joist for its screw-attached decking guidance and lists compatible fastener materials by framing substrate. The quantity example below therefore starts from a count of individual board-piece-to-joist intersections; it does not infer those intersections from deck area or overall dimensions.</p>
+      <p>This is not a count for Trex Hideaway hidden clips, plug-based systems, stairs, fascia, picture-frame details, or a different decking/framing product. Those methods can use different hardware and layouts. Verify the current installation guide for the exact board profile, board material, substrate, exposure, and fastening method; Trex directs installers to check its latest requirements.</p>
+      <p>Primary source: <a href="https://images.trex.com/is/content/trexcompany/2024_Trex_Decking_Installation_Guide%28update%29pdf">2024 Trex Decking Installation Guide</a>, including the face-screw guidance and substrate compatibility table; checked December 14, 2026. Also check <a href="https://www.trex.com/customer-support/trex-owners/downloads/">Trex's current product-document downloads</a> before buying.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter actual crossings and package size</h2>
+      <p>Count one crossing for each board piece fastened to each joist. If two board ends meet at a supported joint, count the two board-piece crossings separately. Enter the package count from the fastener label; do not assume another package size.</p>
+      <form class="order-form" data-deck-fastener-form>
+        <div class="order-fields">
+          <div class="field"><label for="deck-intersections">Counted board-piece-to-joist intersections</label><input id="deck-intersections" name="intersections" type="number" min="1" max="1000000" step="1" value="180" required></div>
+          <div class="field"><label for="deck-package-size">Screws per package (from label)</label><input id="deck-package-size" name="packageSize" type="number" min="1" max="1000000" step="1" value="100" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Estimate screw packages</button><a class="button secondary" data-deck-fastener-csv hidden download="deck-face-screw-estimate.csv">Download this estimate (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-deck-fastener-status>Loading estimate...</div>
+      <div data-deck-fastener-result></div>
+      <p class="note">Package rounding is a quantity estimate only. It excludes installation loss and extra screws for details not included in the entered intersection count.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: 180 counted crossings</h2>
+      <div class="table-scroll"><table class="info-table"><caption>Constructed example using the stated face-fastening rule</caption><thead><tr><th scope="col">Input or output</th><th scope="col">Value</th><th scope="col">Method</th></tr></thead><tbody>
+        <tr><th scope="row">Board-piece-to-joist intersections</th><td>180</td><td>Counted from an illustrative layout, not an actual deck</td></tr>
+        <tr><th scope="row">Screws required</th><td>360</td><td>180 × 2 screws per intersection</td></tr>
+        <tr><th scope="row">Package assumption</th><td>100 screws</td><td>Illustrative label input</td></tr>
+        <tr><th scope="row">Packages to buy</th><td>4</td><td>ceiling(360 ÷ 100)</td></tr>
+        <tr><th scope="row">Screws bought</th><td>400</td><td>4 × 100</td></tr>
+      </tbody></table></div>
+      <p>The 100-screw pack is a constructed input, not a retailer survey or claim that a particular compatible product is sold in that size. Check the actual package and approved fastener list.</p>
+      <p><a class="button secondary" href="/assets/deck-face-fastener-example.csv" download>Download the example calculations (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Before ordering</h2>
+      <ol class="checklist">
+        <li>Finalize the board-piece layout, including butt joints, border details, and any added framing, then count physical intersections.</li>
+        <li>Confirm whether the chosen system is face screws, hidden clips, or plug-based fasteners; use only the matching manufacturer instructions.</li>
+        <li>Verify the screw is approved for the deck board and framing substrate, and check corrosion compatibility for the exposure.</li>
+        <li>Reconcile the exact label package count and separately account for stairs, fascia, and other scopes excluded here.</li>
+      </ol>
+      <p>The <a href="/tools/deck-board-calculator/">deck-board calculator</a> estimates boards from deck dimensions. This record instead uses already-counted physical fastening intersections to estimate a specific face-screw package quantity.</p>
+      <p>This is a constructed arithmetic example based on published manufacturer instructions, not a field installation, structural plan, code interpretation, or product endorsement.</p>
+    </section>
+    <script type="module" src="/assets/deck-face-fastener-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

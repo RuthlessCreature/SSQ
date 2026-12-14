@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Joint Compound Pails from Board Area | HomeCalc Tools</title>
+  <meta name="description" content="Translate USG's approximate joint-compound coverage guidance into a pail estimate from total gypsum-board surface area, with the package rounding shown.">
+  <link rel="canonical" href="https://homecalc.xyz/records/joint-compound-pail-estimate/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Joint Compound Pails from Board Area","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/joint-compound-pail-estimate/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Manufacturer-rate material estimate | Updated December 14, 2026</p>
+      <h1>Estimate joint-compound pails from board area</h1>
+      <p class="lead">A drywall sheet count and a joint-compound estimate answer different purchasing questions. This example starts with the total gypsum-board surface area to finish, applies one USG rule of thumb, then rounds to the stated pail size.</p>
+      <div class="record-meta"><span>Material: Sheetrock Brand UltraLightweight All Purpose Joint Compound</span><span>Units: sq ft and US gallons</span><span>Decision: approximate compound volume and pail count</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>What the manufacturer rate says</h2>
+      <p>USG's FAQ says to anticipate approximately two 4.5-gallon pails of Sheetrock Brand UltraLightweight All Purpose Joint Compound to finish 1,000 sq ft of gypsum wallboard. That is an approximate planning rate, not a guaranteed yield for every finishing level, crew, joint design, texture, repair, or application method.</p>
+      <p>For the arithmetic below, two pails equal 9 US gallons per 1,000 sq ft. Scaling that rate gives an estimated volume; dividing by 4.5 gallons and rounding up gives a whole-pail purchase count. Because the source rate is approximate, the rounded result is still only an estimate.</p>
+      <p>Primary source: <a href="https://assemblies-tools.usg.com/content/usgcom/en/resource-center/faqs/1977.html">USG FAQ: “What is the coverage rate for joint finishing?”</a>. Checked December 14, 2026.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Calculate from the surface area being finished</h2>
+      <p>Enter total gypsum-board face area that will receive joint finishing, not the floor footprint unless that happens to equal the board area. Include wall and ceiling surfaces once each; do not add both sides of a partition unless both board faces will actually be finished.</p>
+      <form class="order-form" data-joint-compound-form>
+        <div class="order-fields">
+          <div class="field"><label for="compound-area">Board surface to finish (sq ft)</label><input id="compound-area" name="areaSqFt" type="number" min="0.1" max="100000" step="0.1" value="520" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Estimate pails</button><a class="button secondary" data-joint-compound-csv hidden download="joint-compound-estimate.csv">Download this estimate (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-joint-compound-status>Loading estimate...</div>
+      <div data-joint-compound-result></div>
+      <p class="note">The calculation holds the USG example rate and 4.5-gallon package size fixed. It does not add waste, texture, repair, multiple finishing levels, or a separate product's coverage.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked order check: 520 sq ft</h2>
+      <ol class="checklist">
+        <li>Estimated volume = 520 sq ft × 9 gal ÷ 1,000 sq ft = 4.68 US gal.</li>
+        <li>Whole pails = ceiling(4.68 ÷ 4.5) = 2 pails.</li>
+        <li>Nominal purchased volume = 2 × 4.5 = 9 US gal. The 4.32-gallon difference from the estimated use is package rounding, not a promise that this amount will remain unused.</li>
+      </ol>
+      <p>As a threshold comparison, 480 sq ft scales to 4.32 gal and rounds to one 4.5-gallon pail; 520 sq ft scales to 4.68 gal and rounds to two. The source calls its coverage approximate, so a project near a rounding boundary deserves confirmation against the chosen compound, finishing plan, and installer estimate.</p>
+      <p><a class="button secondary" href="/assets/joint-compound-example.csv" download>Download the example calculations (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Keep this estimate in its lane</h2>
+      <ul class="checklist">
+        <li>Use the precise product named by the source when applying this example. Other ready-mix, setting-type, lightweight, or specialty compounds may have different published guidance.</li>
+        <li>Confirm whether the specified finishing level, texture, repair work, or job method changes expected use. This estimate cannot infer those conditions from area.</li>
+        <li>Use the <a href="/records/drywall-sheet-record/">drywall sheet record</a> for board-area and stock-size planning; it does not calculate finishing compound.</li>
+        <li>Check the current product label, technical documents, and project requirements before placing a bulk order. No labor, price, or field usage data is represented here.</li>
+      </ul>
+      <p>This is a constructed calculation from an approximate manufacturer FAQ rate, not an observed job, product test, installer quote, or guarantee.</p>
+    </section>
+    <script type="module" src="/assets/joint-compound-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

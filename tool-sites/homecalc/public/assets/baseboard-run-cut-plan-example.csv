@@ -1,0 +1,9 @@
+record_type,run_or_stock,location_or_cut_assignment,run_length_ft,stock_length_ft,stock_count,total_stock_ft,assumptions
+room,perimeter,12 ft x 10 ft room,,,0,,Constructed room; perimeter 44 ft
+run,R1,Uninterrupted long wall,12,,,,"Finished run; confirm usable stock length"
+run,R2,Long wall less 5 ft cabinet,7,,,,No trim behind cabinet in this example
+run,R3,Uninterrupted short wall,10,,,,No opening on this wall
+run,R4,Left side of centered doorway,3.5,,,,10 ft wall less 3 ft opening; divide remainder equally
+run,R5,Right side of centered doorway,3.5,,,,10 ft wall less 3 ft opening; divide remainder equally
+stock-plan,12 ft sticks,"12 | 10 | 7 + 3.5 | 3.5",,12,4,48,Nominal cut map; check kerf and trim allowances
+stock-plan,16 ft sticks,"12 + 3.5 | 10 + 3.5 | 7",,16,3,48,Nominal cut map; check kerf and trim allowances

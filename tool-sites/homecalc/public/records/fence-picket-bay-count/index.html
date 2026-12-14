@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Count Fence Pickets by Measured Bay | HomeCalc Tools</title>
+  <meta name="description" content="Check picket counts and equal spacing separately for measured fence bays, then export the order worksheet as CSV.">
+  <link rel="canonical" href="https://homecalc.xyz/records/fence-picket-bay-count/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-fence-layout2">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Count Fence Pickets by Measured Bay","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/fence-picket-bay-count/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Fence material takeoff | Updated December 14, 2026</p>
+      <h1>Count pickets separately for each fence bay</h1>
+      <p class="lead">A fence order can miss the fit even when the total run looks right. Check each post-to-post bay on its own so the selected picket count produces a gap that fits the design limit in that section.</p>
+      <div class="record-meta"><span>Material: individual wood pickets</span><span>Units: inches and pieces</span><span>Decision: choose a count that fits each measured bay</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Use the gap range for the exact fence design</h2>
+      <p>Lowe's garden-gate project guide says its example fence sections should allow a 2- to 3.5-inch gap between boards, with pickets started from the middle and spaced evenly. That is a range for that project example, not a universal code, manufacturer limit, or recommendation for every fence. Enter the allowed range from the design, local rules, and product instructions you are actually using.</p>
+      <p>Another Lowe's wood-fence guide shows a 3.5-inch spacer for its illustrated 2-by-4 fence. That demonstrates why a gap should be tied to a specific design rather than copied as a site-wide constant. Confirm the width printed for the picket you bought; nominal board names do not replace the product's measured face width.</p>
+      <p>Sources checked December 14, 2026: <a href="https://www.lowes.com/n/how-to/garden-gate-with-arbor-and-fence">Lowe's Garden Gate With Arbor and Fence</a> and <a href="https://www.lowes.com/n/how-to/install-a-wood-fence">Lowe's How to Build a Wood Fence</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>How the per-bay fit test works</h2>
+      <figure class="content-figure"><img src="/assets/fence-picket-layout.svg" alt="Diagram of a measured fence bay with pickets aligned at both boundaries and equal gaps between neighboring boards"><figcaption>The calculation treats each bay as its own clear span. The drawing does not specify a fence design or installation detail.</figcaption></figure>
+      <p>For a bay with <var>n</var> pickets, measured face width <var>w</var>, and clear span <var>L</var>, this worksheet computes the equal interior gap as <code>(L - n × w) ÷ (n - 1)</code>. It assumes the first and last pickets align to the two entered boundaries; only the gaps between adjacent boards are counted. The count is feasible only when that result is inside the entered minimum and maximum.</p>
+      <p>The worksheet also enumerates other whole picket counts that fit each bay under the same assumptions. It does not choose the design for you. The smallest gap is not automatically the best choice, and an equal-spacing fit check is not a layout drawing.</p>
+      <p><a href="/assets/fence-picket-example.csv" download>Download the worked example (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Check this constructed three-bay order</h2>
+      <p>The example uses a 5.5-inch measured picket face and the 2-to-3.5-inch range from the Lowe's garden-gate example. These are constructed inputs, not a measured fence. Gate side uses 96 inches and 12 pickets, giving a 2.7273-inch gap. Garden return uses 74 inches and 9 pickets, giving 3.0625 inches. Short return uses 62 inches and 8 pickets, giving 2.5714 inches. The selected order is 29 pickets across three separate bays.</p>
+      <p>The alternative feasible counts are 13 instead of 12 for the 96-inch bay, and 10 instead of 9 for the 74-inch bay. Selecting both alternatives would use 31 pickets, with narrower gaps of 2.0417 and 2.1111 inches in those bays. The 62-inch bay has only the listed eight-picket fit in this example. The extra two boards change appearance and material use; the count alone cannot settle which pattern is wanted.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter your measured bays</h2>
+      <p>Measure clear span at the intended picket faces and decide whether boundary pickets sit flush, overlap a corner, or need a different end clearance. This worksheet models flush end boards only. Exclude gates or other openings that will not receive pickets, then enter each distinct span separately.</p>
+      <form class="order-form" data-fence-picket-form>
+        <div class="order-fields">
+          <div class="field"><label for="fence-picket-face">Measured picket face width (in)</label><input id="fence-picket-face" name="picketFaceWidthIn" type="number" min="0.001" max="1000" step="any" value="5.5" required></div>
+          <div class="field"><label for="fence-gap-min">Minimum permitted interior gap (in)</label><input id="fence-gap-min" name="minGapIn" type="number" min="0.001" max="1000" step="any" value="2" required></div>
+          <div class="field"><label for="fence-gap-max">Maximum permitted interior gap (in)</label><input id="fence-gap-max" name="maxGapIn" type="number" min="0.001" max="1000" step="any" value="3.5" required></div>
+        </div>
+        <div class="order-fields" data-fence-bays></div>
+        <div class="button-row"><button type="button" class="secondary" data-add-fence-bay>Add bay</button><button type="submit">Check picket fit</button><a class="button secondary" data-fence-picket-csv hidden download="fence-picket-bay-order.csv">Download this order (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-fence-picket-status></div>
+      <div data-fence-picket-result></div>
+      <p class="note">The count is a takeoff, not a material reserve. It excludes damaged boards, saw cuts, fasteners, rails, posts, gates, corner overlap, ground clearance, slopes and installation tolerances. Follow the exact project plans, local requirements, and current product instructions.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>What this check cannot decide</h2>
+      <ul class="checklist">
+        <li>It does not determine fence-post locations or verify that rails and pickets fit the existing post layout.</li>
+        <li>It assumes each entered span is a straight, independent bay. Curves, grade changes, gate hardware, corner overlap and stepped layouts need their own measurements.</li>
+        <li>It treats every picket in a bay as the entered face width and every interior gap as equal. Real board variation can change the last gap; dry-fit and remeasure before fastening.</li>
+        <li>The 2-to-3.5-inch range belongs to the cited Lowe's garden-gate example only. Check your own design, product, local rules, drainage and privacy requirements.</li>
+      </ul>
+      <p>Before ordering, verify the clear width of every bay, actual picket face width, desired edge treatment, gate openings, and supplier packaging or return conditions. If a count is only feasible with a gap near a boundary, mock up one bay with the actual boards before purchasing the full quantity.</p>
+    </section>
+    <script type="module" src="/assets/fence-picket-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
