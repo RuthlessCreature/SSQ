@@ -61,15 +61,15 @@
 
 **停止条件：** 找不到独立任务或可靠证据、无法独立验稿、出现同类批量错算、生产内容低于质量标准、关键页不可抓取或错误版本上线。跨页错误或生产回归影响采购结果时回滚到上一验证部署；未上线的批次退回重审。网站可继续做本地内容工作，但不能把没有凭据说成已部署、没有后台回执说成已送审。
 
-## 已验证进展（2026-12-14）
+## 已验证进展（2026-12-14 最新内容批次）
 
 以下部署证据对应本轮站点内容提交；文档更新本身可能触发新的 Pages 预览。后续接手时仍须重新读取最新分支 SHA 和部署状态。
 
-- 内容基线仍是原有 20 个案例；当前 PR 分支 sitemap 为 33 条 URL、其中 21 个案例 URL，新增的 `/records/flooring-scope-change-check/` 仅为一个候选页面。**通过新质量门槛且生产验证的累计数为 0/2,000**，不把样板、预览或内容扩写冒充合格篇数。
-- GitHub 草稿 PR：[RuthlessCreature/SSQ#1](https://github.com/RuthlessCreature/SSQ/pull/1)，分支 `codex/homecalc-sample-quality-20261214`。本轮站点内容提交 `790a4bb0e34adea0de273bdcda35048d711f2d00` 已推送。
-- Cloudflare Pages 预览 deployment `f164d99b-c11e-4849-bf2c-6a98736aef33` 对应站点内容提交 `790a4bb`，状态 `success`；预览地址为 `https://f164d99b.homecalc-xyz.pages.dev`。范围变更文章、CSV、索引和 sitemap 已用公网 HTTP 200 检查。该预览不等于生产发布。
+- 内容基线仍是原有 20 个案例；当前 PR 分支 sitemap 为 34 条 URL、其中 22 个案例 URL，包含 2 个新候选页面 `/records/flooring-scope-change-check/` 和 `/records/baseboard-run-cut-plan/`。**通过新质量门槛且生产验证的累计数为 0/2,000**，不把样板、预览或内容扩写冒充合格篇数。
+- GitHub 草稿 PR：[RuthlessCreature/SSQ#1](https://github.com/RuthlessCreature/SSQ/pull/1)，分支 `codex/homecalc-sample-quality-20261214`。本轮最新站点内容提交 `b1e4c9a73d1cf5fd3da78b90b692d5178d090542` 已推送。
+- Cloudflare Pages 预览 deployment `2a86d357-21f6-4d96-8f8f-05e9f373185d` 对应站点内容提交 `b1e4c9a`，状态 `success`；预览地址为 `https://2a86d357.homecalc-xyz.pages.dev`。踢脚线文章、CSV、索引和 sitemap 已用公网 HTTP 200 检查。该预览不等于生产发布。
 - Cloudflare production deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` 仍是 `main` 的 `193cac776efe389773aea2db2bcd55de6d871496`（2026-11-26）；本次没有更新生产。
-- 当前 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 14/14 通过；`git diff --check` 通过；sitemap XML 可解析且共 33 条 URL。测试覆盖有限的静态契约和算例，不代替浏览器全流程、独立专业复核或真实读者测试。
+- 当前 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 15/15 通过；`git diff --check` 通过；sitemap XML 可解析且共 34 条 URL。测试覆盖有限的静态契约和算例，不代替浏览器全流程、独立专业复核或真实读者测试。
 - Daltile EC1 链接文件标注 ©2012 (2/12)，因此只作历史算例数据引用；两篇油漆页面的 BEHR 覆盖范围已换为当前官方公开指引并注明查验日。实物规格仍需现场标签核对。
 - 两份未跟踪的历史审计文档留在工作区，未纳入 PR。Google Search Console 与 AdSense 后台当前状态仍未重新验证，未申请复审。
 
