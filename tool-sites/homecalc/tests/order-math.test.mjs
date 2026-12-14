@@ -164,6 +164,33 @@ test("delivery reconciliation separates shipment count from matching usable cove
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/reconcile-material-delivery\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
 });
 
+test("flooring scope revisions preserve baseline and recalculate carton boundaries", async () => {
+  const [article, register, recordsIndex, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/flooring-scope-change-check/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/flooring-scope-change-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  const coverage = 22.4;
+  const baselineAdjusted = 192.5 * 1.1;
+  const addedAdjusted = (192.5 + 16) * 1.1;
+  const removedAdjusted = (192.5 - 6) * 1.1;
+  assert.equal(baselineAdjusted.toFixed(2), "211.75");
+  assert.equal(Math.ceil(baselineAdjusted / coverage), 10);
+  assert.equal(addedAdjusted.toFixed(2), "229.35");
+  assert.equal(Math.ceil(addedAdjusted / coverage), 11);
+  assert.equal(removedAdjusted.toFixed(2), "205.15");
+  assert.equal(Math.ceil(removedAdjusted / coverage), 10);
+  assert.match(article, /Keep the original estimate and order quantity as a separate version/);
+  assert.match(article, /ceiling\(229\.35 \/ 22\.40\) = 11 cartons/);
+  assert.match(article, /area changed, but the carton count did not/);
+  assert.match(article, /href="\/assets\/flooring-scope-change-example\.csv" download/);
+  assert.match(register, /V2,add,16,208\.50,10,229\.35,22\.40,11,246\.40,1/);
+  assert.match(register, /V3,remove,-6,186\.50,10,205\.15,22\.40,10,224\.00,0/);
+  assert.match(recordsIndex, /Recalculate a flooring order after the scope changes/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/flooring-scope-change-check\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+});
+
 test("exact boundaries do not add a carton because of floating-point error", () => {
   const zones = [{ label: "Room", sign: 1, length: 16, width: 11 }];
   const project = { zones, allowance: 10, products: [{ label: "Sample", coverage: 24.2, price: 1, reference: "" }] };

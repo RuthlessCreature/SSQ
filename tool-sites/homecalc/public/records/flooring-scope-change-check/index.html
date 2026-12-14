@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recalculate a flooring order after the scope changes | HomeCalc Tools</title>
+  <meta name="description" content="Compare a flooring takeoff with a later room addition or removal, preserve the original order record, and identify whether the change crosses a carton boundary.">
+  <link rel="canonical" href="https://homecalc.xyz/records/flooring-scope-change-check/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed change-control example | Updated December 14, 2026</p>
+      <h1>Recalculate a flooring order after the scope changes</h1>
+      <p class="lead">When a room is added or removed after the estimate, keep the original takeoff intact and calculate a separate revision. The decision is not just how many square feet changed; it is whether the revised requirement crosses a whole-carton boundary.</p>
+      <div class="record-meta"><span>Scope: same floor product and package</span><span>Units: square feet and cartons</span><span>Evidence: constructed arithmetic example</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Freeze the baseline before recording a revision</h2>
+      <p>This example begins with the published HomeCalc flooring case inputs: 192.50 sq ft net area, a 10% planning allowance, and an assumed package coverage of 22.40 sq ft per carton. Those values produce 211.75 sq ft adjusted area, 10 cartons, and 224 sq ft purchased. The package coverage is a scenario input, not a current product specification; replace it with the value on the actual carton label before using this method for a purchase.</p>
+      <table class="info-table"><caption>Baseline record before any scope change</caption><thead><tr><th scope="col">Version</th><th scope="col">Net area</th><th scope="col">Allowance</th><th scope="col">Adjusted area</th><th scope="col">Coverage per carton</th><th scope="col">Cartons</th><th scope="col">Purchased area</th></tr></thead><tbody>
+        <tr><th scope="row">V1 / original</th><td>192.50 sq ft</td><td>10%</td><td>211.75 sq ft</td><td>22.40 sq ft</td><td>10</td><td>224.00 sq ft</td></tr>
+      </tbody></table>
+      <p>Record which rooms are included, when they were measured, who made the estimate, which product/coverage value was used, and whether the purchase has already been placed. Do not overwrite V1 with revised totals: keeping both versions makes the reason for an extra carton or a quantity decrease auditable.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Test a room addition against the carton threshold</h2>
+      <p>In revision V2, add a constructed 8 ft by 2 ft closet area: 16.00 sq ft net. With the same 10% allowance, the addition contributes 17.60 sq ft adjusted. The revised net area is 192.50 + 16.00 = 208.50 sq ft; adjusted area is 208.50 x 1.10 = 229.35 sq ft.</p>
+      <p>At 22.40 sq ft per carton, the revised order is ceiling(229.35 / 22.40) = 11 cartons, or 246.40 sq ft. The original 10 cartons cover 224.00 sq ft, leaving 5.35 sq ft below the revised planning target. If the original order has already shipped, the quantity calculation says one more matching carton is needed for this scenario; it does not determine delivery cost, returns, availability, or whether the layout still works.</p>
+      <table class="info-table"><caption>Original versus added-scope scenario</caption><thead><tr><th scope="col">Measure</th><th scope="col">V1 / original</th><th scope="col">V2 / +16 sq ft closet</th><th scope="col">Change</th></tr></thead><tbody>
+        <tr><th scope="row">Net area</th><td>192.50 sq ft</td><td>208.50 sq ft</td><td>+16.00 sq ft</td></tr>
+        <tr><th scope="row">Adjusted area at 10%</th><td>211.75 sq ft</td><td>229.35 sq ft</td><td>+17.60 sq ft</td></tr>
+        <tr><th scope="row">Cartons at 22.40 sq ft each</th><td>10</td><td>11</td><td>+1 carton</td></tr>
+        <tr><th scope="row">Purchased coverage</th><td>224.00 sq ft</td><td>246.40 sq ft</td><td>+22.40 sq ft</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="order-section">
+      <h2>3. A measured change does not always change the order</h2>
+      <p>Use a second constructed check to avoid rounding every area change into an automatic purchase. If 6.00 sq ft is removed from the baseline before ordering, revised net area is 186.50 sq ft and adjusted area is 205.15 sq ft. That is still above 9 cartons x 22.40 = 201.60 sq ft, so the revised order remains 10 cartons. The area changed, but the carton count did not.</p>
+      <p>These threshold checks assume the same product, coverage, allowance method, and layout scope. If any of those changes, recalculate the complete requirement rather than adding the area delta to an old carton count. A room addition can also change cuts or waste in other rooms; the simple area method cannot validate geometric fit or offcut reuse.</p>
+      <table class="info-table"><caption>Three change states to keep distinct</caption><thead><tr><th scope="col">Revision</th><th scope="col">Revised adjusted area</th><th scope="col">Carton requirement</th><th scope="col">Order implication</th></tr></thead><tbody>
+        <tr><th scope="row">No scope change</th><td>211.75 sq ft</td><td>10 cartons</td><td>Keep original quantity</td></tr>
+        <tr><th scope="row">Add 16.00 sq ft</th><td>229.35 sq ft</td><td>11 cartons</td><td>One additional carton in this example</td></tr>
+        <tr><th scope="row">Remove 6.00 sq ft</th><td>205.15 sq ft</td><td>10 cartons</td><td>No carton-count change before ordering</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="order-section">
+      <h2>4. Keep a change log another buyer can replay</h2>
+      <p><a href="/assets/flooring-scope-change-example.csv" download>Download the flooring scope-change register (CSV)</a>. It preserves V1 and shows the added- and removed-area scenarios. For a real project, enter the revision date, affected room, raw area delta, measured source, allowance, product label coverage, and order status. Recompute from the full revised scope if rooms overlap or the product/plan changes.</p>
+      <ul class="checklist"><li>Mark each area as added or removed and tie it to a room sketch or measurement record.</li><li>Keep the original estimate and order quantity as a separate version.</li><li>Recalculate adjusted area and round only after the full revised total is known.</li><li>If already purchased, compare revised requirement with matching cartons physically available; do not count a pending shipment as received.</li><li>Confirm price, availability, and supplier change/return terms separately from the quantity arithmetic.</li></ul>
+      <div class="callout"><strong>Planning limit:</strong> This record is a deterministic area and carton calculation. It does not approve a flooring layout, validate that negative areas fit inside rooms, or establish any supplier's delivery, return, or price terms.</div>
+      <div class="related-links"><a class="button" href="/records/flooring-order-record/">Open the original flooring order example</a><a class="button secondary" href="/tools/material-order/#flooring-order-record">Recalculate the baseline worksheet</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Illustrative change-control record, not a site measurement.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
