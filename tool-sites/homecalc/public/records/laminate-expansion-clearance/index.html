@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check Laminate Expansion Clearance | HomeCalc Tools</title>
+  <meta name="description" content="Apply a current Pergo laminate guide example to a measured floating-floor span, compare humidity cases, and record the limits before ordering trim.">
+  <link rel="canonical" href="https://homecalc.xyz/records/laminate-expansion-clearance/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Check Laminate Expansion Clearance Before Ordering Trim","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/laminate-expansion-clearance/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Manufacturer-specific planning example | Updated December 14, 2026</p>
+      <h1>Check laminate expansion clearance before ordering trim</h1>
+      <p class="lead">A floating floor needs room to move at its boundaries. This record translates one current Pergo laminate guide into a dimension check, while keeping product instructions, climate assumptions, and transition-profile rules visible.</p>
+      <div class="record-meta"><span>Material: Pergo laminate example</span><span>Units: metres, millimetres, inches</span><span>Decision: compare guide clearance with measured installation span</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>The cited rule is specific, not universal</h2>
+      <p>The Pergo laminate Installation Guide, version 07.2026, describes a floating installation up to 13 m by 13 m. Its general table gives a clearance of 1 mm per metre of floor width, with an 8 mm minimum. It then gives climate examples: 5 mm to the wall in regions with very low relative humidity and at least 10 mm in regions with high relative humidity. The whole perimeter and fixed or potentially blocking objects, including pipes, need clearance under the guide.</p>
+      <p>Use the value from the exact product instructions and any stricter local rule. Do not choose a humidity case from this page based on a guess; the region examples are not a humidity sensor or a universal climate classification.</p>
+      <p>Primary source: <a href="https://cdn2.pergo.com/-/media/imported%20assets/flooring/2/2/d/pginstallationlmpenpdf293245.ashx?filename=Installation+Guide.pdf&amp;rev=2bd32c726a8349ca9dcede3a5bc54a6c&amp;type=original">Pergo laminate Installation Guide, version 07.2026</a>, especially “General Installation Rules,” page 3. Checked December 14, 2026.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Run the dimensional screen</h2>
+      <p>Enter both dimensions of one uninterrupted floating installation. The tool rejects either span above 13 m because this guide's stated example does not cover a larger size. A passing size check does not prove that a connected multi-room layout is allowed.</p>
+      <form class="order-form" data-laminate-clearance-form>
+        <div class="order-fields">
+          <div class="field"><label for="clearance-length">Installation length (m)</label><input id="clearance-length" name="lengthM" type="number" min="0.01" max="13" step="0.01" value="4.1" required></div>
+          <div class="field"><label for="clearance-width">Guide-defined floor width (m)</label><input id="clearance-width" name="widthM" type="number" min="0.01" max="13" step="0.01" value="3.6" required></div>
+          <div class="field"><label for="clearance-humidity">Guide condition</label><select id="clearance-humidity" name="humidity"><option value="standard">Standard rule</option><option value="very-low">Very-low relative humidity example</option><option value="high">High relative humidity example</option></select></div>
+        </div>
+        <div class="button-row"><button type="submit">Calculate guide example</button><a class="button secondary" data-laminate-clearance-csv hidden download="laminate-clearance-check.csv">Download this check (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-laminate-clearance-status>Loading check...</div>
+      <div data-laminate-clearance-result></div>
+      <p class="note">The form applies the selected published example only. It does not identify the product's required floor-width axis, classify local humidity, evaluate an irregular room, or approve an installation size.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked examples</h2>
+      <p>These are constructed dimensions, not site measurements. Under the standard rule, the guide's formula is max(8 mm, entered width in metres × 1 mm/m).</p>
+      <div class="table-scroll"><table class="info-table"><caption>Clearance examples using the cited Pergo guide</caption><thead><tr><th scope="col">Case</th><th scope="col">Installation size</th><th scope="col">Guide condition</th><th scope="col">Computed wall clearance</th><th scope="col">Why</th></tr></thead><tbody>
+        <tr><th scope="row">A</th><td>4.1 × 3.6 m</td><td>Standard</td><td>8 mm (0.315 in)</td><td>4.1 mm rule result is below the 8 mm minimum</td></tr>
+        <tr><th scope="row">B</th><td>10.5 × 7.2 m</td><td>Standard</td><td>10.5 mm (0.413 in)</td><td>Width-based result exceeds the minimum</td></tr>
+        <tr><th scope="row">C</th><td>4.1 × 3.6 m</td><td>Very low relative humidity example</td><td>5 mm (0.197 in)</td><td>Guide's regional example; not a general override</td></tr>
+      </tbody></table></div>
+      <p>The examples show why using “8 mm everywhere” can misstate the cited standard rule on a wider span, while applying the 5 mm climate example everywhere would ignore its stated regional limitation. Confirm the correct condition with the product guide and local requirements.</p>
+      <p><a class="button secondary" href="/assets/laminate-clearance-example.csv" download>Download all constructed examples (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Translate clearance into a trim and profile check</h2>
+      <ol class="checklist">
+        <li>Mark the full installation boundary, fixed cabinets or other blocking objects, and pipe penetrations on the room plan. Record the actual gap dimension separately from the length of each boundary run.</li>
+        <li>Check whether the installation exceeds the guide's maximum size, crosses a doorway, has an irregular outline, or crosses different heating/cooling zones. The guide lists intermediate T-profiles for several of these cases.</li>
+        <li>Check the guide's region-specific exception before omitting a doorway profile. The listed exception has conditions involving country, product format, total connected area, doorway width, panel thickness, click system, and matching heating/cooling zones. This calculator does not test those conditions.</li>
+        <li>Measure the actual accessory runs and verify which skirting, profile, seal, or perimeter accessory is compatible with the selected product. A gap width is not the same measurement as linear accessory length.</li>
+      </ol>
+      <p>The <a href="/records/flooring-transition-schedule/">flooring transition schedule</a> separates profile types by opening; this page focuses on the product's clearance rule. Neither page replaces the installation drawing or the full manufacturer guide.</p>
+      <p>Do not fill the expansion gap by default. The cited guide says not to fill standard expansion gaps, with a specific wet-area system exception using its Foamstrip and sealant. Follow the exact accessory system and wet-area instructions rather than substituting generic caulk.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Scope and limits</h2>
+      <ul class="checklist">
+        <li>Applies only as an arithmetic aid to the cited Pergo laminate floating-installation example, version 07.2026.</li>
+        <li>Does not measure a real room, choose the humidity category, evaluate country-specific exceptions, inspect subfloor or heating conditions, or confirm warranty eligibility.</li>
+        <li>Does not calculate accessory quantities, cuts, prices, or carton orders. Measure accessory paths and check compatible product packaging separately.</li>
+        <li>For any other brand, product, herringbone/tile format, or installation method, use its own current instructions. If dimensions or conditions fall outside this screen, stop and consult the guide or qualified installer.</li>
+      </ul>
+      <p>This is a source-based planning aid with constructed examples, not a field report, product test, quote, or installation approval.</p>
+    </section>
+    <script type="module" src="/assets/laminate-clearance-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

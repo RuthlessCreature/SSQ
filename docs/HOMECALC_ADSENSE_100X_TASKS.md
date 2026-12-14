@@ -51,6 +51,10 @@
 - 当前推进：重写既有 `/records/check-plank-direction-before-quoting/`，不增加 URL：新增方向比较计算器和 CSV，以 clear room dimensions、plank face dimensions 对比两种走向的行数、均衡边界排宽、均衡首末板长度、粗略母板数及面积下限。引用 Pergo Laminate Installation Guide v07.2026 的品牌特定阈值（首末排至少50 mm、首末板长大于200 mm、邻排端缝至少300 mm）；本屏只检查前两项，明确不验证端缝错位、复杂房间、余料跨排复用或箱数。构造示例两方向得88与84粗算母板、面积下限82；非现场数据。首轮 Preview 检查发现 8 列动态结果表在手机上需横向浏览；已改为语义化指标组、窄屏纵向排列，限制用 textContent 输出，并新增结果契约断言。测试26/26通过、`git diff --check`通过。提交 `23a96a32fe3453cb38d992351920addcbd85fd8d` 的 Cloudflare Preview `4abad888-b0a6-409b-9f3a-97a7adf398c6` 成功；页面、JS、CSS、CSV 和 sitemap HTTP 200。浏览器核验默认结果与输入改动后即时重算；375px 下文档宽360px、指标组宽320px且无页面溢出，1280px 下两组并排且无溢出，控制台无错误。仅 Preview，仍待独立地板专业复核、真实读者任务及生产验证，不计质量合格数。
 - 当前推进：深化既有 `/records/tile-layout-cut-register/`，不新增 URL：增加一轴瓷砖边条比较器，输入 field width、tile module、重复排数与锯缝，对比靠墙边条和居中双边条的切割母砖估算。对称切料只有在双条宽度加锯缝不超过单砖宽时才计为一块来源砖；明确不处理二维角块、接缝、破损、储备或箱数。对原CSV补录0.125 in构造锯缝及扣缝后的1.875 in余条，并写入119.9 in临界案例解释居中方案从20块升为24块、靠墙仍为20块。Node回归26/26，`git diff --check`通过；提交 `cba4816de81ba4fd369581066688c125b560582f` 的 Cloudflare Preview `edbee1da-77cc-4cfc-b937-6146ae654c73` 成功，页面/两个模块/CSS/CSV/图/Sitemap HTTP 200。浏览器复算默认20/20、临界20/24、零宽输入清空旧结果；375px文档宽360px、两结果组宽320px无溢出，1280px并排，无控制台错误。仅Preview；独立瓷砖专业复核、读者任务、生产验证未完成，不计质量合格数。
 
+### 本轮新增候选
+
+- 新增 `/records/laminate-expansion-clearance/`，依据 Pergo Laminate Installation Guide v07.2026 将浮铺净空做成三种湿度情境的可复算工具和 CSV；构造例分别得 8 mm（4.1×3.6 m，标准最低值）与 10.5 mm（7.2×10.5 m，标准宽度公式）。限制跨度不得超过该指南示例的 13 m；正文说明地区/产品条件、配件线性长度与缝宽的区别，不把计算器包装成安装批准。首次测试抓到输入方向与 sitemap 地址断言问题，均已修正。当前是1个分支候选，生产合格数仍为0/2,000；待独立复核、全套回归与 Preview。
+
 ## HC-06 · P1：建立构建与内容验收检查
 
 - 执行：Luna、独立 QA，依赖 HC-02、HC-05。检测 canonical、sitemap、链接、重算片段、相似内容、来源字段、CSV 值和恶意公式文本处理；浏览器在至少一档桌面和一档手机宽度执行主流程。

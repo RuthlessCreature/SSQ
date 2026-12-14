@@ -13,6 +13,34 @@ import { compareCartonQuotes } from "../public/assets/carton-quote-check.mjs";
 import { calculatePlankOrientation, comparePlankDirections } from "../public/assets/plank-direction-math.mjs";
 import { compareTileEdgeLayouts } from "../public/assets/tile-edge-layout-math.mjs";
 import { estimateMortarBagRange } from "../public/assets/mortar-bag-range-math.mjs";
+import { calculateLaminateClearance, clearanceCsv } from "../public/assets/laminate-clearance-math.mjs";
+
+test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {
+  assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "standard" }).clearanceMm, 8);
+  assert.equal(calculateLaminateClearance({ lengthM: 7.2, widthM: 10.5, humidity: "standard" }).clearanceMm, 10.5);
+  assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "very-low" }).clearanceMm, 5);
+  assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "high" }).clearanceMm, 10);
+  assert.throws(() => calculateLaminateClearance({ lengthM: 13.01, widthM: 3, humidity: "standard" }), /13 m by 13 m/);
+  assert.throws(() => calculateLaminateClearance({ lengthM: 4, widthM: 3, humidity: "unknown" }), /Select a humidity/);
+  assert.throws(() => calculateLaminateClearance({ lengthM: 0, widthM: 3, humidity: "standard" }), /positive installation dimensions/);
+
+  const [article, exampleCsv, recordsIndex, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/laminate-expansion-clearance/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/laminate-clearance-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /version 07\.2026/);
+  assert.match(article, /does not identify the product's required floor-width axis/);
+  assert.match(article, /does not test those conditions/);
+  assert.match(article, /data-laminate-clearance-form/);
+  assert.match(article, /laminate-clearance-calculator\.mjs/);
+  assert.match(article, /laminate-clearance-example\.csv/);
+  assert.match(exampleCsv, /standard-above-minimum,7\.2,10\.5,standard/);
+  assert.match(recordsIndex, /Check a laminate expansion-clearance example before ordering trim/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/laminate-expansion-clearance\/<\//);
+  assert.match(clearanceCsv(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "standard" })), /clearance,8,mm/);
+});
 
 test("phased flooring order carries usable cartons forward and compares expected purchase costs", async () => {
   const input = {

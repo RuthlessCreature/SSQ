@@ -122,3 +122,7 @@
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
 执行入口：[任务卡](HOMECALC_ADSENSE_100X_TASKS.md) | [Luna 接手提示词](HOMECALC_LUNA_HANDOFF_PROMPT.md) | [既有 73 项审计](2026-12-07-homecalc-adsense-rejection-audit.md)。
+
+### 2026-12-14 新增候选
+
+- 新增 `/records/laminate-expansion-clearance/`：按 Pergo Laminate Installation Guide v07.2026 对照标准、很低相对湿度和高湿三种边界净空示例，提供输入式计算和 CSV。样例由 Node 回归复算，超出指南 13 m × 13 m 尺寸范围会拒绝。此次只增加1个分支候选；尚未完成浏览器、Preview、独立复核、读者任务或生产抓取，**生产合格数仍为0/2,000**。
