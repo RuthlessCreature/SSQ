@@ -1,0 +1,2 @@
+required_drops,A_drops_needed,B_drops_needed,usable_drops_per_roll,A_rolls_needed_before_equal_pair_rule,B_rolls_needed_before_equal_pair_rule,rolls_of_each_type_to_order,total_rolls_to_order,purchased_drop_capacity,unused_drop_capacity,A_roll_all_in_price,B_roll_all_in_price,fixed_landed_charges,total_landed_order
+11,6,5,3,2,2,2,4,12,1,55.00,60.00,18.00,248.00

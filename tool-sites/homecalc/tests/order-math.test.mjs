@@ -21,6 +21,7 @@ import { deckFaceFastenerCsv, estimateDeckFaceFasteners } from "../public/assets
 import { estimateRoofingComponents, roofingComponentsCsv } from "../public/assets/roofing-component-math.mjs";
 import { atticInsulationCsv, compareAttiCatBagCounts } from "../public/assets/attic-insulation-math.mjs";
 import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concrete-quote-math.mjs";
+import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/ab-wallpaper-order-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -233,6 +234,63 @@ test("concrete quote comparison checks package yield, bag weight, and ready-mix 
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/compare-bagged-concrete-ready-mix\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
   const csv = concreteQuoteCsv(example);
   assert.ok(csv.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 16));
+});
+
+test("A/B wallpaper order balances alternating drops into equal roll quantities", async () => {
+  const eleven = estimateABWallpaperOrder({
+    requiredDrops: 11,
+    usableDropsPerRoll: 3,
+    rollPriceA: 55,
+    rollPriceB: 60,
+    fixedLandedCharges: 18
+  });
+  assert.deepEqual([
+    eleven.dropsA, eleven.dropsB, eleven.aRollsNeeded, eleven.bRollsNeeded,
+    eleven.equalRollsEach, eleven.rollsTotal, eleven.purchasedDropCapacity,
+    eleven.extraDropCapacity, eleven.landedTotal
+  ], [6, 5, 2, 2, 2, 4, 12, 1, 248]);
+
+  const thirteen = estimateABWallpaperOrder({
+    requiredDrops: 13,
+    usableDropsPerRoll: 3,
+    rollPriceA: 55,
+    rollPriceB: 60,
+    fixedLandedCharges: 18
+  });
+  assert.deepEqual([
+    thirteen.dropsA, thirteen.dropsB, thirteen.aRollsNeeded, thirteen.bRollsNeeded,
+    thirteen.equalRollsEach, thirteen.rollsTotal, thirteen.purchasedDropCapacity,
+    thirteen.extraDropCapacity
+  ], [7, 6, 3, 2, 3, 6, 18, 5]);
+  assert.deepEqual([
+    estimateABWallpaperOrder({ requiredDrops: 12, usableDropsPerRoll: 3, rollPriceA: 10, rollPriceB: 10, fixedLandedCharges: 0 }).rollsTotal,
+    estimateABWallpaperOrder({ requiredDrops: 1, usableDropsPerRoll: 3, rollPriceA: 10, rollPriceB: 10, fixedLandedCharges: 0 }).rollsTotal
+  ], [4, 2]);
+  assert.throws(() => estimateABWallpaperOrder({ requiredDrops: 1.5, usableDropsPerRoll: 3, rollPriceA: 1, rollPriceB: 1, fixedLandedCharges: 0 }), /whole number of required wallpaper drops/);
+  assert.throws(() => estimateABWallpaperOrder({ requiredDrops: 2, usableDropsPerRoll: 0, rollPriceA: 1, rollPriceB: 1, fixedLandedCharges: 0 }), /usable drops per roll/);
+  assert.throws(() => estimateABWallpaperOrder({ requiredDrops: 2, usableDropsPerRoll: 1, rollPriceA: -1, rollPriceB: 1, fixedLandedCharges: 0 }), /A-roll all-in price/);
+
+  const [article, sample, records, sitemap, existingGuide, calculator] = await Promise.all([
+    readFile(new URL("../public/records/estimate-ab-wallpaper-paired-rolls/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/ab-wallpaper-order-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/guides/wallpaper-rolls-guide/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/ab-wallpaper-order-calculator.mjs", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /Graham &amp; Brown's A\/B wallpaper guidance/);
+  assert.match(article, /checked December 14, 2026/);
+  assert.match(article, /6 A drops and 5 B drops/);
+  assert.match(article, /2 A rolls plus 2 B rolls, 4 rolls total/);
+  assert.match(article, /not a general wallpaper roll calculator/);
+  assert.match(article, /data-ab-wallpaper-form/);
+  assert.match(article, /formula: A drops = ceiling\(required drops ÷ 2\)/i);
+  assert.match(sample, /11,6,5,3,2,2,2,4,12,1,55\.00,60\.00,18\.00,248\.00/);
+  assert.match(records, /Balance A\/B wallpaper rolls for an alternating design/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/estimate-ab-wallpaper-paired-rolls\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  assert.match(existingGuide, /Balance A\/B roll quantities/);
+  assert.match(calculator, /equalRollsEach/);
+  assert.ok(abWallpaperOrderCsv(eleven).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 14));
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {

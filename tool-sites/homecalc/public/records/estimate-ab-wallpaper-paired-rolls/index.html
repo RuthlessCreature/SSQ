@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Paired A/B Wallpaper Rolls | HomeCalc Tools</title>
+  <meta name="description" content="Convert planned alternating wallpaper drops into equal A and B roll quantities, account for drops per roll, and total a current quote.">
+  <link rel="canonical" href="https://homecalc.xyz/records/estimate-ab-wallpaper-paired-rolls/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Paired A/B Wallpaper Rolls","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/estimate-ab-wallpaper-paired-rolls/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">A/B wallpaper package planning | Updated December 14, 2026</p>
+      <h1>Estimate the paired roll order for A/B wallpaper</h1>
+      <p class="lead">Some wallpaper designs use two different, alternating rolls. The purchased quantity is not just the number of strips divided by one roll yield: the A and B roll counts may need to be balanced to equal quantities.</p>
+      <div class="record-meta"><span>Material: product-specific A/B wallpaper</span><span>Units: planned drops and rolls</span><span>Decision: balance A/B packages and compare your quote</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Use this only for a product sold as alternating A/B rolls</h2>
+      <p>Graham &amp; Brown's A/B wallpaper guidance describes two different rolls, labeled A and B, that must be alternated during hanging. Its FAQ says to order equal quantities of each roll type, so the total roll order is an even number. This page addresses that specific order constraint. It is not a general wallpaper roll calculator, and it does not decide the room's strip count or pattern placement.</p>
+      <p>Before entering the form, confirm that the selected product is explicitly an A/B design, count the full-height drops required by your actual wall layout, and determine the usable drops per roll from the product instructions, a supplier, or a verified cut plan. Corners, openings, ceiling height, repeat, trimming, and layout choices can all change those inputs. The worksheet does not infer or optimize them.</p>
+      <p>Primary source: <a href="https://www.grahambrown.com/us/page/wallpaper-guide/">Graham &amp; Brown A/B Wallpaper Guide</a>, checked December 14, 2026. It instructs alternating A then B and states that equal quantities should be ordered, rounding the total to an even count. Do not apply this rule to ordinary single-roll wallpaper unless its own product instructions require it.</p>
+      <p>For non-A/B wallpaper, use the <a href="/tools/wallpaper-calculator/">general wallpaper calculator</a> and current product coverage instead. Its area estimate and this paired-roll rule answer different questions; neither is a wall-hanging plan.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Balance an entered drop count against the roll yield</h2>
+      <p>Enter the number of A/B drops already established for the layout. The calculator assigns alternating drops beginning with A, converts each type's demand to rolls using the same entered usable drops-per-roll figure, then raises both types to the larger roll count so the order remains balanced. This computes the minimum equal A/B roll order that covers the entered sequence under those assumptions.</p>
+      <form class="order-form" data-ab-wallpaper-form>
+        <div class="order-fields">
+          <div class="field"><label for="ab-required-drops">Full-height drops required by your layout</label><input id="ab-required-drops" name="requiredDrops" type="number" min="1" max="100000" step="1" value="11" required></div>
+          <div class="field"><label for="ab-drops-per-roll">Verified usable drops per roll</label><input id="ab-drops-per-roll" name="usableDropsPerRoll" type="number" min="1" max="10000" step="1" value="3" required></div>
+          <div class="field"><label for="ab-price-a">A roll all-in price ($)</label><input id="ab-price-a" name="rollPriceA" type="number" min="0" max="1000000" step="0.01" value="55" required></div>
+          <div class="field"><label for="ab-price-b">B roll all-in price ($)</label><input id="ab-price-b" name="rollPriceB" type="number" min="0" max="1000000" step="0.01" value="60" required></div>
+          <div class="field"><label for="ab-flat-charges">Other landed order charges ($)</label><input id="ab-flat-charges" name="fixedLandedCharges" type="number" min="0" max="100000000" step="0.01" value="18" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Balance the roll order</button><a class="button secondary" data-ab-wallpaper-csv hidden download="ab-wallpaper-order.csv">Download this order (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-ab-wallpaper-status>Loading paired roll estimate...</div>
+      <div data-ab-wallpaper-result></div>
+      <p class="note">The sample unit prices and delivery charge are constructed inputs, not a current price survey. Replace them with the specific seller's A- and B-roll quote. Fixed charges are added once.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: 11 planned drops</h2>
+      <p>Assume a verified layout requires 11 drops and the product/supplier confirms that each roll yields 3 usable drops after this project's cut length and matching requirements. Alternating from A gives 6 A drops and 5 B drops. Before balancing, both sides require 2 rolls (ceil(6/3) and ceil(5/3)). The equal-quantity rule therefore produces an order of 2 A rolls plus 2 B rolls, 4 rolls total, with capacity for 12 drops. One drop of combined capacity remains unused.</p>
+      <p>Using constructed all-in prices of $55 per A roll and $60 per B roll plus $18 fixed delivery charges, the order total is 2 × ($55 + $60) + $18 = $248. This is a reproducible quote calculation, not a market price or a recommendation to keep extra material. A different room layout or confirmed per-roll yield can change the pair count abruptly.</p>
+      <p><a class="button secondary" href="/assets/ab-wallpaper-order-example.csv" download>Download the worked example (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>What the roll-pair calculation leaves out</h2>
+      <ol class="checklist">
+        <li>Do not use the count unless the wallpaper's current instructions identify A/B rolls and require alternating them. Equal quantities are a product-specific rule, not a universal wallpaper rule.</li>
+        <li>Use a layout count that accounts for the tallest wall, corners, sloped sections, openings, pattern repeat, trimming, and any product-specific A/B sequence. This page accepts that count; it does not measure walls or design the sequence.</li>
+        <li>Verify usable strips per roll for the exact SKU and project cut length. The calculator treats that value as a trusted input and assumes A and B rolls have the same usable yield.</li>
+        <li>Keep A and B types and batch/lot labels identifiable. Confirm same-batch availability, unopened-roll return terms, and written quote details with the seller before purchase.</li>
+      </ol>
+      <p>Formula: A drops = ceiling(required drops ÷ 2); B drops = floor(required drops ÷ 2). Rolls needed per type = ceiling(drops of that type ÷ usable drops per roll). Order the larger of those two roll counts for each type, then multiply by two for the balanced total. Extra drop capacity is arithmetic capacity only; it does not mean partial rolls, offcuts, or a later repair are guaranteed to be usable.</p>
+    </section>
+    <script type="module" src="/assets/ab-wallpaper-order-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
