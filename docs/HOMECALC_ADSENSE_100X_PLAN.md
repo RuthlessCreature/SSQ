@@ -15,17 +15,24 @@
 | 项目 | 已知状态与边界 |
 | --- | --- |
 | 基线 | 本地核对：72 个 `index.html`、38 个 `noindex`、sitemap 32 条，其中 20 篇 `/records/`。记录新的基线快照，但不以总 URL 计扩张。 |
-| 本地改动 | HEAD `193cac7`；地板案例、预设、工作表入口和测试有未提交改动，单测 6/6。两份既有审计文档仍未追踪。不得覆盖、删除或顺手暂存不相关文件。 |
+| 本地改动 | 候选内容分支 HEAD `3467a44`；本次仅更新计划/任务台账的生产证据。两份既有未跟踪审计文档保持未修改、未暂存。独立发布分支只从 `main` 带出已验收的小批次，未整体合并候选分支。 |
 | 已知缺陷 | 原案例 `192.5 → 211.75 sq ft`，按 `22.4 sq ft/箱` 为 10 箱，生产历史版本的重算入口曾载入另一组包装得 9 箱。接手需测试实际页面链接到预设再到结果，不要把只测 JS 预设当成端到端覆盖。 |
 | 工具边界 | 工作表合算带符号矩形面积，不能天生知道重叠、扣减能否放进房间、排版或余料复用。先修提示和可证明的校验，再做布局能力；无法确定的情况不能假装已校验。 |
-| 外部状态 | 上次部署因 CLI 缺授权失败；上次未读到当前 AdSense 后台，也未递交复审。生产部署 ID、真实 Google 抓取、审核资格和拒审明细由接手人重新核对。历史公网首轮 13/32 超时、部分重试恢复，不足以指认爬虫被拦。 |
+| 外部状态 | 本轮 Pages 发布已通过 GitHub PR #3；生产部署、AdSense 后台与 Google 抓取分开记账。AdSense/Search Console 私有状态和真实 Google 抓取仍 Unknown；没有复审回执，不声称已送审或过审。历史公网首轮 13/32 超时、部分重试恢复，不足以指认爬虫被拦。 |
 
 ### HC-01 接手复核（2026-12-14）
 
 - 接手时站点内容快照：分支 `codex/homecalc-sample-quality-20261214`，内容 commit `63a5929306076d37013bd038ec3573472c4cfa26`；其 Cloudflare Pages Preview deployment `3964d03f-7e7b-4ee1-be64-addfd8f72c69` 状态 `success`。Preview 不代表生产。
-- 当前生产：Cloudflare Pages deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc`，`main` commit `193cac776efe389773aea2db2bcd55de6d871496`。公网生产 sitemap 为 32 条 URL、20 个案例详情；当前工作分支 sitemap 为 34 条 URL、22 个案例详情。分支源有 74 个 `index.html`、39 个 `noindex` 页面。
+- 接手时生产快照（2026-12-14）：Cloudflare Pages deployment `8d58a0a3-45b6-45a6-a72a-599c4185a9fc`，`main` commit `193cac776efe389773aea2db2bcd55de6d871496`。公网生产 sitemap 为 32 条 URL、20 个案例详情；接手分支 sitemap 为 34 条 URL、22 个案例详情。分支源有 74 个 `index.html`、39 个 `noindex` 页面。
 - 地板修复尚未进入生产：生产正文缺少 `/tools/material-order/#flooring-order-record` 深链，生产工作表脚本未包含 22.4 sq ft/carton 预设。分支 Preview 从正文点击重算后已实测 192.5 sq ft 净面积、211.75 sq ft 含 allowance、22.4 sq ft/carton、10 箱、224 sq ft；同一预设的自动 CSV 测试断言结果行 `"Illustrative flooring carton",22.4,0,10,224,12.25,0`。本轮没有实读下载文件，不能写成 CSV 文件端到端已验收。
-- `adsense-site-auditor` 已加载；requirements reference 与 2026-12-07 审计均有 73 个唯一 ID，集合完全相同。两份未跟踪历史审计文件未修改、未暂存。AdSense/Search Console 私有状态及真实 Google 抓取仍 Unknown；当前生产按新标准验收计数为 `0/2,000`。
+- `adsense-site-auditor` 已加载；requirements reference 与 2026-12-07 审计均有 73 个唯一 ID，集合完全相同。两份未跟踪历史审计文件未修改、未暂存。接手时按新标准计数为 `0/2,000`；本轮生产发布后为 `4/2,000`。AdSense/Search Console 私有状态及真实 Google 抓取仍 Unknown。
+
+### 当前生产账本（2026-12-15）
+
+- 最新 Cloudflare Pages production deployment：`c79962da-6be6-4a2e-86c7-6940209d0203`，状态 `success`，对应 `main` SHA `5c68100039e1bfeb8378419bcfd0aaae80a0302e`；生产分支别名含 `https://homecalc.xyz` 与 `https://www.homecalc.xyz`。
+- 本轮 PR [#3](https://github.com/RuthlessCreature/SSQ/pull/3) squash 合并，只发布三篇此前独立复核 ACCEPT 的内容；没有合入 134-commit 候选分支。三篇 canonical、记录目录、sitemap，以及对应计算模块、CSV、SVG 均在生产域名 HTTP 200；sitemap 含三条 canonical。
+- Edge 生产交互检查覆盖 375×900 与 1280×900：KERDI-BAND 示例为 2 rolls，改一段输入后结果重算；post-hole 示例为 17 bags；solid-stair 示例为 68 bags。无页面错误及横向溢出。发布批次 Node 回归 7/7 通过。
+- 新增生产合格内容 `3` 篇，累计 `4/2,000`，差额 `1,996`。这是站内逐篇质量门槛和生产路由口径，不是 Google 索引、用户流量或 AdSense 许可证明。未查证 Google 抓取、Search Console 与 AdSense 状态；未申请复审。
 
 ## 选题和样板
 

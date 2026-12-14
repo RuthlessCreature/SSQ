@@ -177,3 +177,11 @@
 - 新增逐段录入、分宽结果表、CSV、原创width-map SVG、目录及sitemap。Node 63/63、模块语法和`git diff --check`通过；Edge桌面/375px验证动态改分类、库存短缺、无效输入清除CSV；结果表可横向滚动，整页无溢出或脚本错误。
 - 最终版提交`78126ead24779972a36443c929f461352c7f76b9`已推送，独立复核ACCEPT（仅代表内容/来源归属复核）。全站Node 63/63、相关模块语法与`git diff --check`通过。Cloudflare Pages Preview deployment`0a45deaa-073f-4243-b667-ffa899604082`对应相同SHA且success（`https://0a45deaa.homecalc-xyz.pages.dev`）；正文、数学/交互模块、CSV、SVG、记录索引和sitemap均HTTP 200，May 2022官方Trex PDF经HTTP HEAD核验200。Edge 375px检查已有先前同代码验证，最终修订未改计算器交互。生产canonical路由仍404；没有生产抓取、真实读者任务或AdSense回执，不计入`0/2,000`。
 - **生产发布（2026-12-15）**：为避免合并含134个提交的大分支，基于`main`单独组装此一篇已ACCEPT内容，PR [#2](https://github.com/RuthlessCreature/SSQ/pull/2) squash合并为`a4b34e8fbb329e2ffab017c1a1f2f06208e65bfb`。Cloudflare Pages production deployment `7465a544-f56e-428b-bc0b-a558d84a09c7` success。生产canonical正文、math/calculator/CSV/SVG、索引、sitemap和两个内部关联页共9个HTTP GET均200，canonical与sitemap entry存在。Edge 375×844验证默认分宽输出、新增singleJoist行、置零库存显示36 ft短缺、页面无横向溢出/JS错误。此页现按目标口径计1篇；Google真实抓取、目标读者实测和AdSense后台仍Unknown/未完成；没有申请复审。
+
+## 2026-12-15 生产发布批次：三篇独立复核记录
+
+- 发布范围仅含 `/records/kerdi-band-roll-takeoff/`、`/records/estimate-post-hole-concrete-bags/`、`/records/estimate-solid-stair-concrete/`；三篇均已有独立 ACCEPT。独立复核确认此次删除 feature-only 交叉链接后，页面范围和安全边界仍准确。
+- 发布 PR [#3](https://github.com/RuthlessCreature/SSQ/pull/3) 从 `codex/homecalc-accepted-batch-prod` 对 `main` 发起，head SHA `4773cd497e96cdf727ac266b77e10a32a6f13491`，squash 合并 SHA `5c68100039e1bfeb8378419bcfd0aaae80a0302e`。没有将 134-commit 内容分支整体合并。
+- Cloudflare Pages production deployment `c79962da-6be6-4a2e-86c7-6940209d0203` 对应上述 main SHA，部署 `success`。生产正式域名下三篇正文、对应 6 个 JS 模块、3 个 CSV、3 个 SVG、`/records/`、`/sitemap.xml`均 HTTP 200；sitemap 包含三条 canonical。
+- Edge 在 375×900 与 1280×900 检查正式域名：KERDI-BAND 示例 2 rolls，修改测量长度后结果更新；post-hole 17 bags；solid stair 68 bags。无横向溢出和页面脚本错误。发布批次回归 `node --test tool-sites/homecalc/tests/*.test.mjs` 为 7/7 pass。
+- 新增生产合格数 `3`，累计 `4/2,000`，差额 `1,996`。尚无目标读者任务、Google 实际抓取/Search Console 覆盖或 AdSense 后台回执证据；这次不是提交复审，不能称为已送审/已通过。
