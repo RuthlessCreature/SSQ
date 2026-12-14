@@ -85,7 +85,7 @@
 
 - 重写既有 `/records/compare-patch-and-full-primer-quantities/`，不是新增 URL。引用 KILZ PVA 产品页覆盖区间 250–400 sq ft/gal，以构造 patch 面积 48 sq ft 和整面 286 sq ft 展示结果区间；在示例 1 gal 包装下，整面需求从 1 桶跨至 2 桶。补充双范围交互计算器、可下载 CSV、产品指导差异说明和计算局限。
 - 引用 Sherwin-Williams 表面准备指导作为品牌特定例子，明确它不是所有底漆/墙面通用规范；是否点涂或整面处理必须依据所选系统，不由面积计算器裁决。
-- `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 17/17 通过，`git diff --check` 通过。此项是已有候选页重写，不增加 23 个案例 URL 总数；当前尚未推送、Preview、公网核验、独立专业复核或真实读者测试，仍不计质量通过数。
+- `node --test tool-sites/homecalc/tests/order-math.test.mjs` 为 17/17 通过，`git diff --check` 通过。页面提交 `90dfd86ff414d8851eeeab57878581fd65d8e866` 已推送。Cloudflare Pages Preview deployment `ad7c1186-0fa3-4627-b3c3-03da35863a96` 状态 `success`，URL `https://ad7c1186.homecalc-xyz.pages.dev`；案例正文、两个 JS 模块和 CSV 均经公网 GET 返回 HTTP 200。浏览器默认值及包装规格改动后的动态结果已验证。此项重写旧候选，不增加 23 个案例 URL 总数；手机视口、独立专业复核、真实读者测试及生产验证仍未完成，不计质量通过数。
 
 **送审证据包：** 内容台账、首批和最新批次的复算报告、73 项完整差异审计、Cloudflare Pages 生产部署 ID/提交 SHA、站外 HTTP 和正文版本验证、Search Console 代表页实时检查/索引结果、AdSense 实际站点状态和提交回执。小样测试、模拟 Google UA、公网 `ads.txt` 与 Search Console 索引都不是 AdSense 审核结果。操作以 [Google 的站点送审指引](https://support.google.com/adsense/answer/12176698)及实际后台状态为准。
 
