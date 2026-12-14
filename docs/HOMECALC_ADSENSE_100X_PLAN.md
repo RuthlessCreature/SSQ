@@ -75,6 +75,7 @@
 - 新增 `/records/drywall-fastener-count/`，将紧固件计数与 drywall sheet-area/stock-size 内容区分开。工具只根据用户确认的实际 fastening row 数、单行长度、最大间距与端部退距计数；提供 USG 非防火墙面/天花板 spacing 示例、计算器、CSV 和边界测试。
 - 页面数据采用构造算例，不是现场经验；USG 指引不能替代防火系统的 fire-test design、当地规范或具体面板说明。该候选未经独立复核、手机/读者测试，也未进入预览或生产，因此不计入质量门槛和 2,000 目标。
 - 本轮新增前分支有25个案例页，本地增加1页为26；当前 sitemap 为38条 URL。Commit `9341f60919f3186c0805ce15e2e840e343f9c28b` 已推送，Cloudflare Pages Preview deployment `5699c952-19e7-45e5-b2d7-ef4aa987009b` success；正文、模块、CSV、records index 与 sitemap 均公网 HTTP 200。该页未进生产，独立复核、手机/读者测试仍缺；累计按生产可访问且逐篇验收的唯一 URL 统计仍为0/2,000。
+- 后续批次新增 `/records/deck-face-fastener-count/`：按用户实数板材—龙骨交点计数，限定 Trex 面钉指导，两颗/交点，依实物包装数向上取整。此候选本地 32/32 测试通过；目前尚未提交、部署或独立复核，仍不计入目标。
 
 以下部署证据对应此前已验证批次；文档更新本身可能触发新的 Pages 预览。后续接手时仍须重新读取最新分支 SHA 和部署状态。
 

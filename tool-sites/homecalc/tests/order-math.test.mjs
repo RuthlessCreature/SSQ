@@ -17,6 +17,7 @@ import { calculateLaminateClearance, clearanceCsv } from "../public/assets/lamin
 import { estimateJointCompound, jointCompoundCsv } from "../public/assets/joint-compound-math.mjs";
 import { caulkCoverageCsv, estimateCaulkPackages } from "../public/assets/caulk-coverage-math.mjs";
 import { drywallFastenerCsv, estimateDrywallFasteners } from "../public/assets/drywall-fastener-math.mjs";
+import { deckFaceFastenerCsv, estimateDeckFaceFasteners } from "../public/assets/deck-face-fastener-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -55,6 +56,31 @@ test("drywall fastener estimate counts positions on measured rows and respects s
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/drywall-fastener-count\/<\/loc>/);
   assert.equal(csvColumnCount(drywallFastenerCsv(wall, "wall, example").trim().split(/\r?\n/).at(-1)), 3);
   assert.match(drywallFastenerCsv(wall, "wall, example"), /"wall, example"/);
+});
+
+test("deck face-screw estimate counts physical intersections and rounds the labeled package size", async () => {
+  const example = estimateDeckFaceFasteners({ boardJoistIntersections: 180, screwsPerPackage: 100 });
+  assert.deepEqual([example.screwCount, example.packages, example.purchasedScrews], [360, 4, 400]);
+  assert.equal(estimateDeckFaceFasteners({ boardJoistIntersections: 50, screwsPerPackage: 100 }).packages, 1);
+  assert.equal(estimateDeckFaceFasteners({ boardJoistIntersections: 51, screwsPerPackage: 100 }).packages, 2);
+  assert.throws(() => estimateDeckFaceFasteners({ boardJoistIntersections: 0, screwsPerPackage: 100 }), /1 to 1,000,000 counted/);
+  assert.throws(() => estimateDeckFaceFasteners({ boardJoistIntersections: 1.5, screwsPerPackage: 100 }), /1 to 1,000,000 counted/);
+  assert.throws(() => estimateDeckFaceFasteners({ boardJoistIntersections: 10, screwsPerIntersection: 1, screwsPerPackage: 100 }), /two screws per/);
+  assert.throws(() => estimateDeckFaceFasteners({ boardJoistIntersections: 10, screwsPerPackage: 0 }), /package count greater than 0/);
+
+  const [article, examples, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/deck-face-fastener-count/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/deck-face-fastener-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /two screws per joist/);
+  assert.match(article, /not a count for Trex Hideaway hidden clips/);
+  assert.match(article, /data-deck-fastener-form/);
+  assert.match(examples, /constructed-face-screw-example,180,2,360,100,4,400/);
+  assert.match(records, /Estimate face screws from board crossings/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/deck-face-fastener-count\/<\/loc>/);
+  assert.equal(deckFaceFastenerCsv(example).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 3), true);
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {
