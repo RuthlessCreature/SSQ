@@ -23,6 +23,7 @@ import { atticInsulationCsv, compareAttiCatBagCounts } from "../public/assets/at
 import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concrete-quote-math.mjs";
 import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/ab-wallpaper-order-math.mjs";
 import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence-picket-math.mjs";
+import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -355,6 +356,60 @@ test("fence picket counts are checked independently for every measured bay", asy
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/fence-picket-bay-count\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
   assert.match(sample, /"Gate side",96,5\.5,12,2\.7273,2,3\.5,true,"12 \| 13"/);
   assert.ok(fencePicketCsv(result).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 9));
+});
+
+test("wallpaper roll takeoff counts each wall and applies repeat before package rounding", async () => {
+  const input = {
+    walls: [
+      { label: "North", widthIn: 120 },
+      { label: "East", widthIn: 144 },
+      { label: "South", widthIn: 120 },
+      { label: "West", widthIn: 144 }
+    ],
+    wallHeightIn: 90,
+    trimAllowanceIn: 6,
+    matchType: "straight",
+    patternRepeatIn: 25,
+    rollWidthIn: 20.5,
+    rollLengthIn: 393.7,
+    extraRolls: 1,
+    rollsPerPackage: 2
+  };
+  const straight = calculateWallpaperRollOrder(input);
+  assert.deepEqual(straight.walls.map(wall => wall.drops), [6, 8, 6, 8]);
+  assert.deepEqual([
+    straight.totalDrops, straight.cutLengthIn, straight.dropsPerRoll, straight.baseRolls,
+    straight.requestedRolls, straight.packages, straight.packagedRolls, straight.surplusDropCapacity
+  ], [28, 121, 3, 10, 11, 6, 12, 8]);
+  const free = calculateWallpaperRollOrder({ ...input, matchType: "free", patternRepeatIn: 25 });
+  assert.deepEqual([free.patternRepeatIn, free.cutLengthIn, free.dropsPerRoll, free.baseRolls, free.packages], [0, 96, 4, 7, 4]);
+  assert.throws(() => calculateWallpaperRollOrder({ ...input, matchType: "half-drop" }), /Select straight match/);
+  assert.throws(() => calculateWallpaperRollOrder({ ...input, rollLengthIn: 120 }), /cannot produce one full drop/);
+  assert.throws(() => calculateWallpaperRollOrder({ ...input, rollsPerPackage: 0 }), /whole number from 1/);
+  assert.throws(() => calculateWallpaperRollOrder({ ...input, walls: [] }), /between 1 and 30/);
+  const injection = calculateWallpaperRollOrder({ ...input, walls: [{ label: '=HYPERLINK("x")', widthIn: 120 }] });
+  const csvOutput = wallpaperRollOrderCsv(injection);
+  assert.match(csvOutput, /"'=HYPERLINK\(""x""\)"/);
+  assert.ok(csvOutput.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 20));
+
+  const [article, sample, records, sitemap, diagram, calculator] = await Promise.all([
+    readFile(new URL("../public/records/estimate-wallpaper-rolls-by-drops/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/wallpaper-drop-order-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/wallpaper-drop-layout.svg", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/wallpaper-drop-order-calculator.mjs", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /A roll must produce full-height strips/);
+  assert.match(article, /random\/free match does not need the repeat/);
+  assert.match(article, /estimate-wallpaper-rolls-by-drops\//);
+  assert.match(article, /estimate-ab-wallpaper-paired-rolls/);
+  assert.match(calculator, /calculateWallpaperRollOrder/);
+  assert.match(diagram, /Count full drops only/);
+  assert.match(records, /Estimate wallpaper rolls from matched drops/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/estimate-wallpaper-rolls-by-drops\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
+  assert.match(sample, /summary,,,,90,6,straight,25,20\.5,393\.7,121,3,28,10,1,11,2,6,12,8/);
+  assert.ok(sample.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 20));
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {

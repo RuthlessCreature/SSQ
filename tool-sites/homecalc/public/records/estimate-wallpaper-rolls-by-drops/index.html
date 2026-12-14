@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Wallpaper Rolls by Matched Drops | HomeCalc Tools</title>
+  <meta name="description" content="Count wallpaper drops wall by wall, account for trim and straight-match repeat, then round the roll order to the supplier's package size.">
+  <link rel="canonical" href="https://homecalc.xyz/records/estimate-wallpaper-rolls-by-drops/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-wallpaper-drops">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Estimate Wallpaper Rolls by Matched Drops","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/estimate-wallpaper-rolls-by-drops/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Wallpaper roll takeoff | Updated December 14, 2026</p>
+      <h1>Estimate wallpaper rolls from matched drops</h1>
+      <p class="lead">Area alone can miss a roll boundary. Count full-width drops separately on each wall, include the selected pattern's cut length, then convert usable drops into rolls and the seller's package quantity.</p>
+      <div class="record-meta"><span>Material: standard wallpaper rolls</span><span>Units: inches and whole rolls</span><span>Decision: estimate a package quantity from wall drops</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Why the room area is not the deciding number</h2>
+      <p>A roll must produce full-height strips, or drops, not just enough square footage on paper. James Dunlop's wallpaper calculation guide says to measure each wall corner to corner, divide each wall width by the roll width and round partial widths up. It adds trimming allowance and, for a repeating straight match, the pattern repeat to each cut length; the roll length is then divided by that cut length and only complete drops are counted. It recommends treating walls with doors and windows as full walls because cutting around recesses can use similar material. That method is used here as a transparent estimating model, not a guarantee for every wallpaper product.</p>
+      <p>The same guide says a random/free match does not need the repeat added to each drop. Sanderson describes straight, half-drop and random/free match as different alignment types and tells buyers to follow the hanging instructions supplied with the roll. This calculator supports straight match and random/free match only. It does not model half-drop offsets, reverse-hung alternating lengths, or an A/B paired-roll rule.</p>
+      <p>Sources checked December 14, 2026: James Dunlop, <a href="https://showroom.jamesdunloptextiles.com/journal/tips-how-to/how-to-calculate-wallpaper-requirements">How to calculate wallpaper requirements</a>; Sanderson, <a href="https://www.sanderson.design/faqs">Wallpaper FAQs</a>. Confirm roll width, roll length, match type, repeat and cutting instructions on the exact product label before relying on a takeoff.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Read the drop-to-roll sequence</h2>
+      <figure class="content-figure"><img src="/assets/wallpaper-drop-layout.svg" alt="Diagram showing separate wall widths rounded to full drops, pattern repeat added to each cut length, and the roll order rounded for spare and package size"><figcaption>The diagram shows the counting sequence only; it is not a strip layout or pattern-placement plan.</figcaption></figure>
+      <ol class="checklist">
+        <li>For each wall, calculate drops = ceiling(wall width ÷ exact roll width). Add the wall's full-width drop counts. The method intentionally does not subtract windows or doors.</li>
+        <li>Cut length = wall height + total top-and-bottom trim allowance + pattern repeat for straight match. For free/random match, the repeat added by this worksheet is zero.</li>
+        <li>Usable drops per roll = floor(roll length ÷ cut length). A fraction of a drop is not a full strip.</li>
+        <li>Base rolls = ceiling(total drops ÷ usable drops per roll). Add only the extra whole rolls you choose, then round up to the supplier's entered roll-equivalents per package.</li>
+      </ol>
+      <p>This is a conservative wall-by-wall strip count, not an optimized cutting plan. Reusable offcuts between walls, design centering, awkward corners, sloped walls, alcoves, doors or windows with wrapped reveals, pattern start points and leftover pieces are not optimized. If wall heights differ, measure and calculate separate zones using the product's actual cut sequence instead of treating them as interchangeable drops.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Constructed example: a repeat crosses a roll-yield boundary</h2>
+      <p>Consider four constructed wall widths of 120, 144, 120 and 144 inches. At 20.5 inches per roll width, the per-wall drop counts are 6, 8, 6 and 8: 28 drops total. Use a 90-inch wall height, 6 inches of total trim, and a 393.7-inch roll length. These are illustrative inputs, not a measured room or a quoted product.</p>
+      <div class="table-scroll"><table class="info-table"><caption>Same constructed room, different product match instruction</caption><thead><tr><th scope="col">Match assumption</th><th scope="col">Cut length</th><th scope="col">Full drops per roll</th><th scope="col">Base rolls for 28 drops</th><th scope="col">With 1 entered spare</th><th scope="col">Packages at 2 roll-equivalents/package</th><th scope="col">Roll-equivalents purchased</th></tr></thead><tbody>
+        <tr><th scope="row">Random/free match, 0-inch repeat</th><td>96 in</td><td>4</td><td>7</td><td>8</td><td>4</td><td>8</td></tr>
+        <tr><th scope="row">Straight match, 25-inch repeat</th><td>121 in</td><td>3</td><td>10</td><td>11</td><td>6</td><td>12</td></tr>
+      </tbody></table></div>
+      <p>The 25-inch repeat reduces roll yield from four full drops to three, changing the base estimate from 7 to 10 rolls. In the straight-match example, the entered one-roll spare makes 11 requested rolls; the constructed two-roll package rounds that to 6 packages or 12 roll-equivalents. One roll-equivalent is added by package rounding. The extra-roll entry and package size are scenario inputs, not recommendations about how much to buy.</p>
+      <p><a href="/assets/wallpaper-drop-order-example.csv" download>Download the full constructed inputs and output table (CSV)</a>. For wallpaper explicitly sold in alternating A/B pairs, use the separate <a href="/records/estimate-ab-wallpaper-paired-rolls/">A/B roll-balancing example</a> only after establishing the full drop count and usable drops per roll.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter the product label and measured wall runs</h2>
+      <p>Enter every wall width separately, the tallest applicable wall height for this uniform-height estimate, the total trimming allowance for one drop, and the exact package roll dimensions. A free/random match selection disables the repeat input. Package size means how many single-roll equivalents the seller actually sells together; it is not assumed to be a standard double roll.</p>
+      <form class="order-form" data-wallpaper-drop-form>
+        <div class="order-fields">
+          <div class="field"><label for="wallpaper-wall-height">Wall height for these runs (in)</label><input id="wallpaper-wall-height" name="wallHeightIn" type="number" min="0.001" max="2000" step="any" value="90" required></div>
+          <div class="field"><label for="wallpaper-trim">Total top-and-bottom trim per drop (in)</label><input id="wallpaper-trim" name="trimAllowanceIn" type="number" min="0" max="120" step="any" value="6" required></div>
+          <div class="field"><label for="wallpaper-match">Product match type</label><select id="wallpaper-match" name="matchType"><option value="straight" selected>Straight match</option><option value="free">Random/free match</option></select></div>
+          <div class="field"><label for="wallpaper-repeat">Pattern repeat for straight match (in)</label><input id="wallpaper-repeat" name="patternRepeatIn" type="number" min="0" max="500" step="any" value="25" required></div>
+          <div class="field"><label for="wallpaper-roll-width">Exact roll width (in)</label><input id="wallpaper-roll-width" name="rollWidthIn" type="number" min="0.001" max="300" step="any" value="20.5" required></div>
+          <div class="field"><label for="wallpaper-roll-length">Exact roll length (in)</label><input id="wallpaper-roll-length" name="rollLengthIn" type="number" min="0.001" max="5000" step="any" value="393.7" required></div>
+          <div class="field"><label for="wallpaper-extra-rolls">Additional whole rolls to include</label><input id="wallpaper-extra-rolls" name="extraRolls" type="number" min="0" max="100" step="1" value="1" required></div>
+          <div class="field"><label for="wallpaper-package-size">Single-roll equivalents per package</label><input id="wallpaper-package-size" name="rollsPerPackage" type="number" min="1" max="100" step="1" value="2" required></div>
+        </div>
+        <div class="order-fields" data-wallpaper-runs></div>
+        <div class="button-row"><button type="button" class="secondary" data-add-wallpaper-run>Add wall run</button><button type="submit">Estimate rolls and packages</button><a class="button secondary" data-wallpaper-drop-csv hidden download="wallpaper-drop-roll-order.csv">Download this estimate (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-wallpaper-drop-status>Enter the product label dimensions and measured wall runs to estimate the package quantity.</div>
+      <div data-wallpaper-drop-result></div>
+      <p class="note">The estimate excludes breakage, defects, future repairs, labor, paste and supplier return terms. Do not cut or order from this arithmetic alone if the hanging instructions or a decorator's cut plan requires a different sequence.</p>
+    </section>
+
+    <script type="module" src="/assets/wallpaper-drop-order-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
