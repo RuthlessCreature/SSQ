@@ -121,4 +121,4 @@
 
 - 新增 `/records/count-batt-packs-by-product-line/`，处理多种预选 fiberglass batt SKU 混在一个项目时，按实际 piece count 和每包片数分别向上取整、登记各 SKU 余数的采购核对任务。它与 AttiCat 的 attic-area/coverage-chart 对比不同：此页只处理离散 batts 且要求先有按 SKU 分组的数量清单；不从面积反推空腔尺寸或产品兼容性。
 - Knauf Performance+ EcoBatt 官方产品表用来说明不同框架类型和型号可能对应不同尺寸，并明确区域供应差异；默认示例中的 R 值标签、需求片数与每包片数都标为构造输入，绝非 Knauf 规格或现场测量。页面包含计算器、逐 SKU 公式、CSV 和购买前边界检查。
-- 全站 `node --test tool-sites/homecalc/tests/*.test.mjs` 47/47 通过，覆盖分 SKU 整包边界、各行余数、零数量、非法小数、重复标签、CSV 与静态页面/Sitemap 契约。没有进行浏览器交互、手机断点、独立专业复核或真实用户任务测试；也未生产部署。本页仍为候选，不计 2,000 合格篇数。
+- 全站 `node --test tool-sites/homecalc/tests/*.test.mjs` 47/47 通过，覆盖分 SKU 整包边界、各行余数、零数量、非法小数、重复标签、CSV 与静态页面/Sitemap 契约。提交 `0ecd75e5fb8616c1d7def194d0c9dd15205c3254` 的 Pages Preview `de8aa382-78a2-4d11-a43a-3d3343fd02e9` 成功；页面、模块、CSV、记录索引和 sitemap 公网均 HTTP 200。索引首轮一度 500，随后独立请求连续 4 次均为 200。未做浏览器交互或手机断点。生产 deployment 仍为 `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` / commit `193cac7`，生产 sitemap 不含该 URL，生产页面为 404。独立专业复核、真实用户任务未完成；本页仍为候选，不计 2,000 合格篇数。
