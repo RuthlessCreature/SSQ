@@ -1051,6 +1051,35 @@ button:hover,
   align-items: end;
 }
 
+.offcut-entry-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+
+.offcut-entry-list .order-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: end;
+}
+
+.source-figure {
+  margin: 20px 0;
+}
+
+.source-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.source-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 @media (max-width: 860px) {
   .page-head,
   .layout,

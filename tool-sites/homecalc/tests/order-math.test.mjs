@@ -28,6 +28,7 @@ import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence
 import { compareDeckBoardOptions, deckBoardCompareCsv } from "../public/assets/deck-board-compare.mjs";
 import { estimateUnderlaymentRolls, underlaymentRollCsv } from "../public/assets/roof-underlayment-math.mjs";
 import { compareMulchPurchases, mulchPurchaseCsv } from "../public/assets/mulch-purchase-math.mjs";
+import { flooringOffcutCsv, matchFlooringOffcuts } from "../public/assets/flooring-offcut-reuse-math.mjs";
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
@@ -1837,4 +1838,38 @@ test("mulch purchase comparison keeps zone depths separate and compares seller o
   assert.match(index, /compare-bagged-bulk-mulch-purchases/);
   assert.match(sitemap, /compare-bagged-bulk-mulch-purchases\/<\/loc><lastmod>2026-12-15/);
   assert.match(mulchPurchaseCsv(compareMulchPurchases({ ...inputs, zones: [{ label: "=SUM(A1)", areaSqFt: 1, addedDepthIn: 1 }] })), /'\=SUM\(A1\)/);
+});
+
+test("flooring offcut matching reserves kerf and assigns each remnant once", async () => {
+  const input = {
+    offcuts: [{ label: "Offcut A", lengthIn: 8.12 }, { label: "Offcut B", lengthIn: 15 }, { label: "Offcut C", lengthIn: 20 }],
+    requiredPieces: [{ label: "Row 1 start", lengthIn: 8 }, { label: "Row 2 start", lengthIn: 11 }, { label: "Row 3 start", lengthIn: 18 }],
+    kerfIn: 0.125, minimumPieceIn: 7.88, stockLengthIn: 48
+  };
+  const result = matchFlooringOffcuts(input);
+  assert.deepEqual(result.matched.map(item => [item.label, item.offcutLabel]), [["Row 1 start", "Offcut B"], ["Row 2 start", "Offcut C"], ["Row 3 start", null]]);
+  assert.equal(result.totals.reusedCuts, 2);
+  assert.equal(result.totals.unmatchedCuts, 1);
+  assert.equal(result.totals.remainderFromMatchedCutsIn, 15.75);
+  assert.equal(matchFlooringOffcuts({ ...input, offcuts: [{ label: "Exact", lengthIn: 8.125 }] }).totals.reusedCuts, 1);
+  assert.equal(matchFlooringOffcuts({ ...input, offcuts: [] }).totals.unmatchedCuts, 3);
+  assert.throws(() => matchFlooringOffcuts({ ...input, requiredPieces: [{ label: "Short", lengthIn: 7.87 }] }), /minimum permitted/);
+  assert.throws(() => matchFlooringOffcuts({ ...input, requiredPieces: [{ label: "Invalid precision", lengthIn: 48.0001 }] }), /0.001/);
+  assert.throws(() => matchFlooringOffcuts({ ...input, minimumPieceIn: 49 }), /cannot exceed/);
+  assert.throws(() => matchFlooringOffcuts({ ...input, offcuts: [{ label: "A", lengthIn: 8 }, { label: "a", lengthIn: 12 }] }), /unique/);
+  const fixtureResult = matchFlooringOffcuts(input);
+  const [article, example, index, sitemap, diagram] = await Promise.all([
+    readFile(new URL("../public/records/match-flooring-offcuts-to-row-starts/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/flooring-offcut-reuse-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/flooring-offcut-match.svg", import.meta.url), "utf8")
+  ]);
+  assert.equal(flooringOffcutCsv(fixtureResult).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(article, /at least 30 cm/);
+  assert.match(article, /unmatched-cut count as a cut-list gap/);
+  assert.match(index, /match-flooring-offcuts-to-row-starts/);
+  assert.match(sitemap, /match-flooring-offcuts-to-row-starts\/<\/loc><lastmod>2026-12-15/);
+  assert.match(diagram, /aria-labelledby/);
+  assert.match(flooringOffcutCsv(matchFlooringOffcuts({ ...input, offcuts: [{ label: "=SUM(A1)", lengthIn: 9 }] })), /'\=SUM\(A1\)/);
 });

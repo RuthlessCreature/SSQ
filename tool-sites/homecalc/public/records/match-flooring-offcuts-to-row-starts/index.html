@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match Flooring Offcuts to Planned Row Starts | HomeCalc Tools</title>
+  <meta name="description" content="Check whether measured leftover laminate planks can supply already planned row-start cuts after kerf and a product-specific minimum piece length.">
+  <link rel="canonical" href="https://homecalc.xyz/records/match-flooring-offcuts-to-row-starts/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-flooring-offcuts">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Laminate remnant check | Updated December 15, 2026</p>
+      <h1>Match measured flooring offcuts to planned row starts</h1>
+      <p class="lead">Before buying another plank for a planned row-start cut, check whether the measured leftovers you already have can supply it after the saw kerf and minimum piece rule are accounted for.</p>
+      <div class="record-meta"><span>Decision: reuse existing offcuts</span><span>Units: inches</span><span>Example: constructed cut list</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Use a cut list that already respects the chosen floor</h2>
+      <p>This check does not generate a room layout. First finalize the floor direction, course lengths, expansion clearances, and end-joint positions under the instructions for the exact product. Pergo's 2026 laminate installation guide says first and last panel lengths should exceed 20 cm and that end joints in successive rows must be staggered by at least 30 cm. The example uses 7.88 in as a conservative minimum-length input (>20 cm); the guide's joint-stagger rule still has to be checked in the actual row plan.</p>
+      <p>Primary source: <a href="https://cdn2.pergo.com/-/media/imported%20assets/flooring/2/2/d/pginstallationlmpenpdf293245.ashx">Pergo Laminate Installation Guide, version 07.2026, page 4</a>. Checked December 15, 2026. This is a product-specific example, not a rule for every laminate, engineered-wood or vinyl floor.</p>
+      <p>Enter only same-product, same-thickness remnants that you have actually measured and that are suitable for the planned cut. An offcut is assigned once. The calculation reserves saw kerf and does not feed the newly created remainder back into the inventory.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Match inventory to planned starter cuts</h2>
+      <form class="order-form" data-offcut-form>
+        <div class="calculator"><div class="field"><label for="offcut-stock-length">Selected stock plank length (in)</label><input id="offcut-stock-length" name="stockLengthIn" type="number" min="0.001" max="1000000" step="0.001" value="48" required></div><div class="field"><label for="offcut-kerf">Saw kerf (in)</label><input id="offcut-kerf" name="kerfIn" type="number" min="0.001" max="1000" step="0.001" value="0.125" required></div><div class="field"><label for="offcut-minimum">Minimum permitted piece length (in)</label><input id="offcut-minimum" name="minimumPieceIn" type="number" min="0.001" max="1000000" step="0.001" value="7.88" required></div></div>
+        <h3>Measured offcuts</h3><div class="offcut-entry-list" data-offcuts></div><div class="button-row"><button type="button" class="secondary" data-add-offcut>Add measured offcut</button></div>
+        <h3>Planned row-start cuts</h3><div class="offcut-entry-list" data-starter-cuts></div>
+        <div class="button-row"><button type="button" class="secondary" data-add-starter-cut>Add planned cut</button><button type="submit">Match cut list</button><a class="button secondary" data-offcut-csv hidden download="flooring-offcut-match.csv">Download match ledger (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-offcut-status>Enter measured remnants and confirmed planned starter cuts.</p>
+      <div data-offcut-result></div>
+      <p class="note">“Still need stock” counts unmatched planned cuts, not full planks to purchase. Several unmatched short cuts might be made from one new plank. This tool does not optimize new-plank cutting, carry resulting remnants forward, verify floor-joint staggering, or certify that any remnant's locking edge is usable.</p>
+      <figure class="source-figure"><img src="/assets/flooring-offcut-match.svg" alt="The 8.12-inch remnant is too short for an 8-inch cut plus one-eighth-inch kerf; 15-inch and 20-inch remnants supply the 8-inch and 11-inch planned cuts, leaving the 18-inch cut unmatched."><figcaption>The sorted matching assigns the shortest available remnant that fits each planned cut, while preserving the largest leftover for longer cuts.</figcaption></figure>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: the kerf changes one match</h2>
+      <p>Constructed cut ledger: offcuts A/B/C measure 8.12, 15.00 and 20.00 in. Planned row starts are 8.00, 11.00 and 18.00 in. With a 0.125-in kerf, offcut A is 0.005 in too short for the 8-in cut because 8.00 + 0.125 = 8.125 in. The matcher assigns offcut B to the 8-in cut (6.875 in nominal remainder) and offcut C to the 11-in cut (8.875 in remainder), leaving the 18-in cut unmatched. Two cuts match saved inventory; one still needs material.</p>
+      <div class="table-scroll"><table class="info-table"><caption>One-use offcut assignment</caption><thead><tr><th>Planned cut</th><th>Length</th><th>Source</th><th>Why</th></tr></thead><tbody><tr><th>Row 1 start</th><td>8.000 in</td><td>Offcut B, 15.000 in</td><td>6.875 in left; not reused</td></tr><tr><th>Row 2 start</th><td>11.000 in</td><td>Offcut C, 20.000 in</td><td>8.875 in left; not reused</td></tr><tr><th>Row 3 start</th><td>18.000 in</td><td>Needs stock</td><td>Remaining 8.12-in remnant cannot cover this cut</td></tr></tbody></table></div>
+      <p>Download the <a href="/assets/flooring-offcut-reuse-example.csv" download>input and match ledger (CSV)</a>. These lengths are a constructed arithmetic example, not a site measurement or installation plan.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Matching rule and limits</h2>
+      <p>A measured offcut can supply a planned cut only if: <code>offcut length ≥ required cut length + saw kerf</code>. Every offcut and planned piece may appear in at most one match. The worksheet sorts both lists from shortest to longest and assigns the shortest available remnant that fits the current shortest planned cut; this maximizes the number of one-piece matches for these length-only constraints.</p>
+      <ol class="checklist"><li>Read the selected product's installation guide and enter its applicable minimum panel length; the 7.88-in default is only a conservative conversion of the cited Pergo example.</li><li>Measure each usable remnant after its prior cut and any damage removal; enter the actual saw kerf for the tool and material.</li><li>Use only cuts already approved by the layout. Verify adjacent-row end-joint staggering separately; Pergo's cited guide requires at least 30 cm in its stated context.</li><li>Inspect that the panel profile, product, shade and remaining useful edge match. A length fit alone does not make a piece installable.</li><li>Use the unmatched-cut count as a cut-list gap, not as the number of full planks to order. New-plank cut optimization is outside this worksheet.</li></ol>
+      <p>The <a href="/records/check-plank-joint-sequence/">plank-sequence screen</a> checks a limited row-start sequence against the selected guide's end-joint spacing examples. This page answers a separate inventory question: which already-measured leftovers can supply those planned cuts after kerf.</p>
+      <p>See the <a href="/methodology/">methodology</a> for example, source and calculation limits.</p>
+    </section>
+    <script type="module" src="/assets/flooring-offcut-reuse-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

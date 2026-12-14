@@ -150,6 +150,12 @@
 - 两所大学推广机构来源支持深度背景和树干/茎留空提醒；深度仍为用户输入而非自动推荐。构造样例240×2in +160×1in，共53.3333cu ft；袋装27×2cu ft=$148.50；bulk订2yd×$54+$41配送=$149；break-even配送费$40.50。
 - 全套Node测试57/57、计算/交互模块语法、fixture、sitemap、内部链接及diff-check通过。Commit`840575412963c68053eb7377a096efd78f63e7db`已推送；Cloudflare Preview deployment`bd95b86b-5e8e-419e-b2c1-e129a17caf28`success。页面、两个模块、CSV、索引、sitemap HTTP 200；真实Edge预览375×844/1280×900默认53.3333cu ft、27袋=$148.50、bulk 2yd含送货=$149、break-even $40.50；将配送费改到$40后bulk省$0.50，页面无溢出/异常。生产route 404。独立编辑复核和目标读者任务待完成，该候选仍不计生产合格数。
 
+## 2026-12-15 新增候选记录：Flooring Offcut-to-Starter Match
+
+- 新增`/records/match-flooring-offcuts-to-row-starts/`：对“已经排好版的排头切片需求”与“实测同规格尾料”做一对一尺寸匹配，计入锯缝和产品指定最小片长；匹配使用升序两指针贪心以最大化匹配条数。页面明确不解房间排版/相邻行错缝，不把未匹配片数冒充整板订单数量。
+- Pergo 2026 laminate guide版本07.2026列出首/尾片>20cm及相邻行端缝至少30cm，本页仅做该品牌示例，min default 7.88in是严格超过20cm的默认输入；不外推所有地板。
+- 构造算例8.12/15/20in leftovers、8/11/18in starts、0.125in kerf，实际匹配为15供8、20供11，18仍缺材料；8.12因为比8.125短0.005in而被跳过。全套Node测试58/58、语法、CSV fixture、链接/sitemap、diff-check通过。开发中修正了首轮发现的页面/输出错配；尚未推送/Preview、独立复核或读者验证，当前仅本地候选，不计生产合格数。
+
 ## 2026-12-15 新增候选记录：Drip-Edge Stock by Run
 
 - 新增 `/records/count-drip-edge-stock-by-run/`，基于每段单独长度、库存件长与搭接，逐段求最少整根数，再求和。避免把多个物理分离的屋顶边缘合并成“总周长除以件长”。不同边缘余料不跨段复用，故不是全局下料优化。

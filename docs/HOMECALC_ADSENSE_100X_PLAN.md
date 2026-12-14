@@ -180,3 +180,9 @@
 - 新增 `/records/compare-bagged-bulk-mulch-purchases/`：对多个分别选定面积/新增厚度的花坛分区核算体积；袋装整袋取整；散装按供应商最低量和订单步长取整，再加入实际配送费；给出两种输入报价的总价及bulk delivery break-even fee。与单区乘面积的noindex mulch工具相比，新增同订单多深度分区和供应商商务条款的采购选择。
 - 园艺边界依据 Penn State Extension home-fruit planting 的2–3 in settled mulch说明及避免接触树干/茎；UMN Extension general landscaping 2–4 in guidance与树干留空圈建议。明确因植物、地区、材料不同，深度是用户输入不是本工具处方。来源：https://extension.psu.edu/applying-mulches-in-home-fruit-plantings 和 https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health ，查验日2026-12-15。
 - 构造样例：240 sq ft×2 in + 160 sq ft×1 in =53.3333 cu ft；2 cu ft/袋、$5.50/袋=27 bags/$148.50；bulk $54/yd、0.5yd增量、1yd最低量需2yd；配送$41时总额$149.00、delivery break-even $40.50。Node全套57/57、两个模块语法、CSV样例、链接和sitemap测试通过。Commit`840575412963c68053eb7377a096efd78f63e7db`已推送；Cloudflare Preview deployment `bd95b86b-5e8e-419e-b2c1-e129a17caf28` success。页面、模块、CSV、索引、sitemap均HTTP 200；Edge真实预览375×844及1280×900默认结果袋装省$0.50，改配送费至$40后散装省$0.50，break-even $40.50、CSV相符、无横向溢出和页面异常。生产canonical URL返回404。独立编辑复核和真实目标读者任务仍缺，不计2,000；生产合格数仍0/2,000。
+
+### 2026-12-15 flooring remnant-to-starter match candidate
+
+- 新增 `/records/match-flooring-offcuts-to-row-starts/`，针对“布局已批准、排头裁片已列清单后，手头的同规格尾料能否供给这些裁片”进行一对一匹配。每个测量尾料和排头需求最多用一次，按长度升序找最短可容纳项；考虑用户输入锯缝和产品规定的最小片长。不会设计全屋排版、验证排缝或计算新板总采购数；新料可为多个未匹配短裁片共用、余料可能再次利用，页面明确不推断这些。
+- 依据 Pergo Laminate Installation Guide version 07.2026 page 4：此特定指南示例要求首尾板长>20 cm、相邻排端缝距至少30 cm。工具预设7.88 in是严格超过20 cm的保守换算；对照排缝规则仅提醒另核，不将Pergo规则推广到其他牌子。
+- 构造例：尾料8.12/15/20 in，排头8/11/18 in，锯缝0.125 in；8.12无法供8.0+0.125，升序匹配改用15供8、20供11，18未匹配。全站Node 58/58、模块语法、fixture/本地链接/sitemap和diff-check通过。刚修正一次算例与匹配策略不一致；需在push前复跑及Preview浏览器验证。独立 laminate 专业复核、读者任务、推送、Preview、生产均未完成，不计2,000。生产合格仍0/2,000。

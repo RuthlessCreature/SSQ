@@ -1,0 +1,5 @@
+"Planned starter cut","Required length in","Source","Matched offcut","Offcut length in","Kerf in","Remainder not reused in"
+"Row 1 start","8.000","Measured offcut","Offcut B","15.000","0.125","6.875"
+"Row 2 start","11.000","Measured offcut","Offcut C","20.000","0.125","8.875"
+"Row 3 start","18.000","Needs new stock","","","0.125",""
+"TOTAL","3","2 reused; 1 still need stock","","","","15.750"
