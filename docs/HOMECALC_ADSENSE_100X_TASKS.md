@@ -54,7 +54,7 @@
 
 ### 本轮新增候选
 
-- **2026-12-15 地板端缝序列候选**：新增 `/records/check-plank-joint-sequence/`，补足现有方向筛查不检查相邻排端缝错开的边界。用 Pergo v07.2026 说明做品牌特定示例，提供逐排起始长度输入、裁片与端缝筛查、粗板坯下限及CSV下载；不复用尾料、不声称最优排料/安装批准/箱数。默认构造例 192×48 in、起始 24/36/24/36 in得20个粗板坯和最小12 in错缝；第二排改30 in得6 in。默认阈值11.82 in按图示严格高于300 mm的保守口径；两轮独立复核指出并协助消除换算及残留文案问题。全套Node 51/51，Edge在375×844、1280×900及CSV实际Blob复核通过。专业安装者和目标读者任务、Pages Preview及生产核验尚未完成，当前不计目标分子。
+- **2026-12-15 地板端缝序列候选**：新增 `/records/check-plank-joint-sequence/`，补足现有方向筛查不检查相邻排端缝错开的边界。用 Pergo v07.2026 说明做品牌特定示例，提供逐排起始长度输入、裁片与端缝筛查、粗板坯下限及CSV下载；不复用尾料、不声称最优排料/安装批准/箱数。默认构造例 192×48 in、起始 24/36/24/36 in得20个粗板坯和最小12 in错缝；第二排改30 in得6 in。默认阈值11.82 in按图示严格高于300 mm的保守口径；两轮独立复核指出并协助消除换算及残留文案问题。全套Node 51/51。Commit `3be44bb` 对应 Preview `1f3de83c-efa0-4e6e-a1f1-bfd432f3d584` success；页面、模块、CSS、索引及sitemap HTTP 200；真实Preview Edge在375×844、1280×900复核无溢出，CSV实际Blob为5行且数值匹配。Sitemap为54 URL、42个详情页（不含索引）。仍待专业安装者/目标读者任务和生产核验，当前不计目标分子。
 
 - 新增 `/records/laminate-expansion-clearance/`，依据 Pergo Laminate Installation Guide v07.2026 将浮铺净空做成三种湿度情境的可复算工具和 CSV；构造例分别得 8 mm（4.1×3.6 m，标准最低值）与 10.5 mm（7.2×10.5 m，标准宽度公式）。限制跨度不得超过该指南示例的 13 m；正文说明地区/产品条件、配件线性长度与缝宽的区别，不把计算器包装成安装批准。首次测试抓到输入方向和 sitemap 地址问题后均已修正；完整 Node 回归 28/28、`git diff --check` 通过。提交 `e337a297de75c5d0716bcc1629acc37ee23c8fdb` 的 Cloudflare Pages Preview deployment `04db3621-04e3-4a3a-9e11-11a6b6c5d34b` success，预览 URL `https://04db3621.homecalc-xyz.pages.dev`；案例页、两 JS 模块、CSV 和 sitemap 公网 GET 均 HTTP 200。浏览器确认默认 8.0 mm、宽度 10.5 m 时 10.5 mm、超 13 m 清除旧结果并报范围错误、高 RH 情境显示至少 10 mm。仅 Preview，尚无手机视口、独立复核、读者任务或生产抓取证据；生产合格数仍0/2,000。
 - 新增 `/records/joint-compound-pail-estimate/`：按 USG FAQ 近似覆盖率估算整桶 joint compound；构造 480 sq ft→1桶、520 sq ft→2桶，静态正文说明估算近似及可能改变材料量的因素，含输入式算量和CSV。
