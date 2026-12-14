@@ -37,7 +37,7 @@
 
 ## 汇总和下一步
 
-- 原始/当前生产 sitemap 基线案例：20；2026-12-14 生产核对为 32 条 sitemap URL、20 个案例详情。当前工作分支本地快照为 42 条 URL、30 个案例详情；相较接手时内容快照增加8个案例 URL。新增内容仍属候选/预览，不得计入生产合格数。
+- 原始/当前生产 sitemap 基线案例：20；2026-12-14 生产核对为 32 条 sitemap URL、20 个案例详情。当前工作分支本地快照为 44 条 URL、32 个案例详情；候选内容不等于生产合格内容，新增项目均不得计入生产合格数。
 - 初步重叠热点：油漆覆盖率阈值与油漆主案例；石膏板面积与 stock-plan 三页；矩形分区工具与 L 形测量；地板箱量、方向和过渡材料需清楚划分决策边界。
 - 外部来源稀少不能单独判为低质。两篇油漆案例已由 2018 BEHR TDS 更新为 BEHR 当前公开覆盖率指引，并标注查验日；瓷砖案例中 Daltile EC1 文件则确认标注 ©2012 (2/12)，页面已把它限为历史算例依据，当前规格需实物标签/供应商确认。
 - 当前已获得生产以外的可复算门槛；15 项测试覆盖的只是指定算式/链接契约与构造算例，尚不能替代逐篇作者之外复核、手机浏览、来源权利核验和生产抓取。
@@ -82,3 +82,11 @@
 
 - 在最终候选 Preview `https://b34a7780.homecalc-xyz.pages.dev` 上，从 `/records/flooring-order-record/` 点击 “Recalculate this example” 到 `/tools/material-order/#flooring-order-record`，重新加载深链后确认该 hash 自动载入同一算例：13.5×11、5×2.5、9×3.5 ft，10% allowance，22.4 sq ft/carton。页面显示 net 192.5 sq ft、adjusted 211.75 sq ft、10 cartons、224 sq ft purchased、12.25 sq ft extra。
 - 页面 CSV 下载按钮与当前 `lastResult` 调用同一 `orderCsv` 生成器；自动测试断言 worksheet fixture 的 CSV 行包含 `22.4,0,10,224,12.25,0`，对应覆盖率、示例单价、箱数、购买面积、向上取整余量和小计。`node --test tool-sites/homecalc/tests/order-math.test.mjs` 全套36/36通过。此为 Cloudflare Preview 的桌面端端到端核验，不是生产验证；地板修复仍未部署到 `homecalc.xyz`，也未计为生产合格篇数。
+
+### 2026-12-14 measured fence-bay picket count candidate
+
+- 新增 `/records/fence-picket-bay-count/`，处理“每个独立 post-to-post bay 应选多少根 picket 才能落在项目给定间隙范围内”这一单一采购/排布决策。按首末 picket 对齐边界、内部间隙相等建模：`(L - n × w) ÷ (n - 1)`；逐 bay 列出符合用户指定 gap 区间的整数数量。边界、转角、门洞、坡度和板宽误差均明确排除或要求现场复核。
+- 参考 Lowe's Garden Gate 项目文章中的 2–3.5 in gap 仅作为该特定示例参数；页面清楚声明不是通用规范，也不默认替用户的设计选值。另以 Lowe's wood-fence guide 的 3.5 in spacer 对照说明间隙依赖具体方案。三个 bay 的构造输入为 96 in/12 根、74 in/9 根、62 in/8 根，5.5 in measured face，逐 bay gap 为 2.7273/3.0625/2.5714 in，总数29；不是实测围栏，也不是报价或安装记录。
+- 提供交互式逐 bay 检查、可行整数计数、CSV、原始构造输入 CSV、原创布局图。全套 `node --test tool-sites/homecalc/tests/order-math.test.mjs` 37/37通过，JS语法和 `git diff --check`通过。浏览器实测把首 bay 数量改为14时产生1.4615 in gap并明确提示超出范围；恢复12后显示29根、三 bay 均在范围内。首次桌面截图发现 bay 卡片继承通用四列网格，标签字段被挤窄；随后两次 CSS 修复，最终 Preview 桌面截图确认各 bay 独占一行、三字段清晰。没有真实窄屏 viewport 验收。
+- 页面提交 `a9eb15a1dfab9171299f26d8d4c4536e85647f18` 首次预览后，经截图发现布局问题；修订提交 `7bdf56dde22cc96f38f25d95f513e75ddbf29062` 后仍发现外层列数未覆盖；最终提交 `4104d37ca4c581a5c069493d6702568c1d41a48f` 对应 Cloudflare Pages Preview `3764d7d4-2508-4ddb-94c5-b0813faa9529`，环境 `preview`、部署 `active`。最终候选页面、样式、两个计算模块、CSV、原创 SVG、记录索引和 sitemap 均 HTTP 200。生产部署和生产抓取未做。
+- 仍缺围栏/木工独立专业复核、真实用户任务观察、真实窄屏尺寸验证和生产核对；此内容仅为 Preview 候选，不计入质量通过数。当前工作分支 sitemap 为44条 URL、32个案例详情；生产合格数维持0/2,000。
