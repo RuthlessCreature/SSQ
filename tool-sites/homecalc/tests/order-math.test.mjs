@@ -14,6 +14,19 @@ import { calculatePlankOrientation, comparePlankDirections } from "../public/ass
 import { compareTileEdgeLayouts } from "../public/assets/tile-edge-layout-math.mjs";
 import { estimateMortarBagRange } from "../public/assets/mortar-bag-range-math.mjs";
 import { calculateLaminateClearance, clearanceCsv } from "../public/assets/laminate-clearance-math.mjs";
+import { estimateJointCompound, jointCompoundCsv } from "../public/assets/joint-compound-math.mjs";
+import { caulkCoverageCsv, estimateCaulkPackages } from "../public/assets/caulk-coverage-math.mjs";
+
+function csvColumnCount(line) {
+  let quoted = false;
+  let columns = 1;
+  for (let index = 0; index < line.length; index++) {
+    if (line[index] === '"' && quoted && line[index + 1] === '"') index++;
+    else if (line[index] === '"') quoted = !quoted;
+    else if (line[index] === "," && !quoted) columns++;
+  }
+  return columns;
+}
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {
   assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "standard" }).clearanceMm, 8);
@@ -40,6 +53,59 @@ test("laminate clearance screen applies the cited guide cases and rejects unsupp
   assert.match(recordsIndex, /Check a laminate expansion-clearance example before ordering trim/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/laminate-expansion-clearance\/<\//);
   assert.match(clearanceCsv(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "standard" })), /clearance,8,mm/);
+});
+
+test("joint compound estimate rounds an approximate USG rate to 4.5-gallon pails", async () => {
+  assert.deepEqual(
+    [estimateJointCompound(480).estimatedGallons, estimateJointCompound(480).pails],
+    [4.32, 1]
+  );
+  assert.deepEqual(
+    [estimateJointCompound(520).estimatedGallons, estimateJointCompound(520).pails],
+    [4.68, 2]
+  );
+  assert.equal(estimateJointCompound(1000).purchasedGallons, 9);
+  assert.equal(estimateJointCompound(500).pails, 1);
+  assert.equal(estimateJointCompound(500.001).pails, 2);
+  assert.throws(() => estimateJointCompound(0), /board area greater than 0/);
+  assert.throws(() => estimateJointCompound(100001), /100,000 sq ft/);
+
+  const [article, examples, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/joint-compound-pail-estimate/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/joint-compound-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /approximately two 4\.5-gallon pails/);
+  assert.match(article, /does not add waste, texture, repair/);
+  assert.match(article, /data-joint-compound-form/);
+  assert.match(examples, /above-rounding-boundary,520,4\.68,2,9/);
+  assert.match(records, /Estimate drywall joint-compound pails from board area/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/joint-compound-pail-estimate\//);
+  assert.equal(csvColumnCount(jointCompoundCsv(estimateJointCompound(520)).trim().split(/\r?\n/).at(-1)), 3);
+});
+
+test("DAP caulk package comparison uses the cited bead-specific coverage and whole packages", async () => {
+  const example = estimateCaulkPackages(126);
+  assert.deepEqual(example.options.map(option => [option.packages, option.nominalCoveredFt]), [[3, 165], [5, 150]]);
+  assert.equal(estimateCaulkPackages(165).options[0].packages, 3);
+  assert.equal(estimateCaulkPackages(166).options[0].packages, 4);
+  assert.throws(() => estimateCaulkPackages(0), /measured joint length greater than 0/);
+  assert.throws(() => estimateCaulkPackages(100001), /100,000 linear ft/);
+
+  const [article, examples, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/caulk-cartridge-coverage/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/caulk-coverage-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /55 linear ft per 10\.1 fl oz cartridge and 30 linear ft per 5\.5 fl oz squeeze tube at a 3\/16 in bead diameter/);
+  assert.match(article, /not for expansion joints/);
+  assert.match(article, /data-caulk-coverage-form/);
+  assert.match(examples, /constructed-example,126,10\.1 fl oz cartridge,0\.1875,55,3,165/);
+  assert.match(records, /Estimate caulk packages from measured joint length/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/caulk-cartridge-coverage\//);
+  assert.ok(caulkCoverageCsv(example).trim().split(/\r?\n/).every(row => csvColumnCount(row) === 3));
 });
 
 test("phased flooring order carries usable cartons forward and compares expected purchase costs", async () => {

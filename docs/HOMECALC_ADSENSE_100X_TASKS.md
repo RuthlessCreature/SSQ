@@ -53,7 +53,9 @@
 
 ### 本轮新增候选
 
-- 新增 `/records/laminate-expansion-clearance/`，依据 Pergo Laminate Installation Guide v07.2026 将浮铺净空做成三种湿度情境的可复算工具和 CSV；构造例分别得 8 mm（4.1×3.6 m，标准最低值）与 10.5 mm（7.2×10.5 m，标准宽度公式）。限制跨度不得超过该指南示例的 13 m；正文说明地区/产品条件、配件线性长度与缝宽的区别，不把计算器包装成安装批准。首次测试抓到输入方向与 sitemap 地址断言问题，均已修正。当前是1个分支候选，生产合格数仍为0/2,000；待独立复核、全套回归与 Preview。
+- 新增 `/records/laminate-expansion-clearance/`，依据 Pergo Laminate Installation Guide v07.2026 将浮铺净空做成三种湿度情境的可复算工具和 CSV；构造例分别得 8 mm（4.1×3.6 m，标准最低值）与 10.5 mm（7.2×10.5 m，标准宽度公式）。限制跨度不得超过该指南示例的 13 m；正文说明地区/产品条件、配件线性长度与缝宽的区别，不把计算器包装成安装批准。首次测试抓到输入方向和 sitemap 地址问题后均已修正；完整 Node 回归 28/28、`git diff --check` 通过。提交 `e337a297de75c5d0716bcc1629acc37ee23c8fdb` 的 Cloudflare Pages Preview deployment `04db3621-04e3-4a3a-9e11-11a6b6c5d34b` success，预览 URL `https://04db3621.homecalc-xyz.pages.dev`；案例页、两 JS 模块、CSV 和 sitemap 公网 GET 均 HTTP 200。浏览器确认默认 8.0 mm、宽度 10.5 m 时 10.5 mm、超 13 m 清除旧结果并报范围错误、高 RH 情境显示至少 10 mm。仅 Preview，尚无手机视口、独立复核、读者任务或生产抓取证据；生产合格数仍0/2,000。
+- 新增 `/records/joint-compound-pail-estimate/`：按 USG FAQ 近似覆盖率估算整桶 joint compound；构造 480 sq ft→1桶、520 sq ft→2桶，静态正文说明估算近似及可能改变材料量的因素，含输入式算量和CSV。
+- 新增 `/records/caulk-cartridge-coverage/`：按 DAP ALEX PLUS 技术表的3/16 in珠径覆盖率比较10.1 fl oz cartridge与5.5 fl oz tube；126 lf分别为3支与5支，并列明产品不适用条件和覆盖量近似性，含计算器与CSV。两页与 laminate 页面一起由现有完整 Node 回归 30/30 覆盖，含整桶/整支边界及动态CSV列数检查；已登记为分支候选，尚未 Preview、独立领域复核、真实读者测试或生产验证，均不计2,000合格篇数。
 
 ## HC-06 · P1：建立构建与内容验收检查
 
