@@ -29,6 +29,7 @@ import { compareDeckBoardOptions, deckBoardCompareCsv } from "../public/assets/d
 import { estimateUnderlaymentRolls, underlaymentRollCsv } from "../public/assets/roof-underlayment-math.mjs";
 import { compareMulchPurchases, mulchPurchaseCsv } from "../public/assets/mulch-purchase-math.mjs";
 import { flooringOffcutCsv, matchFlooringOffcuts } from "../public/assets/flooring-offcut-reuse-math.mjs";
+import { calculatePaintTrial, paintTrialCsv } from "../public/assets/paint-trial-coverage-math.mjs";
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
@@ -1914,4 +1915,40 @@ test("flooring offcut greedy matching reaches the maximum one-use match count fo
       assert.equal(result.totals.reusedCuts, bruteForce(0, 0), `offcuts=${offcutLengths}; cuts=${cutLengths}`);
     }
   }
+});
+
+test("paint trial coverage projects measured consumption to package thresholds and a matching CSV", async () => {
+  const input = { trialAreaSqFt: 120, trialCoats: 2, paintUsedGal: 0.7, targetAreaSqFt: 480, targetCoats: 2, packageGallons: 1, labelLowCoverage: 300, labelHighCoverage: 400 };
+  const result = calculatePaintTrial(input);
+  assert.ok(Math.abs(result.observedCoveragePerCoat - 342.857142857) < 1e-8);
+  assert.ok(Math.abs(result.requiredGallons - 2.8) < 1e-10);
+  assert.equal(result.packages, 3);
+  assert.ok(Math.abs(result.nominalRemainderGallons - 0.2) < 1e-10);
+  assert.equal(result.labelPosition, "within");
+  assert.equal(result.breakEvenCoverageForOneFewerPackage, 480);
+  assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.25 }).packages, 1);
+  assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.251 }).packages, 2);
+  assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.9 }).labelPosition, "below");
+  assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.2 }).labelPosition, "above");
+  assert.throws(() => calculatePaintTrial({ ...input, paintUsedGal: 0 }), /greater than zero/);
+  assert.throws(() => calculatePaintTrial({ ...input, trialAreaSqFt: 120.001 }), /increments of 0.01/);
+  assert.throws(() => calculatePaintTrial({ ...input, targetCoats: 1.5 }), /whole number/);
+  assert.throws(() => calculatePaintTrial({ ...input, labelLowCoverage: 450, labelHighCoverage: 400 }), /cannot exceed/);
+  assert.throws(() => calculatePaintTrial({ ...input, labelLowCoverage: 300.001 }), /increments of 0.01/);
+  const [article, fixture, index, sitemap, diagram] = await Promise.all([
+    readFile(new URL("../public/records/record-observed-paint-coverage/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/paint-trial-coverage-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/paint-trial-coverage.svg", import.meta.url), "utf8")
+  ]);
+  assert.equal(paintTrialCsv(result).replaceAll("\r\n", "\n"), fixture.replaceAll("\r\n", "\n"));
+  assert.match(article, /constructed inputs/);
+  assert.match(article, /It does not prove that another wall/is);
+  assert.match(article, /paint-coverage-threshold/);
+  assert.match(article, /paint-trial-coverage\.svg/);
+  assert.match(diagram, /342\.86 sq ft\/gal\/coat/);
+  assert.match(index, /record-observed-paint-coverage/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/record-observed-paint-coverage\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
+  assert.match(paintTrialCsv(calculatePaintTrial({ ...input, targetAreaSqFt: 1, targetCoats: 1 })), /"Target area","1\.00","sq ft"/);
 });

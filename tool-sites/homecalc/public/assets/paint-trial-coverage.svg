@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+  <title id="title">From a measured paint trial to a package count</title>
+  <desc id="desc">A constructed example: 120 square feet painted twice using 0.7 gallon gives 342.86 square feet per gallon per coat. Applying that rate to 480 square feet for two coats gives 2.8 gallons, rounded to three one-gallon packages.</desc>
+  <rect width="960" height="360" fill="#f5f7f6"/>
+  <path d="M40 44h880v272H40z" fill="#fff" stroke="#b8c7c4" stroke-width="2"/>
+  <text x="72" y="88" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#183c3a">CONSTRUCTED EXAMPLE · NOT A FIELD MEASUREMENT</text>
+  <g font-family="Arial,sans-serif" fill="#183c3a">
+    <text x="78" y="142" font-size="17" font-weight="700">1 · RECORD THE TRIAL</text>
+    <text x="78" y="181" font-size="16">120 sq ft × 2 coats = 240 sq ft-coats</text>
+    <text x="78" y="214" font-size="16">240 ÷ 0.700 gal = 342.86 sq ft/gal/coat</text>
+    <text x="78" y="271" font-size="14" fill="#526765">Same product · comparable surface · recorded use</text>
+    <text x="531" y="142" font-size="17" font-weight="700">2 · PROJECT THE TARGET</text>
+    <text x="531" y="181" font-size="16">480 sq ft × 2 coats = 960 sq ft-coats</text>
+    <text x="531" y="214" font-size="16">960 ÷ 342.86 = 2.800 gal</text>
+    <text x="531" y="271" font-size="14" fill="#526765">1-gal packages → 3 cans · 0.200 gal nominal remainder</text>
+  </g>
+  <path d="M464 170h42m-12-12 12 12-12 12" fill="none" stroke="#c54a2c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
