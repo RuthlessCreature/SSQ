@@ -16,16 +16,44 @@ if (form && status && output) {
         ["Planks along the long room dimension", comparison.longDirection],
         ["Planks along the short room dimension", comparison.shortDirection]
       ];
-      const rows = directions.map(([label, result]) => {
+      const groups = directions.map(([label, result]) => {
         const boundaryStatus = result.edgeRowsPass && result.endPiecesPass
           ? "Passes the entered row-width and end-piece checks only"
           : "Fails at least one entered row-width or end-piece check";
-        return `<tr><th scope="row">${label}</th><td>${result.rowCount}</td><td>${result.balancedEdgeRowWidthIn.toFixed(2)} in</td><td>${result.piecesPerRow}</td><td>${result.balancedEndPieceLengthIn.toFixed(2)} in</td><td>${result.roughBlankCount}</td><td>${result.areaLowerBoundPlanks}</td><td>${boundaryStatus}; adjacent-row joint offset not checked</td></tr>`;
-      }).join("");
-      const table = document.createElement("div");
-      table.className = "table-scroll";
-      table.innerHTML = `<table class="info-table"><caption>Updated comparison from entered dimensions</caption><thead><tr><th scope="col">Direction</th><th scope="col">Rows</th><th scope="col">Balanced first/last row</th><th scope="col">Pieces per row</th><th scope="col">Balanced first/last piece</th><th scope="col">Rough blanks*</th><th scope="col">Area lower bound</th><th scope="col">Boundary screen</th></tr></thead><tbody>${rows}</tbody></table>`;
-      output.replaceChildren(table);
+        const section = document.createElement("section");
+        section.className = "plank-direction-result";
+        const heading = document.createElement("h3");
+        heading.textContent = label;
+        const note = document.createElement("p");
+        note.className = "plank-direction-result__status";
+        note.textContent = `${boundaryStatus}. Adjacent-row joint offset is not checked.`;
+        const metrics = [
+          ["Rows", result.rowCount],
+          ["Balanced first/last row", `${result.balancedEdgeRowWidthIn.toFixed(2)} in`],
+          ["Pieces per row", result.piecesPerRow],
+          ["Balanced first/last piece", `${result.balancedEndPieceLengthIn.toFixed(2)} in`],
+          ["Rough blanks, no offcut reuse", result.roughBlankCount],
+          ["Area-only lower bound", result.areaLowerBoundPlanks]
+        ];
+        const list = document.createElement("dl");
+        list.className = "plank-direction-result__metrics";
+        for (const [term, value] of metrics) {
+          const pair = document.createElement("div");
+          const dt = document.createElement("dt");
+          const dd = document.createElement("dd");
+          dt.textContent = term;
+          dd.textContent = value;
+          pair.append(dt, dd);
+          list.append(pair);
+        }
+        section.append(heading, note, list);
+        return section;
+      });
+      const container = document.createElement("div");
+      container.className = "plank-direction-results";
+      container.setAttribute("aria-label", "Updated comparison from entered dimensions");
+      container.append(...groups);
+      output.replaceChildren(container);
       status.textContent = "Dimension screen updated. Joint staggering, cut reuse and carton count remain unchecked.";
     } catch (error) {
       status.textContent = "CHECK INPUTS";

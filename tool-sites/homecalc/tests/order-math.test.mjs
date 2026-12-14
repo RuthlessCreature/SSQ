@@ -648,6 +648,11 @@ test("plank direction screen compares balanced boundaries without claiming a sea
   assert.match(article, /does not reuse offcuts across rows/);
   assert.match(article, /data-plank-direction-form/);
   assert.match(calculator, /comparePlankDirections/);
+  assert.match(calculator, /plank-direction-results/);
+  assert.match(calculator, /plank-direction-result__metrics/);
+  assert.match(calculator, /Adjacent-row joint offset is not checked/);
+  assert.match(calculator, /Rough blanks, no offcut reuse/);
+  assert.match(calculator, /replaceChildren\(container\)/);
   assert.match(register, /planks_along_short_room_dimension,161\.4,204\.7,54\.3,7\.5,28,3,4\.85,53\.55,84,82,2,pass,not_checked/);
   const csvColumnCount = line => {
     let quoted = false;
