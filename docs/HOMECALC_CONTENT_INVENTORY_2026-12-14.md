@@ -54,4 +54,4 @@
 
 - 新增 `/records/deck-face-fastener-count/`，任务是已确定板材排布后，依据实际 board-piece-to-joist crossings 和螺丝包装数计算面钉采购量。构造例180个交点×2=360颗，按示例100颗/包向上取整为4包、购买400颗。
 - 依据 Trex 2024 Decking Installation Guide 的面钉两颗/每个龙骨交点指导及兼容材料表；明确不适用于 Hideaway hidden clips、plug systems、楼梯、fascia 或其他板材/框架系统，要求先核对当前产品说明。含公式模块、交互计算器、阈值 CSV 和测试。
-- 本地回归 32/32 通过、JS 语法检查和 `git diff --check` 通过。候选待单独提交、部署和公网验证；完成后仍须独立复核与读者/手机测试，不能据此计入生产合格数量。
+- 本地回归 32/32 通过、JS 语法检查和 `git diff --check` 通过。Commit `2b192a03ef2aafb4fb5525d2c9110fa882e65097` 对应 Pages Preview deployment `685aff7b-f1ae-43e8-a918-583cd840748b` success；正文、计算模块、CSV、records index、sitemap及同批drywall页均公网 HTTP 200。浏览器实测默认180交点→360颗→4包，改成51交点后动态显示102颗→2包；仅桌面视口。本页仍非生产部署，独立复核、读者/手机测试未完成，不计生产合格数量。当前本地 sitemap 39条 URL、27个案例详情，生产合格数0/2,000。
