@@ -326,9 +326,10 @@ test("paint and drywall sample CTAs load the same area assumptions as their reco
 });
 
 test("drywall guide consolidates area, stock geometry, and wall-ceiling takeoffs without counting duplicate pages", async () => {
-  const [article, diagram, csv, records, sitemap, redirects, legacyStock, legacySchedule] = await Promise.all([
+  const [article, diagram, css, csv, records, sitemap, redirects, legacyStock, legacySchedule] = await Promise.all([
     readFile(new URL("../public/records/drywall-sheet-record/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/drywall-stock-size-geometry.svg", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/drywall-stock-size-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
@@ -349,10 +350,14 @@ test("drywall guide consolidates area, stock geometry, and wall-ceiling takeoffs
   assert.match(article, /area-packed illustration/);
   assert.match(article, /staggering end joints in adjacent courses/);
   assert.match(article, /drywall-stock-size-example\.csv/);
+  assert.match(article, /room-figure stock-geometry/);
   assert.match(article, /Keep walls and ceilings on separate schedule lines/);
   assert.match(article, /does not determine panel placement, edge support, joint staggering, or material reuse/);
   assert.match(diagram, /4 x 8 stock \| 5 sheets by area/);
   assert.match(diagram, /4 x 10 stock \| 4 sheets by area/);
+  assert.match(diagram, /4 x 8: four full panels plus one shared cut sheet/);
+  assert.match(diagram, /4 x 10: two panels per face/);
+  assert.match(css, /\.room-figure\.stock-geometry img\s*\{[^}]*width: 100%;[^}]*height: auto;/s);
   assert.match(csv, /stock-size,Both faces,10,8,160,4,8,32,5/);
   assert.match(csv, /room-schedule,Walls,NA,NA,303/);
   assert.match(csv, /room-schedule,Ceiling,12,9,108/);

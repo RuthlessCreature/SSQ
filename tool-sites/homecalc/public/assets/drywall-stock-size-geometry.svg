@@ -17,13 +17,13 @@
     <text x="302" y="174" font-size="14">cut piece</text>
     <text x="302" y="283" font-size="14">2 x 4</text>
     <text x="302" y="302" font-size="14">cut piece</text>
-    <text x="40" y="378" font-size="15">Two 4-ft courses; four cut pieces come from one additional 4 x 8 sheet.</text>
+    <text x="40" y="378" font-size="15">4 x 8: four full panels plus one shared cut sheet.</text>
 
     <rect x="500" y="100" width="320" height="256" fill="#f4f7f7" stroke="#26383f" stroke-width="2"/>
     <rect x="500" y="100" width="320" height="128" fill="#c9e2e8" stroke="#26383f" stroke-width="2"/>
     <rect x="500" y="228" width="320" height="128" fill="#c9e2e8" stroke="#26383f" stroke-width="2"/>
     <text x="580" y="170" font-size="17">10 x 4 panel</text>
     <text x="580" y="298" font-size="17">10 x 4 panel</text>
-    <text x="500" y="378" font-size="15">Two panels per face; check exact SKU, support, joints, and access.</text>
+    <text x="500" y="378" font-size="15">4 x 10: two panels per face.</text>
   </g>
 </svg>

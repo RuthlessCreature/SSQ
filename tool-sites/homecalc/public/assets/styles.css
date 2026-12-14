@@ -129,6 +129,16 @@ a {
   margin: 20px 0;
 }
 
+.room-figure.stock-geometry {
+  max-width: 100%;
+}
+
+.room-figure.stock-geometry img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .room-figure figcaption {
   margin-top: 8px;
   color: var(--muted);
