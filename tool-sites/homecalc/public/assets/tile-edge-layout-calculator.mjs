@@ -35,7 +35,7 @@ if (form && status && output) {
           note: result.remainderIn === 0
             ? "The entered width leaves no partial edge strip in this one-axis model."
             : result.centeredPairFitsOneBlank
-              ? `Both edge strips fit one source tile per row, leaving ${result.kerfAllowanceIn.toFixed(2)} in before saw kerf.`
+              ? `Both edge strips fit one source tile per row after two cuts, leaving ${result.sourceRemainderIn.toFixed(2)} in of source width.`
               : "The paired strips plus entered saw kerf do not fit one source tile; two cut source tiles per row are counted."
         }
       ];

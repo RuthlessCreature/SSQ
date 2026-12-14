@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estimate Paint from a Measured Trial | HomeCalc Tools</title>
-  <meta name="description" content="Use paint and area measured on a representative test surface to estimate whole-package needs, then compare the result with the product label range.">
+  <meta name="description" content="Record paint withdrawn on a representative test surface, account for compatible usable stock, and estimate additional whole-package needs.">
   <link rel="canonical" href="https://homecalc.xyz/records/record-observed-paint-coverage/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css?v=20261215-paint-trial">
@@ -21,16 +21,18 @@
 
     <section class="order-section">
       <h2>What this measurement can and cannot tell you</h2>
-      <p>A product data sheet gives a reference range, not a promise that every surface will use the same amount. BEHR's current product page for i300 Interior Semi-Gloss (PR370) lists 300–400 sq ft per US gallon depending on application method and substrate porosity, and says the stated coverage excludes spray loss. That range belongs to that named product, not to paint in general. Check the current label or technical data sheet for the exact product and application.</p>
-      <p>A measured trial answers a narrower question: how much of this product was used over this measured area under the recorded conditions? It does not prove that another wall, another coat, another color or a different applicator will perform the same way. The test area should resemble the target substrate and preparation as closely as practical. Record product, base, sheen, color, batch, tool, dilution (if allowed), surface condition, coats, and how paint volume was measured.</p>
+      <p>A product data sheet gives a reference range, not a promise that every surface will use the same amount. BEHR's i300 Interior Semi-Gloss (PR370) product page lists 300–400 sq ft per US gallon depending on application method and substrate porosity, and says that stated coverage excludes spray loss. That manufacturer figure is not directly comparable to this calculator's container-withdrawal rate: withdrawn volume can include material left in the roller, tray or sprayer. Check the current label or technical data sheet for the exact product and application method.</p>
+      <p>A measured trial answers a narrower question: how much product left the container over a measured area under recorded conditions? Measure the container before work, complete the trial and return any recoverable paint to that same container, then measure it again. Use the difference between those two container readings as net withdrawal; do not subtract returned paint a second time. Unrecoverable residue left in the roller, tray or sprayer remains part of the net withdrawal. Use the same method on trial and target, and record product, base, sheen, color, batch, tool, dilution (if allowed), surface condition, preparation and coats. Do not treat the computed rate as paint film deposited on the wall.</p>
       <p>Do not thin or change an application method contrary to the product instructions just to create a test. If the trial is unrepresentative, the target contains several different substrates, or coverage is unusually low, keep those areas separate and ask the manufacturer or a qualified painter before relying on an extrapolation.</p>
       <p>Source: BEHR PRO <a href="https://www.behr.com/pro/products/interior-products/interior-paints-and-coatings/paints-and-coatings/behr-pro-i300-interior/behr-pro-i300-interior-semi-gloss-no-370">i300 Interior Semi-Gloss product page, PR370</a>, checked December 15, 2026. Its <a href="https://www.behr.com/binaries/content/assets/behrpro/web/tds/pr370-tds_us.pdf">technical data sheet</a> also states the coverage interval and spray-loss exclusion; the linked PDF is revised June 2020, so verify the current container label and instructions before purchasing or applying.</p>
     </section>
 
     <section class="order-section">
       <h2>Worked example with constructed inputs</h2>
-      <p>The following values are arithmetic inputs, not a real jobsite test. Suppose a 120 sq ft test area receives two coats and uses 0.700 US gal. The trial covers 240 sq ft-coats, so its observed rate is 240 / 0.700 = 342.86 sq ft per gallon per coat. That falls inside the illustrative i300 range of 300–400.</p>
-      <p>For a separate 480 sq ft target that also needs two coats, the projection is 480 x 2 / 342.86 = 2.800 gallons. With one-gallon packages, the estimate rounds to three cans, leaving 0.200 gallon nominally. The coverage rate needed to reduce the purchase to two one-gallon cans is 480 x 2 / 2 = 480 sq ft per gallon per coat, above the observed trial rate.</p>
+      <p>The following values are arithmetic inputs, not a real jobsite test. Suppose a 120 sq ft test area receives two coats and requires 0.700 US gal withdrawn from the container. The trial covers 240 sq ft-coats, so its observed withdrawal rate is 240 / 0.700 = 342.86 sq ft per gallon withdrawn per coat.</p>
+      <p>For a separate 480 sq ft target that also needs two coats, projected withdrawal is 480 x 2 / 342.86 = 2.800 gallons. With no compatible stock and one-gallon packages, the estimate is three cans, leaving 0.200 gallon after the projected use. Existing stock changes the purchase decision: 0.800 usable gallon from the exact compatible product would reduce new purchases to two cans, while 2.800 usable gallons would reduce them to zero.</p>
+      <p>Measurement uncertainty matters even when a package threshold does not change. For the same constructed 120 sq ft, two-coat trial, 0.650 gallon withdrawn implies 369.23 sq ft/gal/coat and 2.600 gallons for the target; 0.700 implies 342.86 and 2.800 gallons; 0.750 implies 320.00 and 3.000 gallons. All three examples still require three one-gallon packages with no stock. These are sensitivity cases, not confidence intervals or measured results.</p>
+      <p>With no stock, the rate needed to reduce the order from three one-gallon packages to two is 480 x 2 / 2 = 480 sq ft per gallon withdrawn per coat, above the example's measured rate.</p>
       <p>Package rounding is an arithmetic threshold, not a recommendation to apply a thinner coat or to leave an unfinished surface. Confirm coverage, film thickness, hiding, cure and coat requirements from the exact product instructions.</p>
       <figure class="source-figure"><img src="/assets/paint-trial-coverage.svg" alt="Constructed example: a 120 square foot test area with two coats uses 0.700 gallon, giving 342.86 square feet per gallon per coat. A 480 square foot target with two coats projects to 2.800 gallons, or three one-gallon cans."><figcaption>How a recorded trial becomes a package estimate. Every number in this diagram is constructed for calculation; it is not a reported project.</figcaption></figure>
     </section>
@@ -42,7 +44,7 @@
         <div class="calculator">
           <div class="field"><label for="paint-trial-area">Measured test area (sq ft)</label><input id="paint-trial-area" name="trialAreaSqFt" type="number" min="0.01" max="1000000" step="0.01" value="120" required></div>
           <div class="field"><label for="paint-trial-coats">Coats applied to test area</label><input id="paint-trial-coats" name="trialCoats" type="number" min="1" max="10" step="1" value="2" required></div>
-          <div class="field"><label for="paint-trial-used">Paint used on trial (US gal)</label><input id="paint-trial-used" name="paintUsedGal" type="number" min="0.001" max="10000" step="0.001" value="0.7" required></div>
+          <div class="field"><label for="paint-trial-used">Net product withdrawn from container (US gal)</label><input id="paint-trial-used" name="paintUsedGal" type="number" min="0.001" max="10000" step="0.001" value="0.7" required></div>
         </div>
         <h3>Target surface and package</h3>
         <div class="calculator">
@@ -50,16 +52,15 @@
           <div class="field"><label for="paint-target-coats">Planned target coats</label><input id="paint-target-coats" name="targetCoats" type="number" min="1" max="10" step="1" value="2" required></div>
           <div class="field"><label for="paint-package-gallons">Selected package size (US gal)</label><input id="paint-package-gallons" name="packageGallons" type="number" min="0.001" max="1000" step="0.001" value="1" required></div>
         </div>
-        <h3>Exact product label range</h3>
+        <h3>Compatible usable stock</h3>
         <div class="calculator">
-          <div class="field"><label for="paint-label-low">Lower coverage (sq ft/gal/coat)</label><input id="paint-label-low" name="labelLowCoverage" type="number" min="0.01" max="10000" step="0.01" value="300" required></div>
-          <div class="field"><label for="paint-label-high">Upper coverage (sq ft/gal/coat)</label><input id="paint-label-high" name="labelHighCoverage" type="number" min="0.01" max="10000" step="0.01" value="400" required></div>
+          <div class="field"><label for="paint-stock">Usable matching paint already on hand (US gal)</label><input id="paint-stock" name="usableStockGal" type="number" min="0" max="10000" step="0.001" value="0" required></div>
         </div>
         <div class="button-row"><button type="submit">Calculate trial projection</button><a class="button secondary" data-paint-trial-csv hidden download="paint-trial-coverage.csv">Download calculation (CSV)</a></div>
       </form>
-      <p class="callout" aria-live="polite" data-paint-trial-status>Enter a representative trial and the exact product's published range.</p>
+      <p class="callout" aria-live="polite" data-paint-trial-status>Enter a representative trial, target and usable stock of the exact compatible paint.</p>
       <div data-paint-trial-result></div>
-      <p class="note">The projection assumes the measured rate applies to every target coat and the entered target area. It does not account for spray loss, spills, texture changes, color hiding, primer, leftover usable paint, or separate surface zones. Keep different products and conditions on separate records.</p>
+      <p class="note">The projection assumes the measured withdrawal rate applies to every target coat and the entered area. It does not estimate deposited film thickness, spills that were not included consistently, texture changes, color hiding, primer, separate surface zones, or whether the entered stock remains usable. Enter only stock matching product, base, sheen and color and still usable for this job. Keep different products and conditions on separate records.</p>
       <p>Download the <a href="/assets/paint-trial-coverage-example.csv" download>constructed example input and output (CSV)</a>. It is not a field measurement.</p>
     </section>
 
@@ -67,10 +68,10 @@
       <h2>Use the result as a check, not a guarantee</h2>
       <ol class="checklist">
         <li>Use the label range for the exact product, sheen/base, surface and application method; do not borrow another product's interval.</li>
-        <li>Measure the trial surface and record actual product volume used. Do not count paint left in a tray, roller or sprayer as applied coverage unless your method measures consumption consistently.</li>
+        <li>Measure the container before work and again after any recoverable paint has been returned. Use that single net difference; do not subtract returned volume a second time. Keep the same measurement steps for the target.</li>
         <li>Keep test and target surfaces separate if their porosity, texture, prior coating, preparation, color contrast or application method differs.</li>
         <li>Use the same required coat count only when the product directions and finish goal support it. The calculator does not decide whether another coat is needed.</li>
-        <li>Before ordering, verify any usable leftover from the same compatible product and batch. The calculator treats the measured trial use as consumed and does not subtract unverified stock.</li>
+        <li>Before ordering, verify stock is still usable and matches the exact product, base, sheen and color. Enter only its measured usable volume; do not count dried, contaminated or incompatible paint.</li>
       </ol>
       <p>This record differs from <a href="/records/paint-coverage-threshold/">bracketing a purchase from a manufacturer's coverage range</a>: that page compares published low/high values; this one uses a user-recorded trial rate and shows its effect on the selected package boundary. For a full room takeoff, start with the <a href="/records/paint-room-takeoff/">wall-by-wall paint record</a>.</p>
       <p>See the <a href="/methodology/">methodology</a> for constructed examples, sources, calculations and scope limits.</p>

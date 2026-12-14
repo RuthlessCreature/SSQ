@@ -1167,6 +1167,11 @@ test("tile cut-layout record keeps its constructed edge-count comparison auditab
   ], [4, 22, 11, true, 20, 20]);
   const kerfBoundary = compareTileEdgeLayouts({ fieldWidthIn: 119.9, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
   assert.deepEqual([kerfBoundary.centeredPairFitsOneBlank, kerfBoundary.alignedTotalBlanks, kerfBoundary.centeredTotalBlanks], [false, 20, 24]);
+  const justOutsideKerfBoundary = compareTileEdgeLayouts({ fieldWidthIn: 119.8, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
+  assert.deepEqual([justOutsideKerfBoundary.centeredPairFitsOneBlank, justOutsideKerfBoundary.centeredTotalBlanks], [false, 24]);
+  const exactKerfBoundary = compareTileEdgeLayouts({ fieldWidthIn: 119.75, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
+  assert.deepEqual([exactKerfBoundary.centeredPairFitsOneBlank, exactKerfBoundary.sourceRemainderIn, exactKerfBoundary.centeredTotalBlanks], [true, 0, 20]);
+  assert.equal(defaultScreen.sourceRemainderIn, 1.75);
   const exactModule = compareTileEdgeLayouts({ fieldWidthIn: 120, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
   assert.deepEqual([exactModule.remainderIn, exactModule.alignedCutBlanks, exactModule.centeredCutBlanks, exactModule.alignedTotalBlanks], [0, 0, 0, 20]);
   assert.throws(() => compareTileEdgeLayouts({ fieldWidthIn: 118, tileWidthIn: 24, repeatedRows: 1.5, sawKerfIn: 0.125 }), /whole number/);
@@ -1176,12 +1181,14 @@ test("tile cut-layout record keeps its constructed edge-count comparison auditab
   assert.match(article, /16 full \+ 4 cut-source = 20/);
   assert.match(article, /pair of 11 in strips comes from one 24 in tile/);
   assert.match(article, /21\.64 tiles and therefore 22 whole tiles/);
-  assert.match(article, /24\.025 in and cannot come from one source tile/);
-  assert.match(article, /both strips plus the entered saw kerf fit within T/);
+  assert.match(article, /24\.05 in, so they do not fit one source tile/);
+  assert.match(article, /twice the entered saw kerf fits within T/);
+  assert.match(article, /Daltile floor tile instructions/);
+  assert.match(article, /1\.75 x 24 in after two 0\.125 in kerfs/);
   assert.match(article, /href="\/assets\/tile-edge-layout-example\.csv" download/);
   assert.match(article, /src="\/assets\/tile-edge-layout-comparison\.svg"/);
   assert.match(article, /source media="\(max-width: 700px\)" srcset="\/assets\/tile-edge-layout-comparison-mobile\.svg"/);
-  assert.match(article, /the choice turns on edge appearance, cut quality, layout constraints/);
+  assert.match(article, /The choice turns on edge appearance, cut quality, layout constraints/);
   assert.match(article, /data-tile-edge-form/);
   assert.match(article, /one-axis source-blank estimate/);
   assert.match(article, /saw kerf/);
@@ -1194,7 +1201,7 @@ test("tile cut-layout record keeps its constructed edge-count comparison auditab
   assert.match(register, /Centered,Left edge cut,11,24,4,4 source tiles shared with right edge/);
   assert.match(register, /Centered,Right edge cut,11,24,4,Same 4 source tiles as left edge/);
   assert.match(register, /Saw kerf assumption \(in\)/);
-  assert.match(register, /Unassigned remainder,1\.875,24,4,One remainder from each cut source tile after the illustrative kerf,0\.125/);
+  assert.match(register, /Unassigned remainder,1\.75,24,4,One remainder from each cut source tile after two 0\.125 in cuts,0\.125/);
   assert.ok(register.trim().split(/\r?\n/).every(line => line.split(",").length === 8));
   assert.match(article, /not a job-site measurement, product test, or installation instruction/);
   assert.match(diagram, /viewBox="0 0 900 410"/);
@@ -1917,24 +1924,24 @@ test("flooring offcut greedy matching reaches the maximum one-use match count fo
   }
 });
 
-test("paint trial coverage projects measured consumption to package thresholds and a matching CSV", async () => {
-  const input = { trialAreaSqFt: 120, trialCoats: 2, paintUsedGal: 0.7, targetAreaSqFt: 480, targetCoats: 2, packageGallons: 1, labelLowCoverage: 300, labelHighCoverage: 400 };
+test("paint trial withdrawal projects additional packages after compatible stock and matches its CSV", async () => {
+  const input = { trialAreaSqFt: 120, trialCoats: 2, paintUsedGal: 0.7, targetAreaSqFt: 480, targetCoats: 2, packageGallons: 1, usableStockGal: 0 };
   const result = calculatePaintTrial(input);
-  assert.ok(Math.abs(result.observedCoveragePerCoat - 342.857142857) < 1e-8);
+  assert.ok(Math.abs(result.observedWithdrawalPerCoat - 342.857142857) < 1e-8);
   assert.ok(Math.abs(result.requiredGallons - 2.8) < 1e-10);
   assert.equal(result.packages, 3);
-  assert.ok(Math.abs(result.nominalRemainderGallons - 0.2) < 1e-10);
-  assert.equal(result.labelPosition, "within");
+  assert.ok(Math.abs(result.remainingUsableGallons - 0.2) < 1e-10);
   assert.equal(result.breakEvenCoverageForOneFewerPackage, 480);
   assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.25 }).packages, 1);
   assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.251 }).packages, 2);
-  assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.9 }).labelPosition, "below");
-  assert.equal(calculatePaintTrial({ ...input, paintUsedGal: 0.2 }).labelPosition, "above");
+  assert.deepEqual([calculatePaintTrial({ ...input, usableStockGal: 0.8 }).additionalGallons, calculatePaintTrial({ ...input, usableStockGal: 0.8 }).packages], [2, 2]);
+  assert.deepEqual([calculatePaintTrial({ ...input, usableStockGal: 2.8 }).additionalGallons, calculatePaintTrial({ ...input, usableStockGal: 2.8 }).packages], [0, 0]);
+  assert.equal(calculatePaintTrial({ ...input, usableStockGal: 2.799 }).packages, 1);
+  assert.equal(calculatePaintTrial({ ...input, usableStockGal: 2.8 }).remainingUsableGallons, 0);
   assert.throws(() => calculatePaintTrial({ ...input, paintUsedGal: 0 }), /greater than zero/);
   assert.throws(() => calculatePaintTrial({ ...input, trialAreaSqFt: 120.001 }), /increments of 0.01/);
   assert.throws(() => calculatePaintTrial({ ...input, targetCoats: 1.5 }), /whole number/);
-  assert.throws(() => calculatePaintTrial({ ...input, labelLowCoverage: 450, labelHighCoverage: 400 }), /cannot exceed/);
-  assert.throws(() => calculatePaintTrial({ ...input, labelLowCoverage: 300.001 }), /increments of 0.01/);
+  assert.throws(() => calculatePaintTrial({ ...input, usableStockGal: -0.001 }), /zero or more/);
   const [article, fixture, index, sitemap, diagram] = await Promise.all([
     readFile(new URL("../public/records/record-observed-paint-coverage/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/paint-trial-coverage-example.csv", import.meta.url), "utf8"),
@@ -1944,11 +1951,13 @@ test("paint trial coverage projects measured consumption to package thresholds a
   ]);
   assert.equal(paintTrialCsv(result).replaceAll("\r\n", "\n"), fixture.replaceAll("\r\n", "\n"));
   assert.match(article, /constructed inputs/);
-  assert.match(article, /It does not prove that another wall/is);
+  assert.match(article, /not directly comparable to this calculator's container-withdrawal rate/);
   assert.match(article, /paint-coverage-threshold/);
   assert.match(article, /paint-trial-coverage\.svg/);
-  assert.match(article, /id="paint-label-low"[^>]*min="0\.01"[^>]*step="0\.01"/);
-  assert.match(article, /id="paint-label-high"[^>]*min="0\.01"[^>]*step="0\.01"/);
+  assert.match(article, /name="usableStockGal"/);
+  assert.match(article, /Use the difference between those two container readings as net withdrawal; do not subtract returned paint a second time/);
+  assert.match(article, /sensitivity cases, not confidence intervals/);
+  assert.doesNotMatch(article, /paint-label-(low|high)/);
   assert.match(diagram, /342\.86 sq ft\/gal\/coat/);
   assert.match(index, /record-observed-paint-coverage/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/record-observed-paint-coverage\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
