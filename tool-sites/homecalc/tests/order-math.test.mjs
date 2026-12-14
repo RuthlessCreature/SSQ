@@ -40,14 +40,16 @@ test("phased flooring order carries usable cartons forward and compares expected
     readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
   ]);
-  assert.match(article, /later order is four cartons, not a fresh five-carton round-up/);
+  assert.match(article, /four cartons allocated to phase 2 before counting any sealed, compatible cartons/);
   assert.match(article, /Expected purchasing cost/);
   assert.match(article, /return recovery/);
   assert.match(article, /constructed arithmetic comparison/);
   assert.match(article, /phased-floor-order-calculator\.mjs/);
   assert.match(article, /N2 = max\(0, N - N1\)/);
+  assert.match(article, /does not predict actual leftover stock or determine the final reorder/);
   assert.match(csv, /result,all_now_expected_after_cancellation_credit,538,USD/);
   assert.match(csv, /result,staged_expected_cost,559\.25,USD/);
+  assert.match(csv, /subtract sealed compatible stock found at phase boundary before reordering/);
   assert.match(records, /Compare one-time and staged flooring orders with inventory carryover/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/combine-phased-carton-orders\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
 });

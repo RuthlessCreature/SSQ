@@ -18,4 +18,4 @@ result,all_now_base_before_return_credit,583,USD includes storage
 result,all_now_expected_after_cancellation_credit,538,USD
 result,staged_expected_cost,559.25,USD
 boundary,source_type,constructed_example,not site measurement or retailer quote
-boundary,carryover,assumes same compatible SKU and usable unopened cartons,verify actual inventory
+boundary,phase_2_allocation,subtract sealed compatible stock found at phase boundary before reordering,model does not infer actual leftover inventory

@@ -21,13 +21,13 @@
 
     <section class="order-section">
       <h2>Start with stock flow, not two independent round-ups</h2>
-      <p>Suppose phase 1 covers 88 sq ft and phase 2 covers 74 sq ft. With an illustrative 10% allowance and 20 sq ft per carton, phase 1 needs <code>ceil(88 x 1.10 / 20) = 5</code> cartons. Both phases together need <code>ceil((88 + 74) x 1.10 / 20) = 9</code> cartons. If the same SKU is used and sealed cartons are stored in usable condition, the later order is four cartons, not a fresh five-carton round-up.</p>
+      <p>Suppose phase 1 covers 88 sq ft and phase 2 covers 74 sq ft. With an illustrative 10% allowance and 20 sq ft per carton, phase 1's allocation is <code>ceil(88 x 1.10 / 20) = 5</code> cartons. Both phases together have a 9-carton allocation: <code>ceil((88 + 74) x 1.10 / 20) = 9</code>. The combined plan therefore leaves four cartons allocated to phase 2 before counting any sealed, compatible cartons that actually remain after phase 1. Four is not a guaranteed reorder quantity.</p>
       <table class="info-table"><caption>Constructed quantity example; no retailer or job-site data</caption><thead><tr><th scope="col">Purchase plan</th><th scope="col">Phase 1</th><th scope="col">Phase 2 order</th><th scope="col">Total cartons</th></tr></thead><tbody>
         <tr><th scope="row">All at once</th><td>9 bought now</td><td>0</td><td>9</td></tr>
-        <tr><th scope="row">Staged, carry stock forward</th><td>5 bought now</td><td>4 if phase 2 proceeds</td><td>9 if completed</td></tr>
+        <tr><th scope="row">Staged, before recounting leftovers</th><td>5 allocated to phase 1</td><td>4 allocated to phase 2</td><td>9 allocated</td></tr>
         <tr><th scope="row">Incorrect no-carry comparison</th><td>5</td><td>5</td><td>10</td></tr>
       </tbody></table>
-      <p>The third row is not a valid staged plan when phase-1 leftovers are available and compatible. It can describe a real constraint only if the first-phase stock is unavailable, damaged, incompatible, or deliberately reserved for another use. Count usable inventory before calculating a reorder.</p>
+      <p>The third row is not a valid staged plan when phase-1 leftovers are available and compatible. It can describe a real constraint only if the first-phase stock is unavailable, damaged, incompatible, or deliberately reserved for another use. At the phase boundary, count sealed cartons and usable loose material separately. Subtract only inventory that is both compatible and genuinely available, once, from the phase-2 allocation. The calculator cannot infer that inventory from room areas.</p>
     </section>
 
     <section class="order-section">
@@ -55,7 +55,7 @@
             </fieldset>
             <div class="button-row"><button type="submit">Compare purchase plans</button></div>
           </form>
-          <p class="note">The example prices, delivery fees, storage cost, timing, completion chance, and return credit are invented inputs for demonstrating the arithmetic. Replace them with written quotes and the seller's actual return terms; enter $0 recovery if returns are unavailable.</p>
+          <p class="note">The example prices, delivery fees, storage cost, timing, completion chance, and return credit are invented inputs for demonstrating the arithmetic. “Phase 2 later” is an allocation before any actual leftover stock is deducted. Recount at the phase boundary. Replace assumptions with written quotes and seller terms; enter $0 recovery if returns are unavailable.</p>
         </div>
         <aside class="result-card" aria-live="polite"><p class="eyebrow">Estimate</p><h3>Expected purchasing cost</h3><div data-phase-order-result></div><p class="note">Expected cost weights the phase-2 purchase by your stated completion chance. It is a planning comparison, not a recommendation or quote.</p></aside>
       </div>
@@ -64,7 +64,7 @@
 
     <section class="order-section">
       <h2>Worked example: what changes the decision?</h2>
-      <p>Using the default inputs, nine cartons cover both phases and five cover phase 1, leaving four cartons to order only if phase 2 proceeds. Buying all nine now costs $575 before storage: 9 x $60 plus one $35 delivery. Four months of modeled storage adds $8. If phase 2 is canceled, the example assumes four unopened cartons can be returned for $45 each; cancellation recovery is $180.</p>
+      <p>Using the default inputs, nine cartons cover both phases and five are allocated to phase 1, leaving a four-carton phase-2 allocation before the later inventory count. Buying all nine now costs $575 before storage: 9 x $60 plus one $35 delivery. Four months of modeled storage adds $8. If phase 2 is canceled, the example assumes four unopened cartons can be returned for $45 each; cancellation recovery is $180. This return scenario assumes the four cartons allocated to phase 2 remain unopened and eligible under the seller's terms.</p>
       <p>The staged plan costs $335 for phase 1 (5 x $60 plus $35 delivery). If phase 2 proceeds, four cartons at $66 plus the second $35 delivery bring the completed purchase to $634. At a stated 75% chance of proceeding, expected staged cost is $559.25. The all-now expected cost, after the stated storage and cancellation-recovery assumptions, is $538.00. Those expected totals are close enough that replacing an assumed price, return credit, or delivery term can reverse the comparison; inspect the inputs, not just the highlighted total.</p>
       <p>This comparison separates total expected purchasing outlay from timing. It does not assign value to having matching stock reserved, the inconvenience of a second delivery, borrowing cost, or the risk that a later production lot looks different. Add those costs explicitly to your own decision rather than treating them as measured facts.</p>
     </section>
@@ -85,7 +85,7 @@
     <section class="order-section">
       <h2>Method and limits</h2>
       <p>Let <code>N = ceil((A1 + A2) x (1 + w) / C)</code>, <code>N1 = ceil(A1 x (1 + w) / C)</code>, and <code>N2 = max(0, N - N1)</code>. Here A1/A2 are measured phase areas, w is the entered allowance, and C is the selected carton coverage. The combined plan's modeled cost is <code>N x current price + first delivery + storage - (1 - p) x N2 x return recovery</code>. The staged plan's expected cost is <code>N1 x current price + first delivery + p x (N2 x later price + later delivery)</code>, where p is the entered probability that phase 2 proceeds.</p>
-      <p>These equations assume both phases use one compatible SKU, leftover unopened cartons carry forward, the later order can be bought in whole cartons, and all entered costs are comparable in the same currency. The allowance is not a layout or installation validation. Irregular room shape, plank direction, defects, stairs, transitions, minimum order rules, taxes, financing, actual return eligibility, and availability are outside the calculation.</p>
+      <p>These equations model a planning allocation: the phase-2 allocation equals combined cartons minus phase-1 cartons, before any additional usable inventory found at the phase boundary. They assume both phases use one compatible SKU, the later order can be bought in whole cartons, and all entered costs are comparable in the same currency. The model does not predict actual leftover stock or determine the final reorder. The allowance is not a layout or installation validation. Irregular room shape, plank direction, defects, stairs, transitions, minimum order rules, taxes, financing, actual return eligibility, and availability are outside the calculation.</p>
       <p>No external price or product-compatibility claim is made here. Use current product packaging and written supplier terms; the example is a deterministic constructed scenario, not a site measurement, retailer quote, flooring installation instruction, or forecast.</p>
       <p><a href="/methodology/">Read HomeCalc's calculation and review method</a>.</p>
     </section>
