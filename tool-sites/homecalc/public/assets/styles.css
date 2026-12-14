@@ -232,6 +232,69 @@ a {
   font-size: .9rem;
 }
 
+.tile-edge-form {
+  max-width: 900px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.tile-edge-form .order-fields {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tile-edge-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 900px;
+}
+
+.tile-edge-result {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.tile-edge-result h3 {
+  margin-top: 0;
+}
+
+.tile-edge-result__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 12px 0 0;
+}
+
+.tile-edge-result__metrics div {
+  min-width: 0;
+}
+
+.tile-edge-result__metrics dt {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.tile-edge-result__metrics dd {
+  margin: 4px 0 0;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .tile-edge-form .order-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tile-edge-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .takeoff-sketch {
   aspect-ratio: 15 / 16;
   max-width: 260px;

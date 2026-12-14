@@ -11,6 +11,7 @@ import { comparePaintPackageLines } from "../public/assets/paint-package-lines-m
 import { comparePhaseOrders } from "../public/assets/phased-floor-order-math.mjs";
 import { compareCartonQuotes } from "../public/assets/carton-quote-check.mjs";
 import { calculatePlankOrientation, comparePlankDirections } from "../public/assets/plank-direction-math.mjs";
+import { compareTileEdgeLayouts } from "../public/assets/tile-edge-layout-math.mjs";
 
 test("phased flooring order carries usable cartons forward and compares expected purchase costs", async () => {
   const input = {
@@ -377,11 +378,13 @@ test("drywall guide consolidates area, stock geometry, and wall-ceiling takeoffs
 });
 
 test("tile cut-layout record keeps its constructed edge-count comparison auditable", async () => {
-  const [article, register, diagram, mobileDiagram] = await Promise.all([
+  const [article, register, diagram, mobileDiagram, calculator, style] = await Promise.all([
     readFile(new URL("../public/records/tile-layout-cut-register/index.html", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/tile-edge-layout-example.csv", import.meta.url), "utf8"),
     readFile(new URL("../public/assets/tile-edge-layout-comparison.svg", import.meta.url), "utf8"),
-    readFile(new URL("../public/assets/tile-edge-layout-comparison-mobile.svg", import.meta.url), "utf8")
+    readFile(new URL("../public/assets/tile-edge-layout-comparison-mobile.svg", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/tile-edge-layout-calculator.mjs", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/styles.css", import.meta.url), "utf8")
   ]);
   const areaSqFt = 118 * 96 / 144;
   const moduleSqFt = 24 * 24 / 144;
@@ -397,18 +400,46 @@ test("tile cut-layout record keeps its constructed edge-count comparison auditab
   assert.equal(alignedCutTiles, 4);
   assert.equal(centeredCutTiles, 4);
   assert.equal(layoutTiles, 20);
+  const defaultScreen = compareTileEdgeLayouts({ fieldWidthIn: 118, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
+  assert.deepEqual([
+    defaultScreen.fullTilesPerRow,
+    defaultScreen.remainderIn,
+    defaultScreen.centeredEdgeWidthIn,
+    defaultScreen.centeredPairFitsOneBlank,
+    defaultScreen.alignedTotalBlanks,
+    defaultScreen.centeredTotalBlanks
+  ], [4, 22, 11, true, 20, 20]);
+  const kerfBoundary = compareTileEdgeLayouts({ fieldWidthIn: 119.9, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
+  assert.deepEqual([kerfBoundary.centeredPairFitsOneBlank, kerfBoundary.alignedTotalBlanks, kerfBoundary.centeredTotalBlanks], [false, 20, 24]);
+  const exactModule = compareTileEdgeLayouts({ fieldWidthIn: 120, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
+  assert.deepEqual([exactModule.remainderIn, exactModule.alignedCutBlanks, exactModule.centeredCutBlanks, exactModule.alignedTotalBlanks], [0, 0, 0, 20]);
+  assert.throws(() => compareTileEdgeLayouts({ fieldWidthIn: 118, tileWidthIn: 24, repeatedRows: 1.5, sawKerfIn: 0.125 }), /whole number/);
+  assert.throws(() => compareTileEdgeLayouts({ fieldWidthIn: 118, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 24 }), /less than one tile width/);
+  assert.throws(() => compareTileEdgeLayouts({ fieldWidthIn: 12, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 }), /at least one full tile module/);
   assert.match(article, /118 x 96 \/ 144 = 78\.67 sq ft/);
   assert.match(article, /16 full \+ 4 cut-source = 20/);
   assert.match(article, /pair of 11 in strips comes from one 24 in tile/);
   assert.match(article, /21\.64 tiles and therefore 22 whole tiles/);
+  assert.match(article, /24\.025 in and cannot come from one source tile/);
+  assert.match(article, /both strips plus the entered saw kerf fit within T/);
   assert.match(article, /href="\/assets\/tile-edge-layout-example\.csv" download/);
   assert.match(article, /src="\/assets\/tile-edge-layout-comparison\.svg"/);
   assert.match(article, /source media="\(max-width: 700px\)" srcset="\/assets\/tile-edge-layout-comparison-mobile\.svg"/);
   assert.match(article, /the choice turns on edge appearance, cut quality, layout constraints/);
+  assert.match(article, /data-tile-edge-form/);
+  assert.match(article, /one-axis source-blank estimate/);
+  assert.match(article, /saw kerf/);
+  assert.match(calculator, /compareTileEdgeLayouts/);
+  assert.match(calculator, /replaceChildren\(\.\.\.groups\)/);
+  assert.match(calculator, /Corner pieces, joints, pattern direction, breakage, reserve and cartons are not included/);
+  assert.match(style, /\.tile-edge-results/);
+  assert.match(style, /\.tile-edge-form \.order-fields/);
   assert.equal((article.match(/<div class="table-scroll">/g) || []).length, 3);
   assert.match(register, /Centered,Left edge cut,11,24,4,4 source tiles shared with right edge/);
   assert.match(register, /Centered,Right edge cut,11,24,4,Same 4 source tiles as left edge/);
-  assert.match(register, /Unassigned remainder,2,24,4/);
+  assert.match(register, /Saw kerf assumption \(in\)/);
+  assert.match(register, /Unassigned remainder,1\.875,24,4,One remainder from each cut source tile after the illustrative kerf,0\.125/);
+  assert.ok(register.trim().split(/\r?\n/).every(line => line.split(",").length === 8));
   assert.match(article, /not a job-site measurement, product test, or installation instruction/);
   assert.match(diagram, /viewBox="0 0 900 410"/);
   assert.match(diagram, /118 in/);
