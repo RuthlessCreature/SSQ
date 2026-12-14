@@ -97,3 +97,9 @@
 - 执行：具实际 AdSense 权限的站主或已授权代理，依赖 HC-10 与计划送审门槛。核对目标域名、当前审核期与站点详情；如已在审核或按钮不可用，不重复提交。需登录或人工确认时，报告具体阻塞并留出人工步骤。
 - 产出：生产部署 ID、提交日期/时区、后台状态、可安全分享的回执记录；未提交时列出可执行下一步。
 - 验收：看到后台确认或审核状态变更才写「已送审」，看到 `Ready` 才写「已过审」。再次被拒时归档新的官方通知、生产差异和已核验的缺口，禁止无改动重复申请。
+
+## 2026-12-15 新增候选记录：Vinyl Siding Accessories
+
+- 新增 `/records/siding-accessory-linear-takeoff/`，只处理配件按线性英尺分项及内角替代方案避免重复计量；与既有 siding carton coverage 页面分开。
+- 依据及边界记录在 `HOMECALC_CONTENT_INVENTORY_2026-12-14.md`。全站 Node 回归48/48、两个 JS 模块语法检查、`git diff --check` 已通过。
+- 待办：推送现有 GitHub PR 分支；核对当前 Cloudflare Preview；完成浏览器默认/切换结果、375px手机布局和公网页面/CSV/Sitemap检查；取得独立 siding 专业复算与真实读者任务记录。任何一项缺失均保持 candidate，不计入2,000。

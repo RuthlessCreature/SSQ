@@ -29,6 +29,7 @@ import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/levele
 import { auditSidingCarton, sidingCartonCsv } from "../public/assets/siding-carton-math.mjs";
 import { calculateRoofPlaneArea, roofPlaneCsv } from "../public/assets/roof-plane-area-math.mjs";
 import { battPackCsv, calculateBattPacks } from "../public/assets/batt-pack-math.mjs";
+import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets/siding-accessory-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -40,6 +41,37 @@ function csvColumnCount(line) {
   }
   return columns;
 }
+
+test("siding accessory takeoff keeps inside-corner alternatives mutually exclusive", async () => {
+  const base = { starterBaseFt: 160, outsideCornersFt: 40, insideCornersFt: 18, otherJChannelFt: 96 };
+  const twoJ = calculateSidingAccessories({ ...base, insideCornerMethod: "two-j" });
+  assert.deepEqual([
+    twoJ.starterStripFt, twoJ.outsideCornerPostFt, twoJ.insideCornerPostFt,
+    twoJ.insideCornerJChannelFt, twoJ.totalJChannelFt
+  ], [160, 40, 0, 36, 132]);
+  const singleJ = calculateSidingAccessories({ ...base, insideCornerMethod: "single-j" });
+  assert.deepEqual([singleJ.insideCornerPostFt, singleJ.insideCornerJChannelFt, singleJ.totalJChannelFt], [0, 18, 114]);
+  const cornerPost = calculateSidingAccessories({ ...base, insideCornerMethod: "inside-post" });
+  assert.deepEqual([cornerPost.insideCornerPostFt, cornerPost.insideCornerJChannelFt, cornerPost.totalJChannelFt], [18, 0, 96]);
+  assert.throws(() => calculateSidingAccessories({ ...base, insideCornerMethod: "both" }), /Choose one inside-corner/);
+  assert.throws(() => calculateSidingAccessories({ ...base, insideCornersFt: -1, insideCornerMethod: "two-j" }), /between 0 and 1,000,000/);
+  assert.throws(() => calculateSidingAccessories({ ...base, otherJChannelFt: "Infinity", insideCornerMethod: "two-j" }), /between 0 and 1,000,000/);
+
+  const [article, example, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/siding-accessory-linear-takeoff/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/siding-accessory-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /double the inside-corner measurement/);
+  assert.match(article, /does not convert footage into stock-piece counts/);
+  assert.match(article, /data-siding-accessory-form/);
+  assert.match(example, /J-channel total,132,96 \+ 36/);
+  assert.match(records, /Separate siding accessory runs/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/siding-accessory-linear-takeoff\/<\/loc>/);
+  const rows = sidingAccessoryCsv(twoJ).trim().split(/\r?\n/);
+  assert.equal(rows.every(line => csvColumnCount(line) === 3), true);
+});
 
 test("drywall fastener estimate counts positions on measured rows and respects spacing boundaries", async () => {
   const wall = estimateDrywallFasteners({ panelLengthIn: 96, fasteningRows: 4, maxSpacingIn: 16, edgeOffsetIn: 0.375 });

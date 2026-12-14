@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Separate Vinyl Siding Accessory Takeoff by Trim Type | HomeCalc Tools</title>
+  <meta name="description" content="Turn measured siding base, corners, and J-channel runs into a separated linear-foot schedule without double-counting alternative inside-corner trim.">
+  <link rel="canonical" href="https://homecalc.xyz/records/siding-accessory-linear-takeoff/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-siding-accessories">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed takeoff example | Checked December 15, 2026</p>
+      <h1>Separate siding accessory runs before requesting a quote</h1>
+      <p class="lead">A wall-area total cannot tell a supplier how many linear feet of starter strip, cornerpost, or receiving channel belong on an order. Record those runs by accessory type, and choose one inside-corner treatment so the same corner is not ordered twice.</p>
+      <div class="record-meta"><span>Decision: prepare a trim quote schedule</span><span>Units: linear feet</span><span>Evidence: constructed takeoff with manufacturer measurement instructions</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Keep different trim functions on different lines</h2>
+      <p>CertainTeed's measuring guide calls for starter strip along the building base; J-channel around doors and windows, under eaves, and along gable rake edges where needed; and cornerpost measured along the corresponding corners. These are distinct routes and product functions. A square-foot siding allowance does not replace these measurements.</p>
+      <p>The inside corner is an explicit alternative: use inside cornerpost, or use J-channel in its place. CertainTeed says to double the inside-corner measurement when substituting J-channel. Its installation guide also describes single-J-with-flashing and two-J options for inside corners. The correct detail depends on the selected assembly; this worksheet records one selected method rather than adding all alternatives together.</p>
+      <p>Sources checked December 15, 2026: CertainTeed's <a href="https://www.certainteed.com/how-measure-vinyl-siding">How to Measure Vinyl Siding</a> and <a href="https://docs.certainteed.com/print/189481?raw_file=true#page=29">Vinyl Siding Installation Guide, measuring and inside-corner sections</a>. These are manufacturer-specific measuring and installation references, not a universal specification.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked schedule: the inside-corner choice changes the J-channel line</h2>
+      <p>In this constructed example, the building-base starter run is 160 linear feet, outside corners total 40 feet, and inside corners total 18 feet. Other J-channel routes, entered as one already-measured subtotal for openings and selected eave/rake finish runs, total 96 feet.</p>
+      <table class="info-table"><caption>Three alternative ways to record the same 18-foot inside-corner run</caption><thead><tr><th scope="col">Selected inside-corner method</th><th scope="col">Inside cornerpost</th><th scope="col">Added J-channel</th><th scope="col">J-channel total with 96 ft other runs</th></tr></thead><tbody><tr><th scope="row">Inside cornerpost</th><td>18 ft</td><td>0 ft</td><td>96 ft</td></tr><tr><th scope="row">Single J-channel with flashing, where specified</th><td>0 ft</td><td>18 ft</td><td>114 ft</td></tr><tr><th scope="row">Two J-channels</th><td>0 ft</td><td>36 ft</td><td>132 ft</td></tr></tbody></table>
+      <p>The example's selected two-channel schedule is therefore 160 ft starter strip, 40 ft outside cornerpost, no inside cornerpost, and 132 ft J-channel. These values are illustrative arithmetic only, not a measured house, product quote, or recommended allowance.</p>
+      <p><a href="/assets/siding-accessory-example.csv" download>Download the constructed measurement schedule (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter measured line totals</h2>
+      <p>Enter already-measured route lengths in linear feet. Put each physical run on one product line only. For “other J-channel runs,” sum only the openings, eaves, rakes, and other finished edges assigned to J-channel in the chosen design. Do not include inside corners there; the selector below applies that run once using your selected corner detail.</p>
+      <form class="order-form" data-siding-accessory-form>
+        <div class="order-fields">
+          <div class="field"><label for="siding-accessory-starter">Starter strip along building base (ft)</label><input id="siding-accessory-starter" name="starterBaseFt" type="number" min="0" max="1000000" step="any" value="160" required></div>
+          <div class="field"><label for="siding-accessory-outside">Outside-cornerpost run total (ft)</label><input id="siding-accessory-outside" name="outsideCornersFt" type="number" min="0" max="1000000" step="any" value="40" required></div>
+          <div class="field"><label for="siding-accessory-inside">Inside-corner run total (ft)</label><input id="siding-accessory-inside" name="insideCornersFt" type="number" min="0" max="1000000" step="any" value="18" required></div>
+          <div class="field"><label for="siding-accessory-method">Selected inside-corner treatment</label><select id="siding-accessory-method" name="insideCornerMethod"><option value="inside-post">Inside cornerpost</option><option value="single-j">Single J-channel with flashing, if specified</option><option value="two-j" selected>Two J-channels</option></select></div>
+          <div class="field"><label for="siding-accessory-j-other">Other measured J-channel runs (ft)</label><input id="siding-accessory-j-other" name="otherJChannelFt" type="number" min="0" max="1000000" step="any" value="96" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Recalculate takeoff</button><a class="button secondary" data-siding-accessory-csv href="/assets/siding-accessory-example.csv" hidden download="siding-accessory-takeoff.csv">Download this schedule (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-siding-accessory-status></p>
+      <div data-siding-accessory-result></div>
+      <p class="note">The result is net measured linear footage by trim type. It does not convert footage into stock-piece counts, account for splice overlaps, optimize cuts, add waste, select accessory width, or verify compatibility with a siding profile.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Field checklist before sending the schedule</h2>
+      <ol class="checklist"><li>Trace the building-base runs that actually receive starter strip; do not assume every footprint edge uses the same product.</li><li>Measure each outside and inside corner vertically, then total by the specific product chosen.</li><li>Walk each opening and finished edge and assign it to the receiving channel or casing product required by the actual detail.</li><li>Choose one inside-corner detail. If J-channel replaces inside cornerpost, keep that length out of the cornerpost line and include the specified one- or two-channel quantity in J-channel.</li><li>Ask the supplier to convert net footage into the chosen SKU's stick count using its sell length, overlap practice, cut plan, and return terms.</li></ol>
+      <p>This worksheet does not replace flashing, water-management details, local requirements, or the exact siding and accessory instructions. It also does not include soffit F-channel, H-bar, undersill trim, window casing, or other profiles; measure those on separate lines if the project uses them.</p>
+      <p>Related but different task: <a href="/records/check-vinyl-siding-carton-coverage/">audit the siding panel carton coverage</a>. That page checks panel-area coverage; this schedule concerns separately measured accessory runs.</p>
+    </section>
+    <script type="module" src="/assets/siding-accessory-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

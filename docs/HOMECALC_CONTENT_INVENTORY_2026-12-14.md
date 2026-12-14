@@ -123,3 +123,10 @@
 - Knauf Performance+ EcoBatt 官方产品表用来说明不同框架类型和型号可能对应不同尺寸，并明确区域供应差异；默认示例中的 R 值标签、需求片数与每包片数都标为构造输入，绝非 Knauf 规格或现场测量。页面包含计算器、逐 SKU 公式、CSV 和购买前边界检查。
 - 全站 `node --test tool-sites/homecalc/tests/*.test.mjs` 47/47 通过，覆盖分 SKU 整包边界、各行余数、零数量、非法小数、重复标签、CSV 与静态页面/Sitemap 契约。提交 `0ecd75e5fb8616c1d7def194d0c9dd15205c3254` 的 Pages Preview `de8aa382-78a2-4d11-a43a-3d3343fd02e9` 成功；页面、模块、CSV、记录索引和 sitemap 公网均 HTTP 200。索引首轮一度 500，随后独立请求连续 4 次均为 200。未做浏览器交互或手机断点。生产 deployment 仍为 `8d58a0a3-45b6-45a6-a72a-599c4185a9fc` / commit `193cac7`，生产 sitemap 不含该 URL，生产页面为 404。独立专业复核、真实用户任务未完成；本页仍为候选，不计 2,000 合格篇数。
 - 同日质量迭代：重做构造算例为29、18、6件，整包结果3、3、2包，购买70件、SKU独立余17件；增加可增删产品线的表单、整包阈值错误示例、Excel公式前缀保护。Node全套47/47；无头Edge在375×844实测页面宽度与视口相等，第4行触发10包、删除后重算8包，生成CSV对以`=`开头的用户标签添加前置转义符。此前一次溢出是本地测试服务器误用`application/octet-stream`提供CSS，修正MIME后复测为无溢出。提交 `128e104dbc459d02510c95ff04153ae66f2e0d3b` 的 Preview `b6a03ddf-c48b-45ae-bbc1-61fcfe95ebce` success；页面、两个模块、示例CSV、样式、records index 和 sitemap 全部公网200；sitemap 为50 URL、38案例详情。仍未生产部署，独立专业复核和真实用户任务未完成，不计合格篇数。
+
+### 2026-12-15 siding accessory linear takeoff candidate
+
+- 新增 `/records/siding-accessory-linear-takeoff/`，处理 vinyl siding 配件报价算量，而不是面板面积/纸箱覆盖率。页面把 starter strip、outside cornerpost、inside-corner treatment 与其他 J-channel runs 分列；用户必须选择 inside-cornerpost、single J（仅在具体节点要求时）或 two J 之一。内角替代为 J-channel 时的倍数依 CertainTeed 的 siding measurement guidance，未把多个替代安装法相加。
+- CertainTeed 官方测量页列明 starter strip 沿建筑底边、J-channel 按门窗/檐口/山墙斜边等具体收口处测、角柱按角长测；并注明使用 J-channel 替代 inside cornerpost 时需把内角长度加倍计入 J-channel。安装指南另示 inside corner 的 cornerpost、single J 和 two J 具体节点。来源为 [How to Measure Vinyl Siding](https://www.certainteed.com/how-measure-vinyl-siding) 和 [Vinyl Siding Installation Guide](https://docs.certainteed.com/print/189481?raw_file=true#page=29)，查验日期 2026-12-15；范围限制为厂家特定说明。
+- 构造值：starter 160 ft，外角柱40 ft，内角18 ft，其它J runs 96 ft；内角三种选法产生 J 总长96/114/132 ft。它只输出线性英尺，不估棒数，不处理接头搭接、裁切复用、损耗、SKU兼容、闪水设计或现场尺寸。
+- 加入纯计算模块、互动选择器、CSV、records 索引和 sitemap；全套 `node --test tool-sites/homecalc/tests/*.test.mjs` 为48/48，通过 JS 语法检查和 `git diff --check`。测试验证互斥选择、倍数、负数/非有限输入拒绝、CSV列数、文章/索引/sitemap契约。当前仅本地候选，尚未独立行业复核、预览浏览器/手机核验或生产验证；不得计入2,000篇质量合格数。
