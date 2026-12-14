@@ -55,6 +55,8 @@ test("tile record inputs reproduce the carton counts shown in its comparison", a
   const result = calculateOrder(examples["tile-bath"]);
   assert.match(record, /55\.625 sq ft/);
   assert.match(record, /62\.30 sq ft/);
+  assert.match(record, /marked ©2012 \(2\/12\)/);
+  assert.match(record, /historical references for the arithmetic example/);
   assert.match(record, /href="\/tools\/material-order\/#tile-bath">Recalculate this order<\/a>/);
   assert.deepEqual(result.options.map(({ cartons, purchased, cost }) => [cartons, purchased, cost]), [
     [5, 77.45, 290],
