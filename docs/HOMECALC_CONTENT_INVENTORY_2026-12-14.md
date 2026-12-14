@@ -137,4 +137,5 @@
 - 来源为 Olson & Swiggum, *Resource Book for Window Treatment Construction [and] Rod Installation* (1982), ERIC ED224906，按其直幅repeat裁剪worksheet和“整笔订单可加一repeat”的示例实现；已声明为历史教学教材而非当前商品规格。链接核对日期2026-12-15。废弃原JOANN链接，因为线上已重定向到迎宾页。
 - 构造输入82 in完成长度+6 in顶部余量+8 in底边=96 in基础cut；25 in垂直repeat→4 repeats/幅、100 in/幅；4幅是400 in/36=11.111111 yd。1/8 yd是示例销售增量，得11.125 yd；如用户另填whole-order +1 repeat，则增加25 in、总11.805556 yd并按同一示例增量得11.875 yd。数值均非现场裁剪/下单记录。
 - 独立第一轮复核要求修复：epsilon对极小超界少算，六位舍入可能向下修改订单量，JOANN源链接失效。已采用12位小数刻度 BigInt，去除epsilon，对正好/略超边界分别测试；订单量通过精确十进制文本显示/导出。独立第二轮复核 ACCEPT，要求的恰好销售增量断言及略超边界断言均通过。全套 Node 测试49/49，JS语法、`git diff --check`通过。
-- 本地 Edge 在375×844和1280×900实测默认结果11.125 yd、整单额外一个repeat的结果11.875 yd，CSV一致；无横向溢出及页面脚本错误。尚未推送、Preview、读者任务或生产验证，不能计入2,000合格数。
+- 提交 `8c05328f864fd35a6a0211391cab5f962d6d1e3d` 的 Cloudflare Pages Preview `4b6681fc-6df1-4a62-9781-d66fe3f5e7f0` 部署成功（`https://4b6681fc.homecalc-xyz.pages.dev`）。正文、计算模块、CSV、`/records/`、sitemap均HTTP 200；真实 Preview 上 Edge 于375×844和1280×900验证默认11.125 yd、整单额外一个repeat为11.875 yd及CSV一致性，无横向溢出、脚本错误或HTTP失败响应。
+- 生产 `https://homecalc.xyz/records/curtain-pattern-repeat-yardage/` 返回404；尚未做真实窗帘制作者复算或目标读者任务，也未生产验证，不计入2,000合格数。
