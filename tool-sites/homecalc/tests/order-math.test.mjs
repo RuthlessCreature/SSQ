@@ -19,6 +19,7 @@ import { caulkCoverageCsv, estimateCaulkPackages } from "../public/assets/caulk-
 import { drywallFastenerCsv, estimateDrywallFasteners } from "../public/assets/drywall-fastener-math.mjs";
 import { deckFaceFastenerCsv, estimateDeckFaceFasteners } from "../public/assets/deck-face-fastener-math.mjs";
 import { estimateRoofingComponents, roofingComponentsCsv } from "../public/assets/roofing-component-math.mjs";
+import { atticInsulationCsv, compareAttiCatBagCounts } from "../public/assets/attic-insulation-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -126,6 +127,39 @@ test("roofing takeoff keeps field, starter, and hip-ridge bundles on separate co
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/separate-roofing-component-orders\/<\/loc>/);
   assert.equal(roofingComponentsCsv(result).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 8), true);
   assert.equal(examples.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 9), true);
+});
+
+test("AttiCat bag comparison exposes rounded chart differences across R-values", async () => {
+  const comparison = compareAttiCatBagCounts(1200);
+  assert.deepEqual(comparison.options.map(row => [row.rValue, row.byBagsPer1000, row.byMaxCoverage, row.bagsToBuy]), [
+    ["R-30", 18, 18, 18],
+    ["R-38", 23, 23, 23],
+    ["R-49", 30, 31, 31],
+    ["R-60", 38, 38, 38]
+  ]);
+  assert.equal(compareAttiCatBagCounts(68.49).options[0].bagsToBuy, 1);
+  assert.equal(compareAttiCatBagCounts(68.5).options[0].bagsToBuy, 2);
+  assert.equal(compareAttiCatBagCounts(68.5001).options[0].bagsToBuy, 2);
+  assert.throws(() => compareAttiCatBagCounts(0), /measured attic area/);
+  assert.throws(() => compareAttiCatBagCounts(1000001), /1,000,000 sq ft/);
+
+  const [article, examples, records, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/compare-atticat-insulation-bags/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/attic-insulation-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /does not decide which R-value is required/);
+  assert.match(article, /a top-up calculator for existing insulation/);
+  assert.match(article, /displays the higher count/);
+  assert.match(article, /Minnesota-specific additional-inch and additional-bag columns/);
+  assert.match(article, /AttiCat product page/);
+  assert.match(article, /data-attic-insulation-form/);
+  assert.match(examples, /constructed-example,1200,R-49,25,39\.9,30,31,31/);
+  assert.equal(examples.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 9), true);
+  assert.equal(atticInsulationCsv(comparison).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 7), true);
+  assert.match(records, /Compare attic insulation bags by R-value/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/compare-atticat-insulation-bags\/<\/loc>/);
 });
 
 test("laminate clearance screen applies the cited guide cases and rejects unsupported dimensions", async () => {

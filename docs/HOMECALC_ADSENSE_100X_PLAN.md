@@ -77,6 +77,7 @@
 - 本轮新增前分支有25个案例页，本地增加1页为26；当前 sitemap 为38条 URL。Commit `9341f60919f3186c0805ce15e2e840e343f9c28b` 已推送，Cloudflare Pages Preview deployment `5699c952-19e7-45e5-b2d7-ef4aa987009b` success；正文、模块、CSV、records index 与 sitemap 均公网 HTTP 200。该页未进生产，独立复核、手机/读者测试仍缺；累计按生产可访问且逐篇验收的唯一 URL 统计仍为0/2,000。
 - 后续批次新增 `/records/deck-face-fastener-count/`：按用户实数板材—龙骨交点计数，限定 Trex 面钉指导，两颗/交点，依实物包装数向上取整。Commit `2b192a03ef2aafb4fb5525d2c9110fa882e65097` 对应 Cloudflare Pages Preview deployment `685aff7b-f1ae-43e8-a918-583cd840748b` success；页面、JS、CSV、索引和 sitemap 均 HTTP 200；浏览器核对180交点→360颗→4包及51交点→102颗→2包。分支 sitemap 39条 URL、27个案例详情。只验桌面，独立领域复核、读者/手机验证和生产抓取仍缺；累计生产达标仍0/2,000。
 - 新增屋面订单页 `/records/separate-roofing-component-orders/`，使用 Owens Corning 三种匹配产品资料分别计算主瓦面积包、Starter Strip Plus 边缘长度包和 RIZERidge 屋脊/斜脊长度包；构造例结果63/2/3包。内容修复提交 `fb5b64d2d16aef8926cd1d42b756d8738728dcb6` 对应 Cloudflare Preview deployment `4bbab5aa-e3b5-472b-8e56-89292162c454` success，关键页面和资源 HTTP 200。浏览器校验默认值和精确边界984.01 sq ft→31包，解决之前将输入显示为984.0的精度隐藏问题。本地33/33测试通过，仅桌面检查；独立复核、读者/手机验证、生产部署缺失，仍不计入达标数量。
+- 新增 AttiCat attic bag 对照候选 `/records/compare-atticat-insulation-bags/`：在同一实测面积下并排比较官方R-30/38/49/60 coverage table 两种舍入口径，显示更大整袋数；不推荐当地R值或估算给现有保温层补足量。来源表有 Minnesota 专项列，本页明确排除并提示按当地表另核。本地全回归34/34，仍待预览部署、浏览器/手机和独立复核，当前不计目标数量。
 
 以下部署证据对应此前已验证批次；文档更新本身可能触发新的 Pages 预览。后续接手时仍须重新读取最新分支 SHA 和部署状态。
 

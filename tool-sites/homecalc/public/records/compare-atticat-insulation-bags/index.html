@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare AttiCat Attic Insulation Bag Counts by R-Value | HomeCalc Tools</title>
+  <meta name="description" content="Compare Owens Corning AttiCat blown-in insulation bag estimates for several listed R-values using a measured attic area and both published coverage figures.">
+  <link rel="canonical" href="https://homecalc.xyz/records/compare-atticat-insulation-bags/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Article","headline":"Compare AttiCat Attic Insulation Bag Counts by R-Value","dateModified":"2026-12-14","author":{"@type":"Organization","name":"HomeCalc Tools"},"publisher":{"@type":"Organization","name":"HomeCalc Tools","url":"https://homecalc.xyz/"},"mainEntityOfPage":"https://homecalc.xyz/records/compare-atticat-insulation-bags/"}
+  </script>
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Attic insulation package comparison | Updated December 14, 2026</p>
+      <h1>Compare blown-in attic insulation bags across product R-values</h1>
+      <p class="lead">A bag count changes with both attic area and the selected product rating. This worksheet compares the bag-per-area and maximum-coverage columns in one Owens Corning AttiCat chart instead of treating every bag as the same coverage.</p>
+      <div class="record-meta"><span>Material: AttiCat blown-in fiberglass insulation</span><span>Units: attic area and bags</span><span>Decision: compare bag quantities across listed product R-values</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Compare the product chart; do not use it to choose a code target</h2>
+      <p>The current Owens Corning AttiCat product page publishes bags per 1,000 sq ft and maximum net coverage per bag for R-30, R-38, R-49, and R-60. The calculator uses those four rows for comparison. It does not decide which R-value is required where you live, how much existing insulation contributes, whether the attic assembly is suitable, or how thick material should be installed.</p>
+      <p>The source figures are rounded. For each R-value, the worksheet calculates whole bags from both published columns and displays the higher count as a cautious planning quantity. That is an arithmetic handling of rounded source values, not an Owens Corning installation instruction. For R-49, the figures can differ by one bag in the constructed 1,200-sq-ft example. Verify the current label/chart and installed minimum weight with the product supplier or qualified installer.</p>
+      <p>Owens Corning's chart also presents Minnesota-specific additional-inch and additional-bag columns. This comparison does not apply those rows; Minnesota projects must use the current state-specific product chart and requirements rather than the estimates shown here.</p>
+      <p>Primary source: <a href="https://www.owenscorning.com/en-us/insulation/products/atticat">Owens Corning AttiCat product page and coverage table</a>, checked December 14, 2026. Its machine/system settings and measured installed depth affect coverage. Do not transfer this chart to another loose-fill product, bag size, or blowing machine.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Compare the chart for a measured attic area</h2>
+      <p>Measure the accessible horizontal attic floor area that belongs to the project scope. Enter area only; this tool returns one-bag packages for all four published chart rows so you can compare an R-value already specified by your building professional or local requirements.</p>
+      <form class="order-form" data-attic-insulation-form>
+        <div class="order-fields">
+          <div class="field"><label for="attic-area">Measured attic floor area (sq ft)</label><input id="attic-area" name="areaSqFt" type="number" min="0.01" max="1000000" step="any" value="1200" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Compare bag counts</button><a class="button secondary" data-attic-insulation-csv hidden download="atticat-bag-comparison.csv">Download this comparison (CSV)</a></div>
+      </form>
+      <div class="callout" aria-live="polite" data-attic-insulation-status>Loading comparison...</div>
+      <div data-attic-insulation-result></div>
+      <p class="note">This is a material-quantity comparison only. It is not a recommendation for R-value, a top-up calculator for existing insulation, a ventilation check, or a DIY installation procedure.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: 1,200 sq ft</h2>
+      <div class="table-scroll"><table class="info-table"><caption>Calculated from the cited product chart; rounded columns shown separately</caption><thead><tr><th scope="col">Listed R-value</th><th scope="col">Bags per 1,000 sq ft</th><th scope="col">Max sq ft per bag</th><th scope="col">Bags from rate</th><th scope="col">Bags from coverage</th><th scope="col">Planning bags</th></tr></thead><tbody>
+        <tr><th scope="row">R-30</th><td>14.6</td><td>68.5</td><td>18</td><td>18</td><td>18</td></tr>
+        <tr><th scope="row">R-38</th><td>19.0</td><td>52.6</td><td>23</td><td>23</td><td>23</td></tr>
+        <tr><th scope="row">R-49</th><td>25.0</td><td>39.9</td><td>30</td><td>31</td><td>31</td></tr>
+        <tr><th scope="row">R-60</th><td>31.5</td><td>31.8</td><td>38</td><td>38</td><td>38</td></tr>
+      </tbody></table></div>
+      <p>For R-49, 1,200 × 25 ÷ 1,000 = 30 bags by the rate column, while ceiling(1,200 ÷ 39.9) = 31 by maximum coverage. The worksheet flags the discrepancy rather than silently assuming the rounded chart values are exact.</p>
+      <p><a class="button secondary" href="/assets/attic-insulation-example.csv" download>Download the example calculations (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Before buying or installing</h2>
+      <ol class="checklist">
+        <li>Confirm the locally required R-value with current energy-code guidance or a qualified building professional; the page does not pick a target.</li>
+        <li>Verify the exact AttiCat chart, bag net weight, machine, hose, and current installation instructions for the product supplied.</li>
+        <li>Determine whether existing insulation, attic ventilation, air sealing, baffles, wiring clearances, and moisture conditions change the work plan; none are inferred by this calculator.</li>
+        <li>Use the manufacturer installation method and equipment. Blown insulation can obscure hazards and requires attention to respiratory and electrical safety.</li>
+      </ol>
+      <p>This example is a reproducible estimate from a manufacturer chart, not a site inspection, energy audit, code interpretation, performance guarantee, or installation recommendation.</p>
+    </section>
+    <script type="module" src="/assets/attic-insulation-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

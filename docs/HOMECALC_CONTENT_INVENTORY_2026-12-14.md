@@ -37,7 +37,7 @@
 
 ## 汇总和下一步
 
-- 原始/当前生产 sitemap 基线案例：20；2026-12-14 生产核对为 32 条 sitemap URL、20 个案例详情。当前工作分支本地快照为 40 条 URL、28 个案例详情；相较接手时内容快照增加6个案例 URL。新增内容仍属候选/预览，不得计入生产合格数。
+- 原始/当前生产 sitemap 基线案例：20；2026-12-14 生产核对为 32 条 sitemap URL、20 个案例详情。当前工作分支本地快照为 41 条 URL、29 个案例详情；相较接手时内容快照增加7个案例 URL。新增内容仍属候选/预览，不得计入生产合格数。
 - 初步重叠热点：油漆覆盖率阈值与油漆主案例；石膏板面积与 stock-plan 三页；矩形分区工具与 L 形测量；地板箱量、方向和过渡材料需清楚划分决策边界。
 - 外部来源稀少不能单独判为低质。两篇油漆案例已由 2018 BEHR TDS 更新为 BEHR 当前公开覆盖率指引，并标注查验日；瓷砖案例中 Daltile EC1 文件则确认标注 ©2012 (2/12)，页面已把它限为历史算例依据，当前规格需实物标签/供应商确认。
 - 当前已获得生产以外的可复算门槛；15 项测试覆盖的只是指定算式/链接契约与构造算例，尚不能替代逐篇作者之外复核、手机浏览、来源权利核验和生产抓取。
@@ -61,3 +61,9 @@
 - 新增 `/records/separate-roofing-component-orders/`，把坡面主瓦、檐口/山墙起始瓦、屋脊/斜脊瓦作为不同的测量单位和包装线核算。产品依据为 Owens Corning Duration（98.4 sq ft/square，3 bundles/square）、Starter Strip Plus（约105 linear ft/bundle）和 RIZERidge（约33.3 linear ft/bundle）；按各自来源分开向上取整。
 - 构造示例为1,850 sq ft斜面面积+10%情境allowance、200 linear ft starter edges、70 linear ft hip/ridge，分别得63、2、3包。allowance是可改的情景输入，不能当厂家建议；正文强调这些尺寸不是现场实测，计算器不推断屋面几何、不替代waste/layout、code、warranty或安全施工判断。
 - 提供三线计算器、原始输入CSV和边界检查。当前 `node --test` 33/33，JS语法和 `git diff --check`通过。显示舍入问题已修复：`984.01 sq ft` 在生产包阈值结果中保留两位小数。最终内容 commit `fb5b64d2d16aef8926cd1d42b756d8738728dcb6` 对应 Preview deployment `4bbab5aa-e3b5-472b-8e56-89292162c454` success；正文、模块、CSV、records index和sitemap均HTTP 200。浏览器确认默认63/2/3包及984.01 sq ft→31 field bundles；桌面检查通过。尚无独立复核、手机/读者测试或生产部署；不计生产合格数。当前 sitemap 40条 URL、28个案例详情；累计仍0/2,000。
+
+### 2026-12-14 attic insulation bag comparison candidate
+
+- 新增 `/records/compare-atticat-insulation-bags/`，按实测阁楼面积并排比较 Owens Corning AttiCat R-30/R-38/R-49/R-60 chart rows。每个 rating 分别按 bags/1,000 sq ft 和 maximum sq ft/bag 计算，再以较大的整袋数量显示，暴露厂家表格取整造成的差异；1200 sq ft构造例分别为18、23、31、38袋，R-49的两个源列分别得30与31袋。
+- 正文明确不建议当地R值、不测现有保温层补足量、不代替安装；引用的AttiCat机器/产品覆盖率不外推至其他松散填充材料，并明确本表排除Minnesota-specific additional-bag列。
+- 本地回归现为34/34，覆盖四个档位、包装边界、R-49不一致、页面/sitemap和CSV列数。未独立复核、未浏览器或手机/读者验收、未部署，不计入生产合格数。当前本地sitemap 41条URL、29个案例详情；生产达标仍0/2,000。
