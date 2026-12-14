@@ -5,6 +5,7 @@ const status = document.querySelector("[data-ab-wallpaper-status]");
 const result = document.querySelector("[data-ab-wallpaper-result]");
 const csv = document.querySelector("[data-ab-wallpaper-csv]");
 const number = value => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value);
+const drops = value => `${number(value)} drop${value === 1 ? "" : "s"}`;
 const dollars = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
 
 if (form && status && result && csv) {
@@ -12,13 +13,13 @@ if (form && status && result && csv) {
     event?.preventDefault();
     try {
       const output = estimateABWallpaperOrder(Object.fromEntries(new FormData(form)));
-      status.textContent = `Order ${output.equalRollsEach} A roll${output.equalRollsEach === 1 ? "" : "s"} and the same number of B rolls: ${output.rollsTotal} rolls total for ${output.requiredDrops} planned drops.`;
+      status.textContent = `Order ${output.equalRollsEach} A roll${output.equalRollsEach === 1 ? "" : "s"} and the same number of B rolls: ${output.rollsTotal} rolls total for ${drops(output.requiredDrops)}.`;
       const rows = [
-        ["Alternating drops to cover", `${number(output.dropsA)} drops`, `${number(output.dropsB)} drops`, ""],
+        ["Alternating drops to cover", drops(output.dropsA), drops(output.dropsB), ""],
         ["Rolls needed before equal-pair rule", `${number(output.aRollsNeeded)} rolls`, `${number(output.bRollsNeeded)} rolls`, ""],
         ["Rolls to order", `${number(output.equalRollsEach)} rolls`, `${number(output.equalRollsEach)} rolls`, `${number(output.rollsTotal)} rolls total`],
         ["Verified usable drops per roll entered", number(output.usableDropsPerRoll), number(output.usableDropsPerRoll), ""],
-        ["Combined unused drop capacity", "", "", `${number(output.extraDropCapacity)} drops; capacity only`],
+        ["Combined unused drop capacity", "", "", `${drops(output.extraDropCapacity)}; capacity only`],
         ["Entered landed cost", dollars(output.equalRollsEach * output.rollPriceA), dollars(output.equalRollsEach * output.rollPriceB), ""],
         ["Total order including fixed charges", "", "", dollars(output.landedTotal)]
       ];

@@ -249,6 +249,7 @@ test("A/B wallpaper order balances alternating drops into equal roll quantities"
     eleven.equalRollsEach, eleven.rollsTotal, eleven.purchasedDropCapacity,
     eleven.extraDropCapacity, eleven.landedTotal
   ], [6, 5, 2, 2, 2, 4, 12, 1, 248]);
+  assert.equal(eleven.extraDropCapacity, 1);
 
   const thirteen = estimateABWallpaperOrder({
     requiredDrops: 13,
@@ -290,6 +291,7 @@ test("A/B wallpaper order balances alternating drops into equal roll quantities"
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/estimate-ab-wallpaper-paired-rolls\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
   assert.match(existingGuide, /Balance A\/B roll quantities/);
   assert.match(calculator, /equalRollsEach/);
+  assert.match(calculator, /drop\$\{value === 1 \? "" : "s"\}/);
   assert.ok(abWallpaperOrderCsv(eleven).trim().split(/\r?\n/).every(line => csvColumnCount(line) === 14));
 });
 
