@@ -168,3 +168,11 @@
 - 新增 `/records/count-drip-edge-stock-by-run/`，基于每段单独长度、库存件长与搭接，逐段求最少整根数，再求和。避免把多个物理分离的屋顶边缘合并成“总周长除以件长”。不同边缘余料不跨段复用，故不是全局下料优化。
 - 用 Owens Corning 2024-02 技术公告中的 2 in minimum lap 作为可替换示范值，明确并非各产品/地区通用规则，需核对本地建筑规范及产品说明；公告另提佛州安装变体。
 - 构造案例32、28、24、24 ft，10 ft库存条、2 in lap，分别需要4、3、3、3根；合计13根。首轮复核发现超大输入整数失精，现加run/stock/lap共同1,000,000上限和整数ceil计算，第二轮ACCEPT。测试覆盖三种超界、整件阈值，54/54通过。提交`a7f52ae3d85c0cae8aaa7cf3214e1d2fee50b52b`对应Pages Preview `45f8d921-caf9-4e5a-ae63-eba93c9982ea` success；页面、模块、CSV、索引、sitemap公网200。Edge在375×844/1280×900真实Preview复算默认13根及单边10.01ft后11根，CSV一致，无溢出/页面错误。sitemap57 URLs/45案例详情；生产canonical路由404，未上线，不计生产达标数。
+
+## 2026-12-15 Deck joist-tape width audit candidate
+
+- 新增本地候选`/records/audit-deck-joist-tape-widths/`。核心决策是依Trex Protect公开分类，将测量长度分入1-5/8 in joist、3-1/8 in beam、11 in rim tape三条宽度产品线，再分别核对50 ft卷的长度容量；不设计deck结构。
+- 构造算例两条12 ft joist、一条16 ft beam、一条16 ft rim：分宽需求24/16/16 ft；3/1/1卷库存的总长容量150/50/50 ft，名义余量126/34/34 ft。总长度卷数只是下限，不证明离散裁切可行；余量不能跨宽度互换。明确Trex RainEscape不兼容及其他安装/规范边界。
+- 来源为Trex Protect官方product guidance与U.S. installation sheet，查验日期2026-12-15。该任务与KERDI-BAND装箱区分：KERDI-BAND宽度固定、核心为连续条卷材切料；本页的核心是deck表面分类和宽度SKU错配审计。
+- 新增逐段录入、分宽结果表、CSV、原创width-map SVG、目录及sitemap。Node 63/63、模块语法和`git diff --check`通过；Edge桌面/375px验证动态改分类、库存短缺、无效输入清除CSV；结果表可横向滚动，整页无溢出或脚本错误。
+- 当前为本地候选，待独立复核和Preview远端验证；无真实读者任务、生产抓取或AdSense回执，不计入生产达标数，仍为`0/2,000`。

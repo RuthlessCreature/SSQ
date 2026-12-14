@@ -42,6 +42,7 @@ import { calculateSidingAccessories, sidingAccessoryCsv } from "../public/assets
 import { calculateCurtainRepeatYardage, curtainRepeatCsv } from "../public/assets/curtain-repeat-math.mjs";
 import { calculateWaterproofBandOrder, waterproofBandOrderCsv, WATERPROOF_BAND_ROLLS } from "../public/assets/waterproof-band-math.mjs";
 import { estimateSolidStairConcrete, solidStairConcreteCsv } from "../public/assets/solid-stair-concrete-math.mjs";
+import { calculateDeckTapeAudit, deckTapeAuditCsv } from "../public/assets/deck-tape-math.mjs";
 
 function csvColumnCount(line) {
   let quoted = false;
@@ -2029,4 +2030,51 @@ test("paint trial withdrawal projects additional packages after compatible stock
   assert.match(index, /record-observed-paint-coverage/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/record-observed-paint-coverage\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
   assert.match(paintTrialCsv(calculatePaintTrial({ ...input, targetAreaSqFt: 1, targetCoats: 1 })), /"Target area","1\.00","sq ft"/);
+});
+
+test("deck tape audit keeps measured framing demand and roll stock separate by width", async () => {
+  const runs = [
+    { id: "Joist A", type: "joist", lengthFt: 12 }, { id: "Joist B", type: "joist", lengthFt: 12 },
+    { id: "Beam A", type: "beam", lengthFt: 16 }, { id: "Rim A", type: "rim", lengthFt: 16 },
+    { id: "Blocking A", type: "rim", lengthFt: 1.5 }, { id: "Blocking B", type: "rim", lengthFt: 1.5 },
+    { id: "Blocking C", type: "rim", lengthFt: 1.5 }, { id: "Blocking D", type: "rim", lengthFt: 1.5 }
+  ];
+  const input = { runs, inventory: { joist: 3, beam: 1, rim: 1 } };
+  const audit = calculateDeckTapeAudit(input);
+  assert.deepEqual(audit.groups.map(group => [group.id, group.widthIn, group.demandFt, group.rollsOnHand, group.minimumRollsByLength, group.lengthShortFt, group.lengthSurplusFt]), [
+    ["joist", 1.625, 24, 3, 1, 0, 126], ["beam", 3.125, 16, 1, 1, 0, 34], ["rim", 11, 22, 1, 1, 0, 28]
+  ]);
+  assert.equal(calculateDeckTapeAudit({ ...input, inventory: { joist: 0, beam: 0, rim: 0 } }).groups[0].lengthShortFt, 24);
+  assert.throws(() => calculateDeckTapeAudit({ runs: [...runs, runs[0]], inventory: {} }), /unique/);
+  assert.throws(() => calculateDeckTapeAudit({ runs: [{ id: "Unknown", type: "ledger", lengthFt: 1 }], inventory: {} }), /framing-surface/);
+  assert.throws(() => calculateDeckTapeAudit({ runs: [{ id: "Zero", type: "joist", lengthFt: 0 }], inventory: {} }), /greater than zero/);
+  assert.throws(() => calculateDeckTapeAudit({ runs, inventory: { joist: 1.5, beam: 0, rim: 0 } }), /whole-number/);
+  const exampleRuns = [
+    ...Array.from({ length: 10 }, (_, index) => ({ id: `Joist ${index + 1}`, type: "joist", lengthFt: 12 })),
+    { id: "Beam A", type: "beam", lengthFt: 16 }, { id: "Beam B", type: "beam", lengthFt: 16 },
+    { id: "Rim A", type: "rim", lengthFt: 16 }, { id: "Rim B", type: "rim", lengthFt: 16 },
+    ...Array.from({ length: 4 }, (_, index) => ({ id: `Blocking ${index + 1}`, type: "rim", lengthFt: 1.5 }))
+  ];
+  const example = calculateDeckTapeAudit({ runs: exampleRuns, inventory: { joist: 3, beam: 1, rim: 1 } });
+  assert.deepEqual(example.groups.map(group => [group.demandFt, group.minimumRollsByLength, group.lengthSurplusFt]), [[120, 3, 30], [32, 1, 18], [38, 1, 12]]);
+  const articleExample = calculateDeckTapeAudit({ runs: runs.slice(0, 4), inventory: { joist: 3, beam: 1, rim: 1 } });
+  const [article, fixture, index, sitemap, diagram, calculator] = await Promise.all([
+    readFile(new URL("../public/records/audit-deck-joist-tape-widths/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/deck-tape-width-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/deck-tape-width-map.svg", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/deck-tape-calculator.mjs", import.meta.url), "utf8")
+  ]);
+  assert.equal(deckTapeAuditCsv(articleExample).replaceAll("\r\n", "\n"), fixture.replaceAll("\r\n", "\n"));
+  assert.match(article, /A correct footage total can still be assigned to the wrong product width/);
+  assert.match(article, /does not prove that cuts fit into rolls/);
+  assert.match(article, /cannot be used with Trex RainEscape/);
+  assert.match(article, /joist-tape-widths/);
+  assert.match(diagram, /3-1\/8 in/);
+  assert.match(index, /audit-deck-joist-tape-widths/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/audit-deck-joist-tape-widths\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
+  assert.match(calculator, /form\.checkValidity\(\)/);
+  assert.match(calculator, /csv\.removeAttribute\("href"\)/);
+  assert.match(calculator, /className = "table-scroll"/);
 });

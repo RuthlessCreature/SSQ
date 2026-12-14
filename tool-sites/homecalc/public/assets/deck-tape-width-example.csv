@@ -1,0 +1,8 @@
+"record_type","run_id","surface_type","required_width_in","run_length_ft","measured_demand_ft","roll_length_ft","rolls_on_hand","length_capacity_ft","length_short_ft","length_surplus_ft","minimum_rolls_by_total_length_only"
+"measured run","Joist A","Joist","1.625","12.000","","50","","","","",""
+"measured run","Joist B","Joist","1.625","12.000","","50","","","","",""
+"measured run","Beam A","Double beam or beam","3.125","16.000","","50","","","","",""
+"measured run","Rim A","Rim joist, stair, or flat blocking","11","16.000","","50","","","","",""
+"width summary","","Joist","1.625","","24.000","50","3","150.000","0.000","126.000","1"
+"width summary","","Double beam or beam","3.125","","16.000","50","1","50.000","0.000","34.000","1"
+"width summary","","Rim joist, stair, or flat blocking","11","","16.000","50","1","50.000","0.000","34.000","1"
