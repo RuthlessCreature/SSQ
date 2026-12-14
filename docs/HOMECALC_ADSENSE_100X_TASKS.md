@@ -144,6 +144,12 @@
 - 来源Owens Corning DeckDefense官方产品页：250×48 in规格及937 sq ft/roll（with 3-in overlap）。构造算例1,100+774=1,874 sq ft，恰好2卷；超出0.01 sq ft成为3卷。
 - 全套Node测试56/56通过，脚本语法、CSV fixture和链接/sitemap静态检查通过。Commit`a6edc21acd50acdda4af596864b9a52f09627f93`已推送，Cloudflare Preview deployment`e7b18ab0-bfc4-4f08-87a7-0738f32cb1e0`success。正文、模块、CSV、索引、sitemap HTTP 200。Edge真实预览375×844及1280×900验证1,874 sq ft→2卷、1,874.01 sq ft→3卷、CSV与正文输入一致，无溢出/页面错误。生产canonical route 404。独立领域复核及目标读者测试仍缺，此候选不计入生产合格数。
 
+## 2026-12-15 新增候选记录：Bagged vs Bulk Mulch Quote
+
+- 新增`/records/compare-bagged-bulk-mulch-purchases/`：分区面积/新增深度→总体积→袋数与bulk yard数；bulk按供应商最低量/步长进位，单独加入交付费，并算配送费平衡点。页面链接到当前noindex mulch工具及更详细园艺指导。
+- 两所大学推广机构来源支持深度背景和树干/茎留空提醒；深度仍为用户输入而非自动推荐。构造样例240×2in +160×1in，共53.3333cu ft；袋装27×2cu ft=$148.50；bulk订2yd×$54+$41配送=$149；break-even配送费$40.50。
+- 全套Node测试57/57、计算/交互模块语法、fixture、sitemap、内部链接及diff-check通过。当前本地候选；尚无独立复核、浏览器测试、推送/Preview/生产部署，不计生产合格数。
+
 ## 2026-12-15 新增候选记录：Drip-Edge Stock by Run
 
 - 新增 `/records/count-drip-edge-stock-by-run/`，基于每段单独长度、库存件长与搭接，逐段求最少整根数，再求和。避免把多个物理分离的屋顶边缘合并成“总周长除以件长”。不同边缘余料不跨段复用，故不是全局下料优化。

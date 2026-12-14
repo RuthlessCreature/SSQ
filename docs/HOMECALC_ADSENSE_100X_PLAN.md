@@ -174,3 +174,9 @@
 - 新增 `/records/estimate-roof-underlayment-rolls/`：按屋面坡面分项面积之和与用户确认的垫层产品“每卷覆盖面积”计算整卷数量。区别于既有屋面瓦组件包数、坡度换算和金属滴水边条数；不从裸卷长宽推有效覆盖，也不决定附加自粘层、排版、规范或储备量。
 - Owens Corning DeckDefense 官方产品页给出250 ft × 48 in卷、937 sq ft覆盖并明确该覆盖含3-in overlap；裸矩形名义面积1,000 sq ft。此937只作为对应产品示例，覆盖值须随具体包装/说明替换，不泛化到其他产品。来源于 https://www.owenscorning.com/en-us/roofing/components/products/deck-defense ，查验日期2026-12-15。
 - 构造输入为1,100+774=1,874 sq ft，按937 sq ft/roll刚好2卷；1,874.01则为3卷。全站Node测试56/56、两个模块语法、diff-check、CSV样例及静态链接/sitemap测试通过。提交`a6edc21acd50acdda4af596864b9a52f09627f93`已推送；Cloudflare Preview deployment `e7b18ab0-bfc4-4f08-87a7-0738f32cb1e0` success，URL `https://e7b18ab0.homecalc-xyz.pages.dev`；页面、模块、CSV、索引和sitemap均HTTP 200。Edge真实Preview在375×844及1280×900复核默认2卷、1100.01+774面积输入后3卷、CSV与正文算例一致，无横向溢出和页面异常。生产canonical URL返回404。独立领域复核和目标读者任务仍待完成；本地/Preview均不计入2,000。生产合格数仍为`0/2,000`。
+
+### 2026-12-15 bagged vs bulk mulch quote candidate
+
+- 新增 `/records/compare-bagged-bulk-mulch-purchases/`：对多个分别选定面积/新增厚度的花坛分区核算体积；袋装整袋取整；散装按供应商最低量和订单步长取整，再加入实际配送费；给出两种输入报价的总价及bulk delivery break-even fee。与单区乘面积的noindex mulch工具相比，新增同订单多深度分区和供应商商务条款的采购选择。
+- 园艺边界依据 Penn State Extension home-fruit planting 的2–3 in settled mulch说明及避免接触树干/茎；UMN Extension general landscaping 2–4 in guidance与树干留空圈建议。明确因植物、地区、材料不同，深度是用户输入不是本工具处方。来源：https://extension.psu.edu/applying-mulches-in-home-fruit-plantings 和 https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health ，查验日2026-12-15。
+- 构造样例：240 sq ft×2 in + 160 sq ft×1 in =53.3333 cu ft；2 cu ft/袋、$5.50/袋=27 bags/$148.50；bulk $54/yd、0.5yd增量、1yd最低量需2yd；配送$41时总额$149.00、delivery break-even $40.50。Node全套57/57、两模块语法、CSV样例、链接和sitemap测试通过。候选仍待push/Preview/独立编辑复核/读者任务/生产验证，暂不计入2,000；生产合格数仍0/2,000。

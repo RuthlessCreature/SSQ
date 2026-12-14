@@ -27,6 +27,7 @@ import { abWallpaperOrderCsv, estimateABWallpaperOrder } from "../public/assets/
 import { calculateFencePicketBays, fencePicketCsv } from "../public/assets/fence-picket-math.mjs";
 import { compareDeckBoardOptions, deckBoardCompareCsv } from "../public/assets/deck-board-compare.mjs";
 import { estimateUnderlaymentRolls, underlaymentRollCsv } from "../public/assets/roof-underlayment-math.mjs";
+import { compareMulchPurchases, mulchPurchaseCsv } from "../public/assets/mulch-purchase-math.mjs";
 import { calculateWallpaperRollOrder, wallpaperRollOrderCsv } from "../public/assets/wallpaper-drop-order-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateLevelerVolume, levelerVolumeCsv } from "../public/assets/leveler-volume-math.mjs";
@@ -1801,4 +1802,39 @@ test("roof underlayment rounds combined sloped area using published coverage per
   assert.match(index, /estimate-roof-underlayment-rolls/);
   assert.match(sitemap, /estimate-roof-underlayment-rolls\/<\/loc><lastmod>2026-12-15/);
   assert.match(underlaymentRollCsv(estimateUnderlaymentRolls({ planes: [{ label: "=SUM(A1)", areaSqFt: 1 }], coveragePerRollSqFt: 2 })), /'\=SUM\(A1\)/);
+});
+
+test("mulch purchase comparison keeps zone depths separate and compares seller order constraints", async () => {
+  const inputs = { zones: [{ label: "New bed", areaSqFt: 240, addedDepthIn: 2 }, { label: "Refresh bed", areaSqFt: 160, addedDepthIn: 1 }], bagVolumeCuFt: 2, bagPrice: 5.5, bulkPricePerYd: 54, bulkIncrementYd: 0.5, bulkMinimumYd: 1, deliveryFee: 41 };
+  const result = compareMulchPurchases(inputs);
+  assert.equal(result.totalVolumeCuFt, 53.333333333333336);
+  assert.equal(result.totalVolumeYd, 1.9753086419753085);
+  assert.deepEqual(result.zones.map(zone => Number(zone.volumeCuFt.toFixed(4))), [40, 13.3333]);
+  assert.equal(result.bag.count, 27);
+  assert.equal(result.bag.totalCost, 148.5);
+  assert.equal(result.bulk.orderYd, 2);
+  assert.equal(result.bulk.materialCost, 108);
+  assert.equal(result.bulk.totalCost, 149);
+  assert.equal(result.deliveryBreakEven, 40.5);
+  assert.equal(result.lowerEnteredTotal, "bagged");
+  assert.equal(compareMulchPurchases({ ...inputs, deliveryFee: 40 }).lowerEnteredTotal, "bulk");
+  assert.equal(compareMulchPurchases({ ...inputs, deliveryFee: 40.5 }).lowerEnteredTotal, "bagged");
+  assert.equal(compareMulchPurchases({ ...inputs, zones: [{ label: "Bed", areaSqFt: 24, addedDepthIn: 2 }] }).bag.count, 2);
+  assert.equal(compareMulchPurchases({ ...inputs, zones: [{ label: "Bed", areaSqFt: 24.06, addedDepthIn: 2 }] }).bag.count, 3);
+  assert.throws(() => compareMulchPurchases({ ...inputs, zones: [{ label: "Bed", areaSqFt: 1.001, addedDepthIn: 2 }] }), /0.01/);
+  assert.throws(() => compareMulchPurchases({ ...inputs, zones: [{ label: "Bed", areaSqFt: 100001, addedDepthIn: 2 }] }), /100000/);
+  assert.throws(() => compareMulchPurchases({ ...inputs, bulkIncrementYd: 0 }), /greater than zero/);
+  const csvResult = compareMulchPurchases(inputs);
+  const [article, example, index, sitemap] = await Promise.all([
+    readFile(new URL("../public/records/compare-bagged-bulk-mulch-purchases/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/mulch-purchase-example.csv", import.meta.url), "utf8"),
+    readFile(new URL("../public/records/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
+  ]);
+  assert.equal(mulchPurchaseCsv(csvResult).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.match(article, /delivery fee changes the winner/);
+  assert.match(article, /Penn State Extension describes 2/);
+  assert.match(index, /compare-bagged-bulk-mulch-purchases/);
+  assert.match(sitemap, /compare-bagged-bulk-mulch-purchases\/<\/loc><lastmod>2026-12-15/);
+  assert.match(mulchPurchaseCsv(compareMulchPurchases({ ...inputs, zones: [{ label: "=SUM(A1)", areaSqFt: 1, addedDepthIn: 1 }] })), /'\=SUM\(A1\)/);
 });
