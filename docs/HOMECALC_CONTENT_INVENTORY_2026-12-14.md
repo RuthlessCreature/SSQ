@@ -24,7 +24,7 @@
 | `/records/validate-room-takeoff/` | 第二位下单者审核测量、规格、余量和数量 | 重构候选 | 目前与全站方法/quote checklist 可能太泛；只有形成可执行的双人交接清单及一组前后纠错例子才独立保留。 |
 | `/records/separate-wall-and-floor-tile-orders/` | 分开计算地砖、墙砖和线性收边条 | 保留候选 | 产品采购单位不同，任务独立；补逐面尺寸、SKU 分行、墙地交接边界及表格下载。 |
 | `/records/measure-sloped-ceiling-for-paint/` | 斜顶、三角墙面分别测量并估算油漆面积 | 保留候选 | 几何测量与矩形房间不同；补测量草图、三角形公式、开口处理和可独立复算例子。 |
-| `/records/compare-patch-and-full-primer-quantities/` | 比较局部底漆和全墙底漆的材料用量 | 保留候选 | 区别于 finish coverage，但不得替用户判定产品系统；出处要说明具体标签/基材适用条件。 |
+| `/records/compare-patch-and-full-primer-quantities/` | 比较不重叠修补区与整面墙底漆范围，并判断厂家覆盖区间是否跨整桶边界 | 本地重写候选；待 Preview 和独立复核 | 使用 KILZ PVA 公布的 250–400 sq ft/gal 覆盖区间和构造面积，48 sq ft patch scope 为 0.120–0.192 gal；286 sq ft full-wall scope 为 0.715–1.144 gal，示例 1 gal 包装数因此为 1–2。新增双情境计算器和 CSV；引用 Sherwin-Williams 的具体表面准备意见并声明不可泛化，数量工具不决定应做哪种处理。17 项测试通过；当前待 Preview、公网核验、独立涂装专业复核和读者测试，不计质量通过数。 |
 | `/records/check-plank-direction-before-quoting/` | 用每排起点、尾块和边料测试地板铺设方向 | 保留或与主地板案例拆章 | 与 floor area/transition 不同，但与主地板记录重复风险高；只有真实可复算的两方向 cut register 才独立保留。 |
 | `/records/schedule-wall-and-ceiling-panels/` | 墙和天花板板材分开计数/下单 | 合并候选 | 与 drywall-sheet-record/stock-sheet-check 有范围重叠；比较板规格、方向或独立搬运约束证明新决策。 |
 | `/records/combine-phased-carton-orders/` | 判断跨施工阶段合箱还是分次采购 | 保留候选 | 是时间/退货/批次风险决策；需量化补货、运费、退货期限和未施工面积的不确定性。 |

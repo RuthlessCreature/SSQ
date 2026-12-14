@@ -3,20 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Budget spot and full-surface primer as separate options | HomeCalc Tools</title>
-  <meta name="description" content="Compare patch area, whole-surface area, coverage assumptions and package sizes when planning primer quantities.">
+  <title>Estimate primer for patched areas or a full wall | HomeCalc Tools</title>
+  <meta name="description" content="Compare primer quantities for non-overlapping wall repairs and a full wall, using the coverage range and package sizes on the selected product label.">
   <link rel="canonical" href="https://homecalc.xyz/records/compare-patch-and-full-primer-quantities/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/styles.css?v=20261126-orders">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-primer-scope">
 </head>
 <body>
   <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
   <main class="shell article">
-    <header class="record-head"><h1>Budget spot and full-surface primer as separate options</h1><p class="lead">Decide where primer is specified, then price that area separately from the finish coats.</p><p class="note">HomeCalc Tools | November 26, 2026</p></header>
-    <section class="order-section"><h2>Build a patch inventory without overlap</h2><p>Suppose the net wall area is 286 sq ft. Four 2 ft by 3 ft repair areas total 24 sq ft and two 3 ft by 4 ft areas total another 24. If the repair boundaries overlap, draw their union before adding. Here they are disjoint, so the illustrative spot scope is 48 sq ft. Select the coating system using the product's instructions and the condition of the substrate.</p><p>For a quantity comparison only, suppose the primer label allows the evaluated use and you enter 250 sq ft per gallon. A one-coat patch run theoretically needs 0.192 gal. A one-coat full-surface run needs 1.144 gal. Both calculations leave the finish-coat takeoff untouched unless the chosen product system changes the finish plan.</p></section>
-    <section class="order-section"><h2>Price the available containers</h2><table class="info-table"><caption>Illustrative primer needs at 250 sq ft per gallon</caption><thead><tr><th scope="col">Scope</th><th scope="col">Area</th><th scope="col">Theoretical volume</th><th scope="col">Example purchase</th></tr></thead><tbody><tr><th scope="row">Patches</th><td>48 sq ft</td><td>0.192 gal</td><td>1 quart if stocked</td></tr><tr><th scope="row">All walls</th><td>286 sq ft</td><td>1.144 gal</td><td>1 gallon and 1 quart if both stocked</td></tr></tbody></table><p>If the same primer comes only in one-gallon packages, the purchase choices become one and two gallons. If the patch treatment and full-area primer are distinct products, compare their own label rates, limits and prices. Leave quantities separate where application areas overlap, since the coatings are separate passes.</p><p>When bringing a quote to a shop, write down the surface condition, whether the primer scope is patch-only or entire, expected coat count, and any question about compatibility or prior coatings. A theoretical volume cannot determine what treatment is appropriate. Active moisture or unknown coatings need a separate evaluation before covering the surface.</p></section>
-    <section class="order-section"><h2>Record the final split</h2><p>Save the chosen primer line with its own package size and label coverage. Then run the finish paint separately in the <a href="/tools/paint-calculator/#bedroom-finish">bedroom estimate</a> and keep the <a href="/records/paint-package-and-color-lines/">container comparison</a> alongside it.</p></section>
+    <header class="record-head">
+      <p class="eyebrow">Constructed paint-planning example | Updated December 14, 2026</p>
+      <h1>Estimate primer for patches or a full wall</h1>
+      <p class="lead">A small repair area and a whole-wall primer pass can land on different package counts. Compare both scopes against the product's coverage range before pricing containers, but do not use area arithmetic to decide which treatment the surface requires.</p>
+      <div class="record-meta"><span>Scope: one room's walls</span><span>Units: sq ft and gallons</span><span>Evidence: manufacturer coverage range and constructed area takeoff</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Keep repair area separate from the full surface</h2>
+      <p>Assume a constructed room has 286 sq ft of net wall area after openings. Four separate 2 x 3 ft patches total 24 sq ft; two separate 3 x 4 ft patches add another 24 sq ft. Because the six rectangles do not overlap in this example, their union is 48 sq ft. If repair rectangles overlap, calculate the union once; adding overlapping patch areas would double-count primer.</p>
+      <table class="info-table"><caption>Visible inputs for the example</caption><thead><tr><th scope="col">Input</th><th scope="col">Calculation or source</th><th scope="col">Value</th></tr></thead><tbody>
+        <tr><th scope="row">Net room wall area</th><td>Given constructed takeoff after openings</td><td>286 sq ft</td></tr>
+        <tr><th scope="row">Four small patches</th><td>4 x (2 x 3)</td><td>24 sq ft</td></tr>
+        <tr><th scope="row">Two large patches</th><td>2 x (3 x 4)</td><td>24 sq ft</td></tr>
+        <tr><th scope="row">Patch-only scope</th><td>24 + 24, disjoint areas</td><td>48 sq ft</td></tr>
+        <tr><th scope="row">Coverage interval</th><td>KILZ PVA product page; varies with surface texture, porosity, and application method</td><td>250–400 sq ft/gal</td></tr>
+      </tbody></table>
+      <p>The coverage interval is published product guidance, not a guarantee. Recheck the selected product's current label and intended use; another primer may have a different rate or may not be suitable for the surface condition.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>2. See how coverage uncertainty affects package rounding</h2>
+      <p>For quantity comparison, divide area by coverage. The lower coverage endpoint produces the larger volume estimate. Then round up to the package size actually available; do not round the fractional gallon down.</p>
+      <table class="info-table"><caption>Illustrative gallons at both coverage endpoints</caption><thead><tr><th scope="col">Primer scope</th><th scope="col">Area</th><th scope="col">At 400 sq ft/gal</th><th scope="col">At 250 sq ft/gal</th><th scope="col">Illustrative package result</th></tr></thead><tbody>
+        <tr><th scope="row">Patches only</th><td>48 sq ft</td><td>0.120 gal</td><td>0.192 gal</td><td>1 x 0.25-gal package at either endpoint, if that size is sold for the chosen product</td></tr>
+        <tr><th scope="row">Entire net wall area</th><td>286 sq ft</td><td>0.715 gal</td><td>1.144 gal</td><td>1 to 2 one-gallon packages across the coverage range</td></tr>
+      </tbody></table>
+      <p>The decision-relevant result is the boundary: at the high coverage endpoint, a 1-gallon container covers the theoretical full-wall amount; at the low endpoint, two 1-gallon containers would be needed if only whole-gallon units are purchased. A smaller container or a different actual coverage value changes that rounding. These package sizes illustrate the arithmetic and do not claim current local availability or price.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Compare two primer scopes</h3>
+          <form class="calculator" data-primer-form>
+            <div class="field"><label for="primer-patch-area">Non-overlapping patch area (sq ft)</label><input id="primer-patch-area" name="patchAreaSqFt" type="number" min="0.01" step="any" value="48" required></div>
+            <div class="field"><label for="primer-full-area">Full net wall area (sq ft)</label><input id="primer-full-area" name="fullAreaSqFt" type="number" min="0.01" step="any" value="286" required></div>
+            <div class="field"><label for="primer-coverage-low">Lower label coverage (sq ft/gal)</label><input id="primer-coverage-low" name="coverageLow" type="number" min="0.01" step="any" value="250" required></div>
+            <div class="field"><label for="primer-coverage-high">Higher label coverage (sq ft/gal)</label><input id="primer-coverage-high" name="coverageHigh" type="number" min="0.01" step="any" value="400" required></div>
+            <div class="field"><label for="primer-patch-package">Patch package size (gal)</label><input id="primer-patch-package" name="patchPackageGal" type="number" min="0.01" step="any" value="0.25" required></div>
+            <div class="field"><label for="primer-full-package">Full-wall package size (gal)</label><input id="primer-full-package" name="fullPackageGal" type="number" min="0.01" step="any" value="1" required></div>
+            <div class="button-row"><button type="submit">Recalculate both scopes</button></div>
+          </form>
+          <p class="note">Package sizes are independent inputs because suppliers may stock different units. Enter actual sizes and label coverage for each primer before using this estimate for an order.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Range estimate</p><h3>Primer quantity by scope</h3><p data-primer-result></p></aside>
+      </div>
+      <p><a href="/assets/primer-scope-example.csv" download>Download the patch-versus-full-surface calculation CSV</a>. The file records the area arithmetic, coverage endpoints, gallon results, and example package assumptions.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Decide the treatment before optimizing the container count</h2>
+      <p>This page compares quantities only. It cannot determine whether spot priming, priming all bare areas, or coating the entire wall is appropriate. That depends on the substrate, repair material, existing coating, desired uniformity, and the exact coating system.</p>
+      <p>Manufacturer instructions can differ. For example, Sherwin-Williams' surface-preparation guidance for previously painted surfaces says to prime bare areas and warns that spot priming can cause a non-uniform appearance between primed and non-primed areas. Treat that as the cited manufacturer's guidance for its system, not a universal rule for every product. Follow the selected primer and finish instructions, especially for fresh drywall, stains, glossy surfaces, or unknown coatings.</p>
+      <p>Before requesting a quote, record the surface and repair materials, patch-only or full-wall scope, number of coats specified, coverage range, exact package sizes, and whether partial containers can be returned. Keep primer separate from finish paint: changing the primer area does not automatically change the finish-coat area or number of coats.</p>
+      <div class="callout"><strong>Stop and assess first:</strong> active moisture, peeling or unstable coatings, suspected lead paint, or unresolved contamination are not takeoff problems. Do not cover them based on this calculator; use the relevant product directions and qualified local guidance.</div>
+      <div class="related-links"><a class="button secondary" href="/records/paint-room-takeoff/">Calculate finish paint separately</a><a class="button secondary" href="/records/paint-package-and-color-lines/">Keep paint products and color lines separate</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Sources and method</h2>
+      <ul>
+        <li><a href="https://www.behr.com/pro/products/interior-products/interior-primers-sealers-and-undercoaters/primers-sealers-and-undercoaters/kilz-pva-drywall-primer-p10">KILZ PVA ZERO VOC Drywall Primer product page</a>, coverage range and stated factors; checked December 14, 2026. This source supports the example interval only, not the suitability of that primer for a particular repair.</li>
+        <li><a href="https://www.sherwin-williams.com/homeowners/how-to/painting/interior-painting-how-tos/sw-article-dir-int_surfaceprep">Sherwin-Williams, How to Prep Surfaces for Painting</a>, preparation guidance for previously painted surfaces; checked December 14, 2026. Guidance is brand-specific and the selected product label takes precedence for the project.</li>
+      </ul>
+      <p>All room and patch dimensions are constructed example values, not field measurements. The calculator applies area divided by coverage and rounds up independently for each entered package size. It does not infer coverage between the endpoints or simulate application loss.</p>
+    </section>
   </main>
-  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+  <footer class="footer"><div class="footer-inner"><span>Constructed quantity comparison, not a coating specification.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/primer-scope-calculator.mjs"></script>
 </body>
 </html>

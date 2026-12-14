@@ -3,6 +3,29 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { calculateOrder, examples, orderCsv } from "../public/assets/order-math.mjs";
 import { calculateGrout } from "../public/assets/grout-math.mjs";
+import { comparePrimerScopes } from "../public/assets/primer-scope-math.mjs";
+
+test("primer scope comparison exposes coverage-driven package uncertainty", async () => {
+  const result = comparePrimerScopes({ patchAreaSqFt: 48, fullAreaSqFt: 286, coverageLow: 250, coverageHigh: 400, patchPackageGal: 0.25, fullPackageGal: 1 });
+  assert.equal(result.patch.gallonsAtHighCoverage.toFixed(3), "0.120");
+  assert.equal(result.patch.gallonsAtLowCoverage.toFixed(3), "0.192");
+  assert.deepEqual([result.patch.packagesAtHighCoverage, result.patch.packagesAtLowCoverage], [1, 1]);
+  assert.equal(result.full.gallonsAtHighCoverage.toFixed(3), "0.715");
+  assert.equal(result.full.gallonsAtLowCoverage.toFixed(3), "1.144");
+  assert.deepEqual([result.full.packagesAtHighCoverage, result.full.packagesAtLowCoverage], [1, 2]);
+  assert.throws(() => comparePrimerScopes({ patchAreaSqFt: 49, fullAreaSqFt: 48, coverageLow: 250, coverageHigh: 400, patchPackageGal: 0.25, fullPackageGal: 1 }), RangeError);
+
+  const [article, csv] = await Promise.all([
+    readFile(new URL("../public/records/compare-patch-and-full-primer-quantities/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/assets/primer-scope-example.csv", import.meta.url), "utf8")
+  ]);
+  assert.match(article, /data-primer-form/);
+  assert.match(article, /250–400 sq ft\/gal/);
+  assert.match(article, /1 to 2 one-gallon packages/);
+  assert.match(article, /Sherwin-Williams/);
+  assert.match(article, /primer-scope-example\.csv/);
+  assert.match(csv, /Full-surface package count across coverage range,1 to 2/);
+});
 
 test("grout threshold example reproduces the manufacturer formula and package boundary", async () => {
   const result = calculateGrout({ areaSqFt: 323, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.125, factor: 1.6, allowancePct: 10, packageKg: 5 });
