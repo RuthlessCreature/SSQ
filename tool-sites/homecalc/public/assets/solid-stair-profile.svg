@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">Solid stepped concrete profile</title>
+  <desc id="desc">A five-step solid concrete stair cross-section shows tread run and equal riser height; volume is the sum of five rectangular layers.</desc>
+  <rect width="720" height="330" fill="#f4f7f5"/>
+  <path d="M80 270v-45h60v-45h60v-45h60v-45h60v-45h60V270Z" fill="#b9d3cc" stroke="#245b50" stroke-width="4"/>
+  <path d="M80 225h60M140 180h60M200 135h60M260 90h60M320 45h60" fill="none" stroke="#245b50" stroke-width="3"/>
+  <line x1="80" y1="294" x2="140" y2="294" stroke="#293c3a" stroke-width="2"/>
+  <path d="M80 286v16M140 286v16" stroke="#293c3a" stroke-width="2"/>
+  <text x="110" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" fill="#293c3a">one tread run</text>
+  <line x1="154" y1="270" x2="154" y2="225" stroke="#293c3a" stroke-width="2"/>
+  <path d="M146 270h16M146 225h16" stroke="#293c3a" stroke-width="2"/>
+  <text x="168" y="251" font-family="system-ui,sans-serif" font-size="14" fill="#293c3a">one rise</text>
+  <text x="430" y="205" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#182826">Cross-section area</text>
+  <text x="430" y="235" font-family="system-ui,sans-serif" font-size="16" fill="#293c3a">tread × rise × (1 + 2 + … + n)</text>
+  <text x="430" y="264" font-family="system-ui,sans-serif" font-size="14" fill="#485956">Profile only; not a stair design detail.</text>
+</svg>

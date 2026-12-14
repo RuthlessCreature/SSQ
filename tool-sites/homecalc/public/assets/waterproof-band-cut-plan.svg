@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-labelledby="title desc">
+  <title id="title">Constructed cut assignment for two 5-inch band rolls</title>
+  <desc id="desc">Five measured continuous runs are assigned without splicing. Roll one holds two 96-inch wall runs. Roll two holds a 96-inch wall run, a 60-inch pan run, and a 36-inch transition. Both use 192 of 197 inches.</desc>
+  <rect width="880" height="330" fill="#f4f7f4"/>
+  <text x="30" y="42" fill="#18332f" font-family="Arial,sans-serif" font-size="24" font-weight="700">Constructed 197-inch roll packing</text>
+  <text x="30" y="72" fill="#4b625d" font-family="Arial,sans-serif" font-size="15">Each bar shows one roll; segment lengths are proportional to the entered cut lengths.</text>
+  <text x="30" y="122" fill="#18332f" font-family="Arial,sans-serif" font-size="17" font-weight="700">Roll 1</text>
+  <rect x="120" y="95" width="700" height="62" rx="4" fill="#d7e2dc"/>
+  <rect x="120" y="95" width="341.1" height="62" rx="4" fill="#328477"/>
+  <rect x="461.1" y="95" width="341.1" height="62" fill="#55739b"/>
+  <text x="290" y="132" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">Wall A · 96 in</text>
+  <text x="631" y="132" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">Wall B · 96 in</text>
+  <text x="120" y="180" fill="#4b625d" font-family="Arial,sans-serif" font-size="14">192 in used · 5 in unassigned</text>
+  <text x="30" y="242" fill="#18332f" font-family="Arial,sans-serif" font-size="17" font-weight="700">Roll 2</text>
+  <rect x="120" y="215" width="700" height="62" rx="4" fill="#d7e2dc"/>
+  <rect x="120" y="215" width="341.1" height="62" rx="4" fill="#328477"/>
+  <rect x="461.1" y="215" width="213.2" height="62" fill="#b67c35"/>
+  <rect x="674.3" y="215" width="127.9" height="62" fill="#a75248"/>
+  <text x="290" y="252" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">Wall C · 96 in</text>
+  <text x="568" y="252" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="15" font-weight="700">Pan A · 60 in</text>
+  <text x="738" y="252" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">Transition · 36 in</text>
+  <text x="120" y="304" fill="#4b625d" font-family="Arial,sans-serif" font-size="14">192 in used · 5 in unassigned</text>
+</svg>
