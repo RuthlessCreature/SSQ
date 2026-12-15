@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allocate floor underlay rolls to full strips | HomeCalc Tools</title>
+  <meta name="description" content="Compare butt-taped and factory-film flap seams using full-width strip cuts and roll-length yield.">
+  <link rel="canonical" href="https://homecalc.xyz/records/allocate-floor-underlay-strips/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/">HomeCalc Tools</a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head"><p class="eyebrow">Constructed purchasing record</p><h1>Allocate floor underlay rolls to full strips</h1><p class="lead">Compare butt-taped and factory-film flap seams using full-width strip cuts and roll-length yield.</p></header>
+    <section class="order-section">
+      <h2>Separate the pad from the film</h2>
+<p>MP Global's <a href="https://mpglobalproducts.com/quietwalk-installation-instructions/">QuietWalk instructions</a> specify flush pad butt seams and tape unless a factory lip and tape are supplied. The <a href="https://mpglobalproducts.com/wp-content/uploads/2022/12/QuietWalkPLUS_Install-Instructions-Web-8x11_JUNE2025_DOC346491.pdf">QuietWalk Plus floating-method instructions</a> describe butted fiber with an overlapping vapor-film flap. Do not overlap the pad to create that film seam. The same document gives different directions for double-glue installation; this worksheet does not cover that method.</p>
+<h2>Worked purchase decision</h2>
+<p>Constructed clear dimensions are 192 in along each strip and 120 in across strips. With a 36 x 360 in roll, ceil(120/36) = 4 strips; floor(360/192) = 1 full strip per roll. Buy 4 rolls, not the 2 suggested by dividing 160 sq ft by a nominal 90 sq ft per roll. The final strip is 12 in wide. Four strips create 3 long seams totaling 576 in (48 ft). At 600 in per external tape roll, the butt-tape case needs one roll of tape. A compatible factory flap can seal the long seams without external tape in this model; verify the actual product and end-seam instructions.</p>
+<p>Dimensions are constructed, not published specifications for QuietWalk. Enter clear spans after the required perimeter gap, with strip direction already chosen from the flooring instructions. The model assumes rectangular coverage, uninterrupted strips, no end joins, no cross-room reuse and no tape waste. Film flap width does not reduce the usable pad width. Obstacles, end seams, tape laps and extra seals require a separate takeoff.</p>
+      <p>Manufacturer sources checked December 15, 2026. All quantities in the example are constructed, not a site survey or supplier quote.</p>
+    </section>
+    <section class="order-section">
+      <h2>Recalculate the purchase</h2>
+      <form class="order-form" data-floor-underlay-strip-form>
+        <div class="order-fields">
+        <label>Clear strip length (in)<input name="runIn" type="number" min="1" max="100000" step="1" value="192" required></label>
+        <label>Clear cross-span (in)<input name="spanIn" type="number" min="1" max="100000" step="1" value="120" required></label>
+        <label>Underlay body width (in)<input name="rollWidthIn" type="number" min="1" max="100000" step="1" value="36" required></label>
+        <label>Roll length (in)<input name="rollLengthIn" type="number" min="1" max="1000000" step="1" value="360" required></label>
+        <label>Seam treatment<select name="seam"><option value="butt-tape" selected>butt-tape</option><option value="butt-flap">butt-flap</option></select></label>
+        <label>External tape roll length (in)<input name="tapeLengthIn" type="number" min="1" max="1000000" step="1" value="600" required></label>
+        </div>
+        <div class="button-row"><button type="submit">Calculate</button><a class="button secondary" data-floor-underlay-strip-csv hidden download="floor-underlay-strip-check.csv">Download current CSV</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-floor-underlay-strip-status></p>
+      <div class="table-scroll" data-floor-underlay-strip-result></div>
+      <p><a href="/assets/floor-underlay-strip-example.csv" download>Download the constructed example CSV</a></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/floor-underlay-strip-calculator.mjs"></script>
+</body>
+</html>
