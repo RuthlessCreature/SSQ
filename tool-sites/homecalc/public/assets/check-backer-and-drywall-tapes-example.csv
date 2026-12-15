@@ -1,0 +1,14 @@
+item,value,unit,basis
+mesh_run_count_6ft,4,runs,constructed
+mesh_run_count_4ft,2,runs,constructed
+mesh_total,32,ft,4 times 6 plus 2 times 4
+paper_flat_count_8ft,3,runs,constructed
+paper_corner_count_8ft,2,runs,constructed
+paper_total,40,ft,5 times 8
+reserve,10,percent,assumed purchasing allowance
+mesh_planned,35.2,ft,32 times 1.10
+paper_planned,44,ft,40 times 1.10
+mesh_roll_length,50,ft,USG Durock interior 2 in tape
+paper_roll_length,75,ft,USG Sheetrock paper 2-1/16 in tape
+mesh_rolls,1,rolls,round up 35.2 divided by 50
+paper_rolls,1,rolls,round up 44 divided by 75

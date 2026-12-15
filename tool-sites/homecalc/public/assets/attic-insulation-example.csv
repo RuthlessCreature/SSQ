@@ -1,0 +1,5 @@
+case,attic_area_sq_ft,r_value,bags_per_1000_sq_ft,maximum_coverage_sq_ft_per_bag,bags_from_rate,bags_from_max_coverage,bags_to_buy_conservative,scope
+constructed-example,1200,R-30,14.6,68.5,18,18,18,"Illustrative AttiCat coverage-table example; target R-value not prescribed"
+constructed-example,1200,R-38,19,52.6,23,23,23,"Illustrative AttiCat coverage-table example; target R-value not prescribed"
+constructed-example,1200,R-49,25,39.9,30,31,31,"Rounded source figures differ by one bag; verify current product chart"
+constructed-example,1200,R-60,31.5,31.8,38,38,38,"Illustrative AttiCat coverage-table example; target R-value not prescribed"

@@ -1,0 +1,5 @@
+case,joint_length_linear_ft,package,stated_bead_diameter_in,coverage_per_package_linear_ft,packages,nominal_purchased_coverage_ft,scope
+constructed-example,126,10.1 fl oz cartridge,0.1875,55,3,165,"DAP ALEX PLUS TDS, approximate coverage"
+constructed-example,126,5.5 fl oz squeeze tube,0.1875,30,5,150,"DAP ALEX PLUS TDS, approximate coverage"
+cartridge-rounding-boundary,165,10.1 fl oz cartridge,0.1875,55,3,165,"Constructed threshold; actual yield varies"
+cartridge-over-boundary,166,10.1 fl oz cartridge,0.1875,55,4,220,"Constructed threshold; actual yield varies"

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Bagged and Bulk Mulch Delivered Cost | HomeCalc Tools</title>
+  <meta name="description" content="Compare mulch bags with a bulk delivery using separate bed areas, user-selected added depths, bag count, supplier minimums, order increments and delivery fees.">
+  <link rel="canonical" href="https://homecalc.xyz/records/compare-bagged-bulk-mulch-purchases/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-mulch-purchase">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Landscape supply order comparison | Updated December 15, 2026</p>
+      <h1>Compare bagged and bulk mulch at checkout</h1>
+      <p class="lead">A single average depth can hide very different bed needs. Calculate each bed zone separately, then compare the actual bag price with a bulk quote that includes its minimum quantity, order increment and delivery fee.</p>
+      <div class="record-meta"><span>Decision: bagged or delivered bulk</span><span>Units: sq ft, inches, cu ft and cu yd</span><span>Example: constructed areas and prices</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Choose the depth for each bed before pricing</h2>
+      <p>Enter the additional depth you plan to spread in each zone. For a refresh bed, measure the existing layer and decide how much to add; for a new bed, use the depth suitable for the plants and material. Do not treat a quantity calculator as a depth recommendation. Penn State Extension describes 2–3 inches for home fruit plantings and cautions against mulch touching stems or trunks; UMN Extension gives a 2–4 inch landscape range and says to keep a mulch-free ring around tree trunks. Requirements differ by plant, material and region, so follow applicable local horticulture guidance.</p>
+      <p>Sources checked December 15, 2026: <a href="https://extension.psu.edu/applying-mulches-in-home-fruit-plantings">Penn State Extension, Applying Mulches in Home Fruit Plantings</a>; <a href="https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/mulching-for-soil-and-garden-health">University of Minnesota Extension, Mulching for Soil and Garden Health</a>.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Enter areas and current supplier terms</h2>
+      <form class="order-form" data-mulch-purchase-form>
+        <h3>Bed zones</h3>
+        <div class="mulch-zone-list" data-mulch-purchase-zones></div>
+        <div class="button-row"><button type="button" class="secondary" data-add-mulch-zone>Add bed zone</button></div>
+        <h3>Bagged mulch quote</h3>
+        <div class="calculator"><div class="field"><label for="mulch-bag-volume">Volume per bag (cu ft)</label><input id="mulch-bag-volume" name="bagVolumeCuFt" type="number" min="0.01" max="1000000" step="0.01" value="2" required></div><div class="field"><label for="mulch-bag-price">Price per bag (USD)</label><input id="mulch-bag-price" name="bagPrice" type="number" min="0" max="1000000000" step="0.01" value="5.50" required></div></div>
+        <h3>Bulk mulch quote</h3>
+        <div class="calculator"><div class="field"><label for="mulch-bulk-price">Price per cubic yard (USD)</label><input id="mulch-bulk-price" name="bulkPricePerYd" type="number" min="0" max="1000000000" step="0.01" value="54" required></div><div class="field"><label for="mulch-bulk-step">Order increment (cu yd)</label><input id="mulch-bulk-step" name="bulkIncrementYd" type="number" min="0.01" max="1000000" step="0.01" value="0.50" required></div><div class="field"><label for="mulch-bulk-min">Supplier minimum (cu yd)</label><input id="mulch-bulk-min" name="bulkMinimumYd" type="number" min="0.01" max="1000000" step="0.01" value="1.00" required></div><div class="field"><label for="mulch-delivery">Delivery fee (USD)</label><input id="mulch-delivery" name="deliveryFee" type="number" min="0" max="1000000000" step="0.01" value="41" required></div></div>
+        <div class="button-row"><button type="submit">Compare purchase totals</button><a class="button secondary" data-mulch-purchase-csv hidden download="mulch-purchase-comparison.csv">Download comparison (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-mulch-purchase-status>Enter each zone's area and planned added depth, then copy current supplier terms.</p>
+      <div data-mulch-purchase-result></div>
+      <p class="note">Entered quote comparison only: it does not include sales tax, bag deposits, unloading access, spreading labor, product type/quality, moisture, settling, or whether a delivery truck can reach the drop point. Confirm all terms and the delivered quantity with the seller.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: the delivery fee changes the winner</h2>
+      <p>Constructed zones: a 240 sq ft new bed at a user-selected 2 in added depth, plus a 160 sq ft refresh bed at 1 in. Volumes are 40 cu ft and 13.3333 cu ft, totaling 53.3333 cu ft or 1.9753 cu yd.</p>
+      <p>Bag quote: 2 cu ft per bag at $5.50, requiring 27 bags or $148.50. Bulk quote: $54/cu yd, sold in 0.50-cu-yd increments with a 1-cu-yd minimum, requires a 2-cu-yd order. At the example $41 delivery fee, bulk totals $149.00, so bags are lower by $0.50. The break-even delivery fee is $40.50: below it bulk is lower; above it bags are lower, assuming every other entered term stays unchanged.</p>
+      <div class="table-scroll"><table class="info-table"><caption>Cost threshold using the constructed quote inputs</caption><thead><tr><th>Option</th><th>Quantity purchased</th><th>Material</th><th>Delivery</th><th>Entered total</th></tr></thead><tbody><tr><th>Bagged</th><td>27 × 2 cu ft</td><td>$148.50</td><td>Not entered</td><td>$148.50</td></tr><tr><th>Bulk</th><td>2.00 cu yd</td><td>$108.00</td><td>$41.00</td><td>$149.00</td></tr></tbody></table></div>
+      <p>Download the <a href="/assets/mulch-purchase-example.csv" download>zone ledger and quote comparison (CSV)</a>. Areas, depths and prices are illustrative—not a landscape survey, supplier quote, field use report or recommended depth.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Calculation and limits</h2>
+      <p>For each bed zone: volume in cubic feet = area × added depth in inches ÷ 12. Sum zones before package rounding. Bag count = ceiling(total cubic feet ÷ cubic feet per bag). Convert required bulk volume to cubic yards by dividing by 27; round up to a whole supplier increment and at least the minimum order. Bulk total = ordered cubic yards × entered price per yard + entered delivery fee. Bag total = whole bags × entered price per bag.</p>
+      <ol class="checklist"><li>Measure irregular beds as separate simple shapes, calculate their areas, and keep those components in one zone only when they share the same planned added depth.</li><li>Measure existing mulch before choosing a refresh depth; do not automatically place a full new-bed depth on top of a healthy existing layer.</li><li>Read each bag's labeled volume and get the seller's actual bulk pricing basis, increment, minimum and delivery charge.</li><li>Keep mulch clear of trunks and stems, and verify appropriate depth for your plants, mulch type, drainage and local growing conditions.</li></ol>
+      <p>The <a href="/tools/mulch-calculator/">mulch calculator</a> estimates volume for one area and depth; this record separates multiple bed zones and compares rounded bag orders against bulk minimums, increments and delivery cost.</p>
+      <p>See the <a href="/guides/mulch-depth-guide/">mulch depth guide</a> and the site's <a href="/methodology/">methodology</a> for measurement and estimate boundaries.</p>
+    </section>
+    <script type="module" src="/assets/mulch-purchase-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

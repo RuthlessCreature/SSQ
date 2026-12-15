@@ -1,0 +1,4 @@
+case,board_area_sq_ft,estimated_gallons,whole_4_5_gallon_pails,purchased_gallons,scope,estimated_gallons_high,whole_pails_high,purchased_gallons_high
+below-rounding-boundary,480,4.32,1,4.5,"Constructed; low columns use 9 gal per 1000 sq ft",4.8,2,9
+above-rounding-boundary,520,4.68,2,9,"Constructed; low columns use 9 gal per 1000 sq ft",5.2,2,9
+manufacturer-reference-area,1000,9,2,9,"USG submittal rate range; approximate",10,3,13.5
