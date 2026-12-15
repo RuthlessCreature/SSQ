@@ -19,8 +19,10 @@ PR #7 的 Cloudflare Pages production deployment `0d67a2ca-7256-4498-a888-f73a53
 
 PR #9 的 production deployment `305255c9-74e0-45d9-bc09-8431eb049a61` 对应 `62fa37a9d5b97ec368c5bd2fd9d7a23da53292ad`，deploy success。正式域名 17 篇目录与 sitemap 核对通过；Edge 375/1280 共 34 次访问、14 个默认表单和 17 次 CSV 下载通过，无脚本错误或横向溢出。
 
-## 未完成的门禁
-
 PR #10 的 production deployment `c04b6f84-5666-4795-b5d2-10d26f9f52cf` 对应 `97b425beb9fbd5da60a6841a887b952f95a6c19b`，deploy success。正式站三篇在 375/1280 宽度共六次访问、CSV 下载、canonical、目录及 sitemap 验证通过。全站 sitemap 70 个 URL 均可访问且 canonical 和 H1 存在。
 
-真实目标读者任务、Google 实际抓取与 Search Console 覆盖、AdSense 私有后台状态仍未确认。没有提交复审，也没有 Ready 证据。提交前需完成完整 73 项审计及上述检查。
+PR #11 的 production deployment `f46ab168-7428-48c3-bea0-c76dfa0a6e81` 对应 `3ca3f930b1670accaa0b4c5e2776119e0d8a4c47`，deploy success。正式首页和 About 均返回 200，并包含 AdSense 后台给出的所有权元标记。正式地板案例的重算入口实测 211.75 sq ft、10 箱，下载 CSV 与结果一致。73 项审计见 [审计报告](HOMECALC_ADSENSE_AUDIT_2026-12-15.md)。
+
+## 未完成的门禁
+
+真实目标读者任务、Google 实际抓取与 Search Console 覆盖、AdSense 后台所有权验证结果仍未确认。此前后台显示需要注意、低价值内容及 ads.txt 未找到；浏览器操作被用户中止，未提交复审，也没有 Ready 证据。另有 18 个公开记录页不在 40 篇逐篇验收清单内。

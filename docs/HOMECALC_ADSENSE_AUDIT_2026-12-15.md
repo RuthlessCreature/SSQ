@@ -1,8 +1,8 @@
 # HomeCalc AdSense audit, 2026-12-15
 
-Decision: review requested only after verifying the deployed ownership tag. Google currently reports low-value content; approval is not guaranteed. This is a site audit, not a Google approval.
+Decision: not yet confirmed ready for review. Google last reported low-value content; approval is not guaranteed. This is a site audit, not a Google approval. No review submission receipt has been obtained.
 
-The 40 accepted records are listed in [the production ledger](HOMECALC_PRODUCTION_LEDGER.md). The live sitemap has 70 URLs, including 58 records; the remaining 18 records have not received the same individual acceptance. Public checks do not prove actual Google crawling or account settings. The authenticated AdSense page showed Needs attention, low-value content, ads.txt not found, and an ownership verification prompt. The metadata and scope corrections are included in this change; Google verification is pending.
+The 40 accepted records are listed in [the production ledger](HOMECALC_PRODUCTION_LEDGER.md). The live sitemap has 70 URLs, including 58 records; the remaining 18 records have not received the same individual acceptance. Public checks do not prove actual Google crawling or account settings. The authenticated AdSense page showed Needs attention, low-value content, ads.txt not found, and an ownership verification prompt. PR #11 deployed the metadata and scope corrections successfully; the live homepage and About return the correct tag. Google ownership verification remains unconfirmed.
 
 Sources: [Google content and UX](https://support.google.com/adsense/answer/10015918), [publisher policies](https://support.google.com/adsense/answer/9335564), [site management](https://support.google.com/adsense/answer/12131223). Checklist is the local adsense-site-auditor reference, not a list of guaranteed Google approval conditions.
 
