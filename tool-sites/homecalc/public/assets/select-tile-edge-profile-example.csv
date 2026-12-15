@@ -1,0 +1,12 @@
+item,value,unit,basis
+tile_thickness,9.2,mm,constructed
+candidate_height,10,mm,Schluter J 100 AE candidate
+stock_length,2500,mm,Schluter JOLLY table
+cut_loss_per_run,3,mm,assumed
+run_1,1400,mm,bar 1
+run_2,1300,mm,bar 2
+run_3,1200,mm,bar 3
+bar_1_remainder,1097,mm,2500 minus 1400 minus 3
+bar_2_remainder,1197,mm,2500 minus 1300 minus 3
+bar_3_remainder,1297,mm,2500 minus 1200 minus 3
+bars_required,3,bars,no pair fits

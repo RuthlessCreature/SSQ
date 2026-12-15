@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculate Curtain Fabric for a Straight Pattern Match | HomeCalc Tools</title>
+  <meta name="description" content="Round each curtain fabric cut up to whole vertical pattern repeats, compare added yardage, and round to the seller's order increment.">
+  <link rel="canonical" href="https://homecalc.xyz/records/curtain-pattern-repeat-yardage/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-curtain-repeat">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed drapery yardage example | Checked December 15, 2026</p>
+      <h1>Include vertical pattern repeats in curtain fabric cuts</h1>
+      <p class="lead">A plain-fabric estimate can understate the amount needed for patterned drapery because each cut may need to end on a complete repeat. This worksheet keeps the base cut, repeat adjustment, number of cut drops, optional motif allowance, and seller's order increment visible.</p>
+      <div class="record-meta"><span>Decision: estimate added fabric for a straight match</span><span>Units: inches and yards</span><span>Evidence: constructed calculation with sewing field-guide method</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Why every drop is rounded to a repeat boundary</h2>
+      <p>For a straight-match fabric, first establish the cut length from finished drop plus the allowances required by the chosen heading and hem. Then round that cut up to a whole number of the fabric's vertical pattern repeat. Multiply the adjusted cut length by the number of drops, and convert inches to yards. A vocational window-treatment construction resource archived by ERIC describes this same sequence and gives a separate option to add one full repeat to the total order; the worksheet keeps that extra amount explicit rather than silently assuming a reserve.</p>
+      <p>This page starts after the width plan: enter the number of full-width cut drops already determined for the selected rod, fullness, usable fabric width, and seam plan. It does not infer that count. Confirm the fabric label's vertical repeat, whether the design is straight or half-drop, usable width after selvages, workroom allowances, lining, shrinkage, and how the motif should sit at the top and hem.</p>
+      <p>Source checked December 15, 2026: Olson and Swiggum, <a href="https://files.eric.ed.gov/fulltext/ED224906.pdf#page=37">Resource Book for Window Treatment Construction [and] Rod Installation</a> (1982), archived by ERIC. This is an instructional worksheet, not a current fabric specification. The page implements only its straight-repeat cut-length arithmetic for user-supplied drops; it is not the complete width, fullness, construction, and work-order calculation.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: matching adds 16 inches across four drops</h2>
+      <figure class="content-figure"><img src="/assets/curtain-repeat-alignment.svg" alt="Four curtain fabric cut drops aligned to the same motif position; each 96-inch base cut rounds to four 25-inch repeats, or 100 inches"><figcaption>Constructed straight-match diagram. The highlighted motif is illustrative and does not prescribe where a pattern should begin on the finished curtain.</figcaption></figure>
+      <p>Assume four cut drops, an 82-inch finished drop, 6 inches for the selected top construction, 8 inches for the selected hem, and a 25-inch vertical repeat. The base cut is 82 + 6 + 8 = 96 inches. A drop cannot stop at 96 inches and still complete the repeat: ceil(96 ÷ 25) = 4 repeats, so each repeat-aligned cut is 100 inches.</p>
+      <table class="info-table"><caption>Yardage comparison before seller's order rounding</caption><thead><tr><th scope="col">Basis</th><th scope="col">Length per drop</th><th scope="col">Four drops</th><th scope="col">Total yardage</th></tr></thead><tbody><tr><th scope="row">Plain-fabric baseline</th><td>96 in</td><td>384 in</td><td>10.6667 yd</td></tr><tr><th scope="row">Straight pattern match</th><td>100 in</td><td>400 in</td><td>11.1111 yd</td></tr><tr><th scope="row">Added for repeat</th><td>4 in each</td><td>16 in</td><td>0.4444 yd</td></tr><tr><th scope="row">Example seller increment</th><td colspan="2">Round 11.1111 yd upward to 1/8 yd</td><td>11.125 yd</td></tr></tbody></table>
+      <p>The extra 1/8-yard increment is an example input, not a universal fabric-store rule. The cited worksheet demonstrates one additional repeat for the whole order: that adds 25 inches (0.6944 yd), giving 11.8056 yd before order rounding and 11.875 yd at the example increment. That is an optional sourcing allowance, not a guarantee that the motif will land as desired; confirm any motif-start requirement with the cutter.</p>
+      <p><a href="/assets/curtain-repeat-example.csv" download>Download the inputs and worked calculation (CSV)</a></p>
+    </section>
+
+    <section class="order-section">
+      <h2>Calculate a straight-match estimate</h2>
+      <p>Use the exact finished drop and sewing allowances from the selected heading and hem. Enter only the cut drops for the face fabric in this calculation. Set extra repeats for the total order to zero unless the seller, cutter, or workroom has specified an additional amount.</p>
+      <form class="order-form" data-curtain-repeat-form>
+        <div class="order-fields">
+          <div class="field"><label for="curtain-repeat-finished">Finished drop per cut (in)</label><input id="curtain-repeat-finished" name="finishedDropIn" type="number" min="0.01" max="100000" step="any" value="82" required></div>
+          <div class="field"><label for="curtain-repeat-top">Top / heading allowance (in)</label><input id="curtain-repeat-top" name="topAllowanceIn" type="number" min="0" max="100000" step="any" value="6" required></div>
+          <div class="field"><label for="curtain-repeat-hem">Bottom hem allowance (in)</label><input id="curtain-repeat-hem" name="hemAllowanceIn" type="number" min="0" max="100000" step="any" value="8" required></div>
+          <div class="field"><label for="curtain-repeat-repeat">Vertical pattern repeat (in; enter 0 for no match)</label><input id="curtain-repeat-repeat" name="verticalRepeatIn" type="number" min="0" max="100000" step="any" value="25" required></div>
+          <div class="field"><label for="curtain-repeat-drops">Full-width cut drops</label><input id="curtain-repeat-drops" name="cutDrops" type="number" min="1" max="500" step="1" value="4" required></div>
+          <div class="field"><label for="curtain-repeat-extra">Extra full repeats for the entire order</label><input id="curtain-repeat-extra" name="extraRepeatsTotal" type="number" min="0" max="100" step="1" value="0" required></div>
+          <div class="field"><label for="curtain-repeat-increment">Seller's order increment (yd)</label><input id="curtain-repeat-increment" name="orderIncrementYd" type="number" min="0.000001" max="100000" step="any" value="0.125" required></div>
+        </div>
+        <div class="button-row"><button type="submit">Recalculate yardage</button><a class="button secondary" data-curtain-repeat-csv href="/assets/curtain-repeat-example.csv" hidden download="curtain-pattern-repeat-estimate.csv">Download this calculation (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-curtain-repeat-status></p>
+      <div data-curtain-repeat-result></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Limits before ordering or cutting</h2>
+      <ul class="checklist"><li>This is a straight vertical repeat calculation. A half-drop or other staggered match needs the fabric's pattern-matching instructions and a cutter's layout.</li><li>It does not select a motif position, guarantee complete motifs at both ends, or decide whether to add extra repeats. Motif placement can require more than the mathematical minimum.</li><li>The cut-drop count must already account for rod width, fullness, usable width, seams, and panel construction. This page does not calculate those inputs.</li><li>Top and hem values are user inputs, not standard allowances. Heading style, hardware, desired floor break, shrinkage, lining, and sewing method can change them.</li><li>Ask the seller or workroom to confirm whether they sell by the yard, fraction, or bolt and whether the entered order increment is available for that exact fabric.</li></ul>
+      <p>For the preceding width and panel-count estimate, see the <a href="/tools/curtain-calculator/">curtain calculator</a>. That worksheet does not include pattern repeats; this page adds that specific cut-length step and should not be treated as a complete drapery work order.</p>
+    </section>
+    <script type="module" src="/assets/curtain-repeat-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Pattern-repeat estimate, not a sewing specification.</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Deck Board Stock Lengths and Quotes | HomeCalc Tools</title>
+  <meta name="description" content="Compare entered decking-board lengths and prices for rows that each use one uninterrupted board, with uncovered rows and nominal offcuts shown.">
+  <link rel="canonical" href="https://homecalc.xyz/records/compare-deck-board-stock-options/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-deck-board-compare">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Decking purchase comparison | Updated December 15, 2026</p>
+      <h1>Compare stock lengths for uninterrupted deck-board rows</h1>
+      <p class="lead">When a measured row must use one unjoined board, compare the listed lengths and your actual quotes row by row. The result identifies uncovered rows, the entered-price option selected for each, and nominal offcut length.</p>
+      <div class="record-meta"><span>Decision: stock length and quote</span><span>Units: feet and US dollars</span><span>Example: constructed inputs</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Define the board cuts and supplier options</h2>
+      <p>Enter the required cut length for each uninterrupted row after checking the project layout and the exact product's installation instructions. Add the board lengths and prices actually available to you. The calculator chooses the lowest entered price among boards long enough for each row; a tie goes to the shorter board.</p>
+      <p>Trex's installation guide says decking needs end-to-end and width-to-width gaps and directs installers to its product-specific gapping guidance. Therefore, do not use the bare deck dimension as a cut length unless the project plan and selected board instructions support it. The worksheet does not calculate those gaps or decide whether a row may contain a butt joint.</p>
+      <p>Primary reference: <a href="https://www.trex.com/customer-support/trex-owners/downloads/">Trex product downloads and installation guides</a>; <a href="https://om.trex.com/content/dam/trex/literature/brochures/decking-install-guide-2024/2024%20Trex%20Decking%20Installation%20Guide_FINAL.pdf">Trex 2024 Decking Installation Guide</a>, section “Gapping and Overhang.” Checked December 15, 2026. Follow the current guide for the exact product; this reference is not a universal decking specification.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Compare the entered options</h2>
+      <form class="order-form" data-deck-board-form>
+        <h3>Required uninterrupted rows</h3>
+        <div class="deck-board-entry-list" data-deck-board-rows></div>
+        <button type="button" class="secondary" data-add-deck-row>Add row</button>
+        <h3>Available stock lengths and quotes</h3>
+        <div class="deck-board-entry-list" data-deck-board-options></div>
+        <button type="button" class="secondary" data-add-deck-option>Add stock option</button>
+        <div class="button-row"><button type="submit">Compare boards</button><a class="button secondary" data-deck-board-csv hidden download="deck-board-stock-comparison.csv">Download comparison (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-deck-board-status>Enter measured cut lengths and current supplier prices.</p>
+      <div data-deck-board-result></div>
+      <p class="note">Each row is assigned independently. This does not reuse offcuts across rows, optimize a cut plan, include tax or delivery, verify quote availability, or specify joint placement, framing support, fasteners, drainage, or code compliance. If a row is allowed to use joined boards, use a project-specific layout instead of this one-board-per-row comparison.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: five cuts, three quoted lengths</h2>
+      <p>Constructed inputs: two 11.50-ft rows, two 15.50-ft rows, and one 9.25-ft return. Entered options: 10 ft at $15, 12 ft at $18, and 16 ft at $24 per board. These are sample values, not current retail prices or a quote.</p>
+      <div class="table-scroll"><table class="info-table"><caption>Lowest entered price that covers each required cut</caption><thead><tr><th>Rows</th><th>Required cut</th><th>Selected stock</th><th>Price each</th><th>Remainder each</th></tr></thead><tbody><tr><th>North run A and B</th><td>11.50 ft</td><td>12-ft board</td><td>$18</td><td>0.50 ft</td></tr><tr><th>South run A and B</th><td>15.50 ft</td><td>16-ft board</td><td>$24</td><td>0.50 ft</td></tr><tr><th>West return</th><td>9.25 ft</td><td>10-ft board</td><td>$15</td><td>0.75 ft</td></tr></tbody><tfoot><tr><th>Total</th><td>5 rows</td><td>5 boards</td><td>$99</td><td>2.75 ft</td></tr></tfoot></table></div>
+      <p>Recheck: 2 × $18 + 2 × $24 + 1 × $15 = $99. Nominal remainder is 2 × 0.50 + 2 × 0.50 + 0.75 = 2.75 ft. The remainder is not credited against another row because offcut fit, color, grain, end treatment, and permitted use have not been assessed.</p>
+      <p>Download the <a data-deck-board-example hidden download="deck-board-compare-example.csv">input and row-by-row calculation ledger (CSV)</a>. The values are constructed for arithmetic illustration, not a measured deck, supplier survey, field test, or installation recommendation.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Method, decision rule, and limits</h2>
+      <p>For each required row length R, consider only entered stock lengths S where S ≥ R. From those, select the lowest entered per-board price; when prices tie, select the shorter stock length. Per-row nominal remainder is S − R. Total price is the sum of selected entered prices, and total remainder is the sum of per-row remainders.</p>
+      <ol class="checklist"><li>Measure or obtain each required cut length from the actual layout; use the selected product's installation guide for end spacing and other product-specific instructions.</li><li>Enter only stock lengths and prices the supplier confirms are available for the intended product, color, and quantity.</li><li>Inspect “No fit” rows before ordering. Do not silently shorten a row or assume a splice is acceptable.</li><li>Compare actual delivered totals separately, including tax, delivery, minimum order, grade, color, and returns. The calculator compares entered unit prices only.</li></ol>
+      <p>The <a href="/records/deck-face-fastener-count/">deck fastener count</a> estimates face fasteners from board crossings; this record answers a different question: which listed one-piece board length has the lowest entered price for each required cut.</p>
+      <p>See the <a href="/methodology/">methodology</a> for example, evidence, and calculation limits.</p>
+    </section>
+    <script type="module" src="/assets/deck-board-compare-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
