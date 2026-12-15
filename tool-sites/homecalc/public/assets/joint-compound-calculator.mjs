@@ -9,6 +9,7 @@ if (form && status && result && csv) {
   const render = event => {
     event?.preventDefault();
     try {
+      if (!form.checkValidity()) throw new Error("Enter a valid board area before calculating.");
       const output = estimateJointCompound(new FormData(form).get("areaSqFt"));
       status.textContent = "Approximate manufacturer-rate estimate.";
       result.replaceChildren();

@@ -9,6 +9,7 @@ if (form && status && result && csv) {
   const render = event => {
     event?.preventDefault();
     try {
+      if (!form.checkValidity()) throw new Error("Enter a valid measured joint length before calculating.");
       const output = estimateCaulkPackages(new FormData(form).get("lengthFt"));
       status.textContent = "Package counts use the cited DAP label coverage at its stated bead diameter.";
       result.replaceChildren();

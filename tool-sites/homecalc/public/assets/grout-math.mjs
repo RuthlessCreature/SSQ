@@ -16,12 +16,17 @@ export function calculateGrout({ areaSqFt, tileLengthIn, tileWidthIn, tileThickn
   const areaSqM = area * SQ_FT_TO_SQ_M;
   const netKg = kgPerSqM * areaSqM;
   const plannedKg = netKg * (1 + allowance / 100);
+  const ratio = plannedKg / packageWeight;
+  if (!Number.isFinite(ratio) || ratio <= 0) throw new RangeError("The calculated quantity is outside the supported range.");
+  const nearest = Math.round(ratio);
+  const packages = nearest > 0 && Math.abs(ratio - nearest) <= Number.EPSILON * 8 * Math.max(1, ratio)
+    ? nearest : Math.ceil(ratio);
   return {
     areaSqM,
     kgPerSqM,
     netKg,
     plannedKg,
-    packageCount: Math.ceil((plannedKg - 1e-10) / packageWeight),
-    purchasedKg: Math.ceil((plannedKg - 1e-10) / packageWeight) * packageWeight
+    packageCount: packages,
+    purchasedKg: packages * packageWeight
   };
 }

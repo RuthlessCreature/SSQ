@@ -1,4 +1,8 @@
 function finiteNonNegative(value, label) {
+  if ((typeof value !== "number" && typeof value !== "string") ||
+      (typeof value === "string" && value.trim() === "")) {
+    throw new RangeError(`${label} is required. Enter 0 if there is no run.`);
+  }
   const number = Number(value);
   if (!Number.isFinite(number) || number < 0 || number > 1_000_000) {
     throw new RangeError(`${label} must be between 0 and 1,000,000 linear feet.`);

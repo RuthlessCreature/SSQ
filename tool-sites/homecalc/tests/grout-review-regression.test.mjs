@@ -15,3 +15,14 @@ test("grout example CSV agrees with the tile dimensions and purchase calculation
   }
   assert.ok(result.plannedKg > 5 && result.packageCount === 2);
 });
+
+test("grout rejects invalid form input and rounds every positive demand to at least one package", async () => {
+  const script = await readFile(new URL("../public/assets/grout-calculator.mjs", import.meta.url), "utf8");
+  assert.ok(script.indexOf("form.checkValidity()") < script.indexOf("const estimate ="));
+  const input = { areaSqFt: 1e-12, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.1875, factor: 1.6, allowancePct: 10, packageKg: 5 };
+  assert.equal(calculateGrout(input).packageCount, 1);
+  assert.throws(() => calculateGrout({ ...input, areaSqFt: 0 }));
+  const page = await readFile(new URL("../public/records/grout-package-threshold/index.html", import.meta.url), "utf8");
+  assert.match(page, /4 to 15 mm/);
+  assert.match(page, /4\.7625 mm/);
+});

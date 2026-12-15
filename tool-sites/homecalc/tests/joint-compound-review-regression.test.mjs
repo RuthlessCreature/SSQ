@@ -13,6 +13,13 @@ test("USG rate endpoints round independently at both pail thresholds", () => {
   assert.match(jointCompoundCsv(estimateJointCompound(480)), /whole_pails_high,2,pails/);
 });
 
+test("invalid compound form input clears the result and download", async () => {
+  const script = await readFile(new URL("../public/assets/joint-compound-calculator.mjs", import.meta.url), "utf8");
+  assert.ok(script.indexOf("form.checkValidity()") < script.indexOf("const output ="));
+  assert.match(script, /csv\.hidden = true;\s*csv\.removeAttribute\("href"\)/);
+  assert.match(script, /result\.replaceChildren\(\)/);
+});
+
 test("published example includes the high endpoint", async () => {
   const csv = await readFile(new URL("../public/assets/joint-compound-example.csv", import.meta.url), "utf8");
   assert.match(csv, /below-rounding-boundary,480,4\.32,1,4\.5,"[^"]+",4\.8,2,9/);

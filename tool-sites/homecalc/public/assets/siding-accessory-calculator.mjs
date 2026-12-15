@@ -1,4 +1,4 @@
-import { calculateSidingAccessories, sidingAccessoryCsv } from "/assets/siding-accessory-math.mjs";
+import { calculateSidingAccessories, sidingAccessoryCsv } from "./siding-accessory-math.mjs";
 
 const form = document.querySelector("[data-siding-accessory-form]");
 const status = document.querySelector("[data-siding-accessory-status]");
