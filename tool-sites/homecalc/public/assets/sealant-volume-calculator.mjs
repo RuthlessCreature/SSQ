@@ -1,4 +1,4 @@
-import { estimateSealantVolume, sealantVolumeCsv } from "./sealant-volume-math.mjs";
+import { estimateSealantVolume, nextSealantLabel, sealantLimits, sealantVolumeCsv } from "./sealant-volume-math.mjs";
 
 const form = document.querySelector("[data-sealant-volume-form]");
 const lines = document.querySelector("[data-sealant-lines]");
@@ -14,7 +14,7 @@ function addLine(initial = {}) {
   row.className = "order-fields";
   row.dataset.sealantLine = "";
   const fields = [
-    ["Joint label", "label", initial.label ?? `Joint ${lines.children.length + 1}`, "text", ""],
+    ["Joint label", "label", initial.label ?? nextSealantLabel([...lines.querySelectorAll('input[name="label"]')].map(input => input.value)), "text", ""],
     ["Width (mm)", "widthMm", initial.widthMm ?? 10, "number", "0.1"],
     ["Sealant depth (mm)", "depthMm", initial.depthMm ?? 5, "number", "0.1"],
     ["Run length (m)", "lengthM", initial.lengthM ?? 10, "number", "0.01"]
@@ -28,7 +28,11 @@ function addLine(initial = {}) {
     input.name = name;
     input.value = value;
     input.required = true;
-    if (type === "number") { input.min = name === "lengthM" ? "0.01" : "0.1"; input.step = step; }
+    if (type === "number") {
+      input.min = name === "lengthM" ? "0.01" : "0.1";
+      input.max = String(name === "lengthM" ? sealantLimits.lengthM : sealantLimits.dimensionMm);
+      input.step = step;
+    }
     const caption = document.createElement("label");
     caption.htmlFor = input.id;
     caption.textContent = label;

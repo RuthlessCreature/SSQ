@@ -17,6 +17,10 @@ function decimalUnits(value, label, max, allowZero = false) {
 }
 
 function asNumber(units) { return Number(units) / Number(SCALE); }
+function decimalText(units) {
+  const fraction = (units % SCALE).toString().padStart(12, "0").replace(/0+$/, "");
+  return fraction ? `${units / SCALE}.${fraction}` : String(units / SCALE);
+}
 function safeCount(units) {
   const count = Number(units);
   if (!Number.isSafeInteger(count)) throw new RangeError("The calculated drop count is too large.");
@@ -60,7 +64,7 @@ export function calculateWallpaperRollOrder({
   const wallRows = walls.map((wall, index) => {
     const label = String(wall.label ?? `Wall ${index + 1}`).trim().slice(0, 80) || `Wall ${index + 1}`;
     const width = decimalUnits(wall.widthIn, `Wall ${index + 1} width`, 20_000);
-    return { label, widthIn: asNumber(width), drops: safeCount((width + rollWidthUnits - 1n) / rollWidthUnits) };
+    return { label, widthIn: asNumber(width), widthInText: decimalText(width), drops: safeCount((width + rollWidthUnits - 1n) / rollWidthUnits) };
   });
   const cutUnits = heightUnits + trimUnits + appliedRepeatUnits;
   const cutLengthIn = asNumber(cutUnits);
@@ -83,6 +87,7 @@ export function calculateWallpaperRollOrder({
     rollWidthIn: asNumber(rollWidthUnits),
     rollLengthIn: asNumber(rollLengthUnits),
     cutLengthIn,
+    cutLengthInText: decimalText(cutUnits),
     dropsPerRoll,
     totalDrops,
     baseRolls,
@@ -110,15 +115,15 @@ export function wallpaperRollOrderCsv(result) {
     "packages_to_buy", "roll_equivalents_in_packages", "surplus_drop_capacity"
   ];
   const rows = result.walls.map(wall => [
-    "wall", wall.label, wall.widthIn, wall.drops, result.wallHeightIn,
+    "wall", wall.label, wall.widthInText ?? wall.widthIn, wall.drops, result.wallHeightIn,
     result.trimAllowanceIn, result.matchType, result.patternRepeatIn, result.rollWidthIn,
-    result.rollLengthIn, result.cutLengthIn, result.dropsPerRoll, result.totalDrops,
+    result.rollLengthIn, result.cutLengthInText ?? result.cutLengthIn, result.dropsPerRoll, result.totalDrops,
     result.baseRolls, result.extraRolls, result.requestedRolls, result.rollsPerPackage,
     result.packages, result.packagedRolls, result.surplusDropCapacity
   ]);
   rows.push([
     "summary", "", "", "", result.wallHeightIn, result.trimAllowanceIn, result.matchType,
-    result.patternRepeatIn, result.rollWidthIn, result.rollLengthIn, result.cutLengthIn,
+    result.patternRepeatIn, result.rollWidthIn, result.rollLengthIn, result.cutLengthInText ?? result.cutLengthIn,
     result.dropsPerRoll, result.totalDrops, result.baseRolls, result.extraRolls,
     result.requestedRolls, result.rollsPerPackage, result.packages,
     result.packagedRolls, result.surplusDropCapacity

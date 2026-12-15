@@ -8,6 +8,13 @@ const csv = document.querySelector("[data-laminate-clearance-csv]");
 if (form && status && result && csv) {
   const render = event => {
     event?.preventDefault();
+    if (!form.checkValidity()) {
+      status.textContent = "Enter both dimensions from 0.01 to 13 m.";
+      result.replaceChildren();
+      csv.hidden = true;
+      csv.removeAttribute("href");
+      return;
+    }
     try {
       const values = new FormData(form);
       const output = calculateLaminateClearance({
@@ -18,7 +25,9 @@ if (form && status && result && csv) {
       status.textContent = "Screen calculated from the selected guide example.";
       result.replaceChildren();
       const heading = document.createElement("h3");
-      heading.textContent = `${output.clearanceMm.toFixed(1)} mm (${output.clearanceIn.toFixed(3)} in) at each applicable boundary`;
+      heading.textContent = output.clearanceMm === null
+        ? `At least ${output.minimumClearanceMm} mm; verify the product-specific gap before installation`
+        : `${output.clearanceMm} mm (approximately ${output.clearanceIn.toFixed(4)} in) at each applicable boundary`;
       const note = document.createElement("p");
       note.textContent = `${output.rule}. This is not a universal flooring specification.`;
       result.append(heading, note);

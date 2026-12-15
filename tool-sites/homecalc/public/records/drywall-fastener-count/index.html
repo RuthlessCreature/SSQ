@@ -37,8 +37,8 @@
           <div class="field"><label for="drywall-scope">Application example</label><select id="drywall-scope" name="scope"><option value="USG wall screw-spacing example">USG wall screw-spacing example (16 in max)</option><option value="USG ceiling screw-spacing example">USG ceiling screw-spacing example (12 in max)</option></select></div>
           <div class="field"><label for="drywall-length">Panel length along each row (in)</label><input id="drywall-length" name="panelLengthIn" type="number" min="1" max="1000" step="0.01" value="96" required></div>
           <div class="field"><label for="drywall-rows">Fastening rows from framing plan</label><input id="drywall-rows" name="fasteningRows" type="number" min="1" max="100" step="1" value="4" required></div>
-          <div class="field"><label for="drywall-spacing">Maximum fastener spacing (in)</label><input id="drywall-spacing" name="maxSpacingIn" type="number" min="0.01" max="48" step="0.01" value="16" required></div>
-          <div class="field"><label for="drywall-edge">End offset at each end (in)</label><input id="drywall-edge" name="edgeOffsetIn" type="number" min="0" max="48" step="0.001" value="0.375" required></div>
+          <div class="field"><label for="drywall-spacing">Maximum fastener spacing (in)</label><input id="drywall-spacing" name="maxSpacingIn" type="number" min="0.01" max="16" step="0.01" value="16" required></div>
+          <div class="field"><label for="drywall-edge">End offset at each end (in; at least 3/8)</label><input id="drywall-edge" name="edgeOffsetIn" type="number" min="0.375" max="48" step="0.001" value="0.375" required></div>
         </div>
         <div class="button-row"><button type="submit">Estimate fastener count</button><a class="button secondary" data-drywall-fastener-csv hidden download="drywall-fastener-estimate.csv">Download this estimate (CSV)</a></div>
       </form>

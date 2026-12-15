@@ -74,7 +74,7 @@ function render(event) {
     const output = calculateWallpaperRollOrder(inputs());
     status.textContent = `${number(output.totalDrops)} full drops require ${number(output.baseRolls)} rolls before your entered spare and package rounding.`;
     const metrics = [
-      ["Drop length to cut", `${number(output.cutLengthIn)} in`],
+      ["Drop length to cut", `${output.cutLengthInText} in`],
       ["Full drops per roll", number(output.dropsPerRoll)],
       ["Wall drops required", number(output.totalDrops)],
       ["Base rolls", number(output.baseRolls)],
@@ -100,7 +100,7 @@ function render(event) {
     const body = table.querySelector("tbody");
     for (const wall of output.walls) {
       const row = document.createElement("tr");
-      for (const value of [wall.label, `${number(wall.widthIn)} in`, number(wall.drops)]) {
+      for (const value of [wall.label, `${wall.widthInText} in`, number(wall.drops)]) {
         const cell = document.createElement("td");
         cell.textContent = value;
         row.append(cell);

@@ -1,32 +1,71 @@
+const SCALE = 1_000_000n;
+
+function units(value, label, allowZero = false) {
+  if (value == null || String(value).trim() === "") throw new RangeError(`${label} is required.`);
+  const number = Number(value);
+  if (!Number.isFinite(number) || number < 0 || (!allowZero && number === 0) || number > 1_000_000) {
+    throw new RangeError(`${label} must be ${allowZero ? "zero or greater" : "positive"} and at most 1,000,000.`);
+  }
+  const scaled = Math.round(number * Number(SCALE));
+  if (!Number.isSafeInteger(scaled) || scaled / Number(SCALE) !== number) {
+    throw new RangeError(`${label} supports at most six decimal places.`);
+  }
+  return BigInt(scaled);
+}
+
+function ceilDiv(a, b) {
+  return a <= 0n ? 0n : (a + b - 1n) / b;
+}
+
 export function auditSidingCarton({ wallAreaFt2, panelLengthIn, exposureIn, overlapIn, piecesPerCarton, statedCoverageFt2 }) {
-  const positive = (value, label) => {
-    const number = Number(value);
-    if (!Number.isFinite(number) || number <= 0) throw new RangeError(`${label} must be greater than zero`);
-    return number;
+  const area = units(wallAreaFt2, "Wall area");
+  const length = units(panelLengthIn, "Panel length");
+  const exposure = units(exposureIn, "Exposure");
+  const overlap = units(overlapIn, "End overlap", true);
+  const stated = units(statedCoverageFt2, "Stated carton coverage");
+  if ([["Wall area", area], ["Panel length", length], ["Exposure", exposure], ["Stated carton coverage", stated]]
+    .some(([, value]) => value < SCALE / 100n)) {
+    throw new RangeError("Wall area, panel length, exposure and stated coverage must each be at least 0.01 in their entered units.");
+  }
+  const pieces = Number(piecesPerCarton);
+  if (piecesPerCarton == null || String(piecesPerCarton).trim() === "" || !Number.isSafeInteger(pieces) || pieces < 1 || pieces > 1_000_000) {
+    throw new RangeError("Pieces per carton must be a whole number from 1 to 1,000,000.");
+  }
+  if (overlap >= length) throw new RangeError("Overlap must be less than panel length.");
+
+  // Compare areas as integer numerators, without rounding square feet at the boundary.
+  const denominator = 144n * SCALE * SCALE;
+  const target = area * 144n * SCALE;
+  const step = BigInt(pieces) * (length - overlap) * exposure;
+  const firstOffset = overlap * exposure;
+  const count = ceilDiv(target - firstOffset, step);
+  const geometryCount = count > 0n ? count : 1n;
+  const statedCount = ceilDiv(area, stated);
+  if (geometryCount > BigInt(Number.MAX_SAFE_INTEGER) || statedCount > BigInt(Number.MAX_SAFE_INTEGER)) {
+    throw new RangeError("The requested carton count is outside the supported range.");
+  }
+  const coverage = n => n === 0n ? 0 : Number(n * step + firstOffset) / Number(denominator);
+  const effectiveRun = BigInt(pieces) * length - BigInt(pieces - 1) * overlap;
+  const geometryCoverageFt2 = coverage(1n);
+  const statedCoverage = Number(stated) / Number(SCALE);
+  const geometryCartons = Number(geometryCount);
+  const statedCartons = Number(statedCount);
+  return {
+    wallAreaFt2: Number(area) / Number(SCALE),
+    panelLengthIn: Number(length) / Number(SCALE),
+    exposureIn: Number(exposure) / Number(SCALE),
+    overlapIn: Number(overlap) / Number(SCALE),
+    piecesPerCarton: pieces,
+    statedCoverageFt2: statedCoverage,
+    effectiveRunIn: Number(effectiveRun) / Number(SCALE),
+    geometryCoverageFt2,
+    differenceFt2: statedCoverage - geometryCoverageFt2,
+    geometryCartons,
+    statedCartons,
+    orderedGeometryCoverageFt2: coverage(geometryCount),
+    oneFewerGeometryCoverageFt2: coverage(geometryCount - 1n),
+    cartonsDiffer: geometryCartons !== statedCartons
   };
-  const area = positive(wallAreaFt2, "Wall area");
-  const length = positive(panelLengthIn, "Panel length");
-  const exposure = positive(exposureIn, "Exposure");
-  const overlap = Number(overlapIn);
-  const pieces = positive(piecesPerCarton, "Pieces per carton");
-  const stated = positive(statedCoverageFt2, "Stated carton coverage");
-  if (!Number.isInteger(pieces)) throw new RangeError("Pieces per carton must be a whole number");
-  if (!Number.isFinite(overlap) || overlap < 0 || overlap >= length) throw new RangeError("Overlap must be zero or greater and less than panel length");
-  const effectiveRunIn = pieces * length - (pieces - 1) * overlap;
-  const geometryCoverageFt2 = effectiveRunIn * exposure / 144;
-  const differenceFt2 = stated - geometryCoverageFt2;
-  const continuousCoverage = cartons => cartons === 0 ? 0 : (cartons * pieces * (length - overlap) + overlap) * exposure / 144;
-  let geometryCartons = Math.max(1, Math.ceil((area * 144 / exposure - overlap) / (pieces * (length - overlap))));
-  if (!Number.isSafeInteger(geometryCartons)) throw new RangeError("The requested carton count is outside the supported range");
-  if (geometryCartons > 1 && continuousCoverage(geometryCartons - 1) >= area) geometryCartons--;
-  if (continuousCoverage(geometryCartons) < area) geometryCartons++;
-  let statedCartons = Math.max(1, Math.ceil(area / stated));
-  if (!Number.isSafeInteger(statedCartons)) throw new RangeError("The requested carton count is outside the supported range");
-  if (statedCartons > 1 && (statedCartons - 1) * stated >= area) statedCartons--;
-  if (statedCartons * stated < area) statedCartons++;
-  const orderedGeometryCoverageFt2 = continuousCoverage(geometryCartons);
-  const oneFewerGeometryCoverageFt2 = continuousCoverage(geometryCartons - 1);
-  return { wallAreaFt2: area, panelLengthIn: length, exposureIn: exposure, overlapIn: overlap, piecesPerCarton: pieces, statedCoverageFt2: stated, effectiveRunIn, geometryCoverageFt2, differenceFt2, geometryCartons, statedCartons, orderedGeometryCoverageFt2, oneFewerGeometryCoverageFt2, cartonsDiffer: geometryCartons !== statedCartons };
 }
 
 export function sidingCartonCsv(result) {

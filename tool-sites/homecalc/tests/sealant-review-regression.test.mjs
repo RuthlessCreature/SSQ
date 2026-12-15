@@ -1,6 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { nextSealantLabel } from "../public/assets/sealant-volume-math.mjs";
+
+test("new sealant labels do not collide after deletion or manual renaming", () => {
+  assert.equal(nextSealantLabel(["Second run", "Joint 3", "Joint 4"]), "Joint 1");
+  assert.equal(nextSealantLabel([" joint 1 ", "JOINT 2", "Joint 4"]), "Joint 3");
+  assert.equal(nextSealantLabel([]), "Joint 1");
+});
 
 test("sealant invalidates both the result and object URL on edits and run changes", async () => {
   const script = await readFile(new URL("../public/assets/sealant-volume-calculator.mjs", import.meta.url), "utf8");

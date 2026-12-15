@@ -5,13 +5,19 @@ const zones = form.querySelector("[data-leveler-zones]");
 const result = document.querySelector("[data-leveler-result]");
 const link = document.querySelector("[data-leveler-csv]");
 const custom = form.querySelector("[data-custom-yield]");
+const customMax = form.querySelector("[data-custom-max]");
+const primer = form.querySelector("[data-ardex-primer]");
 const add = form.querySelector("[data-add-zone]");
 let downloadUrl;
 
 function updateControls() {
   const isCustom = form.elements.basis.value === "custom";
   custom.hidden = !isCustom;
+  customMax.hidden = !isCustom;
+  primer.hidden = isCustom;
   form.elements.bagYieldFt3.disabled = !isCustom;
+  form.elements.customMaxThicknessIn.disabled = !isCustom;
+  form.elements.ardexPrimer.disabled = isCustom;
   add.disabled = zones.children.length >= 30;
   for (const [index, row] of [...zones.querySelectorAll("[data-zone]")].entries()) {
     row.querySelector("legend").textContent = "Zone " + (index + 1);
@@ -36,12 +42,13 @@ function calculate(event) {
       thicknessIn: row.querySelector("[name=thickness]").value
     }));
     const basis = form.elements.basis.value === "ardex"
-      ? { coverageBasis: { areaSqFt: 25, thicknessIn: 0.25 } }
-      : { bagYieldFt3: form.elements.bagYieldFt3.value };
+      ? { coverageBasis: { areaSqFt: 25, thicknessIn: 0.25 }, ardexPrimer: form.elements.ardexPrimer.value }
+      : { bagYieldFt3: form.elements.bagYieldFt3.value, customMaxThicknessIn: form.elements.customMaxThicknessIn.value };
     const output = estimateLevelerVolume({ zones: entries, ...basis });
-    result.textContent = output.volumeFt3.toFixed(3) + " cu ft estimated volume; " + output.bags +
-      " bags at approximately " + output.bagYieldFt3.toFixed(6) + " cu ft per bag. Nominal surplus: " +
-      output.nominalSurplusFt3.toFixed(3) + " cu ft.";
+    result.textContent = `${output.volumeFt3.toFixed(3)} cu ft estimated volume. ` + (output.thicknessRisk.blocked
+      ? `No purchase count: ${output.thicknessRisk.issues.join(" ")}`
+      : `${output.bags} bags at approximately ${output.bagYieldFt3.toFixed(6)} cu ft per bag. Nominal surplus: ${output.nominalSurplusFt3.toFixed(3)} cu ft.`);
+    result.textContent += ` ${output.thicknessRisk.note}`;
     downloadUrl = URL.createObjectURL(new Blob([levelerVolumeCsv(output)], { type: "text/csv;charset=utf-8" }));
     link.href = downloadUrl;
     link.hidden = false;

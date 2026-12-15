@@ -1,6 +1,16 @@
+export const sealantLimits = Object.freeze({ dimensionMm: 10000, lengthM: 1000000, packageMl: 1000000 });
+const maxTotalUnits = 10000000000000n; // 1,000,000,000 mL in 0.0001 mL units.
+
+export function nextSealantLabel(labels) {
+  const used = new Set(labels.map(label => String(label).trim().toLowerCase()));
+  let index = 1;
+  while (used.has(`joint ${index}`)) index++;
+  return `Joint ${index}`;
+}
+
 export function estimateSealantVolume({ joints, packageVolumeMl }) {
   if (!Array.isArray(joints) || joints.length < 1 || joints.length > 30) throw new Error("Enter between 1 and 30 joint runs.");
-  if (!Number.isFinite(packageVolumeMl) || packageVolumeMl <= 0) throw new Error("Package volume must be greater than zero.");
+  if (!Number.isFinite(packageVolumeMl) || packageVolumeMl < 0.1 || packageVolumeMl > sealantLimits.packageMl) throw new Error("Package volume must be between 0.1 and 1,000,000 mL.");
   const scaled = (value, digits, label) => {
     const match = String(value).match(new RegExp(`^(\\d+)(?:\\.(\\d{1,${digits}}))?$`));
     if (!match) throw new Error(`${label} has more precision than the worksheet supports.`);
@@ -16,10 +26,14 @@ export function estimateSealantVolume({ joints, packageVolumeMl }) {
     if (![widthMm, depthMm, lengthM].every(Number.isFinite) || widthMm <= 0 || depthMm <= 0 || lengthM <= 0) {
       throw new Error(`${label}: width, sealant depth, and length must all be greater than zero.`);
     }
+    if (widthMm > sealantLimits.dimensionMm || depthMm > sealantLimits.dimensionMm || lengthM > sealantLimits.lengthM) {
+      throw new Error(`${label}: width and depth cannot exceed 10,000 mm; length cannot exceed 1,000,000 m.`);
+    }
     const volumeUnits = scaled(widthMm, 1, `${label} width`) * scaled(depthMm, 1, `${label} depth`) * scaled(lengthM, 2, `${label} length`);
     return { label, widthMm, depthMm, lengthM, volumeUnits, volumeMl: Number(volumeUnits) / 10000 };
   });
   const totalUnits = lines.reduce((sum, line) => sum + line.volumeUnits, 0n);
+  if (totalUnits > maxTotalUnits) throw new Error("Total volume cannot exceed 1,000,000,000 mL.");
   const count = (totalUnits + packageUnits - 1n) / packageUnits;
   const totalVolumeMl = Number(totalUnits) / 10000;
   return { lines, packageVolumeMl, totalVolumeMl, packages: Number(count), nominalSurplusMl: Number(count * packageUnits - totalUnits) / 10000 };

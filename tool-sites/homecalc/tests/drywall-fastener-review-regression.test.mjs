@@ -13,3 +13,12 @@ test("default three-eighths-inch offset is a valid input step", async () => {
   assert.equal(attr("value"), 0.375);
   assert.equal(estimateDrywallFasteners({ panelLengthIn: 48, fasteningRows: 4, maxSpacingIn: 8, edgeOffsetIn: 0.375 }).totalFasteners, 28);
 });
+
+test("invalid drywall form input clears the result and download", async () => {
+  const script = await readFile(new URL("../public/assets/drywall-fastener-calculator.mjs", import.meta.url), "utf8");
+  assert.ok(script.indexOf("form.checkValidity()") < script.indexOf("const output ="));
+  assert.match(script, /csv\.hidden = true;\s*csv\.removeAttribute\("href"\)/);
+  assert.match(script, /result\.replaceChildren\(\)/);
+  const boundary = { panelLengthIn: 96.76, fasteningRows: 4, maxSpacingIn: 16, edgeOffsetIn: 0.375 };
+  assert.equal(estimateDrywallFasteners(boundary).totalFasteners, 32);
+});

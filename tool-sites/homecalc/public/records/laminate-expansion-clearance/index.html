@@ -24,9 +24,9 @@
 
     <section class="order-section">
       <h2>The cited rule is specific, not universal</h2>
-      <p>The Pergo laminate Installation Guide, version 07.2026, describes a floating installation up to 13 m by 13 m. Its general table gives a clearance of 1 mm per metre of floor width, with an 8 mm minimum. The low-RH example is 5 mm. For high RH, the table states at least 10 mm and the accompanying graph rises with floor size: at 12 m it shows 14 mm. This screen follows the high-RH line as width plus 2 mm, with a 10 mm minimum. The whole perimeter and fixed or potentially blocking objects, including pipes, need clearance under the guide.</p>
+      <p>The Pergo laminate Installation Guide, version 07.2026, describes a floating installation up to 13 m by 13 m. Its general table gives a clearance of 1 mm per metre of floor width, with an 8 mm minimum. The very-low-RH example is 5 mm. For high RH, the table says at least 10 mm and the graph shows a relationship with floor size, but the guide does not specify a numerical interpolation formula. This tool reports only the published lower bound for high RH; confirm the required gap with the exact product instructions. The whole perimeter and fixed or potentially blocking objects, including pipes, need clearance under the guide.</p>
       <p>Use the value from the exact product instructions and any stricter local rule. Do not choose a humidity case from this page based on a guess; the region examples are not a humidity sensor or a universal climate classification.</p>
-      <p>Primary source: <a href="https://cdn2.pergo.com/-/media/imported%20assets/flooring/2/2/d/pginstallationlmpenpdf293245.ashx?filename=Installation+Guide.pdf&amp;rev=2bd32c726a8349ca9dcede3a5bc54a6c&amp;type=original">Pergo laminate Installation Guide, version 07.2026</a>, especially “General Installation Rules,” page 3. Checked December 14, 2026.</p>
+      <p>Primary source: <a href="https://int.pergo.com/-/media/imported%20assets/flooring/2/2/d/pginstallationlmpenpdf293245.ashx?filename=Installation+Guide+Pergo+-+LMP.pdf&amp;rev=c30eee5742324fc6add84413796f9914&amp;type=original#page=3">Pergo laminate Installation Guide, version 07.2026</a>, especially “General Installation Rules,” page 3. Checked December 15, 2026.</p>
     </section>
 
     <section class="order-section">
@@ -34,8 +34,8 @@
       <p>Enter both dimensions of one uninterrupted floating installation. The tool rejects either span above 13 m because this guide's stated example does not cover a larger size. A passing size check does not prove that a connected multi-room layout is allowed.</p>
       <form class="order-form" data-laminate-clearance-form>
         <div class="order-fields">
-          <div class="field"><label for="clearance-length">Installation length (m)</label><input id="clearance-length" name="lengthM" type="number" min="0.01" max="13" step="0.01" value="4.1" required></div>
-          <div class="field"><label for="clearance-width">Guide-defined floor width (m)</label><input id="clearance-width" name="widthM" type="number" min="0.01" max="13" step="0.01" value="3.6" required></div>
+          <div class="field"><label for="clearance-length">Installation length (m)</label><input id="clearance-length" name="lengthM" type="number" min="0.01" max="13" step="any" value="4.1" required></div>
+          <div class="field"><label for="clearance-width">Guide-defined floor width (m)</label><input id="clearance-width" name="widthM" type="number" min="0.01" max="13" step="any" value="3.6" required></div>
           <div class="field"><label for="clearance-humidity">Guide condition</label><select id="clearance-humidity" name="humidity"><option value="standard">Standard rule</option><option value="very-low">Very-low relative humidity example</option><option value="high">High relative humidity example</option></select></div>
         </div>
         <div class="button-row"><button type="submit">Calculate guide example</button><a class="button secondary" data-laminate-clearance-csv hidden download="laminate-clearance-check.csv">Download this check (CSV)</a></div>
@@ -49,10 +49,10 @@
       <h2>Worked examples</h2>
       <p>These are constructed dimensions, not site measurements. Under the standard rule, the guide's formula is max(8 mm, entered width in metres × 1 mm/m).</p>
       <div class="table-scroll"><table class="info-table"><caption>Clearance examples using the cited Pergo guide</caption><thead><tr><th scope="col">Case</th><th scope="col">Installation size</th><th scope="col">Guide condition</th><th scope="col">Computed wall clearance</th><th scope="col">Why</th></tr></thead><tbody>
-        <tr><th scope="row">A</th><td>4.1 × 3.6 m</td><td>Standard</td><td>8 mm (0.315 in)</td><td>4.1 mm rule result is below the 8 mm minimum</td></tr>
-        <tr><th scope="row">B</th><td>10.5 × 7.2 m</td><td>Standard</td><td>10.5 mm (0.413 in)</td><td>Width-based result exceeds the minimum</td></tr>
+        <tr><th scope="row">A</th><td>Length 4.1 m, width 3.6 m</td><td>Standard</td><td>8 mm (approx. 0.31496 in)</td><td>3.6 mm rule result is below the 8 mm minimum</td></tr>
+        <tr><th scope="row">B</th><td>Length 7.2 m, width 10.5 m</td><td>Standard</td><td>10.5 mm (approx. 0.41339 in)</td><td>Width-based result exceeds the minimum</td></tr>
         <tr><th scope="row">C</th><td>4.1 × 3.6 m</td><td>Very low relative humidity example</td><td>5 mm (0.197 in)</td><td>Guide's regional example; not a general override</td></tr>
-        <tr><th scope="row">D</th><td>12 × 12 m</td><td>High relative humidity example</td><td>14 mm (0.551 in)</td><td>High-RH graph increases with floor size</td></tr>
+        <tr><th scope="row">D</th><td>12 × 12 m</td><td>High relative humidity example</td><td>At least 10 mm; verify exact gap</td><td>The table gives a lower bound, not an exact size-specific value</td></tr>
       </tbody></table></div>
       <p>The examples show why using “8 mm everywhere” can misstate the cited standard rule on a wider span, while applying the 5 mm climate example everywhere would ignore its stated regional limitation. Confirm the correct condition with the product guide and local requirements.</p>
       <p><a class="button secondary" href="/assets/laminate-clearance-example.csv" download>Download all constructed examples (CSV)</a></p>

@@ -30,7 +30,7 @@ form.addEventListener("submit", event => {
     const body = document.createElement("tbody");
     plan.rows.forEach((row, index) => {
       const tr = document.createElement("tr");
-      const cells = [row.row, row.startLengthIn, row.fullPlanksAfterStart, row.endLengthIn ?? "none", plan.comparisons[index - 1]?.nearestJointDistanceIn?.toFixed(2) ?? "n/a", row.roughBlanks, row.cutPiecesPass && (index === 0 || plan.comparisons[index - 1].pass) ? "Pass" : "Review"];
+      const cells = [row.row, row.startLengthIn, row.fullPlanksAfterStart, row.endLengthIn ?? "none", plan.comparisons[index - 1]?.nearestJointDistanceIn ?? "n/a", row.roughBlanks, row.cutPiecesPass && (index === 0 || plan.comparisons[index - 1].pass) ? "Pass" : "Review"];
       cells.forEach(value => { const td = document.createElement("td"); td.textContent = value; tr.append(td); });
       body.append(tr);
     });
