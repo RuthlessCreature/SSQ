@@ -185,3 +185,12 @@
 - Cloudflare Pages production deployment `c79962da-6be6-4a2e-86c7-6940209d0203` 对应上述 main SHA，部署 `success`。生产正式域名下三篇正文、对应 6 个 JS 模块、3 个 CSV、3 个 SVG、`/records/`、`/sitemap.xml`均 HTTP 200；sitemap 包含三条 canonical。
 - Edge 在 375×900 与 1280×900 检查正式域名：KERDI-BAND 示例 2 rolls，修改测量长度后结果更新；post-hole 17 bags；solid stair 68 bags。无横向溢出和页面脚本错误。发布批次回归 `node --test tool-sites/homecalc/tests/*.test.mjs` 为 7/7 pass。
 - 新增生产合格数 `3`，累计 `4/2,000`，差额 `1,996`。尚无目标读者任务、Google 实际抓取/Search Console 覆盖或 AdSense 后台回执证据；这次不是提交复审，不能称为已送审/已通过。
+
+## 2026-12-15 生产发布：Drywall joint-tape seam register
+
+- 内容任务：在已批准的 drywall panel layout 后登记各段 flat/tapered、butt、inside-corner 实测接缝，按一个兼容 tape SKU 的包装标注卷长向上取整。它不从板面积推断接缝、不估算损耗、不替用户选 finishing system。构造输入 60+48+28+8+8=152 ft；250 ft 卷为1卷，名义余98 ft。
+- 来源核查：USG/CGC Sheetrock Installation and Finish Guide示意同一12-ft span在两个布局中分别出现12与16 linear ft接缝；来源是2014加拿大指南，仅支持布局示意差异，不泛化为美国规范。USG纸带产品页支持其产品用于平缝与内角。页面链接已改为当前官方PDF资产，并写明来源地域/年代限制。无现场测量、客户报价或安装背书。
+- 发布 PR [#4](https://github.com/RuthlessCreature/SSQ/pull/4) 只含此记录及测试/目录/sitemap变更。独立复核 ACCEPT；发现151.99-ft卷长边界缺自动测试后已增加断言。`node --test tool-sites/homecalc/tests/*.test.mjs` 8/8通过。
+- Preview deployment `1dbc9f59-71c3-4249-8072-6eac4aaf2244` 对应最终分支SHA `4913ff703ad17ece667c84af77560dd343d31c8a`，状态success。Edge Preview 375×900/1280×900验证152ft/250ft=1卷、152ft/151.99ft=2卷、CSV含5个接缝段和汇总共7行，无溢出/脚本错误。
+- squash合并SHA `5452132bfbe8a56aafc491848b089a436923d6f9`；Cloudflare Pages production deployment `ed8dd40c-c440-4131-b845-3c6e04e0e29a` success。正式域名正文、计算模块、目录、sitemap HTTP 200；canonical在sitemap中。Edge正式域名375×900/1280×900复算相同，无横向溢出或页面错误。
+- 新增生产合格记录1篇，累计 `5/2,000`，差额 `1,995`。真实目标读者任务、Google抓取/Search Console和AdSense后台状态仍未确认；本次未提交复审。
