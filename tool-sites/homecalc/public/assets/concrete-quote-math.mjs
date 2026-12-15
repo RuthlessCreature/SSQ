@@ -76,6 +76,8 @@ export function compareConcreteQuotes({
     requiredCuFt,
     bagSizeLb: size,
     bagYieldCuFt,
+    bagPriceEach: unitPrice,
+    bagFlatCharges: bagCharges,
     bags,
     baggedSupplyCuFt,
     baggedSurplusCuFt: roundVolume(baggedSupplyCuFt - requiredCuFt),
@@ -96,7 +98,8 @@ export function concreteQuoteCsv(result) {
     "published_yield_cu_ft_per_bag", "bags_to_buy", "bagged_volume_cu_ft",
     "bagged_surplus_cu_ft", "total_bag_weight_lb", "bagged_landed_total",
     "ready_mix_quote_cu_yd", "ready_mix_volume_cu_ft", "ready_mix_surplus_cu_ft",
-    "ready_mix_landed_total", "ready_mix_adequate", "lower_landed_quote"
+    "ready_mix_landed_total", "ready_mix_adequate", "lower_landed_quote",
+    "bag_price_each_usd", "bag_flat_charges_usd"
   ];
   const values = [
     result.projectVolumeCuFt, result.allowancePercent, result.requiredCuFt, result.bagSizeLb,
@@ -104,7 +107,8 @@ export function concreteQuoteCsv(result) {
     result.baggedSurplusCuFt.toFixed(3), result.bagWeightLb, result.bagLandedTotal.toFixed(2),
     result.readyMixQuoteYards, result.readyMixSupplyCuFt,
     result.readyMixSurplusCuFt === null ? "" : result.readyMixSurplusCuFt.toFixed(3),
-    result.readyMixLandedTotal.toFixed(2), result.readyAdequate, result.lowerLandedQuote
+    result.readyMixLandedTotal.toFixed(2), result.readyAdequate, result.lowerLandedQuote,
+    result.bagPriceEach.toFixed(2), result.bagFlatCharges.toFixed(2)
   ];
   return `${header.join(",")}\r\n${values.join(",")}\r\n`;
 }

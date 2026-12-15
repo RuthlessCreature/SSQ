@@ -52,6 +52,13 @@ export function compareMulchPurchases({ zones, bagVolumeCuFt, bagPrice, bulkPric
   };
 }
 
+export function nextMulchZoneLabel(labels) {
+  const used = new Set(labels.map(label => String(label).trim().toLowerCase()));
+  let number = 1;
+  while (used.has(`zone ${number}`)) number++;
+  return `Zone ${number}`;
+}
+
 function csvCell(value) {
   let text = String(value ?? "");
   if (/^[\t\r\n ]*[=+@\-]/.test(text)) text = `'${text}`;
@@ -59,11 +66,11 @@ function csvCell(value) {
 }
 
 export function mulchPurchaseCsv(result) {
-  const rows = [["Row type", "Label", "Area sq ft", "Added depth in", "Volume cu ft", "Order quantity", "Order unit", "Material cost USD", "Delivery fee USD", "Total cost USD", "Bulk break-even delivery USD"]];
+  const rows = [["Row type", "Label", "Area sq ft", "Added depth in", "Volume cu ft", "Order quantity", "Order unit", "Material cost USD", "Delivery fee USD", "Total cost USD", "Bulk break-even delivery USD", "Bag volume cu ft", "Bag price USD", "Bulk price USD per cu yd", "Bulk increment cu yd", "Bulk minimum cu yd"]];
   for (const zone of result.zones) rows.push(["Zone", zone.label, zone.areaSqFt.toFixed(2), zone.addedDepthIn.toFixed(2), zone.volumeCuFt.toFixed(4), "", "", "", "", "", ""]);
   rows.push(["Summary", "Required volume", "", "", result.totalVolumeCuFt.toFixed(4), "", "", "", "", "", ""]);
-  rows.push(["Quote", "Bagged", "", "", "", result.bag.count, `${result.bag.unitVolumeCuFt.toFixed(2)} cu ft bags`, result.bag.totalCost.toFixed(2), "Not entered", result.bag.totalCost.toFixed(2), ""]);
-  rows.push(["Quote", "Bulk", "", "", "", result.bulk.orderYd.toFixed(2), "cu yd", result.bulk.materialCost.toFixed(2), result.bulk.deliveryFee.toFixed(2), result.bulk.totalCost.toFixed(2), ""]);
+  rows.push(["Quote", "Bagged", "", "", "", result.bag.count, "bags", result.bag.totalCost.toFixed(2), "Not entered", result.bag.totalCost.toFixed(2), "", result.bag.unitVolumeCuFt.toFixed(2), result.bag.unitPrice.toFixed(2)]);
+  rows.push(["Quote", "Bulk", "", "", "", result.bulk.orderYd.toFixed(2), "cu yd", result.bulk.materialCost.toFixed(2), result.bulk.deliveryFee.toFixed(2), result.bulk.totalCost.toFixed(2), "", "", "", result.bulk.pricePerYd.toFixed(2), result.bulk.orderIncrementYd.toFixed(2), result.bulk.minimumYd.toFixed(2)]);
   rows.push(["Threshold", "Bulk delivery break-even", "", "", "", "", "", "", "", "", result.deliveryBreakEven.toFixed(2)]);
-  return `${rows.map(row => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
+  return `${rows.map(row => Array.from({ length: rows[0].length }, (_, i) => csvCell(row[i])).join(",")).join("\r\n")}\r\n`;
 }

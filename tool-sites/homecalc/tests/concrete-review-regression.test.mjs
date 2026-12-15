@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { compareConcreteQuotes } from "../public/assets/concrete-quote-math.mjs";
+import { readFile } from "node:fs/promises";
+import { compareConcreteQuotes, concreteQuoteCsv } from "../public/assets/concrete-quote-math.mjs";
 
 const inputs = {
   projectVolumeCuFt: 81, allowancePercent: 5, bagSizeLb: 80, bagPriceEach: 6.5,
@@ -23,4 +24,12 @@ test("unrounded demand controls bag and ready-mix boundaries", () => {
   const above = compareConcreteQuotes({ ...base, projectVolumeCuFt: 0.6000004 });
   assert.equal(above.bags, 2);
   assert.equal(above.readyAdequate, false);
+});
+
+test("concrete CSV retains the original bag quote and matches the example", async () => {
+  const result = compareConcreteQuotes(inputs);
+  assert.equal(result.bagPriceEach, 6.5);
+  assert.equal(result.bagFlatCharges, 155);
+  const csv = await readFile(new URL("../public/assets/concrete-quote-example.csv", import.meta.url), "utf8");
+  assert.equal(csv.replaceAll("\r\n", "\n").trim(), concreteQuoteCsv(result).replaceAll("\r\n", "\n").trim());
 });

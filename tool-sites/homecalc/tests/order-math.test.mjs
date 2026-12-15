@@ -426,11 +426,11 @@ test("concrete quote comparison checks package yield, bag weight, and ready-mix 
   assert.match(article, /QUIKRETE Concrete Mix technical data sheet/);
   assert.match(article, /after the required volume and specified mix are known/);
   assert.match(existingGuide, /Compare current bag and delivery quotes/);
-  assert.match(sample, /81,5,85\.05,80,0\.6,142,85\.2,0\.150,11360,1078\.00,3\.5,94\.5,9\.450,900\.00,true,Ready-mix delivery/);
+  assert.match(sample, /81,5,85\.05,80,0\.6,142,85\.2,0\.150,11360,1078\.00,3\.5,94\.5,9\.450,900\.00,true,Ready-mix delivery,6\.50,155\.00/);
   assert.match(records, /Compare bagged concrete and ready-mix quotes/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/compare-bagged-concrete-ready-mix\/<\/loc><lastmod>2026-12-14<\/lastmod>/);
   const csv = concreteQuoteCsv(example);
-  assert.ok(csv.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 16));
+  assert.ok(csv.trim().split(/\r?\n/).every(line => csvColumnCount(line) === 18));
 });
 
 test("A/B wallpaper order balances alternating drops into equal roll quantities", async () => {
@@ -612,7 +612,9 @@ test("laminate clearance screen applies the cited guide cases and rejects unsupp
   assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "standard" }).clearanceMm, 8);
   assert.equal(calculateLaminateClearance({ lengthM: 7.2, widthM: 10.5, humidity: "standard" }).clearanceMm, 10.5);
   assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "very-low" }).clearanceMm, 5);
-  assert.equal(calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "high" }).clearanceMm, 10);
+  const highRh = calculateLaminateClearance({ lengthM: 4.1, widthM: 3.6, humidity: "high" });
+  assert.equal(highRh.clearanceMm, null);
+  assert.equal(highRh.minimumClearanceMm, 10);
   assert.throws(() => calculateLaminateClearance({ lengthM: 13.01, widthM: 3, humidity: "standard" }), /13 m by 13 m/);
   assert.throws(() => calculateLaminateClearance({ lengthM: 4, widthM: 3, humidity: "unknown" }), /Select a humidity/);
   assert.throws(() => calculateLaminateClearance({ lengthM: 0, widthM: 3, humidity: "standard" }), /positive installation dimensions/);
@@ -936,12 +938,12 @@ test("primer scope comparison exposes coverage-driven package uncertainty", asyn
 });
 
 test("grout threshold example reproduces the manufacturer formula and package boundary", async () => {
-  const result = calculateGrout({ areaSqFt: 323, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.125, factor: 1.6, allowancePct: 10, packageKg: 5 });
-  assert.equal(result.kgPerSqM.toFixed(5), "0.15875");
-  assert.equal(result.netKg.toFixed(3), "4.764");
-  assert.equal(result.plannedKg.toFixed(3), "5.240");
+  const result = calculateGrout({ areaSqFt: 215, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.1875, factor: 1.6, allowancePct: 10, packageKg: 5 });
+  assert.equal(result.kgPerSqM.toFixed(6), "0.238125");
+  assert.equal(result.netKg.toFixed(3), "4.756");
+  assert.equal(result.plannedKg.toFixed(3), "5.232");
   assert.equal(result.packageCount, 2);
-  assert.equal(calculateGrout({ areaSqFt: 323, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.125, factor: 1.6, allowancePct: 0, packageKg: 5 }).packageCount, 1);
+  assert.equal(calculateGrout({ areaSqFt: 215, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.1875, factor: 1.6, allowancePct: 0, packageKg: 5 }).packageCount, 1);
   assert.throws(() => calculateGrout({ areaSqFt: 0, tileLengthIn: 24, tileWidthIn: 24, tileThicknessIn: 0.375, jointWidthIn: 0.125, factor: 1.6, allowancePct: 10, packageKg: 5 }), RangeError);
 
   const [article, csv, records, sitemap] = await Promise.all([
@@ -951,9 +953,9 @@ test("grout threshold example reproduces the manufacturer formula and package bo
     readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
   ]);
   assert.match(article, /data-grout-form/);
-  assert.match(article, /0\.15875 kg\/m/);
-  assert.match(article, /4\.764 kg/);
-  assert.match(article, /5\.240 kg/);
+  assert.match(article, /0\.238125 kg\/m/);
+  assert.match(article, /4\.756345326 kg/);
+  assert.match(article, /5\.2319798586 kg/);
   assert.match(article, /MAPEI/);
   assert.match(article, /grout-package-threshold-example\.csv/);
   assert.match(csv, /Packages to buy,2/);
@@ -1629,12 +1631,12 @@ test("solid stair calculator rejects unsafe dimensions and publishes a self-cont
 });
 
 test("self-leveler zones add separate area-depth volumes before rounding bags", async () => {
-  const result = estimateLevelerVolume({ zones: [{ label: "Zone 1", areaFt2: 120, thicknessIn: 0.125 }, { label: "Zone 2", areaFt2: 80, thicknessIn: 0.375 }], bagYieldFt3: 0.520833 });
-  assert.equal(result.zones[0].volumeFt3, 1.25);
+  const result = estimateLevelerVolume({ zones: [{ label: "Zone 1", areaFt2: 120, thicknessIn: 0.25 }, { label: "Zone 2", areaFt2: 80, thicknessIn: 0.375 }], coverageBasis: { areaSqFt: 25, thicknessIn: 0.25 } });
+  assert.equal(result.zones[0].volumeFt3, 2.5);
   assert.equal(result.zones[1].volumeFt3, 2.5);
-  assert.equal(result.volumeFt3, 3.75);
-  assert.equal(result.bags, 8);
-  assert.equal(result.nominalSurplusFt3.toFixed(6), "0.416664");
+  assert.equal(result.volumeFt3, 5);
+  assert.equal(result.bags, 10);
+  assert.equal(result.nominalSurplusFt3.toFixed(6), "0.208333");
   assert.throws(() => estimateLevelerVolume({ zones: [{ areaFt2: 0, thicknessIn: 0.25 }], bagYieldFt3: 0.5 }), /Zone 1/);
   assert.throws(() => estimateLevelerVolume({ zones: [], bagYieldFt3: 0.5 }), /at least one zone/);
   const [article, csv, index, sitemap] = await Promise.all([
