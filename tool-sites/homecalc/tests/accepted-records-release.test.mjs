@@ -102,11 +102,12 @@ test("tile edge comparison reproduces the cut register and declared one-axis lim
   assert.equal(justTooWide.alignedTotalBlanks, 20);
   assert.equal(justTooWide.centeredTotalBlanks, 24);
 
-  const [page, desktopSvg, mobileSvg, csv, index, sitemap] = await Promise.all([
+  const [page, desktopSvg, mobileSvg, csv, styles, index, sitemap] = await Promise.all([
     readPublic("records/tile-layout-cut-register/index.html"),
     readPublic("assets/tile-edge-layout-comparison.svg"),
     readPublic("assets/tile-edge-layout-comparison-mobile.svg"),
     readPublic("assets/tile-edge-layout-example.csv"),
+    readPublic("assets/styles.css"),
     readPublic("records/index.html"),
     readPublic("sitemap.xml")
   ]);
@@ -115,6 +116,7 @@ test("tile edge comparison reproduces the cut register and declared one-axis lim
   assert.match(desktopSvg, /118/);
   assert.match(mobileSvg, /118/);
   assert.match(csv, /1\.75/);
+  assert.match(styles, /\.tile-layout-figure picture\s*\{\s*display:\s*block;\s*width:\s*100%;/);
   assert.match(index, /Compare tile edge cuts/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/tile-layout-cut-register\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
   for (const [, href] of page.matchAll(/(?:href|src)="(\/(?:records|assets|tools|methodology|about|privacy|contact)\/[^"#?]+\/?)(?:[?#][^"]*)?"/g)) {
