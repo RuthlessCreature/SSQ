@@ -11,5 +11,6 @@ test("flooring record links to the matching worksheet and CSV", async () => {
   assert.equal(result.net, 192.5);
   assert.ok(Math.abs(result.adjusted - 211.75) < 1e-9);
   assert.equal(result.options[0].cartons, 10);
-  assert.match(orderCsv(result), /"Illustrative flooring carton",22.4,0,10,224,12.25,0/);
+  assert.equal(result.options[0].cost, null);
+  assert.match(orderCsv(result), /"Illustrative flooring carton",22.4,,10,224,12.25,,/);
 });

@@ -22,7 +22,7 @@ const zoneFields = [
 const productFields = [
   ["label", "Product or SKU", "text", 'maxlength="80" required'],
   ["coverage", "Carton coverage (sq ft)", "number", 'min=".001" max="10000" step="any" required'],
-  ["price", "Price per carton (USD)", "number", 'min="0" max="1000000" step=".01" required'],
+  ["price", "Price per carton (USD, optional)", "number", 'min="0" max="1000000" step=".01"'],
   ["reference", "Spec or quote reference (optional)", "text", 'maxlength="160"']
 ];
 
@@ -61,7 +61,7 @@ function addRow(container, fields, values = {}) {
       : '<input id="' + id + '" name="' + key + '" type="' + inputType + '" ' + attrs + '>';
     field.innerHTML = '<label for="' + id + '">' + label + '</label>' + control;
     const input = field.lastElementChild;
-    if (key in values) input.value = values[key];
+    if (key in values) input.value = values[key] ?? "";
     grid.append(field);
   }
   const remove = document.createElement("button");
@@ -93,7 +93,7 @@ function readForm() {
   const readRows = (container, fields) => Array.from(container.children, row =>
     Object.fromEntries(fields.map(([key, , type]) => {
       const field = row.querySelector('[name="' + key + '"]');
-      return [key, type === "text" ? field.value.trim() : Number(field.value)];
+      return [key, key === "price" && field.value === "" ? null : type === "text" ? field.value.trim() : Number(field.value)];
     })));
   return {
     zones: readRows(zones, zoneFields),
@@ -116,7 +116,7 @@ function showResult(project, moveFocus = false) {
   byId("order-options").replaceChildren(...lastResult.options.map(option => {
     const row = document.createElement("tr");
     const columns = [option.label, option.cartons, area.format(option.purchased) + " sq ft",
-      area.format(option.extra) + " sq ft", usd.format(option.cost)];
+      area.format(option.extra) + " sq ft", option.cost === null ? "Not quoted" : usd.format(option.cost)];
     columns.forEach((value, index) => {
       const cell = document.createElement(index === 0 ? "th" : "td");
       if (index === 0) cell.scope = "row";
