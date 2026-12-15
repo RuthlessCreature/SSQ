@@ -1,11 +1,67 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estimate Self-Leveling Underlayment by Zone | HomeCalc Tools</title>
-<meta name="description" content="Add estimated underlayment volume from floor zones with different average thicknesses, then round against the selected bag yield.">
-<link rel="canonical" href="https://homecalc.xyz/records/estimate-self-leveler-by-zone/"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/styles.css?v=20261215-leveler">
-</head><body><header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
-<main class="shell article"><header class="record-head"><p class="eyebrow">Constructed quantity example | Updated December 15, 2026</p><h1>Estimate self-leveling underlayment by floor zone</h1><p class="lead">A single project can have different average fill depths in different areas. Convert each area-depth pair to volume before adding them; do not apply one room-wide thickness unless the measurements support it.</p><div class="record-meta"><span>Decision: approximate bag quantity</span><span>Inputs: zone area and average thickness</span><span>Evidence: reproducible geometry and product coverage</span></div></header>
-<section class="order-section"><h2>Worked example: two measured zones</h2><p>Constructed inputs: Zone A is 120 sq ft at an estimated average 1/8 in; Zone B is 80 sq ft at an estimated average 3/8 in. These thicknesses are illustrative takeoff assumptions, not floor measurements or a recommendation.</p><table class="info-table"><caption>Convert each zone separately</caption><thead><tr><th>Zone</th><th>Area</th><th>Average thickness</th><th>Volume</th></tr></thead><tbody><tr><th>A</th><td>120 sq ft</td><td>0.125 in</td><td>1.25 cu ft</td></tr><tr><th>B</th><td>80 sq ft</td><td>0.375 in</td><td>2.50 cu ft</td></tr><tr><th>Total</th><td>200 sq ft</td><td>Area-weighted average 0.20 in</td><td>3.75 cu ft</td></tr></tbody></table><p>ARDEX V 1200 lists approximate coverage of 25 sq ft per 50 lb bag at 1/4 in. Converting that one stated point gives an illustrative nominal volume of about 0.521 cu ft per bag; 3.75 ÷ 0.521 rounds to 8 bags. The source says coverage varies with surface texture. This linear volume conversion is an estimate, not a guarantee of site yield.</p></section>
-<section class="order-section"><h2>Recalculate your zones</h2><p>Enter non-overlapping areas and each area's estimated average material thickness. Split a sloped or irregular area into smaller zones when one average would conceal material differences.</p><div class="layout"><div class="panel"><form class="calculator" data-leveler-form><div class="field" data-zone><label>Zone A area (sq ft)<input name="area" type="number" min="0.01" step="any" value="120" required></label><label>Average thickness (in)<input name="thickness" type="number" min="0.001" step="any" value="0.125" required></label></div><div class="field" data-zone><label>Zone B area (sq ft)<input name="area" type="number" min="0.01" step="any" value="80" required></label><label>Average thickness (in)<input name="thickness" type="number" min="0.001" step="any" value="0.375" required></label></div><div class="field"><label for="leveler-yield">Selected bag yield (cu ft/bag)</label><input id="leveler-yield" name="bagYieldFt3" type="number" min="0.001" step="any" value="0.520833" required></div><div class="button-row"><button type="submit">Recalculate bags</button></div></form></div><aside class="result-card" aria-live="polite"><p class="eyebrow">Volume estimate</p><h3>Zone total</h3><p data-leveler-result></p><a data-leveler-csv href="/assets/leveler-zone-example.csv" download="leveler-zone-estimate.csv">Download zone calculations as CSV</a></aside></div></section>
-<section class="order-section"><h2>What this estimate cannot establish</h2><ul class="checklist"><li>It does not determine floor flatness, required elevation, slope, drain pitch, substrate suitability or whether the chosen product is permitted over that substrate.</li><li>Average thickness is sensitive to how elevations were measured. Use a documented reference plane and enough measurement points for the actual layout; do not infer thickness from a visual impression.</li><li>Separate areas must not overlap. The calculation does not subtract penetrations or account for leakage, perimeter dams, priming, surface porosity, mixing loss or placement sequence.</li><li>Use the selected product's current data sheet for minimum/maximum thickness, preparation, primer, aggregate, water ratio, working time and compatible flooring assembly. Bag rounding is not a design approval.</li></ul><p>ARDEX V 1200 is cited only as the example yield basis. Replace the yield with the exact product's label/data and follow its instructions. This article is not an installation specification.</p><p>Formula: zone volume (cu ft) = area (sq ft) × average thickness (in) ÷ 12. Sum zone volumes, then round up by the chosen approximate bag yield. Download the <a href="/assets/leveler-zone-example.csv" download>constructed input/output CSV</a>.</p><p>Source: <a href="https://www.ardexamericas.com/product/ardex-v-1200/">ARDEX V 1200 product data</a>; technical data checked December 15, 2026. Coverage at 1/4 in is product-specific and varies with surface texture.</p><div class="related-links"><a class="button secondary" href="/records/">All planning records</a></div></section></main><footer class="footer"><div class="footer-inner"><span>Constructed volume estimate; not a floor survey.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer><script type="module" src="/assets/leveler-volume-calculator.mjs"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimate Self-Leveling Underlayment by Zone | HomeCalc Tools</title>
+  <meta name="description" content="Add estimated underlayment volume from floor zones with different average thicknesses, then round against the selected bag yield.">
+  <link rel="canonical" href="https://homecalc.xyz/records/estimate-self-leveler-by-zone/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-leveler">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed quantity example | Updated December 15, 2026</p>
+      <h1>Estimate self-leveling underlayment by floor zone</h1>
+      <p class="lead">A single project can have different average fill depths in different areas. Convert each area-depth pair to volume before adding them; do not apply one room-wide thickness unless the measurements support it.</p>
+      <div class="record-meta"><span>Decision: approximate bag quantity</span><span>Inputs: zone area and average thickness</span><span>Evidence: reproducible geometry and product coverage</span></div>
+    </header>
+    <section class="order-section">
+      <h2>Worked example: two measured zones</h2>
+      <p>Constructed inputs: Zone A is 120 sq ft at an estimated average 1/8 in; Zone B is 80 sq ft at an estimated average 3/8 in. These thicknesses are illustrative takeoff assumptions, not floor measurements or a recommendation.</p>
+      <div class="table-scroll"><table class="info-table">
+        <caption>Convert each zone separately</caption>
+        <thead><tr><th scope="col">Zone</th><th scope="col">Area</th><th scope="col">Average thickness</th><th scope="col">Volume</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A</th><td>120 sq ft</td><td>0.125 in</td><td>1.25 cu ft</td></tr>
+          <tr><th scope="row">B</th><td>80 sq ft</td><td>0.375 in</td><td>2.50 cu ft</td></tr>
+          <tr><th scope="row">Total</th><td>200 sq ft</td><td>Area-weighted average 0.225 in</td><td>3.75 cu ft</td></tr>
+        </tbody>
+      </table></div>
+      <p>ARDEX V 1200 lists approximate coverage of 25 sq ft per 50 lb bag at 1/4 in. The nominal conversion is 25/48 cu ft per bag, or about 0.520833 cu ft. Using the original ratio, 3.75 cu ft rounds up to 8 bags with about 0.416667 cu ft nominal surplus. Coverage varies with surface texture; this is not a guarantee of site yield.</p>
+    </section>
+    <section class="order-section">
+      <h2>Recalculate your zones</h2>
+      <p>Enter non-overlapping areas and each area's estimated average material thickness. Split a sloped or irregular area into smaller zones when one average would conceal material differences.</p>
+      <div class="layout"><div class="panel">
+        <form class="calculator" data-leveler-form>
+          <div data-leveler-zones>
+            <fieldset data-zone><legend>Zone 1</legend><div class="field"><label>Area (sq ft)<input name="area" type="number" min="0.01" step="any" value="120" required></label></div><div class="field"><label>Average thickness (in)<input name="thickness" type="number" min="0.001" step="any" value="0.125" required></label></div><button type="button" class="secondary" data-remove-zone>Remove zone</button></fieldset>
+            <fieldset data-zone><legend>Zone 2</legend><div class="field"><label>Area (sq ft)<input name="area" type="number" min="0.01" step="any" value="80" required></label></div><div class="field"><label>Average thickness (in)<input name="thickness" type="number" min="0.001" step="any" value="0.375" required></label></div><button type="button" class="secondary" data-remove-zone>Remove zone</button></fieldset>
+          </div>
+          <div class="button-row"><button type="button" class="secondary" data-add-zone>Add zone</button></div>
+          <div class="field"><label for="leveler-basis">Bag yield basis</label><select id="leveler-basis" name="basis"><option value="ardex">ARDEX V 1200: 25 sq ft at 1/4 in</option><option value="custom">Custom bag yield</option></select></div>
+          <div class="field" data-custom-yield hidden><label for="leveler-yield">Selected bag yield (cu ft/bag)</label><input id="leveler-yield" name="bagYieldFt3" type="number" min="0.001" step="any" value="0.520833" disabled required></div>
+          <div class="button-row"><button type="submit">Recalculate bags</button></div>
+        </form>
+      </div><aside class="result-card" aria-live="polite"><p class="eyebrow">Volume estimate</p><h3>Zone total</h3><p data-leveler-result></p><a data-leveler-csv hidden download="leveler-zone-estimate.csv">Download zone calculations as CSV</a></aside></div>
+    </section>
+    <section class="order-section">
+      <h2>What this estimate cannot establish</h2>
+      <ul class="checklist">
+        <li>It does not determine floor flatness, required elevation, slope, drain pitch, substrate suitability or whether the chosen product is permitted over that substrate.</li>
+        <li>Average thickness is sensitive to how elevations were measured. Use a documented reference plane and enough measurement points for the actual layout.</li>
+        <li>Separate areas must not overlap. The calculation does not subtract penetrations or account for leakage, perimeter dams, priming, surface porosity, mixing loss or placement sequence.</li>
+        <li>Use the selected product's current data sheet for minimum/maximum thickness, preparation, primer, aggregate, water ratio, working time and compatible flooring assembly. Bag rounding is not a design approval.</li>
+      </ul>
+      <p>ARDEX V 1200 is an interior-use example, not an installation specification. Select custom yield for another product. Formula: zone volume (cu ft) = area (sq ft) × average thickness (in) ÷ 12. Sum zones before rounding bags up.</p>
+      <p>The <a href="/assets/leveler-zone-example.csv" download>constructed CSV example</a> uses a rounded custom yield of 0.520833 cu ft/bag; its nominal surplus therefore differs slightly from the original coverage ratio above. Source: <a href="https://www.ardexamericas.com/product/ardex-v-1200/">ARDEX V 1200 product data</a>, checked December 15, 2026.</p>
+      <div class="related-links"><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Constructed volume estimate; not a floor survey.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/leveler-volume-calculator.mjs"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { calculateFencePicketBays, fencePicketCsv } from "/assets/fence-picket-math.mjs";
+import { calculateFencePicketBays, fencePicketCsv } from "./fence-picket-math.mjs";
 
 const form = document.querySelector("[data-fence-picket-form]");
 const rows = document.querySelector("[data-fence-bays]");
@@ -6,6 +6,7 @@ const status = document.querySelector("[data-fence-picket-status]");
 const result = document.querySelector("[data-fence-picket-result]");
 const csv = document.querySelector("[data-fence-picket-csv]");
 const format = value => new Intl.NumberFormat("en-US", { maximumFractionDigits: 4 }).format(value);
+let nextBayId = 0;
 
 function readBays() {
   return Array.from(rows.querySelectorAll("[data-fence-bay]"), row => ({
@@ -63,6 +64,7 @@ function render() {
 }
 
 function addBay(values = {}) {
+  const bayId = ++nextBayId;
   const row = document.createElement("fieldset");
   row.className = "order-row";
   row.dataset.fenceBay = "";
@@ -71,14 +73,14 @@ function addBay(values = {}) {
   const grid = document.createElement("div");
   grid.className = "order-fields";
   const fields = [
-    ["bayLabel", "Bay label", "text", values.label ?? `Bay ${rows.children.length + 1}`],
+    ["bayLabel", "Bay label", "text", values.label ?? `Bay ${bayId}`],
     ["clearWidthIn", "Clear width between boundaries (in)", "number", values.clearWidthIn ?? 96],
     ["picketCount", "Pickets selected for this bay", "number", values.picketCount ?? 12]
   ];
   for (const [name, label, type, value] of fields) {
     const field = document.createElement("div");
     field.className = "field";
-    const id = `fence-${name}-${rows.children.length + 1}`;
+    const id = `fence-${name}-${bayId}`;
     const control = document.createElement("input");
     control.id = id;
     control.name = name;

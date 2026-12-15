@@ -19,8 +19,8 @@ export function calculateLaminateClearance({ lengthM, widthM, humidity }) {
     clearanceMm = 5;
     rule = "5 mm wall clearance for the guide's very-low-relative-humidity example";
   } else if (humidity === "high") {
-    clearanceMm = 10;
-    rule = "at least 10 mm wall clearance for the guide's high-relative-humidity example";
+    clearanceMm = Math.max(10, width + 2);
+    rule = "High RH guide curve: 2 mm above the standard width-based line, with a 10 mm minimum";
   } else {
     throw new RangeError("Select a humidity condition from the product guide.");
   }

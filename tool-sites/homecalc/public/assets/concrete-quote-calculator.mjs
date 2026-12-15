@@ -10,6 +10,13 @@ const dollars = value => new Intl.NumberFormat("en-US", { style: "currency", cur
 if (form && status && result && csv) {
   const render = event => {
     event?.preventDefault();
+    if (!form.checkValidity()) {
+      status.textContent = "Complete all required fields with valid values to compare quotes.";
+      result.replaceChildren();
+      csv.hidden = true;
+      csv.removeAttribute("href");
+      return;
+    }
     try {
       const output = compareConcreteQuotes(Object.fromEntries(new FormData(form)));
       status.textContent = output.readyAdequate

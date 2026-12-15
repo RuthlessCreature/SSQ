@@ -10,3 +10,5 @@
 "stated_minus_geometry","0.3976","sq ft"
 "cartons_using_stated_coverage","2","cartons"
 "cartons_using_geometry","3","cartons"
+"continuous_coverage_at_geometry_order","520.6858","sq ft"
+"continuous_coverage_one_fewer_carton","347.1441","sq ft"

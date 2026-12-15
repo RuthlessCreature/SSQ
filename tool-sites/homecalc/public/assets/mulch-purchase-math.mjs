@@ -48,7 +48,7 @@ export function compareMulchPurchases({ zones, bagVolumeCuFt, bagPrice, bulkPric
     bag: { count: bagCount, unitVolumeCuFt: bagVolU / 100, unitPrice: bagPriceCents / 100, totalCost: bagTotalCents / 100, nominalSurplusCuFt: bagCount * bagVolU / 100 - totalVolumeNumerator / 120000 },
     bulk: { orderIncrementYd: incrementU / 100, minimumYd: minimumU / 100, incrementCount: bulkIncrementCount, orderYd: bulkOrderYd, pricePerYd: bulkPriceCents / 100, materialCost: bulkMaterialCents / 100, deliveryFee: deliveryCents / 100, totalCost: bulkTotalCents / 100, nominalSurplusYd: bulkOrderYd - requiredYd },
     deliveryBreakEven: Math.round((bagTotalCents - bulkMaterialCents)) / 100,
-    lowerEnteredTotal: bagTotalCents <= bulkTotalCents ? "bagged" : "bulk"
+    lowerEnteredTotal: bagTotalCents === bulkTotalCents ? "tie" : bagTotalCents < bulkTotalCents ? "bagged" : "bulk"
   };
 }
 

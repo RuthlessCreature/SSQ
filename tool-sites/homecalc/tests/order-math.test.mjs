@@ -1846,6 +1846,8 @@ test("deck board quote comparison assigns the lowest fitting price independently
     readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8")
   ]);
   assert.equal(deckBoardCompareCsv(csvResult).replaceAll("\r\n", "\n"), example.replaceAll("\r\n", "\n"));
+  assert.equal(deckBoardCompareCsv(csvResult).trim().split("\r\n").at(-1),
+    '"TOTAL","","","","99.00","2.75","5 boards; 5/5 rows covered"');
   assert.match(article, /does not reuse offcuts across rows/);
   assert.match(article, /lowest entered price/);
   assert.match(index, /compare-deck-board-stock-options/);
@@ -1892,7 +1894,7 @@ test("mulch purchase comparison keeps zone depths separate and compares seller o
   assert.equal(result.deliveryBreakEven, 40.5);
   assert.equal(result.lowerEnteredTotal, "bagged");
   assert.equal(compareMulchPurchases({ ...inputs, deliveryFee: 40 }).lowerEnteredTotal, "bulk");
-  assert.equal(compareMulchPurchases({ ...inputs, deliveryFee: 40.5 }).lowerEnteredTotal, "bagged");
+  assert.equal(compareMulchPurchases({ ...inputs, deliveryFee: 40.5 }).lowerEnteredTotal, "tie");
   assert.equal(compareMulchPurchases({ ...inputs, zones: [{ label: "Bed", areaSqFt: 24, addedDepthIn: 2 }] }).bag.count, 2);
   assert.equal(compareMulchPurchases({ ...inputs, zones: [{ label: "Bed", areaSqFt: 24.06, addedDepthIn: 2 }] }).bag.count, 3);
   assert.throws(() => compareMulchPurchases({ ...inputs, zones: [{ label: "Bed", areaSqFt: 1.001, addedDepthIn: 2 }] }), /0.01/);

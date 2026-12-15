@@ -1,7 +1,7 @@
 record_type,run_or_stock,location_or_cut_assignment,run_length_ft,stock_length_ft,stock_count,total_stock_ft,assumptions
 room,perimeter,12 ft x 10 ft room,,,0,,Constructed room; perimeter 44 ft
 run,R1,Uninterrupted long wall,12,,,,"Finished run; confirm usable stock length"
-run,R2,Long wall less 5 ft cabinet,7,,,,No trim behind cabinet in this example
+run,R2,Long wall less 5 ft cabinet,7,,,,Cabinet flush to corner; remaining 7 ft is one continuous run
 run,R3,Uninterrupted short wall,10,,,,No opening on this wall
 run,R4,Left side of centered doorway,3.5,,,,10 ft wall less 3 ft opening; divide remainder equally
 run,R5,Right side of centered doorway,3.5,,,,10 ft wall less 3 ft opening; divide remainder equally

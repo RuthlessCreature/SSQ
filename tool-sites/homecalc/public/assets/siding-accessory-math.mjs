@@ -17,8 +17,10 @@ export function calculateSidingAccessories({ starterBaseFt, outsideCornersFt, in
   const outside = finiteNonNegative(outsideCornersFt, "Outside-corner run");
   const inside = finiteNonNegative(insideCornersFt, "Inside-corner run");
   const otherJ = finiteNonNegative(otherJChannelFt, "Other J-channel runs");
+  if (typeof insideCornerMethod !== "string" || !Object.hasOwn(insideCornerFactors, insideCornerMethod)) {
+    throw new RangeError("Choose one inside-corner treatment.");
+  }
   const factor = insideCornerFactors[insideCornerMethod];
-  if (!factor) throw new RangeError("Choose one inside-corner treatment.");
   const jChannelFt = otherJ + inside * factor.jChannel;
   const insideCornerPostFt = inside * factor.insideCornerPost;
   return {

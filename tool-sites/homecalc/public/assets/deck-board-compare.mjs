@@ -58,6 +58,6 @@ function csvCell(value) {
 export function deckBoardCompareCsv(result) {
   const rows = [["Row", "Required cut length ft", "Selected stock", "Stock length ft", "Entered price USD", "Nominal remainder ft", "Status"]];
   for (const row of result.rows) rows.push([row.label, row.lengthFt, row.selected?.label ?? "", row.selected?.lengthFt ?? "", row.selected?.price.toFixed(2) ?? "", row.selected?.remainderFt.toFixed(2) ?? "", row.selected ? "Assigned" : "No listed board fits"]);
-  rows.push(["TOTAL", "", "", result.totals.boardCount, result.totals.totalCost.toFixed(2), result.totals.nominalRemainderFt.toFixed(2), `${result.totals.coveredRows}/${result.totals.rows} rows covered`]);
+  rows.push(["TOTAL", "", "", "", result.totals.totalCost.toFixed(2), result.totals.nominalRemainderFt.toFixed(2), `${result.totals.boardCount} board${result.totals.boardCount === 1 ? "" : "s"}; ${result.totals.coveredRows}/${result.totals.rows} rows covered`]);
   return `${rows.map(row => row.map(csvCell).join(",")).join("\r\n")}\r\n`;
 }

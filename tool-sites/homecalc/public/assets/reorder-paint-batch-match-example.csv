@@ -1,0 +1,15 @@
+item,value,unit,basis
+zone_a,900,sq ft,constructed
+zone_b,300,sq ft,constructed
+coats,2,coats,assumed
+coverage,500,sq ft per US gal per coat,planning assumption
+remaining_demand,4.8,US gal,1200 times 2 divided by 500
+reserve,0.2,US gal,assumed
+confirmed_stock,0.8,US gal,usable original batch
+pending_stock,0.6,US gal,exclude until approved
+can_size,1,US gal,assumed package
+target,5,US gal,4.8 plus 0.2
+excluded_shortfall,4.2,US gal,5 minus 0.8
+excluded_order,5,cans,round up 4.2 divided by 1
+approved_shortfall,3.6,US gal,5 minus 1.4
+approved_order,4,cans,round up 3.6 divided by 1

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select a Tile Edge Profile: Height and Stock Length | HomeCalc</title>
+  <meta name="description" content="Screen a wall-tile edge profile height and allocate three uninterrupted cuts to stock lengths before ordering.">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="/">HomeCalc Tools</a><div class="nav-links"><a href="/records/">Planning records</a><a href="/methodology/">Method</a></div></nav></header>
+  <main class="shell article">
+    <section class="record-head"><p class="eyebrow">Constructed procurement record</p><h1>Choose a wall-tile edge profile by height and cut length</h1><p class="lead">A footage total can hide a stock-length shortage. This example screens a JOLLY wall edge height, then assigns each uninterrupted run to a stock bar.</p></section>
+    <section class="content-section"><div class="panel"><h2>1. Record the edge and tile</h2>
+      <p>Assume three straight exposed wall-tile edges of 1400, 1300 and 1200 mm. No joints in a run are permitted. The tile is assumed to be 9.2 mm thick. The finish under consideration is satin anodized aluminum; check that the material suits the location before ordering.</p>
+      <p>Schluter says to select the profile for tile thickness and format; its FAQ also points to setting material. The JOLLY table lists J 80 AE (8 mm), J 100 AE (10 mm), and J 110 AE (11 mm) among its 2.5 m profiles. Start with J 100 AE as a candidate, not an approved fit. Check actual tile and the installed mortar assembly against the instructions: the profile should not stand above the tile surface. Do not simply add a nominal mortar thickness to tile thickness.</p>
+      <p>The table also lists selected 3.05 m versions. Verify the exact finish, height, stock length and local availability; the calculation below uses only the 2500 mm stock option.</p>
+    </div></section>
+    <section class="content-section"><div class="panel"><h2>2. Allocate the cuts</h2>
+      <p>Assume 3 mm lost per finished cut, with one cut per run and no additional end trimming. Required finished length is 3900 mm. Even with only 9 mm cutting loss, dividing 3909 by 2500 and rounding up gives a lower bound of two bars, not a feasible cut plan.</p>
+      <table class="info-table"><thead><tr><th scope="col">Bar</th><th scope="col">Finished cut</th><th scope="col">Cut loss</th><th scope="col">Remainder</th></tr></thead><tbody>
+        <tr><th scope="row">1</th><td>1400 mm</td><td>3 mm</td><td>1097 mm</td></tr>
+        <tr><th scope="row">2</th><td>1300 mm</td><td>3 mm</td><td>1197 mm</td></tr>
+        <tr><th scope="row">3</th><td>1200 mm</td><td>3 mm</td><td>1297 mm</td></tr>
+      </tbody></table>
+      <p>The shortest pair requires 1300 + 1200 + 6 = 2506 mm, so no two runs fit a 2500 mm bar. Buy three bars for this no-splice plan: 7500 mm = 3900 finished + 9 cut loss + 3591 remainder. Recheck if joints, usable stock length or cutting method change.</p>
+    </div></section>
+    <section class="content-section"><div class="panel"><h2>3. Before releasing the order</h2>
+      <p>Confirm the dry fit, corners, connectors, joint spacing and any damaged ends with the installer. This is not a floor movement profile or a waterproofing design. No price or supplier stock is assumed.</p>
+      <p>Sources checked December 15, 2026: <a href="https://www.schluter.com/schluter-us/en_US/Profiles/For-Walls/Edging-%26-Outside-Wall-Corners/Schluter-JOLLY/p/JOLLY">Schluter JOLLY installation and product page</a>, <a href="https://assets.schluter.com/asset/570120892212/document_t5om1h9njt6rd68csc8jv9d903/jolly.pdf?content-disposition=inline">US JOLLY product table</a>, and <a href="https://www.schluter.com/schluter-us/en_US/faq/profiles-size-to-use">profile sizing FAQ</a>. The dimensions and cutting loss above are constructed, not field measurements.</p>
+      <p><a href="/assets/select-tile-edge-profile-example.csv">Download the input and cut register (CSV)</a>. For field-tile cartons, see the <a href="/records/tile-order-record/">tile order record</a>; this record orders edge profiles instead.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="footer-inner">Illustrative procurement record, not installation approval.</div></footer>
+</body>
+</html>

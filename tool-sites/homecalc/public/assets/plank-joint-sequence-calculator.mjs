@@ -45,3 +45,4 @@ form.addEventListener("submit", event => {
   }
 });
 form.addEventListener("input", clear);
+form.requestSubmit();

@@ -18,15 +18,15 @@
     <header class="record-head">
       <p class="eyebrow">Manufacturer-rate material estimate | Updated December 14, 2026</p>
       <h1>Estimate joint-compound pails from board area</h1>
-      <p class="lead">A drywall sheet count and a joint-compound estimate answer different purchasing questions. This example starts with the total gypsum-board surface area to finish, applies one USG rule of thumb, then rounds to the stated pail size.</p>
+      <p class="lead">A drywall sheet count and a joint-compound estimate answer different purchasing questions. This example starts with the total gypsum-board surface area to finish, applies the USG published rate range, then rounds each end to the stated pail size.</p>
       <div class="record-meta"><span>Material: Sheetrock Brand UltraLightweight All Purpose Joint Compound</span><span>Units: sq ft and US gallons</span><span>Decision: approximate compound volume and pail count</span></div>
     </header>
 
     <section class="order-section">
       <h2>What the manufacturer rate says</h2>
-      <p>USG's FAQ says to anticipate approximately two 4.5-gallon pails of Sheetrock Brand UltraLightweight All Purpose Joint Compound to finish 1,000 sq ft of gypsum wallboard. That is an approximate planning rate, not a guaranteed yield for every finishing level, crew, joint design, texture, repair, or application method.</p>
-      <p>For the arithmetic below, two pails equal 9 US gallons per 1,000 sq ft. Scaling that rate gives an estimated volume; dividing by 4.5 gallons and rounding up gives a whole-pail purchase count. Because the source rate is approximate, the rounded result is still only an estimate.</p>
-      <p>Primary source: <a href="https://assemblies-tools.usg.com/content/usgcom/en/resource-center/faqs/1977.html">USG FAQ: “What is the coverage rate for joint finishing?”</a>. Checked December 14, 2026.</p>
+      <p>USG's Sheetrock Brand UltraLightweight All Purpose Joint Compound submittal gives approximately 9 to 10 US gallons per 1,000 sq ft of gypsum wallboard. The USG FAQ describes approximately two 4.5-gallon pails per 1,000 sq ft, or 9 gallons. The submittal's wider range matters when the low estimate fits in one pail but the high estimate does not.</p>
+      <p>Scale each endpoint by board area divided by 1,000, then divide by 4.5 gallons and round each result up. These are approximate planning rates, not guaranteed yields for every finishing level, crew, joint design, texture, repair, or application method.</p>
+      <p>Primary source: <a href="https://www.usg.com/api/download-center/v1/assets/d7381c80-d2f4-538f-81dc-082bfe0abcfe?country=us&amp;download=true#page=2">USG product submittal J2051, page 2</a>. See also the <a href="https://assemblies-tools.usg.com/content/usgcom/en/resource-center/faqs/1977.html">USG coverage FAQ</a>. Checked December 14, 2026.</p>
     </section>
 
     <section class="order-section">
@@ -40,17 +40,17 @@
       </form>
       <div class="callout" aria-live="polite" data-joint-compound-status>Loading estimate...</div>
       <div data-joint-compound-result></div>
-      <p class="note">The calculation holds the USG example rate and 4.5-gallon package size fixed. It does not add waste, texture, repair, multiple finishing levels, or a separate product's coverage.</p>
+      <p class="note">The calculation holds the USG rate range and 4.5-gallon package size fixed. It does not add waste, texture, repair, multiple finishing levels, or a separate product's coverage.</p>
     </section>
 
     <section class="order-section">
       <h2>Worked order check: 520 sq ft</h2>
       <ol class="checklist">
-        <li>Estimated volume = 520 sq ft × 9 gal ÷ 1,000 sq ft = 4.68 US gal.</li>
-        <li>Whole pails = ceiling(4.68 ÷ 4.5) = 2 pails.</li>
-        <li>Nominal purchased volume = 2 × 4.5 = 9 US gal. The 4.32-gallon difference from the estimated use is package rounding, not a promise that this amount will remain unused.</li>
+        <li>Low estimate = 520 × 9 ÷ 1,000 = 4.68 US gal; high estimate = 520 × 10 ÷ 1,000 = 5.20 US gal.</li>
+        <li>Whole pails = ceiling(4.68 ÷ 4.5) to ceiling(5.20 ÷ 4.5) = 2 to 2 pails.</li>
+        <li>Nominal purchased volume = 2 × 4.5 = 9 US gal. The difference is package rounding, not a promise of unused material.</li>
       </ol>
-      <p>As a threshold comparison, 480 sq ft scales to 4.32 gal and rounds to one 4.5-gallon pail; 520 sq ft scales to 4.68 gal and rounds to two. The source calls its coverage approximate, so a project near a rounding boundary deserves confirmation against the chosen compound, finishing plan, and installer estimate.</p>
+      <p>At 480 sq ft, the range is 4.32 to 4.80 gal: one pail covers the low estimate but two are needed at the high estimate. The one-pail thresholds are 500 sq ft at the low rate and 450 sq ft at the high rate. Confirm the chosen compound, finishing plan, and installer estimate before ordering near either boundary.</p>
       <p><a class="button secondary" href="/assets/joint-compound-example.csv" download>Download the example calculations (CSV)</a></p>
     </section>
 
@@ -62,7 +62,7 @@
         <li>Use the <a href="/records/drywall-sheet-record/">drywall sheet record</a> for board-area and stock-size planning; it does not calculate finishing compound.</li>
         <li>Check the current product label, technical documents, and project requirements before placing a bulk order. No labor, price, or field usage data is represented here.</li>
       </ul>
-      <p>This is a constructed calculation from an approximate manufacturer FAQ rate, not an observed job, product test, installer quote, or guarantee.</p>
+      <p>This is a constructed calculation from approximate manufacturer guidance, not an observed job, product test, installer quote, or guarantee.</p>
     </section>
     <script type="module" src="/assets/joint-compound-calculator.mjs"></script>
   </main>

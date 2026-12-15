@@ -6,6 +6,7 @@ const result = document.querySelector("[data-sealant-result]");
 const status = document.querySelector("[data-sealant-status]");
 const download = document.querySelector("[data-sealant-csv]");
 const addButton = document.querySelector("[data-add-sealant-line]");
+let csvUrl = null;
 
 function addLine(initial = {}) {
   const row = document.createElement("div");
@@ -40,12 +41,18 @@ function addLine(initial = {}) {
   remove.textContent = "Remove run";
   remove.setAttribute("aria-label", "Remove this joint run");
   remove.style.gridColumn = "1 / -1";
-  remove.addEventListener("click", () => row.remove());
+  remove.addEventListener("click", () => {
+    row.remove();
+    syncAddButton();
+    clearResult("Inputs changed. Calculate again to update the estimate and CSV.");
+  });
   row.append(remove);
   lines.append(row);
 }
 
 function clearResult(message) {
+  if (csvUrl) URL.revokeObjectURL(csvUrl);
+  csvUrl = null;
   result.replaceChildren();
   download.hidden = true;
   download.removeAttribute("href");
@@ -65,10 +72,10 @@ addButton.addEventListener("click", () => {
   if (lines.children.length >= 30) return;
   addLine();
   syncAddButton();
+  clearResult("Inputs changed. Calculate again to update the estimate and CSV.");
 });
-lines.addEventListener("click", event => {
-  if (event.target.closest("[data-sealant-line]")) setTimeout(syncAddButton, 0);
-});
+form.addEventListener("input", () => clearResult("Inputs changed. Calculate again to update the estimate and CSV."));
+form.addEventListener("change", () => clearResult("Inputs changed. Calculate again to update the estimate and CSV."));
 
 form.addEventListener("submit", event => {
   event.preventDefault();
@@ -80,8 +87,9 @@ form.addEventListener("submit", event => {
     table.className = "info-table";
     table.innerHTML = `<caption>Volume estimate by measured joint run</caption><thead><tr><th>Run</th><th>Volume (mL)</th></tr></thead><tbody>${estimate.lines.map(line => `<tr><th>${line.label.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;")}</th><td>${line.volumeMl.toFixed(4)}</td></tr>`).join("")}<tr><th>Total estimated volume</th><td>${estimate.totalVolumeMl.toFixed(4)} mL</td></tr><tr><th>Whole packages</th><td>${estimate.packages}</td></tr><tr><th>Nominal volume remaining</th><td>${estimate.nominalSurplusMl.toFixed(4)} mL</td></tr></tbody>`;
     result.replaceChildren(table);
-    const url = URL.createObjectURL(new Blob([sealantVolumeCsv(estimate)], { type: "text/csv;charset=utf-8" }));
-    download.href = url;
+    if (csvUrl) URL.revokeObjectURL(csvUrl);
+    csvUrl = URL.createObjectURL(new Blob([sealantVolumeCsv(estimate)], { type: "text/csv;charset=utf-8" }));
+    download.href = csvUrl;
     download.hidden = false;
     status.textContent = `Estimated ${estimate.totalVolumeMl.toFixed(4)} mL; buy ${estimate.packages} package${estimate.packages === 1 ? "" : "s"}.`;
   } catch (error) {

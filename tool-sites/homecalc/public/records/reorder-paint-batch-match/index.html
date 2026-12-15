@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reorder Paint Without Assuming Batch Matches | HomeCalc</title>
+  <meta name="description" content="Separate confirmed and pending paint stock before rounding a supplemental order for a continuous finish.">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav"><a class="brand" href="/">HomeCalc Tools</a><div class="nav-links"><a href="/records/">Planning records</a><a href="/methodology/">Method</a></div></nav></header>
+  <main class="shell article">
+    <section class="record-head"><p class="eyebrow">Constructed procurement record</p><h1>Reorder paint by usable batch, not just by color name</h1><p class="lead">A partial can can reduce the next order only if it is suitable for the same finish. Keep unverified stock separate until the finish decision is made.</p></section>
+    <section class="content-section"><div class="panel"><h2>1. Separate the quantity estimate from the match decision</h2>
+      <p>Assume 900 sq ft in Zone A and 300 sq ft in Zone B remain, each needing two coats of the same finish. Use a constructed planning rate of 500 sq ft per US gal per coat: (900 + 300) x 2 / 500 = 4.8 gal. This is not a measured trial or a manufacturer coverage rate. Add 0.2 gal as a planning reserve. The question here is which existing batches may offset that 5.0 gal target.</p>
+      <p>Assume 0.8 gal of the original batch is usable for this finish. Another 0.6 gal has the same color name but a different batch and is pending a match check. The example adds 0.2 gal as a separate planning reserve. All volumes are US gallons.</p>
+      <p>Sherwin-Williams notes that paint bought at different times may not match exactly because products and tinting equipment have tolerances. For a shortage it recommends stopping at a natural break; it also describes mixing remaining original material with new product before continuing. Confirm product compatibility and the appropriate procedure for the actual coating first.</p>
+    </div></section>
+    <section class="content-section"><div class="panel"><h2>2. Round the supplemental order</h2>
+      <p>Remaining demand plus reserve is 4.8 + 0.2 = 5.0 gal. Subtract only stock approved for the same finish, then divide the positive shortfall by the package size and round up. Do not count the pending 0.6 gal yet.</p>
+      <table class="info-table"><thead><tr><th scope="col">Stock decision</th><th scope="col">Usable stock</th><th scope="col">Shortfall</th><th scope="col">Order in 1 gal cans</th></tr></thead><tbody>
+        <tr><th scope="row">Pending stock excluded</th><td>0.8 gal</td><td>5.0 - 0.8 = 4.2 gal</td><td>5 cans</td></tr>
+        <tr><th scope="row">Only if pending stock is approved</th><td>1.4 gal</td><td>5.0 - 1.4 = 3.6 gal</td><td>4 cans</td></tr>
+      </tbody></table>
+      <p>Each can is assumed to contain 1 gal and be available in the required product, base and sheen. Five new cans plus 0.8 gal give 5.8 gal, or 0.8 gal above target. With the pending stock approved, four cans plus 1.4 gal give 5.4 gal, or 0.4 gal above target. Neither surplus is guaranteed usable touch-up stock.</p>
+    </div></section>
+    <section class="content-section"><div class="panel"><h2>3. Release only a compatible order</h2>
+      <p>Record product, base, color formula, sheen, batch identifiers, storage condition and the wall or zone. Ask the supplier to confirm availability and package size. Check a dried sample under the intended lighting before treating a different batch as matched. If it does not match, keep it segregated and plan a natural break or a separately approved repaint scope.</p>
+      <p>This is a volume decision, not a color-match guarantee. Substrate, application method, drying, sheen and aging can affect appearance. The estimate excludes primer and other colors; it does not establish coat count or coverage for a real job. No price or supplier quote is assumed.</p>
+      <p>Source checked December 15, 2026: <a href="https://www.sherwin-williams.com/homeowners/know-how/painting-and-staining-faqs/painting-selection-faqs">Sherwin-Williams paint selection FAQ</a> (later purchases and matching) and <a href="https://www.sherwin-williams.com/homeowners/how-to/painting/interior-painting-how-tos/caring-for-your-painted-walls/sw-article-tips-for-touch-ups">touch-up guidance</a> (color, sheen and application tool). The quantities are constructed, not manufacturer performance claims.</p>
+      <p><a href="/assets/reorder-paint-batch-match-example.csv">Download the stock and reorder register (CSV)</a>. The <a href="/records/paint-package-and-color-lines/">paint package record</a> covers separate color lines; this record decides whether existing stock can offset a replenishment order.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="footer-inner">Illustrative procurement record, not a finish specification or quote.</div></footer>
+</body>
+</html>

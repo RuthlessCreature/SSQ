@@ -1,13 +1,12 @@
 function nonnegativeMoney(value, label, max = 1_000_000) {
+  if (value == null || !/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(String(value).trim())) {
+    throw new RangeError(`${label} must be a nonnegative amount with at most two decimal places.`);
+  }
   const amount = Number(value);
   if (!Number.isFinite(amount) || amount < 0 || amount > max) {
     throw new RangeError(`${label} must be from 0 to ${max}.`);
   }
   return amount;
-}
-
-function roundMoney(value) {
-  return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
 export function estimateABWallpaperOrder({
@@ -49,7 +48,7 @@ export function estimateABWallpaperOrder({
     rollPriceA: priceA,
     rollPriceB: priceB,
     fixedLandedCharges: charges,
-    landedTotal: roundMoney(equalRollsEach * (priceA + priceB) + charges)
+    landedTotal: (equalRollsEach * (Math.round(priceA * 100) + Math.round(priceB * 100)) + Math.round(charges * 100)) / 100
   };
 }
 

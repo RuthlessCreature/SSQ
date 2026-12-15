@@ -4,6 +4,12 @@ export function checkPlankJointSequence({ runLengthIn, plankLengthIn, minimumCut
   if (!finitePositive(runLengthIn) || !finitePositive(plankLengthIn) || !finitePositive(minimumCutIn) || !finitePositive(minimumStaggerIn)) {
     throw new RangeError("Run, plank, cut, and stagger dimensions must be positive finite numbers.");
   }
+  if ([runLengthIn, plankLengthIn, minimumCutIn, minimumStaggerIn].some(value => value > 1000000) || runLengthIn / plankLengthIn > 1000) {
+    throw new RangeError("Use dimensions no greater than 1,000,000 in and no more than 1,000 planks per run.");
+  }
+  if (minimumCutIn >= plankLengthIn) {
+    throw new RangeError("The plank must be longer than the strict minimum cut length.");
+  }
   if (!Array.isArray(startLengthsIn) || startLengthsIn.length < 1 || startLengthsIn.length > 40 || startLengthsIn.some(value => !finitePositive(value) || value > plankLengthIn)) {
     throw new RangeError("Enter 1 to 40 positive start-piece lengths no longer than one plank.");
   }
@@ -31,8 +37,17 @@ export function checkPlankJointSequence({ runLengthIn, plankLengthIn, minimumCut
 
   const comparisons = rows.slice(1).map((row, index) => {
     const previous = rows[index];
-    const distances = previous.joints.flatMap(a => row.joints.map(b => Math.abs(a - b)));
-    const nearestJointDistanceIn = distances.length ? Math.min(...distances) : null;
+    let left = 0;
+    let right = 0;
+    let nearestJointDistanceIn = null;
+    while (left < previous.joints.length && right < row.joints.length) {
+      const a = previous.joints[left];
+      const b = row.joints[right];
+      const distance = Math.abs(a - b);
+      nearestJointDistanceIn = nearestJointDistanceIn === null ? distance : Math.min(nearestJointDistanceIn, distance);
+      if (a <= b) left++;
+      else right++;
+    }
     return { rows: `${previous.row}-${row.row}`, nearestJointDistanceIn, pass: nearestJointDistanceIn === null || nearestJointDistanceIn + 1e-9 >= minimumStaggerIn };
   });
 

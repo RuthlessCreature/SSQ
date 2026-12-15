@@ -31,8 +31,10 @@
       <form class="order-form" data-deck-board-form>
         <h3>Required uninterrupted rows</h3>
         <div class="deck-board-entry-list" data-deck-board-rows></div>
+        <button type="button" class="secondary" data-add-deck-row>Add row</button>
         <h3>Available stock lengths and quotes</h3>
         <div class="deck-board-entry-list" data-deck-board-options></div>
+        <button type="button" class="secondary" data-add-deck-option>Add stock option</button>
         <div class="button-row"><button type="submit">Compare boards</button><a class="button secondary" data-deck-board-csv hidden download="deck-board-stock-comparison.csv">Download comparison (CSV)</a></div>
       </form>
       <p class="callout" aria-live="polite" data-deck-board-status>Enter measured cut lengths and current supplier prices.</p>
@@ -45,7 +47,7 @@
       <p>Constructed inputs: two 11.50-ft rows, two 15.50-ft rows, and one 9.25-ft return. Entered options: 10 ft at $15, 12 ft at $18, and 16 ft at $24 per board. These are sample values, not current retail prices or a quote.</p>
       <div class="table-scroll"><table class="info-table"><caption>Lowest entered price that covers each required cut</caption><thead><tr><th>Rows</th><th>Required cut</th><th>Selected stock</th><th>Price each</th><th>Remainder each</th></tr></thead><tbody><tr><th>North run A and B</th><td>11.50 ft</td><td>12-ft board</td><td>$18</td><td>0.50 ft</td></tr><tr><th>South run A and B</th><td>15.50 ft</td><td>16-ft board</td><td>$24</td><td>0.50 ft</td></tr><tr><th>West return</th><td>9.25 ft</td><td>10-ft board</td><td>$15</td><td>0.75 ft</td></tr></tbody><tfoot><tr><th>Total</th><td>5 rows</td><td>5 boards</td><td>$99</td><td>2.75 ft</td></tr></tfoot></table></div>
       <p>Recheck: 2 × $18 + 2 × $24 + 1 × $15 = $99. Nominal remainder is 2 × 0.50 + 2 × 0.50 + 0.75 = 2.75 ft. The remainder is not credited against another row because offcut fit, color, grain, end treatment, and permitted use have not been assessed.</p>
-      <p>Download the <a href="/assets/deck-board-compare-example.csv" download>input and row-by-row calculation ledger (CSV)</a>. The values are constructed for arithmetic illustration, not a measured deck, supplier survey, field test, or installation recommendation.</p>
+      <p>Download the <a data-deck-board-example hidden download="deck-board-compare-example.csv">input and row-by-row calculation ledger (CSV)</a>. The values are constructed for arithmetic illustration, not a measured deck, supplier survey, field test, or installation recommendation.</p>
     </section>
 
     <section class="order-section">

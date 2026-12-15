@@ -13,7 +13,8 @@ function addZone({ label, areaSqFt, addedDepthIn }) {
     const wrap = document.createElement("div"); wrap.className = "field";
     const input = document.createElement("input"); input.name = name; input.type = name === "label" ? "text" : "number"; input.value = value; input.required = true;
     if (input.type === "number") { input.min = "0.01"; input.max = "1000000"; input.step = "0.01"; }
-    const labelEl = document.createElement("label"); labelEl.textContent = title; wrap.append(labelEl, input); row.append(wrap);
+    input.id = `mulch-${crypto.randomUUID()}`;
+    const labelEl = document.createElement("label"); labelEl.htmlFor = input.id; labelEl.textContent = title; wrap.append(labelEl, input); row.append(wrap);
   }
   const remove = document.createElement("button"); remove.type = "button"; remove.className = "secondary"; remove.textContent = "Remove zone"; remove.addEventListener("click", () => { row.remove(); updateLimit(); }); row.append(remove); zonesEl.append(row); updateLimit();
 }
@@ -32,7 +33,8 @@ form.addEventListener("submit", event => {
     const table = document.createElement("table"); table.className = "info-table";
     table.innerHTML = `<caption>Bagged and delivered bulk quotes using entered prices</caption><thead><tr><th>Purchase method</th><th>Order quantity</th><th>Material</th><th>Delivery</th><th>Entered total</th></tr></thead><tbody><tr><th>Bagged</th><td>${data.bag.count} × ${data.bag.unitVolumeCuFt.toFixed(2)} cu ft</td><td>$${data.bag.totalCost.toFixed(2)}</td><td>Not entered</td><td>$${data.bag.totalCost.toFixed(2)}</td></tr><tr><th>Bulk</th><td>${data.bulk.orderYd.toFixed(2)} cu yd</td><td>$${data.bulk.materialCost.toFixed(2)}</td><td>$${data.bulk.deliveryFee.toFixed(2)}</td><td>$${data.bulk.totalCost.toFixed(2)}</td></tr></tbody>`;
     result.replaceChildren(table); download.href = URL.createObjectURL(new Blob([mulchPurchaseCsv(data)], { type: "text/csv;charset=utf-8" })); download.hidden = false;
-    const cheaper = data.lowerEnteredTotal === "bagged" ? "Bagged is lower" : "Bulk delivered is lower";
-    status.textContent = `${data.totalVolumeCuFt.toFixed(4)} cu ft (${data.totalVolumeYd.toFixed(4)} cu yd) required. ${cheaper} by $${Math.abs(data.bag.totalCost - data.bulk.totalCost).toFixed(2)}. Bulk delivery break-even fee: $${data.deliveryBreakEven.toFixed(2)}.`;
+    const comparison = data.lowerEnteredTotal === "tie" ? "Entered totals are equal" : `${data.lowerEnteredTotal === "bagged" ? "Bagged is lower" : "Bulk delivered is lower"} by $${Math.abs(data.bag.totalCost - data.bulk.totalCost).toFixed(2)}`;
+    const threshold = data.deliveryBreakEven < 0 ? "Bulk material alone exceeds the bagged total" : `Bulk delivery break-even fee: $${data.deliveryBreakEven.toFixed(2)}`;
+    status.textContent = `${data.totalVolumeCuFt.toFixed(4)} cu ft (${data.totalVolumeYd.toFixed(4)} cu yd) required. ${comparison}. ${threshold}.`;
   } catch (error) { result.replaceChildren(); download.hidden = true; download.removeAttribute("href"); status.textContent = error.message; }
 });

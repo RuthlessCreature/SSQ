@@ -1,5 +1,12 @@
-export function estimateLevelerVolume({ zones, bagYieldFt3 }) {
-  const yieldFt3 = Number(bagYieldFt3);
+export function estimateLevelerVolume({ zones, bagYieldFt3, coverageBasis }) {
+  let coverageProduct;
+  if (coverageBasis !== undefined) {
+    const area = Number(coverageBasis?.areaSqFt);
+    const thickness = Number(coverageBasis?.thicknessIn);
+    if (![area, thickness].every(value => Number.isFinite(value) && value > 0)) throw new RangeError("Coverage area and thickness must be greater than zero");
+    coverageProduct = area * thickness;
+  }
+  const yieldFt3 = coverageProduct === undefined ? Number(bagYieldFt3) : coverageProduct / 12;
   if (!Number.isFinite(yieldFt3) || yieldFt3 <= 0) throw new RangeError("Bag yield must be greater than zero");
   if (!Array.isArray(zones) || zones.length < 1) throw new RangeError("Enter at least one zone");
   const results = zones.map((zone, index) => {
@@ -9,8 +16,10 @@ export function estimateLevelerVolume({ zones, bagYieldFt3 }) {
     return { label: String(zone.label || `Zone ${index + 1}`), areaFt2: area, thicknessIn: thickness, volumeFt3: area * thickness / 12 };
   });
   const volumeFt3 = results.reduce((total, zone) => total + zone.volumeFt3, 0);
-  const bagRatio = volumeFt3 / yieldFt3;
-  const bags = Math.ceil(bagRatio - 1e-12 * Math.max(1, bagRatio));
+  const bagRatio = coverageProduct === undefined ? volumeFt3 / yieldFt3 : results.reduce((sum, zone) => sum + zone.areaFt2 * zone.thicknessIn, 0) / coverageProduct;
+  if (!Number.isFinite(bagRatio) || bagRatio <= 0) throw new RangeError("Volume exceeds the supported calculation range");
+  const nearest = Math.round(bagRatio);
+  const bags = Math.max(1, Math.abs(bagRatio - nearest) <= 4 * Number.EPSILON * bagRatio ? nearest : Math.ceil(bagRatio));
   return { zones: results, bagYieldFt3: yieldFt3, volumeFt3, bags, nominalSurplusFt3: bags * yieldFt3 - volumeFt3 };
 }
 

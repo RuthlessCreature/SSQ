@@ -13,9 +13,9 @@ if (form && status && result && csv) {
       status.textContent = "Approximate manufacturer-rate estimate.";
       result.replaceChildren();
       const heading = document.createElement("h3");
-      heading.textContent = `${output.estimatedGallons.toFixed(2)} US gal; ${output.pails} whole 4.5-gal pails`;
+      heading.textContent = `${output.estimatedGallons.toFixed(4)} to ${output.estimatedGallonsHigh.toFixed(4)} US gal; ${output.pails} to ${output.pailsHigh} whole 4.5-gal pails`;
       const note = document.createElement("p");
-      note.textContent = `The purchase contains ${output.purchasedGallons.toFixed(2)} US gal before any project-specific adjustment.`;
+      note.textContent = `The rounded purchase range is ${output.purchasedGallons.toFixed(2)} to ${output.purchasedGallonsHigh.toFixed(2)} US gal. Use the upper end for a conservative order, then confirm project conditions.`;
       result.append(heading, note);
       csv.href = `data:text/csv;charset=utf-8,${encodeURIComponent(jointCompoundCsv(output))}`;
       csv.hidden = false;

@@ -5,7 +5,7 @@ function calculate(event) {
   event?.preventDefault();
   try {
     const result = auditSidingCarton(Object.fromEntries(new FormData(form)));
-    output.textContent = `Geometry-derived carton coverage: ${result.geometryCoverageFt2.toFixed(2)} sq ft (${result.effectiveRunIn.toFixed(2)} in of effective panel run). Using the stated ${result.statedCoverageFt2} sq ft label: ${result.statedCartons} cartons. Using panel geometry: ${result.geometryCartons} cartons.${result.cartonsDiffer ? " The order counts differ; verify the exact profile, overlap rule and label with the supplier." : " The carton counts match for this entered area, but the coverage figures are not identical."}`;
+    output.textContent = `One carton in a continuous run covers ${result.geometryCoverageFt2.toFixed(2)} sq ft by geometry (${result.effectiveRunIn.toFixed(2)} in effective run). Using the stated ${result.statedCoverageFt2} sq ft label: ${result.statedCartons} cartons. Including overlaps between cartons: ${result.geometryCartons} cartons cover ${result.orderedGeometryCoverageFt2.toFixed(2)} sq ft.${result.cartonsDiffer ? " The order counts differ; verify the exact profile, overlap rule and label with the supplier." : " The carton counts match for this entered area, but the coverage figures are not identical."}`;
     const link = document.querySelector("[data-siding-csv]");
     link.href = URL.createObjectURL(new Blob([sidingCartonCsv(result)], { type: "text/csv;charset=utf-8" }));
     link.hidden = false;

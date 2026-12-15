@@ -1,0 +1,13 @@
+item,value,unit,basis
+clear_width,50,in,constructed
+clear_height,98,in,constructed
+edge_margin,0.5,in,assumed per edge
+usable_width,49,in,50 minus 2 times 0.5
+usable_height,97,in,98 minus 2 times 0.5
+usable_area,4753,sq in,49 times 97
+panel_width,48,in,nominal candidate
+short_length,96,in,nominal 8 ft candidate
+long_length,120,in,nominal 10 ft candidate
+short_area,4608,sq in,48 times 96
+long_area,5760,sq in,48 times 120
+long_excess_area,1007,sq in,5760 minus 4753
