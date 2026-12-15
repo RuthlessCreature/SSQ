@@ -230,6 +230,30 @@ a {
   display: table;
 }
 
+.tile-layout-figure {
+  width: 100%;
+  max-width: 900px;
+  margin: 20px 0;
+}
+
+.tile-layout-figure picture {
+  display: block;
+  width: 100%;
+}
+
+.tile-layout-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.tile-layout-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
 @media (max-width: 760px) {
   .order-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));

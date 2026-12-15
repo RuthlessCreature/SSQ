@@ -1,0 +1,7 @@
+Layout,Destination,Piece width (in),Piece length (in),Quantity,Source blank plan,Saw kerf assumption (in),Validation note
+Aligned,Interior full tiles,24,24,16,16 full tiles,0.125,Confirm actual module includes joint
+Aligned,Right edge cut,22,24,4,4 source tiles,0.125,Check kerf and cut edge at perimeter
+Centered,Interior full tiles,24,24,16,16 full tiles,0.125,Confirm actual module includes joint
+Centered,Left edge cut,11,24,4,4 source tiles shared with right edge,0.125,Confirm kerf fit and finished edge direction
+Centered,Right edge cut,11,24,4,Same 4 source tiles as left edge,0.125,Confirm kerf fit and finished edge direction
+Centered,Unassigned remainder,1.75,24,4,One remainder from each cut source tile after two 0.125 in cuts,0.125,Do not count as usable without a verified destination
