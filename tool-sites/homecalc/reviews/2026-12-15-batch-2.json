@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-15",
+  "baseCommit": "e3972bf79f68c50076348f21e6b27b980ce88ff8",
+  "sourceCommit": "c09cb47e48e2998209f5f8e33ddda3b8be97284b",
+  "records": [
+    {
+      "slug": "compare-atticat-insulation-bags",
+      "blob": "ed228856093c954d3988bc03fa67841d9b1f8f63",
+      "status": "ACCEPT",
+      "reviewer": "Copernicus",
+      "evidence": "Owens Corning chart checked for R-30/38/49/60; 1200 sq ft gives conservative counts 18/23/31/38."
+    },
+    {
+      "slug": "caulk-cartridge-coverage",
+      "blob": "9d92d938d35dc51115f8476b9700c025d918f35a",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "DAP TDS: 3/16 in bead, 55 ft cartridge and 30 ft tube; 126 ft requires 3 or 5 packages. Invalid form clears output."
+    },
+    {
+      "slug": "grout-package-threshold",
+      "blob": "024a30756155a21462251a6c2d68d6a202dea169",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "MAPEI formula and 4-15 mm joint scope checked: 215 sq ft gives 4.756345326 kg net, 5.2319798586 kg with reserve, 2 packages."
+    },
+    {
+      "slug": "joint-compound-pail-estimate",
+      "blob": "c4de940164849de4288661dc22b3c0960c364627",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "USG 9-10 gal per 1000 sq ft: 480 sq ft gives 1-2 4.5-gal pails, 520 gives 2-2."
+    },
+    {
+      "slug": "thinset-mortar-bag-range",
+      "blob": "6ba2bdaa1f328af4351c5d80ba0724302a05dcb2",
+      "status": "ACCEPT",
+      "reviewer": "Socrates",
+      "evidence": "CUSTOM ProLite stated coverage range 63-70 sq ft per bag: 270 sq ft requires 4-5 bags. Trowel selection is excluded."
+    },
+    {
+      "slug": "compare-bagged-bulk-mulch-purchases",
+      "blob": "f8a7548e08219f212cb342b44064fa4a2d077168",
+      "status": "ACCEPT",
+      "reviewer": "Copernicus",
+      "evidence": "Independent review: 53.3333 cu ft, 27 bags at 5.50 USD; 2 cu yd bulk plus 41 USD costs 149 USD. Delivery tie at 40.50 USD."
+    },
+    {
+      "slug": "compare-bagged-concrete-ready-mix",
+      "blob": "83057b1e619c872e6df6a4aae45b1207158b4110",
+      "status": "ACCEPT",
+      "reviewer": "Copernicus",
+      "evidence": "81 x 1.05 = 85.05 cu ft; 142 bags at 6.50 USD plus 155 USD = 1078 USD. 3.5 cu yd is 94.5 cu ft; quote inputs preserved in CSV."
+    },
+    {
+      "slug": "check-backer-and-drywall-tapes",
+      "blob": "5fe6bd951b647f4664abe74dbf4fc02d0e7bde53",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "USG system materials checked; 32 and 40 ft become 35.2 and 44 ft with reserve, one respective roll each. Canonical added after review."
+    },
+    {
+      "slug": "compare-cement-board-layouts",
+      "blob": "d145d00a9096cfacf85231a0eaea234bacd228f7",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "USG stock sizes and joint constraints checked; two cut registers use 6 small or 3 large panels, 90 or 96 sq ft purchased. Canonical added after review."
+    },
+    {
+      "slug": "select-primers-by-substrate",
+      "blob": "78058ad57cba7b22d10b0e99a4ecc36d7fe8927b",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "KILZ product suitability and coverage checked; 600 sq ft needs 1.5-2 gal, 180 sq ft needs 0.45-0.60 gal. Canonical added after review."
+    },
+    {
+      "slug": "convert-roof-projection-to-surface-area",
+      "blob": "dcbec4b55d5c62947be4131c0d8d9ab8ded81fe1",
+      "status": "ACCEPT",
+      "reviewer": "Copernicus",
+      "evidence": "Slope factor and area sums checked; single and multiple planes work, and invalid inputs clear exports."
+    },
+    {
+      "slug": "laminate-expansion-clearance",
+      "blob": "39a26f98dc2209b350b9270360c87805d636d7c1",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "Pergo guide scope checked; standard 8 mm floor, width rule, and high-RH minimum rather than unsupported extrapolation."
+    },
+    {
+      "slug": "check-plank-joint-sequence",
+      "blob": "e76badccda0e4475e98e28b28a1f95b0ac936eb4",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "Strict end-cut and inclusive stagger thresholds verified at exact and adjacent decimal boundaries; CSV includes thresholds."
+    },
+    {
+      "slug": "check-vinyl-siding-carton-coverage",
+      "blob": "f45b20ab752fcf582e1079f1c6213e6571593d89",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "Continuous overlap across carton boundaries checked; 347.18 sq ft needs 3 cartons under the stated geometry."
+    },
+    {
+      "slug": "siding-accessory-linear-takeoff",
+      "blob": "07d3cc7f033dfd81512957dea9827e3060f56d3a",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "CertainTeed source and alternative corner lines checked; 96+18=114 ft or 96+36=132 ft J-channel. Missing fields clear output."
+    },
+    {
+      "slug": "estimate-roof-underlayment-rolls",
+      "blob": "2d16ae02051f42404d1c7fd34dce4efaa46970b0",
+      "status": "ACCEPT",
+      "reviewer": "Banach",
+      "evidence": "DeckDefense effective coverage 937 sq ft; 1874 sq ft requires 2 rolls, 1874.01 requires 3. Edits invalidate CSV."
+    },
+    {
+      "slug": "match-flooring-offcuts-to-row-starts",
+      "blob": "311cb3382f2f9cebd9e46c4414375e76c09bc571",
+      "status": "ACCEPT",
+      "reviewer": "Banach",
+      "evidence": "Kerf-aware one-use matching and exhaustive small-inventory comparison checked; 2 of 3 starts matched."
+    }
+  ]
+}

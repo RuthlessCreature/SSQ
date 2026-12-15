@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check whether tile grout quantity crosses a package threshold | HomeCalc Tools</title>
+  <meta name="description" content="Estimate grout from tile dimensions and joint width, then test whether an explicit reserve changes the package count. Includes a replayable threshold example and CSV.">
+  <link rel="canonical" href="https://homecalc.xyz/records/grout-package-threshold/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-grout">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed material-planning example | Updated December 14, 2026</p>
+      <h1>Check whether grout crosses a package threshold</h1>
+      <p class="lead">Grout quantity depends on the tile format, tile thickness, joint width, product formula, and area. This worked example shows why an allowance can change the package count even when the uncovered amount looks small.</p>
+      <div class="record-meta"><span>Scope: one tiled floor</span><span>Units: US inputs, metric formula</span><span>Evidence: manufacturer formula and constructed calculation</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Enter the selected product and measured joint</h2>
+      <p>The estimator uses the MAPEI consumption equation shown in its technical documents: <code>((A + B) / (A x B)) x C x D x K</code>, resulting in kg/m<sup>2</sup>. A and B are tile length and width, C is tile thickness, D is joint width, and K is the product factor. Dimensions are converted to millimetres before evaluating the equation. The manufacturer publishes consumption tables and notes that actual use varies with the tile and joint dimensions.</p>
+      <div class="layout">
+        <div class="panel">
+          <h3>Grout quantity inputs</h3>
+          <form class="calculator" data-grout-form>
+            <div class="field"><label for="grout-area">Tiled area (sq ft)</label><input id="grout-area" name="areaSqFt" type="number" min="0.01" step="any" value="215" required></div>
+            <div class="field"><label for="grout-factor">Product factor K</label><input id="grout-factor" name="factor" type="number" min="0.001" step="any" value="1.6" required></div>
+            <div class="field"><label for="grout-tile-length">Tile length (in)</label><input id="grout-tile-length" name="tileLengthIn" type="number" min="0.01" step="any" value="24" required></div>
+            <div class="field"><label for="grout-tile-width">Tile width (in)</label><input id="grout-tile-width" name="tileWidthIn" type="number" min="0.01" step="any" value="24" required></div>
+            <div class="field"><label for="grout-thickness">Tile thickness (in)</label><input id="grout-thickness" name="tileThicknessIn" type="number" min="0.001" step="any" value="0.375" required></div>
+            <div class="field"><label for="grout-joint">Joint width (in)</label><input id="grout-joint" name="jointWidthIn" type="number" min="0.001" step="any" value="0.1875" required></div>
+            <div class="field"><label for="grout-allowance">Planning reserve (%)</label><input id="grout-allowance" name="allowancePct" type="number" min="0" step="any" value="10" required></div>
+            <div class="field"><label for="grout-package">Package weight (kg)</label><input id="grout-package" name="packageKg" type="number" min="0.01" step="any" value="5" required></div>
+            <div class="button-row"><button type="submit">Recalculate grout</button></div>
+          </form>
+          <p class="note">K = 1.6 is the factor printed in the cited Keracolor GG formula, not a universal grout constant. Its stated joint range is 4 to 15 mm; the example's 3/16 in joint is 4.7625 mm. Check all product suitability requirements and replace the factor for a different product. Package weight is assumed; verify the current label and regional availability.</p>
+        </div>
+        <aside class="result-card" aria-live="polite"><p class="eyebrow">Estimate</p><h3>Grout and package count</h3><p data-grout-result></p></aside>
+      </div>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Reproduce the package-boundary decision</h2>
+      <p>For the constructed example, the tiled area is 215 sq ft, the tile is 24 x 24 x 3/8 in, the joint is 3/16 in, K is 1.6, the planning reserve is 10%, and the assumed package size is 5 kg. The joint is within the cited Keracolor GG width range, but this is not a product specification, measured jobsite condition, or claim about a specific current package.</p>
+      <table class="info-table"><caption>Calculation trail for the example inputs</caption><thead><tr><th scope="col">Step</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead><tbody>
+        <tr><th scope="row">Convert tile format</th><td>24 in x 25.4</td><td>609.6 mm each side</td></tr>
+        <tr><th scope="row">Convert thickness and joint</th><td>0.375 x 25.4; 0.1875 x 25.4</td><td>9.525 mm; 4.7625 mm</td></tr>
+        <tr><th scope="row">Consumption rate</th><td>((609.6 + 609.6) / (609.6 x 609.6)) x 9.525 x 4.7625 x 1.6</td><td>0.238125 kg/m<sup>2</sup></td></tr>
+        <tr><th scope="row">Convert area</th><td>215 x 0.09290304</td><td>19.9741536 m<sup>2</sup></td></tr>
+        <tr><th scope="row">Net grout</th><td>0.238125 x 19.9741536</td><td>4.756345326 kg</td></tr>
+        <tr><th scope="row">With this example reserve</th><td>4.756345326 x 1.10</td><td>5.2319798586 kg</td></tr>
+        <tr><th scope="row">Package rounding</th><td>ceil(5.2319798586 / 5)</td><td>2 packages</td></tr>
+      </tbody></table>
+      <p>The reserve moves this example from just under one 5 kg package to two. That is a threshold result, not proof that 10% is appropriate. The correct allowance depends on the product, surface, installer technique, leftover policy, and whether additional material can be obtained in a matching lot.</p>
+      <p><a href="/assets/grout-package-threshold-example.csv" download>Download the grout threshold calculation CSV</a>. It preserves inputs, unit conversions, formula output, and the package rounding decision.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Check whether the calculation fits the installation</h2>
+      <p>Before ordering, confirm the actual joint width after the tile is set, tile thickness, area to be grouted, product-specific K or published coverage table, and package size. If the manufacturer's table includes the exact format, compare the table value with this formula estimate and investigate a material difference rather than silently choosing the smaller number.</p>
+      <p>Formula estimates do not account for textured or irregular tile faces, deep joints, uneven joint depth, grout left on the surface, mixing losses, spillage, or installer method. They also do not select grout chemistry, determine whether a joint needs flexible sealant, or establish suitability for a wet area. Follow the selected product's current technical sheet and installation instructions; movement joints and changes of plane may require a different material and must not automatically be counted as ordinary grout.</p>
+      <p>MAPEI's product documentation identifies the dimensions used by its consumption formula. Its grout planning tool describes estimates as indicative and notes that tile roughness, residue, and surface irregularities can affect actual use. Verify the exact regional product document because product names, factors, package sizes, and instructions can differ.</p>
+      <div class="callout"><strong>Planning limit:</strong> This is an arithmetic estimate for purchase planning. It is not a site inspection, installation specification, product recommendation, or guarantee that a particular quantity will complete the work.</div>
+      <div class="related-links"><a class="button secondary" href="/guides/tile-grout-spacing/">Review grout-joint planning</a><a class="button secondary" href="/records/tile-order-record/">Review the tile order example</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+
+    <section class="order-section">
+      <h2>Sources and method</h2>
+      <ul>
+        <li><a href="https://cdnmedia.mapei.com/docs/librariesprovider39/products-documents/1_00132_keracolor-gg_en_22470b8ab3604f1d81531a916e8be2a1.pdf#page=7">MAPEI Keracolor GG technical data sheet</a>, formula and variable definitions. Accessed December 14, 2026. The factor is product-specific and must not be transferred to another grout without checking its documentation.</li>
+        <li><a href="https://www.mapei.com/it/en/tools-and-downloads/miscellaneous/coloured-grouts-and-sealants">MAPEI coloured grouts and sealants</a>, checked December 15, 2026. Its indicative-use note identifies roughness, residue, and surface irregularities as factors affecting actual use.</li>
+        <li><a href="https://cdnmedia.mapei.com/docs/librariesprovider22/products-documents/1_02801_ultracolor-plus_en_9ad0ee7a2cd7499ba8be1cdbaa477b5b.pdf?sfvrsn=661225bd_0#page=7">MAPEI Ultracolor Plus technical data sheet</a>, consumption table and product-specific guidance; accessed December 14, 2026. It is not used to assert package availability in the user's location.</li>
+      </ul>
+      <p>This page's geometry and quantity scenario is constructed to expose a package threshold. It is not a field report or product test. The formula result and CSV are generated from the disclosed inputs; no actual purchase, installation, or user outcome is claimed.</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Constructed calculation, not a measured project.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/grout-calculator.mjs"></script>
+</body>
+</html>

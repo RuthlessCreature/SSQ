@@ -1,0 +1,6 @@
+line,area_sqft,coats,coverage_low_sqft_per_gal,coverage_high_sqft_per_gal,volume_low_gal,volume_high_gal,package_gal,packages
+pva_drywall,600,1,300,400,1.5,2,1,2
+original_wood,180,1,300,400,0.45,0.6,0.25,3
+original_wood_gallon_option,180,1,300,400,0.45,0.6,1,1
+original_wood_two_coats,180,2,300,400,0.9,1.2,0.25,5
+original_wood_two_coats_gallon_option,180,2,300,400,0.9,1.2,1,2

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-labelledby="title desc">
+  <title id="title">Match measured laminate offcuts to planned row starts</title>
+  <desc id="desc">An 8.12-inch offcut cannot cover an 8-inch cut plus 0.125-inch kerf. A 15-inch offcut supplies that 8-inch cut and a 20-inch offcut supplies an 11-inch cut. The planned 18-inch cut remains unmatched.</desc>
+  <rect width="920" height="360" fill="#f6f8f6"/>
+  <text x="36" y="36" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#18342b">Measured offcut inventory</text>
+  <text x="520" y="36" font-family="Arial,sans-serif" font-size="20" font-weight="700" fill="#18342b">Planned cut / outcome</text>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#24332e">
+    <text x="36" y="72">Offcut A: 8.120 in</text><text x="520" y="72">Row 1 needs 8.000 + 0.125 kerf</text>
+    <text x="36" y="165">Offcut B: 15.000 in</text><text x="520" y="165">Row 1 uses B; 6.875 in remains</text>
+    <text x="36" y="258">Offcut C: 20.000 in</text><text x="520" y="258">Row 2 uses C; 8.875 in remains</text>
+  </g>
+  <rect x="36" y="82" width="162.4" height="24" rx="3" fill="#b7c9bd"/>
+  <rect x="520" y="82" width="160" height="24" rx="3" fill="#316c55"/>
+  <path d="M210 94 C320 94 390 94 496 94" fill="none" stroke="#b3432b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-red)"/>
+  <text x="700" y="99" font-family="Arial,sans-serif" font-size="13" fill="#9b3525">Short by 0.005 in</text>
+  <rect x="36" y="175" width="300" height="24" rx="3" fill="#7ea893"/>
+  <rect x="520" y="175" width="160" height="24" rx="3" fill="#316c55"/>
+  <path d="M345 187 C405 187 450 187 496 187" fill="none" stroke="#315d4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="36" y="268" width="400" height="24" rx="3" fill="#7ea893"/>
+  <rect x="520" y="268" width="220" height="24" rx="3" fill="#316c55"/>
+  <path d="M445 280 C465 280 480 280 496 280" fill="none" stroke="#315d4a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="36" y="333" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#9b3525">Row 3 needs 18.000 in: no remaining offcut fits.</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#315d4a"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#b3432b"/></marker>
+  </defs>
+</svg>

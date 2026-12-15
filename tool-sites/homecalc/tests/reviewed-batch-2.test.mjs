@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { estimateMortarBagRange } from "../public/assets/mortar-bag-range-math.mjs";
+
+const read = relative => readFile(new URL(relative, import.meta.url), "utf8");
+
+test("second batch matches reviewed blobs and is discoverable", async () => {
+  const manifest = JSON.parse(await read("../reviews/2026-12-15-batch-2.json"));
+  const index = await read("../public/records/index.html");
+  const sitemap = await read("../public/sitemap.xml");
+  for (const record of manifest.records) {
+    const bytes = Buffer.from((await read(`../public/records/${record.slug}/index.html`)).replaceAll("\r\n", "\n"));
+    const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+    assert.equal(blob, record.blob, record.slug);
+    assert.ok(index.includes(`/records/${record.slug}/`), record.slug);
+    assert.ok(sitemap.includes(`https://homecalc.xyz/records/${record.slug}/`), record.slug);
+  }
+});
+
+test("mortar coverage range does not turn a possible shortfall into a guaranteed order", () => {
+  const result = estimateMortarBagRange({ areaSqFt: 270, coverageLowSqFtPerBag: 63, coverageHighSqFtPerBag: 70 });
+  assert.deepEqual(result, { bagsAtHighCoverage: 4, bagsAtLowCoverage: 5, crossesWholeBagBoundary: true });
+});
