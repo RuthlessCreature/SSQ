@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="820" viewBox="0 0 400 820" role="img" aria-labelledby="title desc">
+  <title id="title">Stacked tile edge layout comparison</title>
+  <desc id="desc">Two stacked diagrams compare aligned and centered tile edges for the same 118 by 96 inch field.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #23312f; }
+      .heading { font-size: 21px; font-weight: 700; }
+      .label { font-size: 16px; }
+      .small { font-size: 14px; }
+      .full { fill: #dcece7; stroke: #49645d; stroke-width: 1.5; }
+      .edge { fill: #ffd98f; stroke: #8b5a00; stroke-width: 1.5; }
+      .field { fill: none; stroke: #23312f; stroke-width: 2; }
+    </style>
+  </defs>
+  <text class="heading" x="24" y="32">Aligned at one wall</text>
+  <text class="label" x="24" y="59">118 in wide x 96 in long</text>
+  <g aria-label="Aligned layout">
+    <rect class="full" x="52" y="82" width="60" height="60"/><rect class="full" x="112" y="82" width="60" height="60"/><rect class="full" x="172" y="82" width="60" height="60"/><rect class="full" x="232" y="82" width="60" height="60"/><rect class="edge" x="292" y="82" width="55" height="60"/>
+    <rect class="full" x="52" y="142" width="60" height="60"/><rect class="full" x="112" y="142" width="60" height="60"/><rect class="full" x="172" y="142" width="60" height="60"/><rect class="full" x="232" y="142" width="60" height="60"/><rect class="edge" x="292" y="142" width="55" height="60"/>
+    <rect class="full" x="52" y="202" width="60" height="60"/><rect class="full" x="112" y="202" width="60" height="60"/><rect class="full" x="172" y="202" width="60" height="60"/><rect class="full" x="232" y="202" width="60" height="60"/><rect class="edge" x="292" y="202" width="55" height="60"/>
+    <rect class="full" x="52" y="262" width="60" height="60"/><rect class="full" x="112" y="262" width="60" height="60"/><rect class="full" x="172" y="262" width="60" height="60"/><rect class="full" x="232" y="262" width="60" height="60"/><rect class="edge" x="292" y="262" width="55" height="60"/>
+    <rect class="field" x="52" y="82" width="295" height="240"/>
+    <text class="small" x="298" y="175">22 in</text>
+  </g>
+  <text class="small" x="24" y="351">One 22 in edge cut from 1 source tile per row</text>
+
+  <text class="heading" x="24" y="405">Centered in the field</text>
+  <text class="label" x="24" y="432">118 in wide x 96 in long</text>
+  <text class="small" x="52" y="455">11 in</text>
+  <text class="small" x="319" y="455">11 in</text>
+  <g aria-label="Centered layout">
+    <rect class="edge" x="52" y="470" width="27.5" height="60"/><rect class="full" x="79.5" y="470" width="60" height="60"/><rect class="full" x="139.5" y="470" width="60" height="60"/><rect class="full" x="199.5" y="470" width="60" height="60"/><rect class="full" x="259.5" y="470" width="60" height="60"/><rect class="edge" x="319.5" y="470" width="27.5" height="60"/>
+    <rect class="edge" x="52" y="530" width="27.5" height="60"/><rect class="full" x="79.5" y="530" width="60" height="60"/><rect class="full" x="139.5" y="530" width="60" height="60"/><rect class="full" x="199.5" y="530" width="60" height="60"/><rect class="full" x="259.5" y="530" width="60" height="60"/><rect class="edge" x="319.5" y="530" width="27.5" height="60"/>
+    <rect class="edge" x="52" y="590" width="27.5" height="60"/><rect class="full" x="79.5" y="590" width="60" height="60"/><rect class="full" x="139.5" y="590" width="60" height="60"/><rect class="full" x="199.5" y="590" width="60" height="60"/><rect class="full" x="259.5" y="590" width="60" height="60"/><rect class="edge" x="319.5" y="590" width="27.5" height="60"/>
+    <rect class="edge" x="52" y="650" width="27.5" height="60"/><rect class="full" x="79.5" y="650" width="60" height="60"/><rect class="full" x="139.5" y="650" width="60" height="60"/><rect class="full" x="199.5" y="650" width="60" height="60"/><rect class="full" x="259.5" y="650" width="60" height="60"/><rect class="edge" x="319.5" y="650" width="27.5" height="60"/>
+    <rect class="field" x="52" y="470" width="295" height="240"/>
+  </g>
+  <text class="small" x="24" y="746">Both 11 in edge strips cut from 1 source tile per row</text>
+  <text class="small" x="24" y="780">Geometry only; joint and saw kerf are omitted.</text>
+</svg>

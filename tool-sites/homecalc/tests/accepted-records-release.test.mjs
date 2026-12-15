@@ -5,6 +5,8 @@ import { calculateWaterproofBandOrder, waterproofBandOrderCsv } from "../public/
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateSolidStairConcrete, solidStairConcreteCsv } from "../public/assets/solid-stair-concrete-math.mjs";
 import { drywallTapeCsv, estimateDrywallTape } from "../public/assets/drywall-tape-math.mjs";
+import { compareTileEdgeLayouts } from "../public/assets/tile-edge-layout-math.mjs";
+import { calculatePaintTrial, paintTrialCsv } from "../public/assets/paint-trial-coverage-math.mjs";
 
 async function readPublic(path) {
   return readFile(new URL(`../public/${path}`, import.meta.url), "utf8");
@@ -83,6 +85,65 @@ test("drywall tape record rounds a measured seam register and keeps only live pr
   assert.match(drywallTapeCsv(estimate), /"summary","TOTAL","","","250","1","152","250","98"/);
   assert.match(index, /estimate-drywall-tape-rolls/);
   assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/estimate-drywall-tape-rolls\/<\/loc>/);
+  for (const [, href] of page.matchAll(/(?:href|src)="(\/(?:records|assets|tools|methodology|about|privacy|contact)\/[^"#?]+\/?)(?:[?#][^"]*)?"/g)) {
+    const target = href.endsWith("/") ? `${href}index.html` : href;
+    await assert.doesNotReject(readPublic(target.slice(1)), `missing local route ${href}`);
+  }
+});
+
+test("tile edge comparison reproduces the cut register and declared one-axis limits", async () => {
+  const result = compareTileEdgeLayouts({ fieldWidthIn: 118, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
+  assert.equal(result.alignedTotalBlanks, 20);
+  assert.equal(result.centeredTotalBlanks, 20);
+  assert.equal(result.centeredEdgeWidthIn, 11);
+  assert.equal(result.sourceRemainderIn, 1.75);
+  assert.equal(compareTileEdgeLayouts({ fieldWidthIn: 119.75, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 }).centeredCutBlanks, 4);
+  const justTooWide = compareTileEdgeLayouts({ fieldWidthIn: 119.8, tileWidthIn: 24, repeatedRows: 4, sawKerfIn: 0.125 });
+  assert.equal(justTooWide.alignedTotalBlanks, 20);
+  assert.equal(justTooWide.centeredTotalBlanks, 24);
+
+  const [page, desktopSvg, mobileSvg, csv, index, sitemap] = await Promise.all([
+    readPublic("records/tile-layout-cut-register/index.html"),
+    readPublic("assets/tile-edge-layout-comparison.svg"),
+    readPublic("assets/tile-edge-layout-comparison-mobile.svg"),
+    readPublic("assets/tile-edge-layout-example.csv"),
+    readPublic("records/index.html"),
+    readPublic("sitemap.xml")
+  ]);
+  assert.match(page, /one-axis|single-axis/i);
+  assert.match(page, /not a recommendation to order only 20/i);
+  assert.match(desktopSvg, /118/);
+  assert.match(mobileSvg, /118/);
+  assert.match(csv, /1\.75/);
+  assert.match(index, /Compare tile edge cuts/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/tile-layout-cut-register\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
+  for (const [, href] of page.matchAll(/(?:href|src)="(\/(?:records|assets|tools|methodology|about|privacy|contact)\/[^"#?]+\/?)(?:[?#][^"]*)?"/g)) {
+    const target = href.endsWith("/") ? `${href}index.html` : href;
+    await assert.doesNotReject(readPublic(target.slice(1)), `missing local route ${href}`);
+  }
+});
+
+test("paint trial record projects observed use, matching stock and package rounding", async () => {
+  const input = { trialAreaSqFt: 120, trialCoats: 2, paintUsedGal: 0.7, targetAreaSqFt: 480, targetCoats: 2, packageGallons: 1, usableStockGal: 0 };
+  const result = calculatePaintTrial(input);
+  assert.equal(result.observedWithdrawalPerCoat.toFixed(2), "342.86");
+  assert.equal(result.requiredGallons.toFixed(3), "2.800");
+  assert.equal(result.packages, 3);
+  assert.equal(calculatePaintTrial({ ...input, usableStockGal: 0.8 }).packages, 2);
+
+  const [page, csv, diagram, index, sitemap] = await Promise.all([
+    readPublic("records/record-observed-paint-coverage/index.html"),
+    readPublic("assets/paint-trial-coverage-example.csv"),
+    readPublic("assets/paint-trial-coverage.svg"),
+    readPublic("records/index.html"),
+    readPublic("sitemap.xml")
+  ]);
+  assert.equal(paintTrialCsv(result).replaceAll("\r\n", "\n"), csv.replaceAll("\r\n", "\n"));
+  assert.match(page, /not a field measurement/i);
+  assert.match(page, /revised June 2020/i);
+  assert.match(diagram, /Constructed example/i);
+  assert.match(index, /measured paint trial/i);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/record-observed-paint-coverage\/<\/loc><lastmod>2026-12-15<\/lastmod>/);
   for (const [, href] of page.matchAll(/(?:href|src)="(\/(?:records|assets|tools|methodology|about|privacy|contact)\/[^"#?]+\/?)(?:[?#][^"]*)?"/g)) {
     const target = href.endsWith("/") ? `${href}index.html` : href;
     await assert.doesNotReject(readPublic(target.slice(1)), `missing local route ${href}`);
