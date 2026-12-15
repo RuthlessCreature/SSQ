@@ -21,7 +21,7 @@ export function calculateOrder(project) {
   const adjusted = net * (1 + allowance / 100);
   const options = products.map((product, index) => {
     if (!product || !validLabel(product.label) ||
-        !between(product.coverage, .001, 10000) || !between(product.price, 0, 1000000) ||
+        !between(product.coverage, .001, 10000) || !(product.price === null || between(product.price, 0, 1000000)) ||
         typeof product.reference !== "string" || product.reference.length > 160) {
       throw new Error(`Check the name, carton coverage and price on product ${index + 1}.`);
     }
@@ -30,7 +30,7 @@ export function calculateOrder(project) {
     const tolerance = Number.EPSILON * 8 * Math.max(1, ratio);
     const cartons = nearest > 0 && Math.abs(ratio - nearest) <= tolerance ? nearest : Math.ceil(ratio);
     const purchased = cartons * product.coverage;
-    return { ...product, cartons, purchased, extra: Math.max(0, purchased - adjusted), cost: cartons * product.price };
+    return { ...product, cartons, purchased, extra: Math.max(0, purchased - adjusted), cost: product.price === null ? null : cartons * product.price };
   });
   return { zones: measured, net, allowance, adjusted, options };
 }
@@ -58,10 +58,22 @@ export const examples = {
       { label: "Shaw Distinction Plus 2045V-07065", coverage: 23.64, price: 64, reference: "Illustrative quote. https://shawfloors.com/en-us/vinyl/distinction-plus-ash-oak-7-/2045v-07065" },
       { label: "Shaw Starting Line 3060V-01182", coverage: 23.69, price: 67, reference: "Illustrative quote. https://shawfloors.com/en-us/vinyl/starting-line-moonstone-grey-7-/3060v-01182" }
     ]
+  },
+  "flooring-order-record": {
+    zones: [
+      { label: "Bedroom", sign: 1, length: 13.5, width: 11 },
+      { label: "Closet", sign: 1, length: 5, width: 2.5 },
+      { label: "Hall", sign: 1, length: 9, width: 3.5 }
+    ],
+    allowance: 10,
+    products: [
+      { label: "Illustrative flooring carton", coverage: 22.4, price: null, reference: "Constructed example: confirm exact product coverage and quote." }
+    ]
   }
 };
 
 function csvCell(value) {
+  if (value === null) return "";
   if (typeof value === "number") return String(Number(value.toPrecision(14)));
   const safe = /^[\s\uFEFF]*[=+\-@\t\r\n]/u.test(value) ? "'" + value : value;
   return '"' + safe.replaceAll('"', '""') + '"';
