@@ -194,3 +194,12 @@
 - Preview deployment `1dbc9f59-71c3-4249-8072-6eac4aaf2244` 对应最终分支SHA `4913ff703ad17ece667c84af77560dd343d31c8a`，状态success。Edge Preview 375×900/1280×900验证152ft/250ft=1卷、152ft/151.99ft=2卷、CSV含5个接缝段和汇总共7行，无溢出/脚本错误。
 - squash合并SHA `5452132bfbe8a56aafc491848b089a436923d6f9`；Cloudflare Pages production deployment `ed8dd40c-c440-4131-b845-3c6e04e0e29a` success。正式域名正文、计算模块、目录、sitemap HTTP 200；canonical在sitemap中。Edge正式域名375×900/1280×900复算相同，无横向溢出或页面错误。
 - 新增生产合格记录1篇，累计 `5/2,000`，差额 `1,995`。真实目标读者任务、Google抓取/Search Console和AdSense后台状态仍未确认；本次未提交复审。
+
+## 2026-12-15 生产发布：瓷砖切割与涂料试涂
+
+- PR [#5](https://github.com/RuthlessCreature/SSQ/pull/5) 升级已有 `/records/tile-layout-cut-register/`，并新增 `/records/record-observed-paint-coverage/`。前者为原URL实质重写，后者是新URL，不把同一页重复计数。两篇均为构造算例，不是现场测量或报价。
+- 瓷砖：118×96 in、24 in模数、4行、0.125 in锯缝，靠墙与居中均需20块理想母砖；居中两条11 in边条后剩1.75 in。119.75 in为恰好容纳边条的边界，119.8 in时居中需24块、靠墙仍20块。Daltile的半砖说明仅作布局检查依据，不将示例当安装建议。
+- 涂料：120 sq ft、两遍、净取用0.700 gal，得到342.86 sq ft/gal/coat；480 sq ft两遍需2.800 gal，按1-gal包买3件，若有0.800 gal兼容库存则买2件。BEHR PR370资料为特定产品示例，2020 TDS的300-400 sq ft/gal不含喷涂损耗；不把标签范围当实测结果。
+- 最终独立复核 ACCEPT。Node全套10/10、模块语法、`git diff --check`通过。首个Preview发现375px图像横向溢出，已修复picture宽度并加回归断言；最终 Preview `f75370ab-a868-47d9-8b6c-6cfe703e9962` 对应 `b9e1d028454dd80d1f1c71ec8b96738b0239f29a` success。Edge 375px/1280px复算、CSV和无溢出/脚本错误均通过。
+- squash SHA `ef086c33cc4efacafbc52ef8c24c277ee4ac7093`，Cloudflare Pages production deployment `f3cdc7b0-d5e9-46d8-b8fb-78cfa36bbd03` success。正式域名两篇正文、模块、CSV、SVG、CSS、目录及sitemap共14条HTTP请求200；两个canonical均在sitemap。Edge生产375px/1280px验证20/24块、3/2包且无页面错误或溢出。
+- 生产合格累计 `7/2,000`，差额 `1,993`。2026-12-15正式sitemap共38条URL、26个记录详情；候选分支52个记录详情文件，其中28个URL不在生产sitemap。候选数量不能替代逐篇验收及生产验证。真实读者任务、Google抓取/Search Console和AdSense后台状态仍未确认；未申请复审。
