@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-15",
+  "baseCommit": "c0d5bb3a7a1732d4b7d394ce7151658bbb5f6035",
+  "sourceCommit": "10677df15f43485c634aa322bc643259190c928d",
+  "records": [
+    {
+      "slug": "flooring-scope-change-check",
+      "blob": "7d480a4b794a1169c4524934b0ff3123e0e28477",
+      "status": "ACCEPT",
+      "reviewer": "Banach",
+      "evidence": "Independent review: V1 10 cartons, V2 11, V3 10; changes are independent against V1, CSV matches."
+    },
+    {
+      "slug": "count-batt-packs-by-product-line",
+      "blob": "c4fdf25b70aae42c4de15219773438884854779f",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "Independent review: 29/12=3, 18/8=3, 6/5=2; 8 packs, 70 pieces, 17 left. Knauf source supports line separation, not assumed pack sizes."
+    },
+    {
+      "slug": "deck-face-fastener-count",
+      "blob": "e5584f12785752a2a5006f82acb147efdf0bebe1",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "Independent review: 180 intersections x 2 = 360 screws, 4 packs of 100; Trex face screw scope and 50/51 boundary checked."
+    },
+    {
+      "slug": "baseboard-run-cut-plan",
+      "blob": "c5ddeee9d194eab6dbf0d8351122a7cf8d2e948f",
+      "status": "ACCEPT",
+      "reviewer": "Copernicus",
+      "evidence": "44-3-5=36 ft; cabinet at wall end. Four 12 ft or three 16 ft stock lengths; cut allocations checked."
+    },
+    {
+      "slug": "compare-deck-board-stock-options",
+      "blob": "6729a61a9a7ce7b4df48000a785a210324192042",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "Independent stock matching: 5 boards, 99 USD, 2.75 ft offcut; unmatchable lengths and CSV checked."
+    },
+    {
+      "slug": "fence-picket-bay-count",
+      "blob": "a563ea57e6572c9ddf6cea6c3b05bcb1b5c51c40",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "96/74/62 in bays yield 12-13/9-10/8 feasible pickets; boundaries and dynamic input IDs checked."
+    },
+    {
+      "slug": "separate-roofing-component-orders",
+      "blob": "c69e5c7804159efd1281e512d9bec2b367159820",
+      "status": "ACCEPT",
+      "reviewer": "Pascal",
+      "evidence": "Independent source and boundary check: 63 field, 2 starter and 3 ridge packages; each coverage unit kept separate."
+    },
+    {
+      "slug": "count-drip-edge-stock-by-run",
+      "blob": "5a6cb8da9db1ae529b4ba356427faaddd0f46797",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "Independent review: 32/28/24/24 ft runs with 10 ft stock and 2 in laps need 13 pieces and 9 laps."
+    },
+    {
+      "slug": "curtain-pattern-repeat-yardage",
+      "blob": "270188ece45050523991bc63e7140164c171ce1b",
+      "status": "ACCEPT",
+      "reviewer": "Copernicus",
+      "evidence": "96 in cut rounds to 100 in per 25 in repeat; four drops plus one repeat round to 11.875 yd at 1/8 yd increments."
+    },
+    {
+      "slug": "select-tile-edge-profile",
+      "blob": "8598849e13b6c2271d201f8863d8ac817c0674e0",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "Schluter candidate height and stock length verified; shortest pair plus kerfs is 2506 mm, requiring 3 bars of 2500 mm. Canonical added after review."
+    },
+    {
+      "slug": "screen-drywall-doorway-transport",
+      "blob": "88677f1e1c7757872f635c2926c5eb8a0b415168",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "49x97 in planar opening is 4753 sq in; 48x96 fits, 48x120 has 5760 sq in. Handling route is explicitly not approved. Canonical added after review."
+    },
+    {
+      "slug": "reorder-paint-batch-match",
+      "blob": "40c75e4c6b7d1c42cfa059a8a7906c4275a5a130",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "SW guidance checked; 5 gal demand less 0.8 or 1.4 gal confirmed stock requires 5 or 4 one-gallon cans. Canonical added after review."
+    }
+  ]
+}

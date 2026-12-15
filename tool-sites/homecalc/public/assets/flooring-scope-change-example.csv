@@ -1,0 +1,4 @@
+revision,change_type,area_delta_sq_ft,net_area_sq_ft,allowance_percent,adjusted_area_sq_ft,coverage_per_carton_sq_ft,cartons_required,purchased_area_sq_ft,delta_from_baseline_cartons,notes
+V1,baseline,0,192.50,10,211.75,22.40,10,224.00,0,Constructed baseline; verify product label coverage
+V2,add,16,208.50,10,229.35,22.40,11,246.40,1,Illustrative 8 ft x 2 ft closet addition
+V3,remove,-6,186.50,10,205.15,22.40,10,224.00,0,Independent example from baseline; still 10 cartons

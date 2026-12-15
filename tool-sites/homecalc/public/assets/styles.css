@@ -718,3 +718,56 @@ button:hover,
     gap: 5px;
   }
 }
+
+.joint-sequence-layout,
+.joint-sequence-layout > .panel,
+.joint-sequence-layout [data-joint-sequence-result],
+.drywall-tape-layout,
+.drywall-tape-layout > .panel,
+.drywall-tape-layout [data-drywall-seams] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.joint-sequence-layout [data-joint-sequence-result] {
+  overflow-x: auto;
+}
+
+.deck-board-entry-list,
+.underlayment-plane-list,
+.mulch-zone-list,
+.offcut-entry-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0 22px;
+}
+
+.deck-board-entry-list .order-fields,
+.mulch-zone-list .order-fields,
+.offcut-entry-list .order-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  align-items: end;
+}
+
+.underlayment-plane-list .order-fields {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+}
+
+.source-figure {
+  margin: 20px 0;
+}
+
+.source-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.source-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plan baseboard stock from measured wall runs | HomeCalc Tools</title>
+  <meta name="description" content="Convert a room perimeter into individual baseboard runs, account for openings and fixed cabinets, and compare stock lengths with a replayable cut plan.">
+  <link rel="canonical" href="https://homecalc.xyz/records/baseboard-run-cut-plan/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261214-records">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Constructed cut-planning example | Updated December 14, 2026</p>
+      <h1>Plan baseboard stock from measured wall runs</h1>
+      <p class="lead">Room perimeter is a useful cross-check, but a stock order depends on the individual uninterrupted runs. Record doors and fixed casework first, then test how the remaining lengths fit into actual stock pieces.</p>
+      <div class="record-meta"><span>Scope: one rectangular room</span><span>Units: feet</span><span>Evidence: constructed geometry and cut plan</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>1. Turn the room boundary into finished wall runs</h2>
+      <p>The constructed room measures 12 ft by 10 ft. Its perimeter is 2 x (12 + 10) = 44 linear ft. The plan has one 3 ft doorway with no baseboard across the opening and a fixed cabinet occupying 5 ft at one end of a long wall, flush to the corner. No baseboard is wanted behind the cabinet. The remaining 7 ft is one uninterrupted run. Under those assumptions, the measured baseboard runs are 12 ft, 7 ft, 10 ft, 3.5 ft, and 3.5 ft: 36 linear ft total.</p>
+      <p>The two 3.5 ft pieces are the wall sections on either side of a centered doorway in a 10 ft wall. The cabinet run is 12 - 5 = 7 ft. A cabinet in the middle would split that remainder into two runs; measure each side and rebuild the cut map. If trim is required behind the cabinet, if the doorway finish continues through the opening, or if wall lengths differ at the finished-floor line, change the run list rather than hiding that change in a percentage.</p>
+      <table class="info-table"><caption>Room sketch translated into separate runs</caption><thead><tr><th scope="col">Run ID</th><th scope="col">Boundary</th><th scope="col">Calculation</th><th scope="col">Finished run</th></tr></thead><tbody>
+        <tr><th scope="row">R1</th><td>Uninterrupted 12 ft wall</td><td>12 ft</td><td>12 ft</td></tr>
+        <tr><th scope="row">R2</th><td>Long wall less cabinet at corner</td><td>12 - 5</td><td>7 ft</td></tr>
+        <tr><th scope="row">R3</th><td>Uninterrupted short wall</td><td>10 ft</td><td>10 ft</td></tr>
+        <tr><th scope="row">R4 / R5</th><td>Two sides of centered 3 ft doorway</td><td>(10 - 3) / 2 each</td><td>3.5 ft each</td></tr>
+        <tr><th scope="row">Total</th><td>44 ft room perimeter, less 3 ft doorway and 5 ft cabinet</td><td>44 - 3 - 5</td><td>36 ft</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="order-section">
+      <h2>2. Compare footage with an actual cut grouping</h2>
+      <p>For this illustration, a 10% reserve is applied to the 36 ft run total, giving 39.60 ft. A footage-only calculation suggests four 12 ft sticks (48 ft total) or three 16 ft sticks (also 48 ft total). That is a useful first check, not proof that the pieces can be cut from those sticks.</p>
+      <table class="info-table"><caption>Illustrative stock-length cut plans</caption><thead><tr><th scope="col">Nominal stock</th><th scope="col">Cut assignment</th><th scope="col">Stock count</th><th scope="col">Purchased length</th><th scope="col">Unassigned nominal length</th></tr></thead><tbody>
+        <tr><th scope="row">12 ft</th><td>12 | 10 | 7 + 3.5 | 3.5</td><td>4 sticks</td><td>48 ft</td><td>12 ft</td></tr>
+        <tr><th scope="row">16 ft</th><td>12 + 3.5 | 10 + 3.5 | 7</td><td>3 sticks</td><td>48 ft</td><td>12 ft</td></tr>
+      </tbody></table>
+      <p>The cut assignments use all five runs exactly. The 12 ft grouping uses one stick exactly and leaves 2 ft, 1.5 ft, and 8.5 ft unassigned on the other three. The 16 ft grouping pairs each 3.5 ft piece with one longer run and leaves a 9 ft remainder on the stick carrying the 7 ft run. These are nominal leftovers before saw kerf, damaged ends, trim allowance, joints, or rejected pieces.</p>
+      <p>Do not treat either cut map as ready-to-cut instructions. In particular, confirm the usable length of a nominal 12 ft stick before assigning an exact 12 ft finished run. If the profile needs end trimming or its actual usable length is shorter, that run needs a different stock plan. Check product rules before reusing offcuts or placing joints.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>3. Choose by installed run, not by the smaller leftover number</h2>
+      <p>Both stock options buy 48 nominal linear ft in this scenario, so the footage calculation alone does not show a price advantage. Compare the actual per-stick quote, delivery minimum, storage space, handling length, profile availability, and the cut allowance. Three longer sticks may simplify the register, while four shorter sticks may be easier to transport; those are project facts to verify, not universal rules.</p>
+      <p>Keep the 10% reserve visible as a planning choice rather than promising that every offcut can be reused. A short offcut may be unusable for a later wall, and an allowance does not replace the run-by-run fit check. Inside/outside corner pieces, returns, door casing, and transitions should be recorded separately if they are different profiles or purchase units.</p>
+      <p><a href="/assets/baseboard-run-cut-plan-example.csv" download>Download the baseboard run and cut-plan CSV</a>. It lists the room assumptions, five measured runs, and both stock groupings. Replace each illustrative value with verified finished-wall measurements and the current product's usable stock length.</p>
+      <div class="callout"><strong>Planning limit:</strong> This arithmetic does not inspect wall flatness, floor level, corner angles, fastening, joints, expansion, finish quality, or product-specific installation requirements. Confirm those with the selected product instructions and the project installer.</div>
+      <div class="related-links"><a class="button" href="/records/flooring-transition-schedule/">Schedule floor transitions separately</a><a class="button secondary" href="/records/">All planning records</a></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>Illustrative cut-planning record, not a site measurement.</span><span><a href="/methodology/">Methodology</a><a href="/about/">About</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>

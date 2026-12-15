@@ -1,0 +1,4 @@
+case,board_joist_intersections,screws_per_intersection,screws_required,package_size,packages,purchased_screws,scope
+constructed-face-screw-example,180,2,360,100,4,400,"Illustrative Trex face-screw quantity; verify exact board and fastener compatibility"
+package-boundary,50,2,100,100,1,100,"Constructed exact-package threshold"
+one-over-package-boundary,51,2,102,100,2,200,"Constructed package-rounding boundary"

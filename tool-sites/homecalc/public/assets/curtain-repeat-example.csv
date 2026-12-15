@@ -1,0 +1,15 @@
+input_or_result,value,unit_or_method
+finished_drop,82,in
+top_allowance,6,in
+hem_allowance,8,in
+vertical_repeat,25,in; zero means no match adjustment
+cut_drops,4,drops
+extra_repeats_total,0,user-entered full repeats for the entire order
+base_cut_length,96,in
+full_repeats_per_drop,4,repeats
+matched_cut_length,100,in per drop
+plain_fabric_total,10.666667,yd
+repeat_matched_total,11.111111,yd before seller increment
+additional_yardage,0.444444,yd
+seller_order_increment,0.125,yd
+rounded_order_quantity,11.125,yd

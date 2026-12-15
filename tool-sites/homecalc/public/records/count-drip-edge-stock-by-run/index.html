@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Count Drip-Edge Pieces by Roof Run | HomeCalc Tools</title>
+  <meta name="description" content="Count metal drip-edge stock pieces for separately measured roof edges while accounting for the selected splice overlap.">
+  <link rel="canonical" href="https://homecalc.xyz/records/count-drip-edge-stock-by-run/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css?v=20261215-records">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>HomeCalc Tools</span></a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head">
+      <p class="eyebrow">Roof-edge stock takeoff | Updated December 15, 2026</p>
+      <h1>Count drip-edge stock from separate roof runs</h1>
+      <p class="lead">Roof-edge metal is ordered in sticks, but each measured eave or rake run needs splice overlap at its joints. Count pieces per run instead of dividing a single combined perimeter by stock length.</p>
+      <div class="record-meta"><span>Decision: stock-piece count</span><span>Units: feet and inches</span><span>Example: constructed lengths</span></div>
+    </header>
+
+    <section class="order-section">
+      <h2>Measure the edges that will receive metal</h2>
+      <p>Enter each continuous eave or rake length as its own run after the roof-edge scope is established. Do not combine separate edges: splice allowance is applied only between pieces on the same run, never across a corner or a gap.</p>
+      <p>Owens Corning's February 2024 technical bulletin recommends drip edge at asphalt-shingle roof edges and states that adjacent drip-edge pieces should lap a minimum of 2 inches. The tool uses 2 inches as a source-specific example, not a universal rule. Check the exact metal profile, manufacturer instructions, project documents, and local building code first. The bulletin also notes a Florida installation exception, so this arithmetic is not an installation detail.</p>
+      <p>Primary source: <a href="https://www.owenscorning.com/dms/10022496">Owens Corning Drip Edge Installation Technical Bulletin 10022496-C</a>, issued February 2024. Checked December 15, 2026.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Count stock pieces by run</h2>
+      <form class="order-form" data-drip-form>
+        <div class="order-fields"><div class="field"><label for="drip-stock-length">Selected stock-piece length (ft)</label><input id="drip-stock-length" name="stockLengthFt" type="number" min="0.01" max="1000000" step="0.01" value="10" required></div><div class="field"><label for="drip-lap">Splice overlap per joint (in)</label><input id="drip-lap" name="lapIn" type="number" min="0" max="1000000" step="0.01" value="2" required></div></div>
+        <div data-drip-runs></div>
+        <div class="button-row"><button type="button" class="secondary" data-add-drip-run>Add edge run</button><button type="submit">Calculate stock count</button><a class="button secondary" data-drip-csv hidden download="drip-edge-stock-takeoff.csv">Download takeoff (CSV)</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-drip-status>Enter measured roof edges and the selected stock length.</p>
+      <div data-drip-result></div>
+      <p class="note">Each run is planned independently. Offcuts from one edge are not reused on another, and the output does not optimize piece allocation, choose stock, price a quote, or confirm a code-compliant installation.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Worked example: four separate edges</h2>
+      <p>Constructed inputs: north eave 32 ft, south eave 28 ft, west rake 24 ft, east rake 24 ft. With 10-ft stock and a 2-in splice lap:</p>
+      <div class="table-scroll"><table class="info-table"><caption>Independent piece count for each continuous run</caption><thead><tr><th>Edge</th><th>Measured</th><th>Pieces</th><th>Splices</th></tr></thead><tbody><tr><th>North eave</th><td>32 ft</td><td>4</td><td>3</td></tr><tr><th>South eave</th><td>28 ft</td><td>3</td><td>2</td></tr><tr><th>West rake</th><td>24 ft</td><td>3</td><td>2</td></tr><tr><th>East rake</th><td>24 ft</td><td>3</td><td>2</td></tr></tbody><tfoot><tr><th>Total</th><td>108 ft</td><td>13</td><td>9</td></tr></tfoot></table></div>
+      <p>The selected pieces represent 130 ft of stock. Nine 2-in laps use 1.50 ft, leaving 128.50 ft of nominal installed coverage and 20.50 ft of nominal remainder. This remainder includes cut ends and is not treated as recoverable stock. The layout/order of overlapped joints is outside this count.</p>
+      <p>For numerical stability the worksheet accepts run and stock lengths up to 1,000,000 ft. This is a calculation bound, not a project-size recommendation.</p>
+      <p>Download <a href="/assets/drip-edge-example.csv" download>the original input and calculation ledger (CSV)</a>. These example lengths are not a field survey, estimate, quote, or roof plan.</p>
+    </section>
+
+    <section class="order-section">
+      <h2>Calculation and limits</h2>
+      <p>For a run of length L, stock length S, and lap allowance J, the minimum piece count for that one run is <code>max(1, ceil((L − J) ÷ (S − J)))</code>. This rearranges the covered length for n pieces: <code>nS − (n − 1)J</code>. Whole-stick counts are summed only after each separate run has been rounded.</p>
+      <ol class="checklist"><li>Use measured lengths along each installed edge, not roof area or a combined perimeter.</li><li>Set the lap from the exact metal-product instructions and project requirements. If those differ from 2 inches, replace the example input.</li><li>Use the worksheet for quantity arithmetic only. It does not determine metal gauge/profile, corner treatment, eave/rake sequencing, fastening, drainage, flashing details, waste recovery, or code compliance.</li><li>Have the project-specific roof assembly and local requirements checked before purchase and installation.</li></ol>
+      <p>The <a href="/records/separate-roofing-component-orders/">roof shingle component record</a> counts field, starter, and hip/ridge products by their own package coverage; this page counts metal drip-edge sticks for measured continuous runs.</p>
+      <p>See the <a href="/methodology/">methodology</a> for calculation and example limits.</p>
+    </section>
+    <script type="module" src="/assets/drip-edge-calculator.mjs"></script>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a><a href="/methodology/">Methodology</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span></div></footer>
+</body>
+</html>
