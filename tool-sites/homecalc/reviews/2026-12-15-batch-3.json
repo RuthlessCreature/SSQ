@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-15",
+  "baseCommit": "62fa37a9d5b97ec368c5bd2fd9d7a23da53292ad",
+  "sourceCommit": "3078d2f3c13c3f2eca00cf6a4cf406f7b102d33b",
+  "records": [
+    {
+      "slug": "count-tile-spacers-by-grid",
+      "blob": "8d96e3321f1d8a76c8a514f2058b539891de6cbb",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "Raimondi product confirms cross and T spacers; 6x4 grid has 15 interior and 16 boundary nodes, plus 2 each; 17 and 18 pieces each require one 20-piece example bag. CSV and dedicated tests agree."
+    },
+    {
+      "slug": "allocate-floor-underlay-strips",
+      "blob": "650b5daba20acfca2b72b7d7c1f8febbc8a481e8",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "MP Global QuietWalk instructions distinguish butt joints, film overlaps and tape. A 192x120 in room needs four full-length strips from four 36x360 in rolls; 576 in of seams fits one 600 in tape roll. CSV and tests agree."
+    },
+    {
+      "slug": "allocate-wall-opening-masking",
+      "blob": "94e5d34410eebb5d994d4b1181d0fb52bd6a186a",
+      "status": "ACCEPT",
+      "reviewer": "Dalton",
+      "evidence": "3M size sheet confirms AMF72 72 in x 90 ft and AMF48 48 in x 180 ft. Independent strip allocation requires two 72 in rolls for 1088 in or one 48 in roll for 1504 in. CSV and tests agree."
+    }
+  ]
+}

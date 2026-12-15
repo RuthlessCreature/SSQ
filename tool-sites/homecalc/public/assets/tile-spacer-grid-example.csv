@@ -1,0 +1,15 @@
+metric,value,unit
+columns,6,tiles
+rows,4,tiles
+boundary_policy,include,
+interior_cross_nodes,15,spacers
+boundary_joint_nodes,16,nodes
+boundary_T_spacers,16,spacers
+extra_crosses,2,spacers
+extra_T_spacers,2,spacers
+crosses_per_bag,20,spacers
+T_spacers_per_bag,20,spacers
+cross_demand,17,spacers
+T_demand,18,spacers
+cross_bags,1,bags
+T_bags,1,bags

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Count tile spacers by grid intersection | HomeCalc Tools</title>
+  <meta name="description" content="Choose cross and T spacer bags from a rectangular tile grid, with an explicit boundary policy.">
+  <link rel="canonical" href="https://homecalc.xyz/records/count-tile-spacers-by-grid/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/">HomeCalc Tools</a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head"><p class="eyebrow">Constructed purchasing record</p><h1>Count tile spacers by grid intersection</h1><p class="lead">Choose cross and T spacer bags from a rectangular tile grid, with an explicit boundary policy.</p></header>
+    <section class="order-section">
+      <h2>Count shared nodes, not tile corners</h2>
+<p>This purchase check assumes a straight rectangular grid with aligned joints. One cross is assigned to each interior four-tile intersection, not four spacers to every tile. If the installer specifies T spacers at the ends of internal joints against the boundary, count those separately. The four outside corners are not nodes in this model.</p>
+<p>Raimondi's <a href="https://www.raimondispa.com/en/products/spacers-high-thick-tiles-20mm/">20 mm tile spacer listing</a> identifies separate plastic + and T layouts and bag sizes for that product family. Its 20 mm minimum tile thickness and 4 mm joint are product-specific; the example's bag sizes are constructed inputs, not that listing's pack sizes. Confirm spacer shape, joint width, tile thickness and actual bag count before ordering.</p>
+<h2>Worked purchase decision</h2>
+<p>For 6 columns and 4 rows, there are (6-1) x (4-1) = 15 interior nodes. The internal joints meet the perimeter at 2 x 5 + 2 x 3 = 16 points. With two spare pieces of each shape and 20 pieces per bag, order ceil(17/20) = 1 cross bag and ceil(18/20) = 1 T bag. If boundary T pieces are not specified, exclude them and set the T reserve to zero; then no T bag is needed.</p>
+<p>One piece per node is an estimating assumption, not a manufacturer coverage rule. This excludes staggered layouts, edge-by-edge spacers, leveling clips, movement-joint products, cutouts and reuse between work areas. Confirm the layout and placement method with the installer. A one-row grid has no interior crosses.</p>
+      <p>Manufacturer sources checked December 15, 2026. All quantities in the example are constructed, not a site survey or supplier quote.</p>
+    </section>
+    <section class="order-section">
+      <h2>Recalculate the purchase</h2>
+      <form class="order-form" data-tile-spacer-grid-form>
+        <div class="order-fields">
+        <label>Tile columns<input name="columns" type="number" min="1" max="1000" step="1" value="6" required></label>
+        <label>Tile rows<input name="rows" type="number" min="1" max="1000" step="1" value="4" required></label>
+        <label>Boundary T spacers<select name="boundary"><option value="include" selected>include</option><option value="exclude">exclude</option></select></label>
+        <label>Extra cross spacers<input name="spareCross" type="number" min="0" max="100000" step="1" value="2" required></label>
+        <label>Extra T spacers<input name="spareT" type="number" min="0" max="100000" step="1" value="2" required></label>
+        <label>Crosses per bag<input name="crossPack" type="number" min="1" max="100000" step="1" value="20" required></label>
+        <label>T spacers per bag<input name="tPack" type="number" min="1" max="100000" step="1" value="20" required></label>
+        </div>
+        <div class="button-row"><button type="submit">Calculate</button><a class="button secondary" data-tile-spacer-grid-csv hidden download="tile-spacer-grid-check.csv">Download current CSV</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-tile-spacer-grid-status></p>
+      <div class="table-scroll" data-tile-spacer-grid-result></div>
+      <p><a href="/assets/tile-spacer-grid-example.csv" download>Download the constructed example CSV</a></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/tile-spacer-grid-calculator.mjs"></script>
+</body>
+</html>

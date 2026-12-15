@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allocate masking film around doors and windows | HomeCalc Tools</title>
+  <meta name="description" content="Allocate full-width film strips to rolls for separate door and window openings rather than using wall area alone.">
+  <link rel="canonical" href="https://homecalc.xyz/records/allocate-wall-opening-masking/">
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar"><nav class="nav" aria-label="Main"><a class="brand" href="/">HomeCalc Tools</a><div class="nav-links"><a href="/tools/">Tools</a><a href="/records/">Planning records</a><a href="/methodology/">Method</a><a href="/about/">About</a></div></nav></header>
+  <main class="shell article">
+    <header class="record-head"><p class="eyebrow">Constructed purchasing record</p><h1>Allocate masking film around doors and windows</h1><p class="lead">Allocate full-width film strips to rolls for separate door and window openings rather than using wall area alone.</p></header>
+    <section class="order-section">
+      <h2>Allocate cuts instead of dividing areas</h2>
+<p>3M's <a href="https://www.3m.com/3M/en_US/p/d/b00013121/">Hand-Masker Advanced Masking Film</a> is intended for masking during painting; its <a href="https://multimedia.3m.com/mws/media/1854033O/2476-3m-hand-masker-masking-films-sell-sheet-for-amf.pdf">manufacturer size sheet</a> lists AMF72 at 72 in x 90 ft and AMF48 at 48 in x 180 ft. Verify current SKU, usable width and packaging. The margins and overlaps below are constructed planning inputs, not 3M instructions.</p>
+<h2>Worked purchase decision</h2>
+<p>Assume 8 doors at 36 x 80 in and 8 windows at 48 x 48 in. Add 2 in on every side. Each door needs one 40 x 84 in strip and each window one 52 x 52 in strip with 72 in film. Eight door cuts plus eight window cuts use 8 x 84 + 8 x 52 = 1,088 in. A 90 ft roll holds 1,080 in, so at least two rolls are needed. The allocation puts eight door cuts and seven window cuts on roll 1 (1,036 in), and the final 52 in cut on roll 2.</p>
+<p>With 48 in x 180 ft film, doors still need one strip but each 52 in window needs two overlapping strips. The same inputs require 8 x 84 + 16 x 52 = 1,504 in, which fits one 2,160 in roll. This is a length comparison, not a price recommendation. Confirm film suitability, attachment and overlap with the installer.</p>
+<p>Each opening is covered independently, with strips running vertically and no lengthwise splices. Strips may use the remaining length of any roll, but narrow offcuts are not reused. Allocation uses longest cuts first and is not guaranteed optimal; the length lower bound is not always achievable. Tape, floor protection, full-wall covering, trim obstructions, tear allowance and disposal are excluded. Enter unique labels and whole-inch dimensions.</p>
+      <p>Manufacturer sources checked December 15, 2026. All quantities in the example are constructed, not a site survey or supplier quote.</p>
+    </section>
+    <section class="order-section">
+      <h2>Recalculate the purchase</h2>
+      <form class="order-form" data-wall-opening-masking-form>
+        <div class="order-fields">
+        <label>Film width (in)<input name="rollWidthIn" type="number" min="1" max="10000" step="1" value="72" required></label>
+        <label>Roll length (in)<input name="rollLengthIn" type="number" min="1" max="1000000" step="1" value="1080" required></label>
+        <label>Margin on each side (in)<input name="marginIn" type="number" min="0" max="1000" step="1" value="2" required></label>
+        <label>Overlap between strips (in)<input name="overlapIn" type="number" min="0" max="1000" step="1" value="2" required></label>
+        <label>Opening groups: label,quantity,width in,height in<textarea name="openings" rows="4" required>Door,8,36,80
+Window,8,48,48</textarea></label>
+        </div>
+        <div class="button-row"><button type="submit">Calculate</button><a class="button secondary" data-wall-opening-masking-csv hidden download="wall-opening-masking-check.csv">Download current CSV</a></div>
+      </form>
+      <p class="callout" aria-live="polite" data-wall-opening-masking-status></p>
+      <div class="table-scroll" data-wall-opening-masking-result></div>
+      <p><a href="/assets/wall-opening-masking-example.csv" download>Download the constructed example CSV</a></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>HomeCalc Tools</span><span><a href="/records/">Planning records</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a></span></div></footer>
+  <script type="module" src="/assets/wall-opening-masking-calculator.mjs"></script>
+</body>
+</html>
