@@ -4,6 +4,7 @@ import test from "node:test";
 import { calculateWaterproofBandOrder, waterproofBandOrderCsv } from "../public/assets/waterproof-band-math.mjs";
 import { estimatePostHoleConcrete, postHoleCsv } from "../public/assets/post-hole-concrete-math.mjs";
 import { estimateSolidStairConcrete, solidStairConcreteCsv } from "../public/assets/solid-stair-concrete-math.mjs";
+import { drywallTapeCsv, estimateDrywallTape } from "../public/assets/drywall-tape-math.mjs";
 
 async function readPublic(path) {
   return readFile(new URL(`../public/${path}`, import.meta.url), "utf8");
@@ -53,5 +54,37 @@ test("three independently accepted purchase records reproduce their published ex
       const target = href.endsWith("/") ? `${href}index.html` : href;
       await assert.doesNotReject(readPublic(target.slice(1)), `missing local route ${href}`);
     }
+  }
+});
+
+test("drywall tape record rounds a measured seam register and keeps only live production routes", async () => {
+  const seams = [
+    { label: "Flat joint A", type: "flat", lengthFt: 60 },
+    { label: "Flat joint B", type: "flat", lengthFt: 48 },
+    { label: "Butt joint A", type: "butt", lengthFt: 28 },
+    { label: "Inside corner A", type: "inside-corner", lengthFt: 8 },
+    { label: "Inside corner B", type: "inside-corner", lengthFt: 8 }
+  ];
+  const estimate = estimateDrywallTape({ seams, rollLengthFt: 250 });
+  assert.equal(estimate.totalLengthFt, 152);
+  assert.equal(estimate.rolls, 1);
+  assert.equal(estimate.nominalRemainderFt, 98);
+  assert.equal(estimateDrywallTape({ seams, rollLengthFt: 151.99 }).rolls, 2);
+  assert.equal(estimateDrywallTape({ seams: [...seams, { label: "Threshold", type: "flat", lengthFt: 98.01 }], rollLengthFt: 250 }).rolls, 2);
+
+  const [page, index, sitemap] = await Promise.all([
+    readPublic("records/estimate-drywall-tape-rolls/index.html"),
+    readPublic("records/index.html"),
+    readPublic("sitemap.xml")
+  ]);
+  assert.match(page, /Constructed seam-register example/);
+  assert.match(page, /does not infer seams from board area/);
+  assert.match(page, /does not choose paper versus fiberglass tape/);
+  assert.match(drywallTapeCsv(estimate), /"summary","TOTAL","","","250","1","152","250","98"/);
+  assert.match(index, /estimate-drywall-tape-rolls/);
+  assert.match(sitemap, /<loc>https:\/\/homecalc\.xyz\/records\/estimate-drywall-tape-rolls\/<\/loc>/);
+  for (const [, href] of page.matchAll(/(?:href|src)="(\/(?:records|assets|tools|methodology|about|privacy|contact)\/[^"#?]+\/?)(?:[?#][^"]*)?"/g)) {
+    const target = href.endsWith("/") ? `${href}index.html` : href;
+    await assert.doesNotReject(readPublic(target.slice(1)), `missing local route ${href}`);
   }
 });
