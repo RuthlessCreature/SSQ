@@ -771,3 +771,7 @@ button:hover,
   color: var(--muted);
   font-size: 14px;
 }
+
+[hidden] {
+  display: none !important;
+}
