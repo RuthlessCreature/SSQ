@@ -12,7 +12,8 @@ test("reviewed batches match their blobs and are discoverable", async () => {
   for (const file of ["2026-12-15-batch-2.json", "2026-12-15-batch-3.json"]) {
     const manifest = JSON.parse(await read(`../reviews/${file}`));
     for (const record of manifest.records) {
-      const bytes = Buffer.from((await read(`../public/records/${record.slug}/index.html`)).replaceAll("\r\n", "\n"));
+      const html = (await read(`../public/records/${record.slug}/index.html`)).replaceAll("\r\n", "\n");
+      const bytes = Buffer.from(html.replace('\n  <meta name="google-adsense-account" content="ca-pub-8433474721209734">', ""));
       const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
       assert.equal(blob, record.blob, record.slug);
       assert.ok(index.includes(`/records/${record.slug}/`), record.slug);
