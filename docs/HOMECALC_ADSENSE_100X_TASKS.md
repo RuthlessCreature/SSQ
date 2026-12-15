@@ -203,3 +203,10 @@
 - 最终独立复核 ACCEPT。Node全套10/10、模块语法、`git diff --check`通过。首个Preview发现375px图像横向溢出，已修复picture宽度并加回归断言；最终 Preview `f75370ab-a868-47d9-8b6c-6cfe703e9962` 对应 `b9e1d028454dd80d1f1c71ec8b96738b0239f29a` success。Edge 375px/1280px复算、CSV和无溢出/脚本错误均通过。
 - squash SHA `ef086c33cc4efacafbc52ef8c24c277ee4ac7093`，Cloudflare Pages production deployment `f3cdc7b0-d5e9-46d8-b8fb-78cfa36bbd03` success。正式域名两篇正文、模块、CSV、SVG、CSS、目录及sitemap共14条HTTP请求200；两个canonical均在sitemap。Edge生产375px/1280px验证20/24块、3/2包且无页面错误或溢出。
 - 生产合格累计 `7/2,000`，差额 `1,993`。2026-12-15正式sitemap共38条URL、26个记录详情；候选分支52个记录详情文件，其中28个URL不在生产sitemap。候选数量不能替代逐篇验收及生产验证。真实读者任务、Google抓取/Search Console和AdSense后台状态仍未确认；未申请复审。
+
+## 2026-12-15 生产验证：地板整箱采购
+
+- PR [#6](https://github.com/RuthlessCreature/SSQ/pull/6) 合并 SHA `c0d5bb3a7a1732d4b7d394ce7151658bbb5f6035`；Cloudflare Pages production deployment `407566d6-3c66-4b52-b137-9f417be1e694` 的 deploy 状态为 success。
+- 独立复核先因未报价被当作零价退稿；修复后复核 ACCEPT。未知价格显示 Not quoted，CSV 单价与小计留空，真实零价仍可表达。11/11 测试通过。
+- 正式域名 Edge 375px 从正文点击重算并下载 CSV：192.5 sq ft 净面积，10% 后 211.75 sq ft，22.4 sq ft/箱需 10 箱，合计 224 sq ft，余 12.25 sq ft。页面无溢出或脚本错误，CSV 数量一致，canonical 在 sitemap 中。
+- 原 URL 实质升级，生产合格累计 `8/2,000`，差额 `1,992`。未申请复审，真实 Google 抓取与 AdSense 状态仍未确认。
