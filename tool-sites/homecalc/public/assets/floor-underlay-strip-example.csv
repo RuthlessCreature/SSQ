@@ -1,0 +1,16 @@
+metric,value,unit
+clear_strip_length,192,in
+clear_cross_span,120,in
+roll_body_width,36,in
+roll_length,360,in
+seam_treatment,butt-tape,
+tape_roll_length,600,in
+strips,4,strips
+full_strips_per_roll,1,strips
+underlay_rolls,4,rolls
+last_strip_width,12,in
+longitudinal_seams,3,seams
+seam_length,576,in
+external_tape_length,576,in
+external_tape_rolls,1,rolls
+unused_roll_length,672,in
